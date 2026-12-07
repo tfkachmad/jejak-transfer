@@ -1,0 +1,549 @@
+club_id,klub,liga_id,liga,negara,konfederasi
+10004,Paris FC,FR1,ligue-1,France,europa
+10010,Esporte Clube Bahia,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+1005,US Lecce,IT1,serie-a,Italy,europa
+10090,Asociación Deportivo Pasto,COL1,liga-colombia,Colombia,amerika
+10093,Independiente Medellín,COL1,liga-colombia,Colombia,amerika
+1011,Halmstads BK,SE1,allsvenskan,Sweden,europa
+10217,Sarpsborg 08 Fotballforening,NO1,eliteserien,Norway,europa
+1022,Cerezo Osaka,JAP1,j1-league,Japan,asien
+1023,Sociedade Esportiva Palmeiras,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+1025,Bologna Football Club 1909,IT1,serie-a,Italy,europa
+1029,Club Atlético Vélez Sársfield,ARG1,torneo-apertura,Argentina,amerika
+1030,Asociación Atlética Argentinos Juniors,ARG1,torneo-apertura,Argentina,amerika
+1041,Olympique Lyon,FR1,ligue-1,France,europa
+1044,Djurgårdens Idrottsförening,SE1,allsvenskan,Sweden,europa
+1047,Como 1907,IT1,serie-a,Italy,europa
+10484,Kasimpasa,TR1,super-lig,Türkiye,europa
+1049,Valencia CF,ES1,laliga,Spain,europa
+1050,Villarreal CF,ES1,laliga,Spain,europa
+10503,Deportes Tolima,COL1,liga-colombia,Colombia,amerika
+1059,Hammarby IF,SE1,allsvenskan,Sweden,europa
+1061,Los Angeles Galaxy,MLS1,major-league-soccer,United States,amerika
+1062,S-Pulse,JAP1,j1-league,Japan,asien
+1063,Viborg FF,DK1,superliga,Denmark,europa
+1066,Nagoya Grampus Eight,JAP1,j1-league,Japan,asien
+10690,Zorya Lugansk,UKR1,premier-liga,Ukraine,europa
+1075,SC Braga,PO1,liga-portugal,Portugal,europa
+1082,LOSC Lille,FR1,ligue-1,France,europa
+1083,FK Rostov,RU1,premier-liga,Russia,europa
+1090,AZ Alkmaar,NL1,eredivisie,Netherlands,europa
+1091,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,GR1,super-league-1,Greece,europa
+1092,Idrottsföreningen  Brommapojkarna,SE1,allsvenskan,Sweden,europa
+1096,Royal Antwerp FC,BE1,jupiler-pro-league,Belgium,europa
+10997,Clube do Remo,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+11,Arsenal FC,GB1,premier-league,England,europa
+1100,Sportsklubben Brann,NO1,eliteserien,Norway,europa
+1101,Idrottsföreningen Elfsborg,SE1,allsvenskan,Sweden,europa
+110302,Avs Futebol,PO1,liga-portugal,Portugal,europa
+1106,Club de Gimnasia y Esgrima La Plata,ARG1,torneo-apertura,Argentina,amerika
+1108,Deportivo Alavés,ES1,laliga,Spain,europa
+1109,BK Häcken,SE1,allsvenskan,Sweden,europa
+1114,Al-Hilal Saudi Football Club,SA1,saudi-pro-league,Saudi Arabia,asien
+11141,Toronto FC,MLS1,major-league-soccer,United States,amerika
+1118,Örgryte IS,SE1,allsvenskan,Sweden,europa
+11194,NK Lokomotiva Zagreb,KR1,supersport-hnl,Croatia,europa
+11282,Alanyaspor,TR1,super-lig,Türkiye,europa
+1132,Burnley FC,GB1,premier-league,England,europa
+114,Beşiktaş Jimnastik Kulübü,TR1,super-lig,Türkiye,europa
+1146,Club Necaxa,MEX1,liga-mx-clausura,Mexico,amerika
+1148,Brentford FC,GB1,premier-league,England,europa
+114977,San Diego Football Club,MLS1,major-league-soccer,United States,amerika
+1158,FC Lorient,FR1,ligue-1,France,europa
+11648,Independiente Santa Fe,COL1,liga-colombia,Colombia,amerika
+1177,Silkeborg IF,DK1,superliga,Denmark,europa
+11831,Club Atlético Tigre,ARG1,torneo-apertura,Argentina,amerika
+118373,Auckland FC,AUS1,a-league-men,Australia,asien
+1184,KRC Genk,BE1,jupiler-pro-league,Belgium,europa
+11854,Junior FC,COL1,liga-colombia,Colombia,amerika
+1191,Falkirk FC,SC1,scottish-premiership,Scotland,europa
+12,Associazione Sportiva Roma,IT1,serie-a,Italy,europa
+120,Kocaelispor,TR1,super-lig,Türkiye,europa
+121,FK Dinamo Moskva,RU1,premier-liga,Russia,europa
+12179,Club Sportivo Independiente Rivadavia,ARG1,torneo-apertura,Argentina,amerika
+122,Sportklub Puntigamer Sturm Graz,A1,bundesliga,Austria,europa
+12301,Club Atlético Aldosivi,ARG1,torneo-apertura,Argentina,amerika
+12321,Girona FC,ES1,laliga,Spain,europa
+1234,Club Atlético Independiente de Avellaneda,ARG1,torneo-apertura,Argentina,amerika
+1237,Brighton & Hove Albion,GB1,premier-league,England,europa
+124,Rangers FC,SC1,scottish-premiership,Scotland,europa
+1241,Livingston FC,SC1,scottish-premiership,Scotland,europa
+12454,Club Atlético Sarmiento,ARG1,torneo-apertura,Argentina,amerika
+1247,Colorado Rapids,MLS1,major-league-soccer,United States,amerika
+126,Caykur Rizespor,TR1,super-lig,Türkiye,europa
+1269,PEC Zwolle,NL1,eredivisie,Netherlands,europa
+1286,Club Atlético Newell’s Old Boys,ARG1,torneo-apertura,Argentina,amerika
+1293,Tromsø Idrettslag,NO1,eliteserien,Norway,europa
+13,Atlético de Madrid,ES1,laliga,Spain,europa
+130,Parma Calcio 1913,IT1,serie-a,Italy,europa
+1304,Heracles Almelo,NL1,eredivisie,Netherlands,europa
+131,FC Barcelona,ES1,laliga,Spain,europa
+132,NAC Breda,NL1,eredivisie,Netherlands,europa
+1322,FK Jablonec,TS1,chance-liga,Czech Republic,europa
+13353,Club Tijuana,MEX1,liga-mx-clausura,Mexico,amerika
+13726,MFK Karvina,TS1,chance-liga,Czech Republic,europa
+1390,Cagliari Calcio,IT1,serie-a,Italy,europa
+14,Austria Vienna,A1,bundesliga,Austria,europa
+1403,Santos Laguna,MEX1,liga-mx-clausura,Mexico,amerika
+141,Galatasaray,TR1,super-lig,Türkiye,europa
+1418,Club Atlético Rosario Central,ARG1,torneo-apertura,Argentina,amerika
+1420,Angers SCO,FR1,ligue-1,France,europa
+1434,SC Telstar,NL1,eredivisie,Netherlands,europa
+1435,Go Ahead Eagles,NL1,eredivisie,Netherlands,europa
+144,HNK Rijeka,KR1,supersport-hnl,Croatia,europa
+1444,Racing Club Asociación Civil de Avellaneda,ARG1,torneo-apertura,Argentina,amerika
+14554,Club Atlético Tucumán,ARG1,torneo-apertura,Argentina,amerika
+14589,FC Orenburg,RU1,premier-liga,Russia,europa
+14602,Asociación Atlética Estudiantes,ARG1,torneo-apertura,Argentina,amerika
+14649,Boyacá Chicó FC,COL1,liga-colombia,Colombia,amerika
+1465,GD Estoril Praia,PO1,liga-portugal,Portugal,europa
+1467,Göztepe,TR1,super-lig,Türkiye,europa
+14680,Unión Magdalena,COL1,liga-colombia,Colombia,amerika
+14687,Club Atlético Gimnasia y Esgrima de Mendoza,ARG1,torneo-apertura,Argentina,amerika
+148,Tottenham Hotspur,GB1,premier-league,England,europa
+1496,FK Pardubice,TS1,chance-liga,Czech Republic,europa
+15,Bayer 04 Leverkusen,L1,bundesliga,Germany,europa
+150,Real Betis Balompié,ES1,laliga,Spain,europa
+1519,Dundee United FC,SC1,scottish-premiership,Scotland,europa
+152,Samsunspor,TR1,super-lig,Türkiye,europa
+15276,FK Spartak Subotica,SER1,super-liga-srbije,Serbia,europa
+1531,Elche CF,ES1,laliga,Spain,europa
+157,KAA Gent,BE1,jupiler-pro-league,Belgium,europa
+159,Red Star Belgrade,SER1,super-liga-srbije,Serbia,europa
+15906,Termalica Bruk-Bet Nieciecza Klub Sportowy,PL1,pko-bp-ekstraklasa,Poland,europa
+16,Borussia Dortmund,L1,bundesliga,Germany,europa
+162,AS Monaco,FR1,ligue-1,France,europa
+167,FC Augsburg,L1,bundesliga,Germany,europa
+16704,FK Krasnodar,RU1,premier-liga,Russia,europa
+168,Zaglebie Lubin,PL1,pko-bp-ekstraklasa,Poland,europa
+170,Rapid Vienna,A1,bundesliga,Austria,europa
+172,Royal Charleroi Sporting Club,BE1,jupiler-pro-league,Belgium,europa
+173,Odense Boldklub,DK1,superliga,Denmark,europa
+17425,Internacional de Bogotá,COL1,liga-colombia,Colombia,amerika
+1775,Club Atlético San Lorenzo de Almagro,ARG1,torneo-apertura,Argentina,amerika
+17776,Associação Chapecoense de Futebol,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+18,Borussia Mönchengladbach,L1,bundesliga,Germany,europa
+1804,Deportivo Toluca,MEX1,liga-mx-clausura,Mexico,amerika
+1829,Instituto Atlético Central Córdoba,ARG1,torneo-apertura,Argentina,amerika
+18303,FC Oleksandriya,UKR1,premier-liga,Ukraine,europa
+18487,Al-Ahli Saudi Football Club,SA1,saudi-pro-league,Saudi Arabia,asien
+18544,Al-Nassr Football Club,SA1,saudi-pro-league,Saudi Arabia,asien
+189,Club Atlético Boca Juniors,ARG1,torneo-apertura,Argentina,amerika
+1897,FC Hradec Kralove,TS1,chance-liga,Czech Republic,europa
+190,FC Copenhagen,DK1,superliga,Denmark,europa
+195,Rosenborg Ballklub,NO1,eliteserien,Norway,europa
+19684,Jeju SK Football Club,RSK1,k-league-1,"Korea, South",asien
+197,AC Sparta Prague,TS1,chance-liga,Czech Republic,europa
+19775,Asociación de Fomento Deportivo Riestra Barrio Colón,ARG1,torneo-apertura,Argentina,amerika
+199,Sport Club Corinthians Paulista,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+200,FC Utrecht,NL1,eredivisie,Netherlands,europa
+202,FC Groningen,NL1,eredivisie,Netherlands,europa
+2036,1. Fußballclub Heidenheim 1846,L1,bundesliga,Germany,europa
+20590,Rionegro Águilas,COL1,liga-colombia,Colombia,amerika
+206,Bröndby IF,DK1,superliga,Denmark,europa
+2063,Club Atlético Huracán,ARG1,torneo-apertura,Argentina,amerika
+209,Club Atlético River Plate,ARG1,torneo-apertura,Argentina,amerika
+210,Grêmio Foot-Ball Porto Alegrense,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+21101,Kristiansund Ballklubb,NO1,eliteserien,Norway,europa
+2118,Wisla Plock,PL1,pko-bp-ekstraklasa,Poland,europa
+2125,Esporte Clube Vitória,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+21459,Gangwon Football Club,RSK1,k-league-1,"Korea, South",asien
+2157,FC Blau-Weiss Linz,A1,bundesliga,Austria,europa
+218,San Jose Earthquakes,MLS1,major-league-soccer,United States,amerika
+21975,Football Club Mito HollyHock,JAP1,j1-league,Japan,asien
+221,Santos Futebol Clube,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+22171,Fagiano Okayama Sports Club,JAP1,j1-league,Japan,asien
+2239,US Cremonese,IT1,serie-a,Italy,europa
+2241,Kashima Antlers FC,JAP1,j1-league,Japan,asien
+2282,Club Brugge KV,BE1,jupiler-pro-league,Belgium,europa
+22902,Alianza FC,COL1,liga-colombia,Colombia,amerika
+2293,Konyaspor,TR1,super-lig,Türkiye,europa
+2300,Jagiellonia Bialystok,PL1,pko-bp-ekstraklasa,Poland,europa
+2311,"SK Sigma Olomouc, a.s.",TS1,chance-liga,Czech Republic,europa
+23184,KFUM-Kameratene Oslo,NO1,eliteserien,Norway,europa
+232,FK Spartak Moskva,RU1,premier-liga,Russia,europa
+234,Feyenoord Rotterdam,NL1,eredivisie,Netherlands,europa
+2350,Millonarios FC,COL1,liga-colombia,Colombia,amerika
+2352,CD América de Cali,COL1,liga-colombia,Colombia,amerika
+23568,Zelvia,JAP1,j1-league,Japan,asien
+23581,V-Varen Nagasaki,JAP1,j1-league,Japan,asien
+2362,Slaven Belupo Koprivnica,KR1,supersport-hnl,Croatia,europa
+237,RCD Mallorca,ES1,laliga,Spain,europa
+238,Lech Poznan,PL1,pko-bp-ekstraklasa,Poland,europa
+23826,RB Leipzig,L1,bundesliga,Germany,europa
+239,Viking Fotballklubb,NO1,eliteserien,Norway,europa
+24,Eintracht Frankfurt,L1,bundesliga,Germany,europa
+2402,Club Social y Deportivo Defensa y Justicia,ARG1,torneo-apertura,Argentina,amerika
+2407,CF Monterrey,MEX1,liga-mx-clausura,Mexico,amerika
+2410,PFK CSKA Moskva,RU1,premier-liga,Russia,europa
+2417,Club Atlético Belgrano,ARG1,torneo-apertura,Argentina,amerika
+242,FC Winterthur,C1,super-league,Switzerland,europa
+2420,Vitória Guimarães SC,PO1,liga-portugal,Portugal,europa
+2423,CD Santa Clara,PO1,liga-portugal,Portugal,europa
+2424,Gil Vicente FC,PO1,liga-portugal,Portugal,europa
+2425,Rio Ave FC,PO1,liga-portugal,Portugal,europa
+2431,CF Estrela Amadora,PO1,liga-portugal,Portugal,europa
+244,Olympique Marseille,FR1,ligue-1,France,europa
+2440,D.C. United,MLS1,major-league-soccer,United States,amerika
+2441,Athlitiki Enosi Konstantinoupoleos,GR1,super-league-1,Greece,europa
+2446,WSG Tirol,A1,bundesliga,Austria,europa
+24575,HNK Gorica,KR1,supersport-hnl,Croatia,europa
+2462,Fluminense Football Club,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+2497,Real Oviedo,ES1,laliga,Spain,europa
+25184,Club Atlético Barracas Central,ARG1,torneo-apertura,Argentina,amerika
+252,Genoa CFC,IT1,serie-a,Italy,europa
+2521,FC Alverca,PO1,liga-portugal,Portugal,europa
+25467,Philadelphia Union,MLS1,major-league-soccer,United States,amerika
+255,Legia Warszawa,PL1,pko-bp-ekstraklasa,Poland,europa
+2553,Kilmarnock FC,SC1,scottish-premiership,Scotland,europa
+25580,Melbourne City FC,AUS1,a-league-men,Australia,asien
+257,FC St. Gallen 1879,C1,super-league,Switzerland,europa
+26,FC Basel 1893,C1,super-league,Switzerland,europa
+260,FC Zürich,C1,super-league,Switzerland,europa
+26069,Al-Qadsiah Saudi Football Club,SA1,saudi-pro-league,Saudi Arabia,asien
+26459,NK Veres Rivne,UKR1,premier-liga,Ukraine,europa
+265,Panathinaikos Athlitikos Omilos,GR1,super-league-1,Greece,europa
+266,SV Ried,A1,bundesliga,Austria,europa
+267,Idrettsklubben Start,NO1,eliteserien,Norway,europa
+2672,APO Levadiakos Football Club,GR1,super-league-1,Greece,europa
+2696,PFK Krylya Sovetov Samara,RU1,premier-liga,Russia,europa
+2697,Sanfrecce Hiroshima,JAP1,j1-league,Japan,asien
+2698,FC Rubin Kazan,RU1,premier-liga,Russia,europa
+27,Bayern Munich,L1,bundesliga,Germany,europa
+2719,Mjällby Almänna Idrottsförening,SE1,allsvenskan,Sweden,europa
+272,Allmänna Idrottsklubben,SE1,allsvenskan,Sweden,europa
+27221,Al-Fateh Club,SA1,saudi-pro-league,Saudi Arabia,asien
+2727,Oud-Heverlee Leuven,BE1,jupiler-pro-league,Belgium,europa
+273,Stade Rennais FC,FR1,ligue-1,France,europa
+2741,FK Baltika,RU1,premier-liga,Russia,europa
+276,Hellas Verona,IT1,serie-a,Italy,europa
+2778,FC Nordsjaelland,DK1,superliga,Denmark,europa
+2790,FC Lugano,C1,super-league,Switzerland,europa
+281,Manchester City,GB1,premier-league,England,europa
+2832,Gaziantep FK,TR1,super-lig,Türkiye,europa
+288,Club Estudiantes de La Plata,ARG1,torneo-apertura,Argentina,amerika
+28844,Al-Taawoun Football Club,SA1,saudi-pro-league,Saudi Arabia,asien
+289,Sunderland AFC,GB1,premier-league,England,europa
+29,Everton FC,GB1,premier-league,England,europa
+290,AJ Auxerre,FR1,ligue-1,France,europa
+294,SL Benfica,PO1,liga-portugal,Portugal,europa
+29700,AFC Unirea 04 Slobozia,RO1,superliga,Romania,europa
+29831,FCV Farul Constanta,RO1,superliga,Romania,europa
+2996,Incheon United Football Club,RSK1,k-league-1,"Korea, South",asien
+3,1.FC Köln,L1,bundesliga,Germany,europa
+301,FCSB,RO1,superliga,Romania,europa
+30120,Athlitiki Enosi Kifisias,GR1,super-league-1,Greece,europa
+3057,Standard Liège,BE1,jupiler-pro-league,Belgium,europa
+306,SC Heerenveen,NL1,eredivisie,Netherlands,europa
+3060,APS Atromitos Athinon,GR1,super-league-1,Greece,europa
+30925,Gwangju Football Club,RSK1,k-league-1,"Korea, South",asien
+31,Liverpool FC,GB1,premier-league,England,europa
+31008,Al-Riyadh Saudi Club,SA1,saudi-pro-league,Saudi Arabia,asien
+311,Football Club Pohang Steelers,RSK1,k-league-1,"Korea, South",asien
+312,FC Dinamo 1948,RO1,superliga,Romania,europa
+31284,Club Atlético Central Córdoba,ARG1,torneo-apertura,Argentina,amerika
+3137,FK TSC Backa Topola,SER1,super-liga-srbije,Serbia,europa
+316,Grazer AK 1902,A1,bundesliga,Austria,europa
+317,FC Twente Enschede,NL1,eredivisie,Netherlands,europa
+32041,Fortaleza CEIF,COL1,liga-colombia,Colombia,amerika
+3205,Kayserispor,TR1,super-lig,Türkiye,europa
+321,FC Sion,C1,super-league,Switzerland,europa
+32113,FK IMT Belgrad,SER1,super-liga-srbije,Serbia,europa
+32328,Al-Najma Sport Club,SA1,saudi-pro-league,Saudi Arabia,asien
+324,Pogon Szczecin,PL1,pko-bp-ekstraklasa,Poland,europa
+3268,Casa Pia AC,PO1,liga-portugal,Portugal,europa
+327,NK Osijek,KR1,supersport-hnl,Croatia,europa
+330,Clube Atlético Mineiro,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+331,CA Osasuna,ES1,laliga,Spain,europa
+3329,FC Famalicão,PO1,liga-portugal,Portugal,europa
+333,Club Atlético Lanús,ARG1,torneo-apertura,Argentina,amerika
+33328,FK Radnik Surdulica,SER1,super-liga-srbije,Serbia,europa
+336,Sporting CP,PO1,liga-portugal,Portugal,europa
+3368,Levante UD,ES1,laliga,Spain,europa
+338,Dynamo Kyiv,UKR1,premier-liga,Ukraine,europa
+3385,Panserraikos Serres,GR1,super-league-1,Greece,europa
+347,FC Metz,FR1,ligue-1,France,europa
+34911,Neom Sports Club,SA1,saudi-pro-league,Saudi Arabia,asien
+35,FC St. Pauli,L1,bundesliga,Germany,europa
+3508,Zulte Waregem,BE1,jupiler-pro-league,Belgium,europa
+3527,Motor Lublin Spółka Akcyjna,PL1,pko-bp-ekstraklasa,Poland,europa
+353,Lillestrøm Sportsklubb,NO1,eliteserien,Norway,europa
+3535,Ulsan Hyundai Football Club,RSK1,k-league-1,"Korea, South",asien
+354,KV Mechelen,BE1,jupiler-pro-league,Belgium,europa
+3551,Sportclub Rheindorf Altach,A1,bundesliga,Austria,europa
+35759,Bucheon Football Club 1995,RSK1,k-league-1,"Korea, South",asien
+3592,Kryvbas Kryvyi Rig,UKR1,premier-liga,Ukraine,europa
+36,Fenerbahce,TR1,super-lig,Türkiye,europa
+36100,Western Sydney Wanderers,AUS1,a-league-men,Australia,asien
+3631,CF América,MEX1,liga-mx-clausura,Mexico,amerika
+3641,Degerfors IF,SE1,allsvenskan,Sweden,europa
+3654,Kalmar Fotbollförening,SE1,allsvenskan,Sweden,europa
+367,Rayo Vallecano,ES1,laliga,Spain,europa
+368,Sevilla FC,ES1,laliga,Spain,europa
+370,Aberdeen FC,SC1,scottish-premiership,Scotland,europa
+3709,Getafe CF,ES1,laliga,Spain,europa
+371,Celtic FC,SC1,scottish-premiership,Scotland,europa
+3711,CD Cruz Azul,MEX1,liga-mx-clausura,Mexico,amerika
+3725,RFK Akhmat Grozny,RU1,premier-liga,Russia,europa
+37255,FK Csikszereda Miercurea Ciuc,RO1,superliga,Romania,europa
+3734,Tokyo Verdy,JAP1,j1-league,Japan,asien
+37624,FC Metaloglobus Bucharest,RO1,superliga,Romania,europa
+377,FC Baník Ostrava a.s.,TS1,chance-liga,Czech Republic,europa
+379,West Ham United,GB1,premier-league,England,europa
+3828,Yokohama Marinos,JAP1,j1-league,Japan,asien
+383,PSV Eindhoven,NL1,eredivisie,Netherlands,europa
+3837,Fredrikstad Fotballklubb,NO1,eliteserien,Norway,europa
+385,Fortuna Sittardia Combinatie,NL1,eredivisie,Netherlands,europa
+38628,Llaneros FC,COL1,liga-colombia,Colombia,amerika
+3876,Mirasol Futebol Clube,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+38898,Football Club Anyang,RSK1,k-league-1,"Korea, South",asien
+39,1.FSV Mainz 05,L1,bundesliga,Germany,europa
+3901,RAAL La Louvière,BE1,jupiler-pro-league,Belgium,europa
+39097,Obolon Kyiv,UKR1,premier-liga,Ukraine,europa
+3911,Stade Brestois 29,FR1,ligue-1,France,europa
+3938,Club Atlético Talleres,ARG1,torneo-apertura,Argentina,amerika
+3948,Union Saint-Gilloise,BE1,jupiler-pro-league,Belgium,europa
+3958,Rakuten Vissel Kobe,JAP1,j1-league,Japan,asien
+398,Società Sportiva Lazio S.p.A.,IT1,serie-a,Italy,europa
+399,Leeds United,GB1,premier-league,England,europa
+4000,Lechia Gdansk,PL1,pko-bp-ekstraklasa,Poland,europa
+40058,New York City Football Club,MLS1,major-league-soccer,United States,amerika
+40188,Atlético de San Luis,MEX1,liga-mx-clausura,Mexico,amerika
+4035,CF Pachuca,MEX1,liga-mx-clausura,Mexico,amerika
+405,Aston Villa,GB1,premier-league,England,europa
+4078,Club de Foot Montréal,MLS1,major-league-soccer,United States,amerika
+40812,Universitatea Craiova,RO1,superliga,Romania,europa
+409,Fußballclub Red Bull Salzburg,A1,bundesliga,Austria,europa
+41,Hamburger SV,L1,bundesliga,Germany,europa
+410,Udinese Calcio,IT1,serie-a,Italy,europa
+41231,FK Sochi,RU1,premier-liga,Russia,europa
+41278,ACSC FC Arges,RO1,superliga,Romania,europa
+413,LASK,A1,bundesliga,Austria,europa
+415,FC Toulouse,FR1,ligue-1,France,europa
+416,Torino FC,IT1,serie-a,Italy,europa
+417,OGC Nice,FR1,ligue-1,France,europa
+4172,Pisa Sporting Club,IT1,serie-a,Italy,europa
+418,Real Madrid,ES1,laliga,Spain,europa
+419,GNK Dinamo Zagreb,KR1,supersport-hnl,Croatia,europa
+428,Górnik Zabrze,PL1,pko-bp-ekstraklasa,Poland,europa
+4284,Sporting Kansas City,MLS1,major-league-soccer,United States,amerika
+4291,Portland Timbers,MLS1,major-league-soccer,United States,amerika
+43,Heart of Midlothian FC,SC1,scottish-premiership,Scotland,europa
+430,ACF Fiorentina,IT1,serie-a,Italy,europa
+4309,Hamarkameratene,NO1,eliteserien,Norway,europa
+432,Chicago Fire Soccer Club,MLS1,major-league-soccer,United States,amerika
+434,FC Luzern,C1,super-league,Switzerland,europa
+443,Vejle Boldklub,DK1,superliga,Denmark,europa
+4441,Wolfsberger AC,A1,bundesliga,Austria,europa
+4467,TSV Hartberg,A1,bundesliga,Austria,europa
+447,HNK Hajduk Split,KR1,supersport-hnl,Croatia,europa
+448,FK Vojvodina Novi Sad,SER1,super-liga-srbije,Serbia,europa
+449,Trabzonspor,TR1,super-lig,Türkiye,europa
+450,FK Dukla Prague,TS1,chance-liga,Czech Republic,europa
+452,BSC Young Boys,C1,super-league,Switzerland,europa
+455,FC Rapid 1923,RO1,superliga,Romania,europa
+456,HNK Vukovar 1991,KR1,supersport-hnl,Croatia,europa
+45604,Orlando City Soccer Club,MLS1,major-league-soccer,United States,amerika
+46,Inter Milan,IT1,serie-a,Italy,europa
+4603,Athlitiki Enosi Larisas,GR1,super-league-1,Greece,europa
+4633,FK Novi Pazar,SER1,super-liga-srbije,Serbia,europa
+4645,FK Radnicki 1923 Kragujevac,SER1,super-liga-srbije,Serbia,europa
+465,St. Mirren FC,SC1,scottish-premiership,Scotland,europa
+467,NEC Nijmegen,NL1,eredivisie,Netherlands,europa
+468,Sparta Rotterdam,NL1,eredivisie,Netherlands,europa
+475,Sint-Truidense VV,BE1,jupiler-pro-league,Belgium,europa
+48332,Kolos Kovalivka,UKR1,premier-liga,Ukraine,europa
+48726,Rukh Lviv,UKR1,premier-liga,Ukraine,europa
+49283,FC Juárez,MEX1,liga-mx-clausura,Mexico,amerika
+4941,Club León FC,MEX1,liga-mx-clausura,Mexico,amerika
+4959,SC Otelul Galati,RO1,superliga,Romania,europa
+496,Malmö Fotbollförening,SE1,allsvenskan,Sweden,europa
+4961,Querétaro FC,MEX1,liga-mx-clausura,Mexico,amerika
+49702,FK Nizhny Novgorod,RU1,premier-liga,Russia,europa
+5,AC Milan,IT1,serie-a,Italy,europa
+501,Fotballklubben Bodø/Glimt,NO1,eliteserien,Norway,europa
+504,Grasshopper Club Zurich,C1,super-league,Switzerland,europa
+50531,Al-Fayha FC,SA1,saudi-pro-league,Saudi Arabia,asien
+50532,Damac Football Club,SA1,saudi-pro-league,Saudi Arabia,asien
+506,Juventus FC,IT1,serie-a,Italy,europa
+511,Dundee FC,SC1,scottish-premiership,Scotland,europa
+51663,Atlanta United Football Club,MLS1,major-league-soccer,United States,amerika
+51772,Football Club Cincinnati,MLS1,major-league-soccer,United States,amerika
+51828,Los Angeles Football Club,MLS1,major-league-soccer,United States,amerika
+520,Cercle Brugge,BE1,jupiler-pro-league,Belgium,europa
+5202,Västerås Sportklubb FK,SE1,allsvenskan,Sweden,europa
+527,Football Club Lausanne-Sport,C1,super-league,Switzerland,europa
+53,OFK Beograd,SER1,super-liga-srbije,Serbia,europa
+533,TSG 1899 Hoffenheim,L1,bundesliga,Germany,europa
+53646,FK Polissya Zhytomyr,UKR1,premier-liga,Ukraine,europa
+537,S. A. F. Botafogo,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+543,Wolverhampton Wanderers,GB1,premier-league,England,europa
+5544,1.FC Slovacko,TS1,chance-liga,Czech Republic,europa
+5545,FC Zlin,TS1,chance-liga,Czech Republic,europa
+5546,FK Mlada Boleslav,TS1,chance-liga,Czech Republic,europa
+5551,Newcastle United Jets,AUS1,a-league-men,Australia,asien
+55686,TOV FK Metalist 1925 Kharkiv,UKR1,premier-liga,Ukraine,europa
+56089,Minnesota United FC,MLS1,major-league-soccer,United States,amerika
+5619,Aalesunds Fotballklubb,NO1,eliteserien,Norway,europa
+5662,Puebla FC,MEX1,liga-mx-clausura,Mexico,amerika
+5689,Cracovia,PL1,pko-bp-ekstraklasa,Poland,europa
+5724,Randers FC,DK1,superliga,Denmark,europa
+5776,FC Fredericia,DK1,superliga,Denmark,europa
+58,RSC Anderlecht,BE1,jupiler-pro-league,Belgium,europa
+58049,FC Hermannstadt,RO1,superliga,Romania,europa
+5817,Sönderjyske Fodbold,DK1,superliga,Denmark,europa
+583,Paris Saint-Germain,FR1,ligue-1,France,europa
+585,São Paulo Futebol Clube,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+589,Antalyaspor,TR1,super-lig,Türkiye,europa
+593,Kyoto Purple Sanga,JAP1,j1-league,Japan,asien
+59358,FK Zeleznicar Pancevo,SER1,super-liga-srbije,Serbia,europa
+596,Gamba Osaka,JAP1,j1-league,Japan,asien
+599,NK Varazdin,KR1,supersport-hnl,Croatia,europa
+60,SC Freiburg,L1,bundesliga,Germany,europa
+605,Aris Thessalonikis,GR1,super-league-1,Greece,europa
+6070,Al-Khaleej Club (Saihat),SA1,saudi-pro-league,Saudi Arabia,asien
+609,Cruzeiro Esporte Clube,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+60949,Volou Neos Podosferikos Syllogos,GR1,super-league-1,Greece,europa
+61,Servette FC,C1,super-league,Switzerland,europa
+610,Ajax Amsterdam,NL1,eredivisie,Netherlands,europa
+6107,Morski Związkowy Klub Sportowy Arka Gdynia Spółka Akcyjna,PL1,pko-bp-ekstraklasa,Poland,europa
+6110,Korona Kielce,PL1,pko-bp-ekstraklasa,Poland,europa
+6112,Piast Gliwice,PL1,pko-bp-ekstraklasa,Poland,europa
+614,Clube de Regatas do Flamengo,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+6195,SSC Napoli,IT1,serie-a,Italy,europa
+62,SK Slavia Prague,TS1,chance-liga,Czech Republic,europa
+621,Athletic Bilbao,ES1,laliga,Spain,europa
+623,Red Bull New York,MLS1,major-league-soccer,United States,amerika
+626,New England Revolution,MLS1,major-league-soccer,United States,amerika
+63007,LNZ Cherkasy,UKR1,premier-liga,Ukraine,europa
+631,Chelsea FC,GB1,premier-league,England,europa
+6321,Vancouver Whitecaps FC,MLS1,major-league-soccer,United States,amerika
+63966,Nashville SC,MLS1,major-league-soccer,United States,amerika
+6399,Sandefjord Fotball,NO1,eliteserien,Norway,europa
+6418,Panetolikos Agrinio,GR1,super-league-1,Greece,europa
+6429,FC Universitatea Cluj,RO1,superliga,Romania,europa
+6456,GKS GieKSa Katowice Spółka Akcyjna,PL1,pko-bp-ekstraklasa,Poland,europa
+6495,Atlético Bucaramanga,COL1,liga-colombia,Colombia,amerika
+6499,Foundation Coorperation Hana Financial Group Inc. Football Club,RSK1,k-league-1,"Korea, South",asien
+6500,Football Club Seoul,RSK1,k-league-1,"Korea, South",asien
+6502,Jeonbuk Hyundai Motors,RSK1,k-league-1,"Korea, South",asien
+6505,Gimcheon Sangmu Football Club,RSK1,k-league-1,"Korea, South",asien
+653,Omilos Filathlon Irakliou FC,GR1,super-league-1,Greece,europa
+6574,US Sassuolo,IT1,serie-a,Italy,europa
+660,FC Shakhtar Donetsk,UKR1,premier-liga,Ukraine,europa
+6600,Sport Club Internacional,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+6621,FK Cukaricki,SER1,super-liga-srbije,Serbia,europa
+6622,FK Mladost Lucani,SER1,super-liga-srbije,Serbia,europa
+6631,Tokyo Football Club,JAP1,j1-league,Japan,asien
+6632,Hitachi Kashiwa Reysol,JAP1,j1-league,Japan,asien
+6643,Real Salt Lake,MLS1,major-league-soccer,United States,amerika
+6646,Fatih Karagümrük,TR1,super-lig,Türkiye,europa
+667,RC Strasbourg Alsace,FR1,ligue-1,France,europa
+6676,A.G.S Asteras Tripolis,GR1,super-league-1,Greece,europa
+669,FK Partizan Belgrade,SER1,super-liga-srbije,Serbia,europa
+6711,Deportivo Guadalajara,MEX1,liga-mx-clausura,Mexico,amerika
+672,JEF United,JAP1,j1-league,Japan,asien
+678,Aarhus GF,DK1,superliga,Denmark,europa
+679,Clube Atlético Paranaense,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+681,Real Sociedad,ES1,laliga,Spain,europa
+683,Olympiakos Syndesmos Filathlon Peiraios,GR1,super-league-1,Greece,europa
+687,Molde Fotballklubb,NO1,eliteserien,Norway,europa
+6890,Basaksehir FK,TR1,super-lig,Türkiye,europa
+69261,Club Internacional de Fútbol Miami,MLS1,major-league-soccer,United States,amerika
+6954,Central Coast Mariners,AUS1,a-league-men,Australia,asien
+697,FC Slovan Liberec,TS1,chance-liga,Czech Republic,europa
+6984,Once Caldas,COL1,liga-colombia,Colombia,amerika
+7006,Melbourne Victory,AUS1,a-league-men,Australia,asien
+7009,Göteborgs Atlet- och Idrottssällskap,SE1,allsvenskan,Sweden,europa
+703,Nottingham Forest,GB1,premier-league,England,europa
+7055,Tigres UANL,MEX1,liga-mx-clausura,Mexico,amerika
+7097,Club Atlético Unión,ARG1,torneo-apertura,Argentina,amerika
+71085,Macarthur FC,AUS1,a-league-men,Australia,asien
+7136,Envigado FC,COL1,liga-colombia,Colombia,amerika
+714,RCD Espanyol Barcelona,ES1,laliga,Spain,europa
+715,"Bohemians Praha 1905, a.s.",TS1,chance-liga,Czech Republic,europa
+7154,Radomiak Radom,PL1,pko-bp-ekstraklasa,Poland,europa
+7160,Eyüpspor,TR1,super-lig,Türkiye,europa
+71665,Al-Okhdood Club,SA1,saudi-pro-league,Saudi Arabia,asien
+7179,CD Tondela,PO1,liga-portugal,Portugal,europa
+71985,Akron Togliatti,RU1,premier-liga,Russia,europa
+720,FC Porto,PO1,liga-portugal,Portugal,europa
+72309,Austin FC,MLS1,major-league-soccer,United States,amerika
+724,FC Volendam,NL1,eredivisie,Netherlands,europa
+738,Le Havre AC,FR1,ligue-1,France,europa
+75231,Dinamo Makhachkala,RU1,premier-liga,Russia,europa
+7567,FK Radnicki Nis,SER1,super-liga-srbije,Serbia,europa
+76,Vålerengens Idrettsforening,NO1,eliteserien,Norway,europa
+762,Newcastle United,GB1,premier-league,England,europa
+7633,UNAM Pumas,MEX1,liga-mx-clausura,Mexico,amerika
+7732,Al-Ettifaq Football Club,SA1,saudi-pro-league,Saudi Arabia,asien
+776,Coritiba Foot Ball Club,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+7769,CFR Cluj,RO1,superliga,Romania,europa
+7831,Brisbane Roar,AUS1,a-league-men,Australia,asien
+78435,Charlotte Football Club,MLS1,major-league-soccer,United States,amerika
+788,FK Napredak Krusevac,SER1,super-liga-srbije,Serbia,europa
+79,VfB Stuttgart,L1,bundesliga,Germany,europa
+7945,IK Sirius,SE1,allsvenskan,Sweden,europa
+798,Excelsior Rotterdam,NL1,eredivisie,Netherlands,europa
+800,Atalanta BC,IT1,serie-a,Italy,europa
+801,Idrottsföreningen Kamraterna Göteborg,SE1,allsvenskan,Sweden,europa
+8023,Al-Ittihad Football Club,SA1,saudi-pro-league,Saudi Arabia,asien
+8024,FC Arouca,PO1,liga-portugal,Portugal,europa
+8054,Sydney FC,AUS1,a-league-men,Australia,asien
+813,Columbus Crew,MLS1,major-league-soccer,United States,amerika
+814,FK Teplice,TS1,chance-liga,Czech Republic,europa
+81401,SC Poltava,UKR1,premier-liga,Ukraine,europa
+8172,Atlético Nacional,COL1,liga-colombia,Colombia,amerika
+82,VfL Wolfsburg,L1,bundesliga,Germany,europa
+820,Gençlerbirliği Spor Kulübü,TR1,super-lig,Türkiye,europa
+826,RC Lens,FR1,ligue-1,France,europa
+82686,St. Louis City Soccer Club,MLS1,major-league-soccer,United States,amerika
+82696,Mazatlán FC,MEX1,liga-mx-clausura,Mexico,amerika
+828,Urawa Red Diamonds,JAP1,j1-league,Japan,asien
+830,Club Atlético Banfield,ARG1,torneo-apertura,Argentina,amerika
+84122,Epicentr Kamyanets-Podilskyi,UKR1,premier-liga,Ukraine,europa
+8445,Wellington Phoenix,AUS1,a-league-men,Australia,asien
+85465,Karpaty Lviv,UKR1,premier-liga,Ukraine,europa
+8590,Atlas Guadalajara,MEX1,liga-mx-clausura,Mexico,amerika
+86,SV Werder Bremen,L1,bundesliga,Germany,europa
+865,FC Midtjylland,DK1,superliga,Denmark,europa
+873,Crystal Palace,GB1,premier-league,England,europa
+875,Adelaide United,AUS1,a-league-men,Australia,asien
+87883,FC Kudrivka,UKR1,premier-liga,Ukraine,europa
+8793,Red Bull Bragantino,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+88,Widzew Lodz,PL1,pko-bp-ekstraklasa,Poland,europa
+8816,FC Dallas,MLS1,major-league-soccer,United States,amerika
+8818,FC Botosani,RO1,superliga,Romania,europa
+8819,FK Javor-Matis Ivanjica,SER1,super-liga-srbije,Serbia,europa
+89,1.FC Union Berlin,L1,bundesliga,Germany,europa
+9010,FCV Dender EH,BE1,jupiler-pro-league,Belgium,europa
+903,Hibernian FC,SC1,scottish-premiership,Scotland,europa
+9131,Al-Hazem Sport Club,SA1,saudi-pro-league,Saudi Arabia,asien
+91427,Al-Kholood Club,SA1,saudi-pro-league,Saudi Arabia,asien
+9168,Houston Dynamo,MLS1,major-league-soccer,United States,amerika
+928,Club Atlético Platense,ARG1,torneo-apertura,Argentina,amerika
+931,Fulham FC,GB1,premier-league,England,europa
+932,"Футбольный клуб ""Локомотив"" Москва",RU1,premier-liga,Russia,europa
+938,FC Thun,C1,super-league,Switzerland,europa
+940,Celta de Vigo,ES1,laliga,Spain,europa
+941,FC Viktoria Plzen,TS1,chance-liga,Czech Republic,europa
+9465,Petrolul Ploiesti,RO1,superliga,Romania,europa
+952,UTA Arad,RO1,superliga,Romania,europa
+9597,Avispa Fukuoka,JAP1,j1-league,Japan,asien
+9598,Kawasaki Frontale,JAP1,j1-league,Japan,asien
+9636,Seattle Sounders FC,MLS1,major-league-soccer,United States,amerika
+964,AO FK Zenit Sankt-Peterburg,RU1,premier-liga,Russia,europa
+9644,Raków Częstochowa,PL1,pko-bp-ekstraklasa,Poland,europa
+968,KVC Westerlo,BE1,jupiler-pro-league,Belgium,europa
+970,Perth Glory,AUS1,a-league-men,Australia,asien
+978,Club de Regatas Vasco da Gama,BRA1,campeonato-brasileiro-serie-a,Brazil,amerika
+979,Moreirense FC,PO1,liga-portugal,Portugal,europa
+9811,Deportivo Pereira,COL1,liga-colombia,Colombia,amerika
+982,CD Nacional,PO1,liga-portugal,Portugal,europa
+9840,Al-Shabab Club,SA1,saudi-pro-league,Saudi Arabia,asien
+985,Manchester United,GB1,premier-league,England,europa
+987,Motherwell FC,SC1,scottish-premiership,Scotland,europa
+989,AFC Bournemouth,GB1,premier-league,England,europa
+995,FC Nantes,FR1,ligue-1,France,europa
+9961,Deportivo Cali,COL1,liga-colombia,Colombia,amerika
+999,NK Istra 1961,KR1,supersport-hnl,Croatia,europa

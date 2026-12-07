@@ -1,0 +1,589 @@
+dari_liga_id,ke_liga_id,dari_liga,ke_liga,jumlah_transfer,jumlah_berbayar,total_biaya_eur
+A1,A1,Bundesliga (Austria),Bundesliga (Austria),18,2,2500000.0
+A1,BE1,Bundesliga (Austria),Jupiler Pro League (Belgia),3,2,4000000.0
+A1,C1,Bundesliga (Austria),Super League (Swiss),5,1,400000.0
+A1,FR1,Bundesliga (Austria),Ligue 1 (Prancis),6,3,26000000.0
+A1,GR1,Bundesliga (Austria),Super League 1 (Yunani),1,0,0.0
+A1,IT1,Bundesliga (Austria),Serie A (Italia),3,3,18600000.0
+A1,L1,Bundesliga (Austria),Bundesliga (Jerman),3,2,5600000.0
+A1,MLS1,Bundesliga (Austria),Major League Soccer (Amerika Serikat),1,1,2000000.0
+A1,NL1,Bundesliga (Austria),Eredivisie (Belanda),2,1,14750000.0
+A1,PL1,Bundesliga (Austria),PKO BP Ekstraklasa (Polandia),2,1,1500000.0
+A1,PO1,Bundesliga (Austria),Liga Portugal (Portugal),1,1,12000000.0
+A1,SC1,Bundesliga (Austria),Scottish Premiership (Skotlandia),3,2,4960000.0
+A1,SE1,Bundesliga (Austria),Allsvenskan (Swedia),1,0,0.0
+A1,SER1,Bundesliga (Austria),Super Liga Srbije (Serbia),4,0,0.0
+A1,TR1,Bundesliga (Austria),Süper Lig (Turki),3,2,23500000.0
+A1,TS1,Bundesliga (Austria),Chance Liga (Ceko),3,1,100000.0
+ARG1,ARG1,Torneo Apertura (Argentina),Torneo Apertura (Argentina),188,33,52987000.0
+ARG1,BRA1,Torneo Apertura (Argentina),Campeonato Brasileiro Série A (Brasil),17,12,45840000.0
+ARG1,COL1,Torneo Apertura (Argentina),Liga Kolombia (Kolombia),12,2,1515000.0
+ARG1,ES1,Torneo Apertura (Argentina),LaLiga (Spanyol),7,4,52220000.0
+ARG1,FR1,Torneo Apertura (Argentina),Ligue 1 (Prancis),1,1,2500000.0
+ARG1,GR1,Torneo Apertura (Argentina),Super League 1 (Yunani),12,4,8863000.0
+ARG1,IT1,Torneo Apertura (Argentina),Serie A (Italia),3,2,17730000.0
+ARG1,MEX1,Torneo Apertura (Argentina),Liga MX Clausura (Meksiko),11,8,12954000.0
+ARG1,MLS1,Torneo Apertura (Argentina),Major League Soccer (Amerika Serikat),8,4,7843000.0
+ARG1,NL1,Torneo Apertura (Argentina),Eredivisie (Belanda),1,1,6000000.0
+ARG1,RU1,Torneo Apertura (Argentina),Premier Liga (Rusia),6,4,10550000.0
+ARG1,SA1,Torneo Apertura (Argentina),Saudi Pro League (Arab Saudi),1,0,0.0
+ARG1,SC1,Torneo Apertura (Argentina),Scottish Premiership (Skotlandia),1,0,0.0
+ARG1,TR1,Torneo Apertura (Argentina),Süper Lig (Turki),1,0,0.0
+AUS1,AUS1,A-League Men (Australia),A-League Men (Australia),21,0,0.0
+AUS1,BE1,A-League Men (Australia),Jupiler Pro League (Belgia),1,0,0.0
+AUS1,DK1,A-League Men (Australia),Superliga (Denmark),1,1,300000.0
+AUS1,L1,A-League Men (Australia),Bundesliga (Jerman),1,1,500000.0
+AUS1,MLS1,A-League Men (Australia),Major League Soccer (Amerika Serikat),4,4,3749000.0
+AUS1,NL1,A-League Men (Australia),Eredivisie (Belanda),1,0,0.0
+AUS1,SC1,A-League Men (Australia),Scottish Premiership (Skotlandia),3,1,475000.0
+BE1,A1,Jupiler Pro League (Belgia),Bundesliga (Austria),1,1,1500000.0
+BE1,ARG1,Jupiler Pro League (Belgia),Torneo Apertura (Argentina),1,0,0.0
+BE1,AUS1,Jupiler Pro League (Belgia),A-League Men (Australia),3,0,0.0
+BE1,BE1,Jupiler Pro League (Belgia),Jupiler Pro League (Belgia),29,17,33000000.0
+BE1,BRA1,Jupiler Pro League (Belgia),Campeonato Brasileiro Série A (Brasil),1,1,7000000.0
+BE1,C1,Jupiler Pro League (Belgia),Super League (Swiss),1,1,1300000.0
+BE1,DK1,Jupiler Pro League (Belgia),Superliga (Denmark),1,0,0.0
+BE1,ES1,Jupiler Pro League (Belgia),LaLiga (Spanyol),3,1,5000000.0
+BE1,FR1,Jupiler Pro League (Belgia),Ligue 1 (Prancis),6,5,24600000.0
+BE1,GB1,Jupiler Pro League (Belgia),Premier League (Inggris),7,7,131340000.0
+BE1,GR1,Jupiler Pro League (Belgia),Super League 1 (Yunani),3,2,3000000.0
+BE1,IT1,Jupiler Pro League (Belgia),Serie A (Italia),6,6,60000000.0
+BE1,JAP1,Jupiler Pro League (Belgia),J1 League (Jepang),2,0,0.0
+BE1,KR1,Jupiler Pro League (Belgia),SuperSport HNL (Kroasia),1,0,0.0
+BE1,L1,Jupiler Pro League (Belgia),Bundesliga (Jerman),7,6,42000000.0
+BE1,MLS1,Jupiler Pro League (Belgia),Major League Soccer (Amerika Serikat),2,2,1550000.0
+BE1,NL1,Jupiler Pro League (Belgia),Eredivisie (Belanda),8,4,23500000.0
+BE1,NO1,Jupiler Pro League (Belgia),Eliteserien (Norwegia),2,2,650000.0
+BE1,PL1,Jupiler Pro League (Belgia),PKO BP Ekstraklasa (Polandia),7,3,4800000.0
+BE1,PO1,Jupiler Pro League (Belgia),Liga Portugal (Portugal),2,1,22800000.0
+BE1,RO1,Jupiler Pro League (Belgia),Superliga (Rumania),1,0,0.0
+BE1,SA1,Jupiler Pro League (Belgia),Saudi Pro League (Arab Saudi),5,3,34200000.0
+BE1,SC1,Jupiler Pro League (Belgia),Scottish Premiership (Skotlandia),3,3,9100000.0
+BE1,SER1,Jupiler Pro League (Belgia),Super Liga Srbije (Serbia),1,0,0.0
+BE1,TR1,Jupiler Pro League (Belgia),Süper Lig (Turki),5,4,28000000.0
+BE1,TS1,Jupiler Pro League (Belgia),Chance Liga (Ceko),1,1,1000000.0
+BRA1,ARG1,Campeonato Brasileiro Série A (Brasil),Torneo Apertura (Argentina),11,4,15550000.0
+BRA1,BRA1,Campeonato Brasileiro Série A (Brasil),Campeonato Brasileiro Série A (Brasil),76,20,67438000.0
+BRA1,C1,Campeonato Brasileiro Série A (Brasil),Super League (Swiss),1,0,0.0
+BRA1,COL1,Campeonato Brasileiro Série A (Brasil),Liga Kolombia (Kolombia),4,0,0.0
+BRA1,ES1,Campeonato Brasileiro Série A (Brasil),LaLiga (Spanyol),2,1,21000000.0
+BRA1,GB1,Campeonato Brasileiro Série A (Brasil),Premier League (Inggris),10,10,175500000.0
+BRA1,GR1,Campeonato Brasileiro Série A (Brasil),Super League 1 (Yunani),2,0,0.0
+BRA1,IT1,Campeonato Brasileiro Série A (Brasil),Serie A (Italia),4,1,25000000.0
+BRA1,JAP1,Campeonato Brasileiro Série A (Brasil),J1 League (Jepang),4,1,425000.0
+BRA1,L1,Campeonato Brasileiro Série A (Brasil),Bundesliga (Jerman),1,0,0.0
+BRA1,MEX1,Campeonato Brasileiro Série A (Brasil),Liga MX Clausura (Meksiko),7,3,10100000.0
+BRA1,MLS1,Campeonato Brasileiro Série A (Brasil),Major League Soccer (Amerika Serikat),11,7,20400000.0
+BRA1,PL1,Campeonato Brasileiro Série A (Brasil),PKO BP Ekstraklasa (Polandia),1,0,0.0
+BRA1,PO1,Campeonato Brasileiro Série A (Brasil),Liga Portugal (Portugal),30,11,43500000.0
+BRA1,RO1,Campeonato Brasileiro Série A (Brasil),Superliga (Rumania),1,0,0.0
+BRA1,RU1,Campeonato Brasileiro Série A (Brasil),Premier Liga (Rusia),7,7,72700000.0
+BRA1,SA1,Campeonato Brasileiro Série A (Brasil),Saudi Pro League (Arab Saudi),4,4,54600000.0
+BRA1,TR1,Campeonato Brasileiro Série A (Brasil),Süper Lig (Turki),5,1,1500000.0
+BRA1,UKR1,Campeonato Brasileiro Série A (Brasil),Premier Liga (Ukraina),7,6,37200000.0
+C1,A1,Super League (Swiss),Bundesliga (Austria),3,2,3200000.0
+C1,ARG1,Super League (Swiss),Torneo Apertura (Argentina),2,0,0.0
+C1,BE1,Super League (Swiss),Jupiler Pro League (Belgia),5,2,1100000.0
+C1,C1,Super League (Swiss),Super League (Swiss),20,6,7535000.0
+C1,DK1,Super League (Swiss),Superliga (Denmark),1,0,0.0
+C1,ES1,Super League (Swiss),LaLiga (Spanyol),1,1,4000000.0
+C1,FR1,Super League (Swiss),Ligue 1 (Prancis),6,3,17550000.0
+C1,GR1,Super League (Swiss),Super League 1 (Yunani),2,0,0.0
+C1,IT1,Super League (Swiss),Serie A (Italia),5,4,18640000.0
+C1,KR1,Super League (Swiss),SuperSport HNL (Kroasia),1,1,400000.0
+C1,L1,Super League (Swiss),Bundesliga (Jerman),5,4,24750000.0
+C1,MLS1,Super League (Swiss),Major League Soccer (Amerika Serikat),5,1,820000.0
+C1,PO1,Super League (Swiss),Liga Portugal (Portugal),2,1,2500000.0
+C1,RO1,Super League (Swiss),Superliga (Rumania),1,1,400000.0
+C1,RU1,Super League (Swiss),Premier Liga (Rusia),1,1,2500000.0
+C1,SA1,Super League (Swiss),Saudi Pro League (Arab Saudi),1,0,0.0
+C1,SC1,Super League (Swiss),Scottish Premiership (Skotlandia),3,2,1950000.0
+C1,SE1,Super League (Swiss),Allsvenskan (Swedia),1,1,900000.0
+C1,SER1,Super League (Swiss),Super Liga Srbije (Serbia),1,0,0.0
+C1,TR1,Super League (Swiss),Süper Lig (Turki),4,2,1737000.0
+C1,TS1,Super League (Swiss),Chance Liga (Ceko),2,0,0.0
+COL1,ARG1,Liga Kolombia (Kolombia),Torneo Apertura (Argentina),11,4,4557000.0
+COL1,BE1,Liga Kolombia (Kolombia),Jupiler Pro League (Belgia),1,1,1600000.0
+COL1,BRA1,Liga Kolombia (Kolombia),Campeonato Brasileiro Série A (Brasil),8,4,16300000.0
+COL1,COL1,Liga Kolombia (Kolombia),Liga Kolombia (Kolombia),117,2,1860000.0
+COL1,IT1,Liga Kolombia (Kolombia),Serie A (Italia),1,1,3000000.0
+COL1,MEX1,Liga Kolombia (Kolombia),Liga MX Clausura (Meksiko),6,3,2280000.0
+COL1,MLS1,Liga Kolombia (Kolombia),Major League Soccer (Amerika Serikat),4,1,850000.0
+COL1,PO1,Liga Kolombia (Kolombia),Liga Portugal (Portugal),2,2,3200000.0
+COL1,RU1,Liga Kolombia (Kolombia),Premier Liga (Rusia),2,1,510000.0
+COL1,UKR1,Liga Kolombia (Kolombia),Premier Liga (Ukraina),1,1,1700000.0
+DK1,A1,Superliga (Denmark),Bundesliga (Austria),3,2,3600000.0
+DK1,AUS1,Superliga (Denmark),A-League Men (Australia),1,0,0.0
+DK1,BE1,Superliga (Denmark),Jupiler Pro League (Belgia),1,1,750000.0
+DK1,DK1,Superliga (Denmark),Superliga (Denmark),10,3,4740000.0
+DK1,ES1,Superliga (Denmark),LaLiga (Spanyol),1,1,2500000.0
+DK1,FR1,Superliga (Denmark),Ligue 1 (Prancis),2,2,22500000.0
+DK1,GR1,Superliga (Denmark),Super League 1 (Yunani),2,0,0.0
+DK1,IT1,Superliga (Denmark),Serie A (Italia),2,2,13100000.0
+DK1,JAP1,Superliga (Denmark),J1 League (Jepang),2,0,0.0
+DK1,L1,Superliga (Denmark),Bundesliga (Jerman),6,4,21000000.0
+DK1,MLS1,Superliga (Denmark),Major League Soccer (Amerika Serikat),4,3,2715000.0
+DK1,NL1,Superliga (Denmark),Eredivisie (Belanda),1,1,4000000.0
+DK1,NO1,Superliga (Denmark),Eliteserien (Norwegia),11,7,5700000.0
+DK1,PL1,Superliga (Denmark),PKO BP Ekstraklasa (Polandia),6,3,2350000.0
+DK1,PO1,Superliga (Denmark),Liga Portugal (Portugal),2,2,31000000.0
+DK1,RO1,Superliga (Denmark),Superliga (Rumania),1,0,0.0
+DK1,SC1,Superliga (Denmark),Scottish Premiership (Skotlandia),3,2,1635000.0
+DK1,SE1,Superliga (Denmark),Allsvenskan (Swedia),5,2,2500000.0
+DK1,TR1,Superliga (Denmark),Süper Lig (Turki),1,1,1000000.0
+DK1,TS1,Superliga (Denmark),Chance Liga (Ceko),1,1,2000000.0
+ES1,ARG1,LaLiga (Spanyol),Torneo Apertura (Argentina),1,1,3000000.0
+ES1,BE1,LaLiga (Spanyol),Jupiler Pro League (Belgia),4,2,4500000.0
+ES1,BRA1,LaLiga (Spanyol),Campeonato Brasileiro Série A (Brasil),3,1,22000000.0
+ES1,C1,LaLiga (Spanyol),Super League (Swiss),1,0,0.0
+ES1,ES1,LaLiga (Spanyol),LaLiga (Spanyol),62,25,184550000.0
+ES1,FR1,LaLiga (Spanyol),Ligue 1 (Prancis),8,6,46700000.0
+ES1,GB1,LaLiga (Spanyol),Premier League (Inggris),11,8,246600000.0
+ES1,GR1,LaLiga (Spanyol),Super League 1 (Yunani),4,0,0.0
+ES1,IT1,LaLiga (Spanyol),Serie A (Italia),7,4,68500000.0
+ES1,KR1,LaLiga (Spanyol),SuperSport HNL (Kroasia),2,0,0.0
+ES1,L1,LaLiga (Spanyol),Bundesliga (Jerman),5,2,45000000.0
+ES1,MEX1,LaLiga (Spanyol),Liga MX Clausura (Meksiko),5,3,14500000.0
+ES1,MLS1,LaLiga (Spanyol),Major League Soccer (Amerika Serikat),6,4,28300000.0
+ES1,NL1,LaLiga (Spanyol),Eredivisie (Belanda),3,2,11050000.0
+ES1,PL1,LaLiga (Spanyol),PKO BP Ekstraklasa (Polandia),3,1,425000.0
+ES1,PO1,LaLiga (Spanyol),Liga Portugal (Portugal),8,4,41500000.0
+ES1,RO1,LaLiga (Spanyol),Superliga (Rumania),1,0,0.0
+ES1,SA1,LaLiga (Spanyol),Saudi Pro League (Arab Saudi),3,0,0.0
+ES1,SC1,LaLiga (Spanyol),Scottish Premiership (Skotlandia),2,1,3000000.0
+ES1,TR1,LaLiga (Spanyol),Süper Lig (Turki),1,0,0.0
+FR1,A1,Ligue 1 (Prancis),Bundesliga (Austria),1,1,100000.0
+FR1,ARG1,Ligue 1 (Prancis),Torneo Apertura (Argentina),1,0,0.0
+FR1,BE1,Ligue 1 (Prancis),Jupiler Pro League (Belgia),11,2,6700000.0
+FR1,BRA1,Ligue 1 (Prancis),Campeonato Brasileiro Série A (Brasil),2,1,4500000.0
+FR1,C1,Ligue 1 (Prancis),Super League (Swiss),9,3,5000000.0
+FR1,DK1,Ligue 1 (Prancis),Superliga (Denmark),1,0,0.0
+FR1,ES1,Ligue 1 (Prancis),LaLiga (Spanyol),14,5,47500000.0
+FR1,FR1,Ligue 1 (Prancis),Ligue 1 (Prancis),39,19,159050000.0
+FR1,GB1,Ligue 1 (Prancis),Premier League (Inggris),19,17,400600000.0
+FR1,GR1,Ligue 1 (Prancis),Super League 1 (Yunani),7,1,2000000.0
+FR1,IT1,Ligue 1 (Prancis),Serie A (Italia),26,15,177600000.0
+FR1,KR1,Ligue 1 (Prancis),SuperSport HNL (Kroasia),1,1,400000.0
+FR1,L1,Ligue 1 (Prancis),Bundesliga (Jerman),13,9,87000000.0
+FR1,MEX1,Ligue 1 (Prancis),Liga MX Clausura (Meksiko),1,1,4800000.0
+FR1,MLS1,Ligue 1 (Prancis),Major League Soccer (Amerika Serikat),5,3,9000000.0
+FR1,NL1,Ligue 1 (Prancis),Eredivisie (Belanda),2,2,3600000.0
+FR1,PL1,Ligue 1 (Prancis),PKO BP Ekstraklasa (Polandia),1,0,0.0
+FR1,PO1,Ligue 1 (Prancis),Liga Portugal (Portugal),10,3,4450000.0
+FR1,RO1,Ligue 1 (Prancis),Superliga (Rumania),1,0,0.0
+FR1,RU1,Ligue 1 (Prancis),Premier Liga (Rusia),4,2,11500000.0
+FR1,SA1,Ligue 1 (Prancis),Saudi Pro League (Arab Saudi),13,8,123342000.0
+FR1,SC1,Ligue 1 (Prancis),Scottish Premiership (Skotlandia),3,1,4000000.0
+FR1,SE1,Ligue 1 (Prancis),Allsvenskan (Swedia),2,0,0.0
+FR1,SER1,Ligue 1 (Prancis),Super Liga Srbije (Serbia),2,1,4000000.0
+FR1,TR1,Ligue 1 (Prancis),Süper Lig (Turki),15,9,72670000.0
+FR1,TS1,Ligue 1 (Prancis),Chance Liga (Ceko),2,0,0.0
+FR1,UKR1,Ligue 1 (Prancis),Premier Liga (Ukraina),1,1,1000000.0
+GB1,A1,Premier League (Inggris),Bundesliga (Austria),1,0,0.0
+GB1,ARG1,Premier League (Inggris),Torneo Apertura (Argentina),2,0,0.0
+GB1,BE1,Premier League (Inggris),Jupiler Pro League (Belgia),3,1,2000000.0
+GB1,BRA1,Premier League (Inggris),Campeonato Brasileiro Série A (Brasil),13,7,121000000.0
+GB1,C1,Premier League (Inggris),Super League (Swiss),2,0,0.0
+GB1,COL1,Premier League (Inggris),Liga Kolombia (Kolombia),1,0,0.0
+GB1,DK1,Premier League (Inggris),Superliga (Denmark),2,1,5000000.0
+GB1,ES1,Premier League (Inggris),LaLiga (Spanyol),21,6,129000000.0
+GB1,FR1,Premier League (Inggris),Ligue 1 (Prancis),32,14,181900000.0
+GB1,GB1,Premier League (Inggris),Premier League (Inggris),57,39,1409780000.0
+GB1,IT1,Premier League (Inggris),Serie A (Italia),18,6,92780000.0
+GB1,L1,Premier League (Inggris),Bundesliga (Jerman),24,10,218300000.0
+GB1,MLS1,Premier League (Inggris),Major League Soccer (Amerika Serikat),5,2,24500000.0
+GB1,NL1,Premier League (Inggris),Eredivisie (Belanda),4,1,1500000.0
+GB1,PL1,Premier League (Inggris),PKO BP Ekstraklasa (Polandia),6,0,0.0
+GB1,PO1,Premier League (Inggris),Liga Portugal (Portugal),8,1,14000000.0
+GB1,SA1,Premier League (Inggris),Saudi Pro League (Arab Saudi),5,2,88000000.0
+GB1,SC1,Premier League (Inggris),Scottish Premiership (Skotlandia),9,1,8600000.0
+GB1,SE1,Premier League (Inggris),Allsvenskan (Swedia),1,0,0.0
+GB1,TR1,Premier League (Inggris),Süper Lig (Turki),11,2,29000000.0
+GB1,TS1,Premier League (Inggris),Chance Liga (Ceko),2,1,1500000.0
+GR1,ARG1,Super League 1 (Yunani),Torneo Apertura (Argentina),3,0,0.0
+GR1,AUS1,Super League 1 (Yunani),A-League Men (Australia),3,0,0.0
+GR1,BRA1,Super League 1 (Yunani),Campeonato Brasileiro Série A (Brasil),4,1,6200000.0
+GR1,COL1,Super League 1 (Yunani),Liga Kolombia (Kolombia),1,0,0.0
+GR1,DK1,Super League 1 (Yunani),Superliga (Denmark),2,2,5750000.0
+GR1,ES1,Super League 1 (Yunani),LaLiga (Spanyol),1,0,0.0
+GR1,FR1,Super League 1 (Yunani),Ligue 1 (Prancis),3,0,0.0
+GR1,GB1,Super League 1 (Yunani),Premier League (Inggris),1,1,35000000.0
+GR1,GR1,Super League 1 (Yunani),Super League 1 (Yunani),35,6,5900000.0
+GR1,IT1,Super League 1 (Yunani),Serie A (Italia),1,0,0.0
+GR1,KR1,Super League 1 (Yunani),SuperSport HNL (Kroasia),2,0,0.0
+GR1,MEX1,Super League 1 (Yunani),Liga MX Clausura (Meksiko),2,1,1000000.0
+GR1,MLS1,Super League 1 (Yunani),Major League Soccer (Amerika Serikat),2,2,7800000.0
+GR1,NL1,Super League 1 (Yunani),Eredivisie (Belanda),2,0,0.0
+GR1,PL1,Super League 1 (Yunani),PKO BP Ekstraklasa (Polandia),3,1,300000.0
+GR1,PO1,Super League 1 (Yunani),Liga Portugal (Portugal),9,3,35500000.0
+GR1,RO1,Super League 1 (Yunani),Superliga (Rumania),1,0,0.0
+GR1,RU1,Super League 1 (Yunani),Premier Liga (Rusia),1,0,0.0
+GR1,SA1,Super League 1 (Yunani),Saudi Pro League (Arab Saudi),3,0,0.0
+GR1,SC1,Super League 1 (Yunani),Scottish Premiership (Skotlandia),1,0,0.0
+GR1,SE1,Super League 1 (Yunani),Allsvenskan (Swedia),1,0,0.0
+GR1,SER1,Super League 1 (Yunani),Super Liga Srbije (Serbia),2,0,0.0
+GR1,TR1,Super League 1 (Yunani),Süper Lig (Turki),4,0,0.0
+GR1,TS1,Super League 1 (Yunani),Chance Liga (Ceko),1,0,0.0
+IT1,A1,Serie A (Italia),Bundesliga (Austria),4,0,0.0
+IT1,ARG1,Serie A (Italia),Torneo Apertura (Argentina),8,2,6500000.0
+IT1,AUS1,Serie A (Italia),A-League Men (Australia),1,0,0.0
+IT1,BE1,Serie A (Italia),Jupiler Pro League (Belgia),4,2,10100000.0
+IT1,BRA1,Serie A (Italia),Campeonato Brasileiro Série A (Brasil),7,3,18200000.0
+IT1,DK1,Serie A (Italia),Superliga (Denmark),6,3,7450000.0
+IT1,ES1,Serie A (Italia),LaLiga (Spanyol),21,6,95000000.0
+IT1,FR1,Serie A (Italia),Ligue 1 (Prancis),12,3,12750000.0
+IT1,GB1,Serie A (Italia),Premier League (Inggris),20,13,318100000.0
+IT1,GR1,Serie A (Italia),Super League 1 (Yunani),11,4,14200000.0
+IT1,IT1,Serie A (Italia),Serie A (Italia),91,35,415360000.0
+IT1,KR1,Serie A (Italia),SuperSport HNL (Kroasia),3,0,0.0
+IT1,L1,Serie A (Italia),Bundesliga (Jerman),4,1,10000000.0
+IT1,MEX1,Serie A (Italia),Liga MX Clausura (Meksiko),1,1,1200000.0
+IT1,MLS1,Serie A (Italia),Major League Soccer (Amerika Serikat),1,0,0.0
+IT1,NL1,Serie A (Italia),Eredivisie (Belanda),4,1,9100000.0
+IT1,NO1,Serie A (Italia),Eliteserien (Norwegia),1,1,1800000.0
+IT1,PL1,Serie A (Italia),PKO BP Ekstraklasa (Polandia),4,2,1900000.0
+IT1,PO1,Serie A (Italia),Liga Portugal (Portugal),9,3,36800000.0
+IT1,RO1,Serie A (Italia),Superliga (Rumania),3,2,350000.0
+IT1,SA1,Serie A (Italia),Saudi Pro League (Arab Saudi),7,4,95750000.0
+IT1,SC1,Serie A (Italia),Scottish Premiership (Skotlandia),2,0,0.0
+IT1,SER1,Serie A (Italia),Super Liga Srbije (Serbia),3,0,0.0
+IT1,TR1,Serie A (Italia),Süper Lig (Turki),24,11,143350000.0
+IT1,TS1,Serie A (Italia),Chance Liga (Ceko),2,1,1000000.0
+JAP1,A1,J1 League (Jepang),Bundesliga (Austria),1,0,0.0
+JAP1,AUS1,J1 League (Jepang),A-League Men (Australia),2,0,0.0
+JAP1,BE1,J1 League (Jepang),Jupiler Pro League (Belgia),7,5,3350000.0
+JAP1,BRA1,J1 League (Jepang),Campeonato Brasileiro Série A (Brasil),3,0,0.0
+JAP1,C1,J1 League (Jepang),Super League (Swiss),1,0,0.0
+JAP1,COL1,J1 League (Jepang),Liga Kolombia (Kolombia),1,0,0.0
+JAP1,GB1,J1 League (Jepang),Premier League (Inggris),1,1,5800000.0
+JAP1,JAP1,J1 League (Jepang),J1 League (Jepang),53,1,800000.0
+JAP1,L1,J1 League (Jepang),Bundesliga (Jerman),3,0,0.0
+JAP1,MLS1,J1 League (Jepang),Major League Soccer (Amerika Serikat),1,1,1100000.0
+JAP1,RSK1,J1 League (Jepang),K League 1 (Korea Selatan),1,0,0.0
+JAP1,SC1,J1 League (Jepang),Scottish Premiership (Skotlandia),1,1,1750000.0
+KR1,A1,SuperSport HNL (Kroasia),Bundesliga (Austria),3,1,500000.0
+KR1,BE1,SuperSport HNL (Kroasia),Jupiler Pro League (Belgia),1,1,1200000.0
+KR1,ES1,SuperSport HNL (Kroasia),LaLiga (Spanyol),2,0,0.0
+KR1,GB1,SuperSport HNL (Kroasia),Premier League (Inggris),1,1,11000000.0
+KR1,GR1,SuperSport HNL (Kroasia),Super League 1 (Yunani),3,2,5400000.0
+KR1,IT1,SuperSport HNL (Kroasia),Serie A (Italia),5,3,37100000.0
+KR1,JAP1,SuperSport HNL (Kroasia),J1 League (Jepang),1,1,800000.0
+KR1,KR1,SuperSport HNL (Kroasia),SuperSport HNL (Kroasia),28,9,4875000.0
+KR1,NL1,SuperSport HNL (Kroasia),Eredivisie (Belanda),1,0,0.0
+KR1,NO1,SuperSport HNL (Kroasia),Eliteserien (Norwegia),1,1,2500000.0
+KR1,PL1,SuperSport HNL (Kroasia),PKO BP Ekstraklasa (Polandia),5,3,2060000.0
+KR1,PO1,SuperSport HNL (Kroasia),Liga Portugal (Portugal),4,3,5380000.0
+KR1,RO1,SuperSport HNL (Kroasia),Superliga (Rumania),2,0,0.0
+KR1,RSK1,SuperSport HNL (Kroasia),K League 1 (Korea Selatan),1,0,0.0
+KR1,SC1,SuperSport HNL (Kroasia),Scottish Premiership (Skotlandia),2,2,700000.0
+KR1,SER1,SuperSport HNL (Kroasia),Super Liga Srbije (Serbia),1,0,0.0
+KR1,TR1,SuperSport HNL (Kroasia),Süper Lig (Turki),1,0,0.0
+KR1,TS1,SuperSport HNL (Kroasia),Chance Liga (Ceko),2,2,4250000.0
+L1,A1,Bundesliga (Jerman),Bundesliga (Austria),9,3,7500000.0
+L1,BE1,Bundesliga (Jerman),Jupiler Pro League (Belgia),6,3,8300000.0
+L1,C1,Bundesliga (Jerman),Super League (Swiss),6,2,3600000.0
+L1,DK1,Bundesliga (Jerman),Superliga (Denmark),5,3,6520000.0
+L1,ES1,Bundesliga (Jerman),LaLiga (Spanyol),3,2,7000000.0
+L1,FR1,Bundesliga (Jerman),Ligue 1 (Prancis),14,6,20000000.0
+L1,GB1,Bundesliga (Jerman),Premier League (Inggris),22,16,647000000.0
+L1,GR1,Bundesliga (Jerman),Super League 1 (Yunani),1,0,0.0
+L1,IT1,Bundesliga (Jerman),Serie A (Italia),9,3,33300000.0
+L1,KR1,Bundesliga (Jerman),SuperSport HNL (Kroasia),3,2,5200000.0
+L1,L1,Bundesliga (Jerman),Bundesliga (Jerman),41,19,110050000.0
+L1,MLS1,Bundesliga (Jerman),Major League Soccer (Amerika Serikat),7,3,7300000.0
+L1,NL1,Bundesliga (Jerman),Eredivisie (Belanda),9,5,36300000.0
+L1,NO1,Bundesliga (Jerman),Eliteserien (Norwegia),2,0,0.0
+L1,PL1,Bundesliga (Jerman),PKO BP Ekstraklasa (Polandia),3,1,50000.0
+L1,PO1,Bundesliga (Jerman),Liga Portugal (Portugal),2,0,0.0
+L1,SA1,Bundesliga (Jerman),Saudi Pro League (Arab Saudi),4,4,98000000.0
+L1,SC1,Bundesliga (Jerman),Scottish Premiership (Skotlandia),5,0,0.0
+L1,SER1,Bundesliga (Jerman),Super Liga Srbije (Serbia),1,0,0.0
+L1,TR1,Bundesliga (Jerman),Süper Lig (Turki),10,2,11000000.0
+MEX1,ARG1,Liga MX Clausura (Meksiko),Torneo Apertura (Argentina),8,1,549000.0
+MEX1,AUS1,Liga MX Clausura (Meksiko),A-League Men (Australia),1,0,0.0
+MEX1,BRA1,Liga MX Clausura (Meksiko),Campeonato Brasileiro Série A (Brasil),5,1,3450000.0
+MEX1,COL1,Liga MX Clausura (Meksiko),Liga Kolombia (Kolombia),6,0,0.0
+MEX1,ES1,Liga MX Clausura (Meksiko),LaLiga (Spanyol),6,3,18200000.0
+MEX1,FR1,Liga MX Clausura (Meksiko),Ligue 1 (Prancis),1,0,0.0
+MEX1,GR1,Liga MX Clausura (Meksiko),Super League 1 (Yunani),2,1,2500000.0
+MEX1,MEX1,Liga MX Clausura (Meksiko),Liga MX Clausura (Meksiko),89,14,63450000.0
+MEX1,MLS1,Liga MX Clausura (Meksiko),Major League Soccer (Amerika Serikat),11,6,34600000.0
+MEX1,NL1,Liga MX Clausura (Meksiko),Eredivisie (Belanda),1,1,2000000.0
+MEX1,SA1,Liga MX Clausura (Meksiko),Saudi Pro League (Arab Saudi),1,1,5100000.0
+MEX1,TR1,Liga MX Clausura (Meksiko),Süper Lig (Turki),1,0,0.0
+MLS1,ARG1,Major League Soccer (Amerika Serikat),Torneo Apertura (Argentina),4,1,850000.0
+MLS1,AUS1,Major League Soccer (Amerika Serikat),A-League Men (Australia),3,0,0.0
+MLS1,BE1,Major League Soccer (Amerika Serikat),Jupiler Pro League (Belgia),2,1,2000000.0
+MLS1,BRA1,Major League Soccer (Amerika Serikat),Campeonato Brasileiro Série A (Brasil),6,3,11960000.0
+MLS1,C1,Major League Soccer (Amerika Serikat),Super League (Swiss),3,0,0.0
+MLS1,COL1,Major League Soccer (Amerika Serikat),Liga Kolombia (Kolombia),9,0,0.0
+MLS1,DK1,Major League Soccer (Amerika Serikat),Superliga (Denmark),2,1,3000000.0
+MLS1,ES1,Major League Soccer (Amerika Serikat),LaLiga (Spanyol),4,4,16650000.0
+MLS1,FR1,Major League Soccer (Amerika Serikat),Ligue 1 (Prancis),3,2,2950000.0
+MLS1,IT1,Major League Soccer (Amerika Serikat),Serie A (Italia),2,0,0.0
+MLS1,KR1,Major League Soccer (Amerika Serikat),SuperSport HNL (Kroasia),2,1,1000000.0
+MLS1,L1,Major League Soccer (Amerika Serikat),Bundesliga (Jerman),1,0,0.0
+MLS1,MEX1,Major League Soccer (Amerika Serikat),Liga MX Clausura (Meksiko),12,6,17390000.0
+MLS1,MLS1,Major League Soccer (Amerika Serikat),Major League Soccer (Amerika Serikat),106,46,39519000.0
+MLS1,NL1,Major League Soccer (Amerika Serikat),Eredivisie (Belanda),1,1,1500000.0
+MLS1,NO1,Major League Soccer (Amerika Serikat),Eliteserien (Norwegia),4,1,250000.0
+MLS1,PL1,Major League Soccer (Amerika Serikat),PKO BP Ekstraklasa (Polandia),8,1,5500000.0
+MLS1,SA1,Major League Soccer (Amerika Serikat),Saudi Pro League (Arab Saudi),2,1,2810000.0
+MLS1,SC1,Major League Soccer (Amerika Serikat),Scottish Premiership (Skotlandia),1,0,0.0
+MLS1,SE1,Major League Soccer (Amerika Serikat),Allsvenskan (Swedia),1,0,0.0
+NL1,A1,Eredivisie (Belanda),Bundesliga (Austria),3,1,900000.0
+NL1,ARG1,Eredivisie (Belanda),Torneo Apertura (Argentina),2,1,1250000.0
+NL1,BE1,Eredivisie (Belanda),Jupiler Pro League (Belgia),7,4,8300000.0
+NL1,C1,Eredivisie (Belanda),Super League (Swiss),1,0,0.0
+NL1,DK1,Eredivisie (Belanda),Superliga (Denmark),4,1,1200000.0
+NL1,ES1,Eredivisie (Belanda),LaLiga (Spanyol),2,2,31000000.0
+NL1,FR1,Eredivisie (Belanda),Ligue 1 (Prancis),6,3,37500000.0
+NL1,GB1,Eredivisie (Belanda),Premier League (Inggris),11,8,121880000.0
+NL1,GR1,Eredivisie (Belanda),Super League 1 (Yunani),3,0,0.0
+NL1,IT1,Eredivisie (Belanda),Serie A (Italia),6,5,59650000.0
+NL1,KR1,Eredivisie (Belanda),SuperSport HNL (Kroasia),1,0,0.0
+NL1,L1,Eredivisie (Belanda),Bundesliga (Jerman),4,4,72500000.0
+NL1,MEX1,Eredivisie (Belanda),Liga MX Clausura (Meksiko),3,1,3410000.0
+NL1,MLS1,Eredivisie (Belanda),Major League Soccer (Amerika Serikat),1,0,0.0
+NL1,NL1,Eredivisie (Belanda),Eredivisie (Belanda),46,15,53150000.0
+NL1,NO1,Eredivisie (Belanda),Eliteserien (Norwegia),5,2,800000.0
+NL1,PL1,Eredivisie (Belanda),PKO BP Ekstraklasa (Polandia),2,1,190000.0
+NL1,PO1,Eredivisie (Belanda),Liga Portugal (Portugal),7,1,300000.0
+NL1,SA1,Eredivisie (Belanda),Saudi Pro League (Arab Saudi),1,0,0.0
+NL1,SC1,Eredivisie (Belanda),Scottish Premiership (Skotlandia),1,1,4400000.0
+NL1,SE1,Eredivisie (Belanda),Allsvenskan (Swedia),3,2,1100000.0
+NL1,SER1,Eredivisie (Belanda),Super Liga Srbije (Serbia),1,0,0.0
+NL1,TR1,Eredivisie (Belanda),Süper Lig (Turki),1,0,0.0
+NL1,TS1,Eredivisie (Belanda),Chance Liga (Ceko),4,2,5300000.0
+NO1,AUS1,Eliteserien (Norwegia),A-League Men (Australia),1,0,0.0
+NO1,BE1,Eliteserien (Norwegia),Jupiler Pro League (Belgia),2,2,2500000.0
+NO1,DK1,Eliteserien (Norwegia),Superliga (Denmark),6,2,2400000.0
+NO1,FR1,Eliteserien (Norwegia),Ligue 1 (Prancis),2,2,9000000.0
+NO1,GB1,Eliteserien (Norwegia),Premier League (Inggris),1,1,15000000.0
+NO1,GR1,Eliteserien (Norwegia),Super League 1 (Yunani),1,0,0.0
+NO1,IT1,Eliteserien (Norwegia),Serie A (Italia),1,1,7000000.0
+NO1,KR1,Eliteserien (Norwegia),SuperSport HNL (Kroasia),1,1,300000.0
+NO1,L1,Eliteserien (Norwegia),Bundesliga (Jerman),1,1,2600000.0
+NO1,MLS1,Eliteserien (Norwegia),Major League Soccer (Amerika Serikat),4,4,6300000.0
+NO1,NL1,Eliteserien (Norwegia),Eredivisie (Belanda),4,3,8200000.0
+NO1,NO1,Eliteserien (Norwegia),Eliteserien (Norwegia),39,15,9840000.0
+NO1,PL1,Eliteserien (Norwegia),PKO BP Ekstraklasa (Polandia),3,2,3900000.0
+NO1,SC1,Eliteserien (Norwegia),Scottish Premiership (Skotlandia),2,1,520000.0
+NO1,SE1,Eliteserien (Norwegia),Allsvenskan (Swedia),6,3,2240000.0
+NO1,SER1,Eliteserien (Norwegia),Super Liga Srbije (Serbia),2,1,2700000.0
+NO1,TR1,Eliteserien (Norwegia),Süper Lig (Turki),2,0,0.0
+PL1,A1,PKO BP Ekstraklasa (Polandia),Bundesliga (Austria),2,1,2000000.0
+PL1,AUS1,PKO BP Ekstraklasa (Polandia),A-League Men (Australia),1,0,0.0
+PL1,BE1,PKO BP Ekstraklasa (Polandia),Jupiler Pro League (Belgia),1,0,0.0
+PL1,C1,PKO BP Ekstraklasa (Polandia),Super League (Swiss),3,1,213000.0
+PL1,DK1,PKO BP Ekstraklasa (Polandia),Superliga (Denmark),4,2,7000000.0
+PL1,FR1,PKO BP Ekstraklasa (Polandia),Ligue 1 (Prancis),1,1,6000000.0
+PL1,GR1,PKO BP Ekstraklasa (Polandia),Super League 1 (Yunani),3,1,700000.0
+PL1,IT1,PKO BP Ekstraklasa (Polandia),Serie A (Italia),4,4,16600000.0
+PL1,KR1,PKO BP Ekstraklasa (Polandia),SuperSport HNL (Kroasia),3,0,0.0
+PL1,L1,PKO BP Ekstraklasa (Polandia),Bundesliga (Jerman),2,1,900000.0
+PL1,MLS1,PKO BP Ekstraklasa (Polandia),Major League Soccer (Amerika Serikat),3,2,3800000.0
+PL1,NL1,PKO BP Ekstraklasa (Polandia),Eredivisie (Belanda),1,0,0.0
+PL1,NO1,PKO BP Ekstraklasa (Polandia),Eliteserien (Norwegia),2,0,0.0
+PL1,PL1,PKO BP Ekstraklasa (Polandia),PKO BP Ekstraklasa (Polandia),40,12,9355000.0
+PL1,PO1,PKO BP Ekstraklasa (Polandia),Liga Portugal (Portugal),3,2,8250000.0
+PL1,RO1,PKO BP Ekstraklasa (Polandia),Superliga (Rumania),4,0,0.0
+PL1,RSK1,PKO BP Ekstraklasa (Polandia),K League 1 (Korea Selatan),4,0,0.0
+PL1,SC1,PKO BP Ekstraklasa (Polandia),Scottish Premiership (Skotlandia),1,0,0.0
+PL1,SER1,PKO BP Ekstraklasa (Polandia),Super Liga Srbije (Serbia),1,0,0.0
+PL1,TR1,PKO BP Ekstraklasa (Polandia),Süper Lig (Turki),1,1,3000000.0
+PL1,TS1,PKO BP Ekstraklasa (Polandia),Chance Liga (Ceko),9,2,2550000.0
+PO1,A1,Liga Portugal (Portugal),Bundesliga (Austria),1,0,0.0
+PO1,ARG1,Liga Portugal (Portugal),Torneo Apertura (Argentina),2,0,0.0
+PO1,BRA1,Liga Portugal (Portugal),Campeonato Brasileiro Série A (Brasil),8,3,14500000.0
+PO1,C1,Liga Portugal (Portugal),Super League (Swiss),4,1,900000.0
+PO1,ES1,Liga Portugal (Portugal),LaLiga (Spanyol),4,3,57700000.0
+PO1,FR1,Liga Portugal (Portugal),Ligue 1 (Prancis),6,4,37780000.0
+PO1,GB1,Liga Portugal (Portugal),Premier League (Inggris),5,4,122170000.0
+PO1,GR1,Liga Portugal (Portugal),Super League 1 (Yunani),9,4,16000000.0
+PO1,IT1,Liga Portugal (Portugal),Serie A (Italia),8,6,60000000.0
+PO1,L1,Liga Portugal (Portugal),Bundesliga (Jerman),2,1,24000000.0
+PO1,MEX1,Liga Portugal (Portugal),Liga MX Clausura (Meksiko),3,1,400000.0
+PO1,MLS1,Liga Portugal (Portugal),Major League Soccer (Amerika Serikat),7,2,1450000.0
+PO1,NL1,Liga Portugal (Portugal),Eredivisie (Belanda),4,2,16000000.0
+PO1,PL1,Liga Portugal (Portugal),PKO BP Ekstraklasa (Polandia),9,3,660000.0
+PO1,PO1,Liga Portugal (Portugal),Liga Portugal (Portugal),22,4,9550000.0
+PO1,RO1,Liga Portugal (Portugal),Superliga (Rumania),2,0,0.0
+PO1,RU1,Liga Portugal (Portugal),Premier Liga (Rusia),3,1,1500000.0
+PO1,SA1,Liga Portugal (Portugal),Saudi Pro League (Arab Saudi),8,2,32500000.0
+PO1,SC1,Liga Portugal (Portugal),Scottish Premiership (Skotlandia),1,1,2000000.0
+PO1,SE1,Liga Portugal (Portugal),Allsvenskan (Swedia),1,0,0.0
+PO1,SER1,Liga Portugal (Portugal),Super Liga Srbije (Serbia),4,2,4350000.0
+PO1,TR1,Liga Portugal (Portugal),Süper Lig (Turki),11,6,36200000.0
+PO1,TS1,Liga Portugal (Portugal),Chance Liga (Ceko),3,2,6000000.0
+RO1,BE1,Superliga (Rumania),Jupiler Pro League (Belgia),1,0,0.0
+RO1,BRA1,Superliga (Rumania),Campeonato Brasileiro Série A (Brasil),1,0,0.0
+RO1,C1,Superliga (Rumania),Super League (Swiss),1,0,0.0
+RO1,GR1,Superliga (Rumania),Super League 1 (Yunani),1,0,0.0
+RO1,MEX1,Superliga (Rumania),Liga MX Clausura (Meksiko),1,0,0.0
+RO1,MLS1,Superliga (Rumania),Major League Soccer (Amerika Serikat),1,1,6000000.0
+RO1,PL1,Superliga (Rumania),PKO BP Ekstraklasa (Polandia),4,2,775000.0
+RO1,PO1,Superliga (Rumania),Liga Portugal (Portugal),2,1,1300000.0
+RO1,RO1,Superliga (Rumania),Superliga (Rumania),66,13,4730000.0
+RO1,RU1,Superliga (Rumania),Premier Liga (Rusia),1,1,1600000.0
+RO1,SER1,Superliga (Rumania),Super Liga Srbije (Serbia),1,1,30000.0
+RO1,TR1,Superliga (Rumania),Süper Lig (Turki),3,1,300000.0
+RO1,UKR1,Superliga (Rumania),Premier Liga (Ukraina),1,1,1500000.0
+RSK1,A1,K League 1 (Korea Selatan),Bundesliga (Austria),1,1,800000.0
+RSK1,BRA1,K League 1 (Korea Selatan),Campeonato Brasileiro Série A (Brasil),1,0,0.0
+RSK1,JAP1,K League 1 (Korea Selatan),J1 League (Jepang),2,1,1050000.0
+RSK1,PL1,K League 1 (Korea Selatan),PKO BP Ekstraklasa (Polandia),1,0,0.0
+RSK1,RSK1,K League 1 (Korea Selatan),K League 1 (Korea Selatan),51,2,1068000.0
+RU1,ARG1,Premier Liga (Rusia),Torneo Apertura (Argentina),3,1,500000.0
+RU1,BE1,Premier Liga (Rusia),Jupiler Pro League (Belgia),1,0,0.0
+RU1,BRA1,Premier Liga (Rusia),Campeonato Brasileiro Série A (Brasil),10,6,57900000.0
+RU1,FR1,Premier Liga (Rusia),Ligue 1 (Prancis),1,1,5000000.0
+RU1,GR1,Premier Liga (Rusia),Super League 1 (Yunani),2,1,90000.0
+RU1,KR1,Premier Liga (Rusia),SuperSport HNL (Kroasia),1,0,0.0
+RU1,PO1,Premier Liga (Rusia),Liga Portugal (Portugal),3,1,321000.0
+RU1,RU1,Premier Liga (Rusia),Premier Liga (Rusia),61,21,34280000.0
+RU1,SA1,Premier Liga (Rusia),Saudi Pro League (Arab Saudi),3,1,1500000.0
+RU1,SER1,Premier Liga (Rusia),Super Liga Srbije (Serbia),4,1,1700000.0
+RU1,TR1,Premier Liga (Rusia),Süper Lig (Turki),4,1,7500000.0
+SA1,AUS1,Saudi Pro League (Arab Saudi),A-League Men (Australia),1,0,0.0
+SA1,BE1,Saudi Pro League (Arab Saudi),Jupiler Pro League (Belgia),2,0,0.0
+SA1,BRA1,Saudi Pro League (Arab Saudi),Campeonato Brasileiro Série A (Brasil),4,1,6500000.0
+SA1,C1,Saudi Pro League (Arab Saudi),Super League (Swiss),2,0,0.0
+SA1,ES1,Saudi Pro League (Arab Saudi),LaLiga (Spanyol),3,1,10000000.0
+SA1,FR1,Saudi Pro League (Arab Saudi),Ligue 1 (Prancis),1,0,0.0
+SA1,GR1,Saudi Pro League (Arab Saudi),Super League 1 (Yunani),1,0,0.0
+SA1,IT1,Saudi Pro League (Arab Saudi),Serie A (Italia),1,0,0.0
+SA1,JAP1,Saudi Pro League (Arab Saudi),J1 League (Jepang),1,0,0.0
+SA1,KR1,Saudi Pro League (Arab Saudi),SuperSport HNL (Kroasia),1,0,0.0
+SA1,L1,Saudi Pro League (Arab Saudi),Bundesliga (Jerman),2,1,25000000.0
+SA1,MEX1,Saudi Pro League (Arab Saudi),Liga MX Clausura (Meksiko),2,1,10300000.0
+SA1,PO1,Saudi Pro League (Arab Saudi),Liga Portugal (Portugal),1,1,14970000.0
+SA1,RSK1,Saudi Pro League (Arab Saudi),K League 1 (Korea Selatan),1,0,0.0
+SA1,RU1,Saudi Pro League (Arab Saudi),Premier Liga (Rusia),2,0,0.0
+SA1,SA1,Saudi Pro League (Arab Saudi),Saudi Pro League (Arab Saudi),95,20,116355000.0
+SA1,TR1,Saudi Pro League (Arab Saudi),Süper Lig (Turki),4,0,0.0
+SA1,UKR1,Saudi Pro League (Arab Saudi),Premier Liga (Ukraina),1,0,0.0
+SC1,A1,Scottish Premiership (Skotlandia),Bundesliga (Austria),1,1,1500000.0
+SC1,ARG1,Scottish Premiership (Skotlandia),Torneo Apertura (Argentina),1,0,0.0
+SC1,AUS1,Scottish Premiership (Skotlandia),A-League Men (Australia),4,0,0.0
+SC1,BE1,Scottish Premiership (Skotlandia),Jupiler Pro League (Belgia),1,0,0.0
+SC1,BRA1,Scottish Premiership (Skotlandia),Campeonato Brasileiro Série A (Brasil),1,1,6000000.0
+SC1,DK1,Scottish Premiership (Skotlandia),Superliga (Denmark),1,0,0.0
+SC1,FR1,Scottish Premiership (Skotlandia),Ligue 1 (Prancis),2,2,11750000.0
+SC1,GR1,Scottish Premiership (Skotlandia),Super League 1 (Yunani),4,3,7180000.0
+SC1,IT1,Scottish Premiership (Skotlandia),Serie A (Italia),4,4,31430000.0
+SC1,JAP1,Scottish Premiership (Skotlandia),J1 League (Jepang),3,0,0.0
+SC1,MLS1,Scottish Premiership (Skotlandia),Major League Soccer (Amerika Serikat),2,1,200000.0
+SC1,NL1,Scottish Premiership (Skotlandia),Eredivisie (Belanda),3,2,2750000.0
+SC1,NO1,Scottish Premiership (Skotlandia),Eliteserien (Norwegia),3,1,450000.0
+SC1,PL1,Scottish Premiership (Skotlandia),PKO BP Ekstraklasa (Polandia),2,0,0.0
+SC1,PO1,Scottish Premiership (Skotlandia),Liga Portugal (Portugal),1,1,2570000.0
+SC1,RO1,Scottish Premiership (Skotlandia),Superliga (Rumania),1,0,0.0
+SC1,SC1,Scottish Premiership (Skotlandia),Scottish Premiership (Skotlandia),20,0,0.0
+SC1,SER1,Scottish Premiership (Skotlandia),Super Liga Srbije (Serbia),2,1,225000.0
+SC1,TR1,Scottish Premiership (Skotlandia),Süper Lig (Turki),4,1,2900000.0
+SE1,A1,Allsvenskan (Swedia),Bundesliga (Austria),3,1,3800000.0
+SE1,AUS1,Allsvenskan (Swedia),A-League Men (Australia),1,0,0.0
+SE1,BE1,Allsvenskan (Swedia),Jupiler Pro League (Belgia),4,4,9880000.0
+SE1,C1,Allsvenskan (Swedia),Super League (Swiss),2,2,1650000.0
+SE1,DK1,Allsvenskan (Swedia),Superliga (Denmark),4,1,1650000.0
+SE1,ES1,Allsvenskan (Swedia),LaLiga (Spanyol),1,0,0.0
+SE1,FR1,Allsvenskan (Swedia),Ligue 1 (Prancis),2,2,9100000.0
+SE1,GB1,Allsvenskan (Swedia),Premier League (Inggris),1,1,3450000.0
+SE1,GR1,Allsvenskan (Swedia),Super League 1 (Yunani),1,0,0.0
+SE1,IT1,Allsvenskan (Swedia),Serie A (Italia),2,2,13940000.0
+SE1,JAP1,Allsvenskan (Swedia),J1 League (Jepang),1,0,0.0
+SE1,L1,Allsvenskan (Swedia),Bundesliga (Jerman),4,3,13800000.0
+SE1,MLS1,Allsvenskan (Swedia),Major League Soccer (Amerika Serikat),6,6,16300000.0
+SE1,NL1,Allsvenskan (Swedia),Eredivisie (Belanda),1,0,0.0
+SE1,NO1,Allsvenskan (Swedia),Eliteserien (Norwegia),7,5,4560000.0
+SE1,PL1,Allsvenskan (Swedia),PKO BP Ekstraklasa (Polandia),6,3,3184000.0
+SE1,RO1,Allsvenskan (Swedia),Superliga (Rumania),1,0,0.0
+SE1,SA1,Allsvenskan (Swedia),Saudi Pro League (Arab Saudi),2,1,830000.0
+SE1,SC1,Allsvenskan (Swedia),Scottish Premiership (Skotlandia),1,1,6400000.0
+SE1,SE1,Allsvenskan (Swedia),Allsvenskan (Swedia),21,8,5559000.0
+SE1,SER1,Allsvenskan (Swedia),Super Liga Srbije (Serbia),2,0,0.0
+SE1,TS1,Allsvenskan (Swedia),Chance Liga (Ceko),2,2,4500000.0
+SER1,A1,Super Liga Srbije (Serbia),Bundesliga (Austria),2,1,410000.0
+SER1,AUS1,Super Liga Srbije (Serbia),A-League Men (Australia),2,0,0.0
+SER1,BE1,Super Liga Srbije (Serbia),Jupiler Pro League (Belgia),2,2,4200000.0
+SER1,C1,Super Liga Srbije (Serbia),Super League (Swiss),3,2,4800000.0
+SER1,ES1,Super Liga Srbije (Serbia),LaLiga (Spanyol),2,2,2500000.0
+SER1,GB1,Super Liga Srbije (Serbia),Premier League (Inggris),1,1,15000000.0
+SER1,GR1,Super Liga Srbije (Serbia),Super League 1 (Yunani),1,1,1500000.0
+SER1,IT1,Super Liga Srbije (Serbia),Serie A (Italia),2,1,1000000.0
+SER1,JAP1,Super Liga Srbije (Serbia),J1 League (Jepang),1,1,1500000.0
+SER1,KR1,Super Liga Srbije (Serbia),SuperSport HNL (Kroasia),1,0,0.0
+SER1,L1,Super Liga Srbije (Serbia),Bundesliga (Jerman),2,2,19100000.0
+SER1,MEX1,Super Liga Srbije (Serbia),Liga MX Clausura (Meksiko),1,1,1700000.0
+SER1,MLS1,Super Liga Srbije (Serbia),Major League Soccer (Amerika Serikat),2,2,2500000.0
+SER1,NL1,Super Liga Srbije (Serbia),Eredivisie (Belanda),1,0,0.0
+SER1,PL1,Super Liga Srbije (Serbia),PKO BP Ekstraklasa (Polandia),3,3,2360000.0
+SER1,PO1,Super Liga Srbije (Serbia),Liga Portugal (Portugal),4,2,2900000.0
+SER1,RU1,Super Liga Srbije (Serbia),Premier Liga (Rusia),1,1,1200000.0
+SER1,SA1,Super Liga Srbije (Serbia),Saudi Pro League (Arab Saudi),1,1,400000.0
+SER1,SE1,Super Liga Srbije (Serbia),Allsvenskan (Swedia),3,3,3775000.0
+SER1,SER1,Super Liga Srbije (Serbia),Super Liga Srbije (Serbia),45,6,4450000.0
+SER1,TR1,Super Liga Srbije (Serbia),Süper Lig (Turki),6,1,4000000.0
+SER1,TS1,Super Liga Srbije (Serbia),Chance Liga (Ceko),3,2,1700000.0
+SER1,UKR1,Super Liga Srbije (Serbia),Premier Liga (Ukraina),1,1,350000.0
+TR1,A1,Süper Lig (Turki),Bundesliga (Austria),2,1,350000.0
+TR1,ARG1,Süper Lig (Turki),Torneo Apertura (Argentina),1,0,0.0
+TR1,BE1,Süper Lig (Turki),Jupiler Pro League (Belgia),2,1,4000000.0
+TR1,BRA1,Süper Lig (Turki),Campeonato Brasileiro Série A (Brasil),5,1,8500000.0
+TR1,C1,Süper Lig (Turki),Super League (Swiss),2,1,1750000.0
+TR1,COL1,Süper Lig (Turki),Liga Kolombia (Kolombia),1,0,0.0
+TR1,DK1,Süper Lig (Turki),Superliga (Denmark),1,0,0.0
+TR1,ES1,Süper Lig (Turki),LaLiga (Spanyol),3,0,0.0
+TR1,FR1,Süper Lig (Turki),Ligue 1 (Prancis),4,3,17200000.0
+TR1,GB1,Süper Lig (Turki),Premier League (Inggris),3,2,28000000.0
+TR1,GR1,Süper Lig (Turki),Super League 1 (Yunani),4,1,1000000.0
+TR1,IT1,Süper Lig (Turki),Serie A (Italia),8,0,0.0
+TR1,KR1,Süper Lig (Turki),SuperSport HNL (Kroasia),4,0,0.0
+TR1,L1,Süper Lig (Turki),Bundesliga (Jerman),3,3,28500000.0
+TR1,NL1,Süper Lig (Turki),Eredivisie (Belanda),1,0,0.0
+TR1,NO1,Süper Lig (Turki),Eliteserien (Norwegia),1,0,0.0
+TR1,PL1,Süper Lig (Turki),PKO BP Ekstraklasa (Polandia),4,0,0.0
+TR1,PO1,Süper Lig (Turki),Liga Portugal (Portugal),6,2,12000000.0
+TR1,RU1,Süper Lig (Turki),Premier Liga (Rusia),3,3,25780000.0
+TR1,SA1,Süper Lig (Turki),Saudi Pro League (Arab Saudi),6,3,38500000.0
+TR1,SER1,Süper Lig (Turki),Super Liga Srbije (Serbia),3,1,30000.0
+TR1,TR1,Süper Lig (Turki),Süper Lig (Turki),67,10,43483000.0
+TR1,TS1,Süper Lig (Turki),Chance Liga (Ceko),2,0,0.0
+TR1,UKR1,Süper Lig (Turki),Premier Liga (Ukraina),1,0,0.0
+TS1,A1,Chance Liga (Ceko),Bundesliga (Austria),1,0,0.0
+TS1,BE1,Chance Liga (Ceko),Jupiler Pro League (Belgia),2,1,500000.0
+TS1,BRA1,Chance Liga (Ceko),Campeonato Brasileiro Série A (Brasil),1,1,5000000.0
+TS1,C1,Chance Liga (Ceko),Super League (Swiss),1,0,0.0
+TS1,DK1,Chance Liga (Ceko),Superliga (Denmark),1,1,2000000.0
+TS1,ES1,Chance Liga (Ceko),LaLiga (Spanyol),1,0,0.0
+TS1,FR1,Chance Liga (Ceko),Ligue 1 (Prancis),2,1,7500000.0
+TS1,GB1,Chance Liga (Ceko),Premier League (Inggris),1,1,22000000.0
+TS1,GR1,Chance Liga (Ceko),Super League 1 (Yunani),4,1,10500000.0
+TS1,IT1,Chance Liga (Ceko),Serie A (Italia),2,2,20000000.0
+TS1,MLS1,Chance Liga (Ceko),Major League Soccer (Amerika Serikat),2,2,4150000.0
+TS1,NL1,Chance Liga (Ceko),Eredivisie (Belanda),4,3,7300000.0
+TS1,NO1,Chance Liga (Ceko),Eliteserien (Norwegia),2,0,0.0
+TS1,PL1,Chance Liga (Ceko),PKO BP Ekstraklasa (Polandia),5,0,0.0
+TS1,RO1,Chance Liga (Ceko),Superliga (Rumania),1,0,0.0
+TS1,RSK1,Chance Liga (Ceko),K League 1 (Korea Selatan),1,1,85000.0
+TS1,TR1,Chance Liga (Ceko),Süper Lig (Turki),2,1,800000.0
+TS1,TS1,Chance Liga (Ceko),Chance Liga (Ceko),87,21,29905000.0
+UKR1,BRA1,Premier Liga (Ukraina),Campeonato Brasileiro Série A (Brasil),1,0,0.0
+UKR1,C1,Premier Liga (Ukraina),Super League (Swiss),1,0,0.0
+UKR1,COL1,Premier Liga (Ukraina),Liga Kolombia (Kolombia),1,1,1200000.0
+UKR1,DK1,Premier Liga (Ukraina),Superliga (Denmark),1,0,0.0
+UKR1,ES1,Premier Liga (Ukraina),LaLiga (Spanyol),1,1,15000000.0
+UKR1,FR1,Premier Liga (Ukraina),Ligue 1 (Prancis),1,0,0.0
+UKR1,GB1,Premier Liga (Ukraina),Premier League (Inggris),1,1,40000000.0
+UKR1,KR1,Premier Liga (Ukraina),SuperSport HNL (Kroasia),1,0,0.0
+UKR1,L1,Premier Liga (Ukraina),Bundesliga (Jerman),1,0,0.0
+UKR1,MLS1,Premier Liga (Ukraina),Major League Soccer (Amerika Serikat),1,0,0.0
+UKR1,NL1,Premier Liga (Ukraina),Eredivisie (Belanda),2,1,1500000.0
+UKR1,PL1,Premier Liga (Ukraina),PKO BP Ekstraklasa (Polandia),1,0,0.0
+UKR1,PO1,Premier Liga (Ukraina),Liga Portugal (Portugal),1,0,0.0
+UKR1,RO1,Premier Liga (Ukraina),Superliga (Rumania),2,1,750000.0
+UKR1,SC1,Premier Liga (Ukraina),Scottish Premiership (Skotlandia),1,1,300000.0
+UKR1,TR1,Premier Liga (Ukraina),Süper Lig (Turki),1,0,0.0
+UKR1,TS1,Premier Liga (Ukraina),Chance Liga (Ceko),3,1,1500000.0
+UKR1,UKR1,Premier Liga (Ukraina),Premier Liga (Ukraina),76,23,20640000.0

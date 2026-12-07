@@ -1,0 +1,20 @@
+# Dokumen dosen, tidak diunggah ke repositori publik
+tugas.docx
+
+# Hasil pasang dan bangun website
+node_modules/
+.svelte-kit/
+web/build/
+.vercel/
+
+# File sementara
+__pycache__/
+*.pyc
+desktop.ini
+.DS_Store
+Thumbs.db
+
+# Pengaturan lokal dan rahasia
+.env
+.env.*
+.claude/settings.local.json

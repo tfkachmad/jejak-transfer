@@ -1,0 +1,166 @@
+"""
+Langkah 6a – Node-link diagram tingkat klub dan penanganan hairball.
+
+Tiga versi dari jaringan transfer 25/26 yang sama (K-16, K-39):
+    01_hairball_547klub.png   semua klub, tanpa penanganan → contoh hairball
+    02_nodelink_5liga.png     filter 5 liga top; ukuran = betweenness, warna = saldo
+    03_nodelink_7liga.png     filter 7 liga; ukuran = betweenness, warna = komunitas
+    03_nodelink_7liga.html    versi interaktif (pyvis) dari gambar 03
+
+Ukuran jaringan diambil dari output/tabel/jaringan_ukuran_klub.csv, yang
+dihitung pada jaringan PENUH (K-17), bukan pada subset yang digambar.
+
+Jalankan dari folder proyek:
+    python scripts/05_jaringan_klub.py
+"""
+from pathlib import Path
+
+import matplotlib.patheffects as pe
+import matplotlib.pyplot as plt
+import networkx as nx
+import pandas as pd
+from matplotlib.collections import LineCollection
+from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+from pyvis.network import Network
+
+ROOT = Path(__file__).resolve().parent.parent
+OLAHAN = ROOT / "data_olahan"
+TABEL = ROOT / "output" / "tabel"
+OUT = ROOT / "output" / "jaringan"
+SEED = 42
+
+LIGA_TOP5 = ["GB1", "ES1", "IT1", "L1", "FR1"]
+LIGA_TOP7 = LIGA_TOP5 + ["PO1", "NL1"]
+SUMBER = ("Sumber: Transfermarkt via Kaggle (davidcariboo/player-scores). "
+          "Transfer antar-klub divisi utama musim 2025/26, tanpa kepulangan pinjaman.")
+# Warna komunitas (K-39): violet, magenta, hijau; lolos validator all-pairs.
+# Berbeda dari warna konfederasi agar tidak tertukar. Komunitas lain = abu-abu.
+WARNA_KOMUNITAS = {1: "#6250d6", 6: "#e87ba4", 5: "#008300"}
+NAMA_KOMUNITAS = {1: "Komunitas 1: pasar 5 liga top",
+                  6: "Komunitas 6: Belanda–Swiss–Austria",
+                  5: "Komunitas 5: Brasil–Portugal–Rusia"}
+ABU = "#898781"
+# Divergen saldo: merah = penjual bersih, abu netral, biru = pembeli bersih.
+CMAP_SALDO = LinearSegmentedColormap.from_list("saldo", ["#e34948", "#f0efec", "#2a78d6"])
+
+klub = pd.read_csv(TABEL / "jaringan_ukuran_klub.csv").set_index("club_id")
+edges = pd.read_csv(OLAHAN / "edges_klub.csv")
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+def subgraf(liga_ids=None):
+    """Graf tak berarah berbobot jumlah transfer, opsional difilter liga."""
+    e = edges
+    if liga_ids is not None:
+        di_liga = set(klub.index[klub["liga_id"].isin(liga_ids)])
+        e = e[e["dari_club_id"].isin(di_liga) & e["ke_club_id"].isin(di_liga)]
+    G = nx.Graph()
+    for a, b, w in e[["dari_club_id", "ke_club_id", "jumlah_transfer"]].itertuples(index=False):
+        G.add_edge(a, b, weight=G.get_edge_data(a, b, {"weight": 0})["weight"] + w)
+    return G
+
+
+def gambar(G, nama, judul, warna, ukuran, label, legenda=None, colorbar=None):
+    """Gambar node-link statis dengan layout force-directed (spring)."""
+    # k = jarak ideal antarnode; 2,5× nilai bawaan (1/√n) agar inti graf
+    # lebih renggang dan label tidak bertumpuk.
+    k = 2.5 / G.number_of_nodes() ** 0.5
+    pos = nx.spring_layout(G, weight="weight", seed=SEED, iterations=300, k=k)
+    fig, ax = plt.subplots(figsize=(16, 9), dpi=200)
+    fig.patch.set_facecolor("#fcfcfb")
+    ax.axis("off")
+    garis = [(pos[a], pos[b]) for a, b in G.edges()]
+    lebar = [0.3 + 0.4 * d["weight"] for _, _, d in G.edges(data=True)]
+    ax.add_collection(LineCollection(garis, colors="#898781", linewidths=lebar,
+                                     alpha=0.25, zorder=1))
+    simpul = list(G.nodes())
+    sc = ax.scatter([pos[n][0] for n in simpul], [pos[n][1] for n in simpul],
+                    s=[ukuran(n) for n in simpul], c=[warna(n) for n in simpul],
+                    edgecolors="#fcfcfb", linewidths=0.8, zorder=2,
+                    **(colorbar or {}).get("scatter", {}))
+    for n in label:
+        ax.annotate(klub.at[n, "klub"], pos[n], fontsize=8, ha="center",
+                    va="bottom", xytext=(0, 6), textcoords="offset points",
+                    color="#0b0b0b", zorder=3,
+                    path_effects=[pe.withStroke(linewidth=2.5, foreground="#fcfcfb")])
+    fig.suptitle(judul, x=0.01, ha="left", fontsize=15, color="#0b0b0b")
+    fig.text(0.01, 0.935, SUMBER, fontsize=9, color="#52514e")
+    if legenda:
+        ax.legend(handles=legenda, loc="lower left", frameon=False, fontsize=9)
+    if colorbar:
+        cb = fig.colorbar(sc, ax=ax, shrink=0.5, pad=0.01)
+        cb.set_label(colorbar["label"], fontsize=9, color="#52514e")
+        cb.outline.set_visible(False)
+    fig.savefig(OUT / nama, facecolor=fig.get_facecolor(), bbox_inches="tight")
+    plt.close(fig)
+    return pos
+
+
+def ukuran_betweenness(G):
+    """Luas node sebanding betweenness (jaringan penuh) dalam subset."""
+    bmax = klub.loc[list(G.nodes()), "betweenness"].max()
+    return lambda n: 15 + 900 * klub.at[n, "betweenness"] / bmax
+
+
+def label_teratas(G, jumlah):
+    return klub.loc[list(G.nodes())].nlargest(jumlah, "betweenness").index
+
+
+# --- 1. Hairball: semua klub, tanpa penanganan ----------------------------
+G_semua = subgraf()
+gambar(G_semua, "01_hairball_547klub.png",
+       f"Hairball: {G_semua.number_of_nodes()} klub dan "
+       f"{G_semua.number_of_edges():,}".replace(",", ".")
+       + " pasangan klub yang bertransfer, tanpa penanganan",
+       warna=lambda n: ABU, ukuran=lambda n: 12, label=[])
+
+# --- 2. Filter 5 liga top: ukuran = betweenness, warna = saldo -------------
+G5 = subgraf(LIGA_TOP5)
+batas = klub.loc[list(G5.nodes()), "saldo"].abs().max()
+gambar(G5, "02_nodelink_5liga.png",
+       f"5 liga top ({G5.number_of_nodes()} klub): ukuran = betweenness, "
+       "warna = saldo pembeli/penjual",
+       warna=lambda n: klub.at[n, "saldo"], ukuran=ukuran_betweenness(G5),
+       label=label_teratas(G5, 15),
+       colorbar={"label": "Saldo transfer seluruh jaringan (masuk − keluar)\n"
+                          "← penjual bersih   ·   pembeli bersih →",
+                 "scatter": {"cmap": CMAP_SALDO,
+                             "norm": TwoSlopeNorm(0, -batas, batas)}})
+
+# --- 3. Filter 7 liga: ukuran = betweenness, warna = komunitas -------------
+G7 = subgraf(LIGA_TOP7)
+warna_kom = lambda n: WARNA_KOMUNITAS.get(klub.at[n, "komunitas"], ABU)
+legenda = [plt.Line2D([], [], marker="o", linestyle="", color=w, markersize=9,
+                      label=NAMA_KOMUNITAS[k]) for k, w in WARNA_KOMUNITAS.items()]
+legenda.append(plt.Line2D([], [], marker="o", linestyle="", color=ABU,
+                          markersize=9, label="Komunitas lain"))
+legenda.append(plt.Line2D([], [], linestyle="", label="Ukuran node = betweenness "
+                          "(dihitung di jaringan penuh 547 klub)"))
+gambar(G7, "03_nodelink_7liga.png",
+       f"5 liga top + Portugal + Belanda ({G7.number_of_nodes()} klub): "
+       "ukuran = betweenness, warna = komunitas Louvain",
+       warna=warna_kom, ukuran=ukuran_betweenness(G7),
+       label=label_teratas(G7, 15).union(
+           klub.loc[list(G7.nodes())].query("liga_id in ['PO1', 'NL1']")
+           .nlargest(4, "betweenness").index),
+       legenda=legenda)
+
+# Versi interaktif (pyvis): arahkan kursor ke node untuk melihat ukurannya.
+net = Network(height="850px", width="100%", bgcolor="#fcfcfb", cdn_resources="remote")
+ukuran7 = ukuran_betweenness(G7)
+for n in G7.nodes():
+    r = klub.loc[n]
+    net.add_node(int(n), label=r["klub"], color=warna_kom(n),
+                 size=float(ukuran7(n)) ** 0.5,
+                 title=(f"{r['klub']} – {r['liga']}\nkomunitas {r['komunitas']}\n"
+                        f"masuk {r['masuk']}, keluar {r['keluar']}, saldo {r['saldo']}\n"
+                        f"betweenness {r['betweenness']:.4f}, mitra {r['mitra']}"))
+for a, b, d in G7.edges(data=True):
+    net.add_edge(int(a), int(b), value=d["weight"], color="#c3c2b7")
+net.barnes_hut(gravity=-6000, spring_length=120, spring_strength=0.02)
+net.write_html(str(OUT / "03_nodelink_7liga.html"), notebook=False)
+
+# --- 4. Ringkasan untuk dicek ---------------------------------------------
+for nama, G in [("semua", G_semua), ("5 liga", G5), ("7 liga", G7)]:
+    print(f"{nama:7s}: {G.number_of_nodes()} node, {G.number_of_edges()} edge "
+          f"(tak berarah), density {nx.density(G):.4f}")
