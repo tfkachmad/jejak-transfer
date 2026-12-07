@@ -1,470 +1,470 @@
 ,klub,liga,saldo_pemain,betweenness,pendapatan_juta,belanja_juta,saldo_uang_juta
-11,Arsenal FC,Premier League (Inggris),-5,0.0056032530196583,10.38,294.6,-284.22
-31,Liverpool FC,Premier League (Inggris),-4,0.0030071402010825,216.0,481.35,-265.35
-281,Manchester City,Premier League (Inggris),-7,0.0049587723468428,106.28,301.8,-195.52
-148,Tottenham Hotspur,Premier League (Inggris),-1,0.0096144788579458,81.5,260.6,-179.10000000000002
-985,Manchester United,Premier League (Inggris),-3,0.0021818007659269,68.2,246.7,-178.5
-418,Real Madrid,LaLiga (Spanyol),-2,0.0014847521517635,2.0,167.5,-165.5
-289,Sunderland AFC,Premier League (Inggris),7,0.0099306516864115,45.0,209.44,-164.44
-1114,Al-Hilal Saudi Football Club,Saudi Pro League (Arab Saudi),5,0.0045539081646272,11.52,172.073,-160.553
-141,Galatasaray,Süper Lig (Turki),-5,0.0060678437570962,4.0,154.77,-150.77
-8023,Al-Ittihad Football Club,Saudi Pro League (Arab Saudi),-2,0.005436141916025,0.0,116.06,-116.06
-1047,Como 1907,Serie A (Italia),3,0.0105455440295573,8.0,116.94,-108.94
-26069,Al-Qadsiah Saudi Football Club,Saudi Pro League (Arab Saudi),-2,0.0068779659940876,26.85,125.47,-98.62
-399,Leeds United,Premier League (Inggris),2,0.0045888239801339,6.0,104.4,-98.4
-762,Newcastle United,Premier League (Inggris),-1,0.0009934858819016,176.0,274.25,-98.25
-18544,Al-Nassr Football Club,Saudi Pro League (Arab Saudi),-2,0.0044325547099985,11.055,108.17,-97.11500000000001
-1132,Burnley FC,Premier League (Inggris),-1,0.0061915114202095,34.2,117.2,-83.0
-29,Everton FC,Premier League (Inggris),4,0.0018025764246932,12.6,87.25,-74.65
-703,Nottingham Forest,Premier League (Inggris),2,0.005720813619562,120.9,193.58,-72.68
-36,Fenerbahce,Süper Lig (Turki),-5,0.0154823390739948,49.0,118.0,-69.0
-13,Atlético de Madrid,LaLiga (Spanyol),-5,0.0110904334680898,145.5,213.0,-67.5
-10004,Paris FC,Ligue 1 (Prancis),10,0.0016645015140216,0.0,61.3,-61.3
-34911,Neom Sports Club,Saudi Pro League (Arab Saudi),8,0.0047283808395227,23.0,83.26,-60.260000000000005
-931,Fulham FC,Premier League (Inggris),-1,0.001664807608182,19.3,71.2,-51.900000000000006
-873,Crystal Palace,Premier League (Inggris),0,0.004127147715995,96.0,145.0,-49.0
-583,Paris Saint-Germain,Ligue 1 (Prancis),-7,0.0022104027004234,64.0,111.2,-47.2
-46,Inter Milan,Serie A (Italia),-8,0.0094147902603986,42.75,88.4,-45.650000000000006
-506,Juventus FC,Serie A (Italia),-4,0.0048316536950596,76.0,119.1,-43.099999999999994
-69261,Club Internacional de Fútbol Miami,Major League Soccer (Amerika Serikat),4,0.0087577560503976,2.795,39.0,-36.205
-609,Cruzeiro Esporte Clube,Campeonato Brasileiro Série A (Brasil),-3,0.0119639559566617,8.36,40.1,-31.740000000000002
-18487,Al-Ahli Saudi Football Club,Saudi Pro League (Arab Saudi),-6,0.0100432261727622,31.77,59.79,-28.02
-232,FK Spartak Moskva,Premier Liga (Rusia),-3,0.005138714842868,3.721,30.78,-27.059
-51828,Los Angeles Football Club,Major League Soccer (Amerika Serikat),5,0.0020331133855577,0.173,26.97,-26.797
-16,Borussia Dortmund,Bundesliga (Jerman),-2,0.0025497476927558,74.5,99.5,-25.0
-405,Aston Villa,Premier League (Inggris),-2,0.0113300620612923,45.15,68.5,-23.35
-621,Athletic Bilbao,LaLiga (Spanyol),0,0.0003499640548826,0.0,22.0,-22.0
-4172,Pisa Sporting Club,Serie A (Italia),11,0.0085656636139735,0.0,21.9,-21.9
-3631,CF América,Liga MX Clausura (Meksiko),2,0.0069525775171322,2.0,21.6,-19.6
-964,AO FK Zenit Sankt-Peterburg,Premier Liga (Rusia),-6,0.0057155854448115,34.0,52.7,-18.700000000000003
-430,ACF Fiorentina,Serie A (Italia),-7,0.0105758272921593,61.86,80.3,-18.439999999999998
-12,Associazione Sportiva Roma,Serie A (Italia),-3,0.009257356338337,59.25,77.1,-17.849999999999994
-88,Widzew Lodz,PKO BP Ekstraklasa (Polandia),6,0.0120994718019844,0.263,17.725,-17.462
-6711,Deportivo Guadalajara,Liga MX Clausura (Meksiko),-2,0.0080485621627366,4.6,21.5,-16.9
-2311,"SK Sigma Olomouc, a.s.",Chance Liga (Ceko),8,0.0052979894520756,0.0,16.55,-16.55
-6574,US Sassuolo,Serie A (Italia),4,0.0036788871907989,4.55,20.0,-15.45
-614,Clube de Regatas do Flamengo,Campeonato Brasileiro Série A (Brasil),-7,0.0107511993497962,82.35,97.2,-14.850000000000009
-121,FK Dinamo Moskva,Premier Liga (Rusia),0,0.0051091095371642,12.5,26.7,-14.2
-2239,US Cremonese,Serie A (Italia),12,0.0036126951341893,0.6,13.4,-12.8
-667,RC Strasbourg Alsace,Ligue 1 (Prancis),-3,0.0087337514208044,92.2,104.5,-12.299999999999997
-6890,Basaksehir FK,Süper Lig (Turki),2,0.0062271236609642,1.0,13.225,-12.225
-2440,D.C. United,Major League Soccer (Amerika Serikat),5,0.0040619385931157,0.0,11.592,-11.592
-210,Grêmio Foot-Ball Porto Alegrense,Campeonato Brasileiro Série A (Brasil),-1,0.0110947541150738,10.0,21.43,-11.43
-114,Beşiktaş Jimnastik Kulübü,Süper Lig (Turki),-4,0.0312077740332977,66.605,77.9,-11.295000000000002
-1091,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,Super League 1 (Yunani),2,0.0089130860663835,5.0,15.0,-10.0
-167,FC Augsburg,Bundesliga (Jerman),1,0.0070544496079004,16.0,25.75,-9.75
-6643,Real Salt Lake,Major League Soccer (Amerika Serikat),1,0.0064824607062009,2.205,11.91,-9.705
-4941,Club León FC,Liga MX Clausura (Meksiko),2,0.0086424589735643,3.45,12.869,-9.419
-9168,Houston Dynamo,Major League Soccer (Amerika Serikat),0,0.0078834185429846,1.85,11.208,-9.358
-1804,Deportivo Toluca,Liga MX Clausura (Meksiko),-1,0.0040833596352602,7.0,16.2,-9.2
-2441,Athlitiki Enosi Konstantinoupoleos,Super League 1 (Yunani),2,0.0066730385160757,1.0,9.95,-8.95
-9840,Al-Shabab Club,Saudi Pro League (Arab Saudi),3,0.0110227702084413,3.4,11.85,-8.45
-40058,New York City Football Club,Major League Soccer (Amerika Serikat),-2,0.0018484497232904,1.0,8.83,-7.83
-152,Samsunspor,Süper Lig (Turki),5,0.0051398089926207,5.35,12.8,-7.450000000000001
-11141,Toronto FC,Major League Soccer (Amerika Serikat),2,0.0104659001064006,0.622,7.905,-7.283
+11,Arsenal FC,Premier League (Inggris),-5,0.0052798330325025,10.38,294.6,-284.22
+31,Liverpool FC,Premier League (Inggris),-4,0.0029157679132821,216.0,481.35,-265.35
+281,Manchester City,Premier League (Inggris),-7,0.0050159160022318,106.28,301.8,-195.52
+148,Tottenham Hotspur,Premier League (Inggris),-1,0.0086732771890529,81.5,260.6,-179.10000000000002
+985,Manchester United,Premier League (Inggris),-3,0.0021096051593112,68.2,246.7,-178.5
+418,Real Madrid,LaLiga (Spanyol),-2,0.0014392446591918,2.0,167.5,-165.5
+289,Sunderland AFC,Premier League (Inggris),6,0.0107257032338183,45.0,209.44,-164.44
+1114,Al-Hilal Saudi Football Club,Saudi Pro League (Arab Saudi),4,0.0049786844139658,11.52,172.073,-160.553
+141,Galatasaray,Süper Lig (Turki),-4,0.0058737791460263,4.0,154.77,-150.77
+8023,Al-Ittihad Football Club,Saudi Pro League (Arab Saudi),-4,0.0051578758129266,0.0,116.06,-116.06
+1047,Como 1907,Serie A (Italia),1,0.0116900686065741,8.0,116.94,-108.94
+26069,Al-Qadsiah Saudi Football Club,Saudi Pro League (Arab Saudi),-2,0.0079744239052212,26.85,125.47,-98.62
+399,Leeds United,Premier League (Inggris),2,0.0044958045947121,6.0,104.4,-98.4
+762,Newcastle United,Premier League (Inggris),-1,0.0008743454750568,176.0,274.25,-98.25
+18544,Al-Nassr Football Club,Saudi Pro League (Arab Saudi),-3,0.0042713758178968,11.055,108.17,-97.11500000000001
+1132,Burnley FC,Premier League (Inggris),-1,0.0057265713684114,34.2,117.2,-83.0
+29,Everton FC,Premier League (Inggris),4,0.0017035523607552,12.6,87.25,-74.65
+703,Nottingham Forest,Premier League (Inggris),-1,0.0056707081738932,120.9,193.58,-72.68
+36,Fenerbahce,Süper Lig (Turki),-6,0.0149863502235516,49.0,118.0,-69.0
+13,Atlético de Madrid,LaLiga (Spanyol),-4,0.0115131068492402,145.5,213.0,-67.5
+10004,Paris FC,Ligue 1 (Prancis),10,0.0015632539097522,0.0,61.3,-61.3
+34911,Neom Sports Club,Saudi Pro League (Arab Saudi),8,0.0045086767163957,23.0,83.26,-60.260000000000005
+931,Fulham FC,Premier League (Inggris),-1,0.0016960207698315,19.3,71.2,-51.900000000000006
+873,Crystal Palace,Premier League (Inggris),0,0.0038756329869502,96.0,145.0,-49.0
+583,Paris Saint-Germain,Ligue 1 (Prancis),-7,0.002043842971754,64.0,111.2,-47.2
+46,Inter Milan,Serie A (Italia),-11,0.0079309313564595,42.75,88.4,-45.650000000000006
+506,Juventus FC,Serie A (Italia),-4,0.0046737766764764,76.0,119.1,-43.099999999999994
+69261,Club Internacional de Fútbol Miami,Major League Soccer (Amerika Serikat),4,0.0082013153695383,2.795,39.0,-36.205
+609,Cruzeiro Esporte Clube,Campeonato Brasileiro Série A (Brasil),-2,0.0118961281773324,8.36,40.1,-31.740000000000002
+18487,Al-Ahli Saudi Football Club,Saudi Pro League (Arab Saudi),-8,0.0095389021275302,31.77,59.79,-28.02
+232,FK Spartak Moskva,Premier Liga (Rusia),-4,0.0052165394690845,3.721,30.78,-27.059
+51828,Los Angeles Football Club,Major League Soccer (Amerika Serikat),5,0.001923717026082,0.173,26.97,-26.797
+16,Borussia Dortmund,Bundesliga (Jerman),-3,0.0029287689378894,74.5,99.5,-25.0
+405,Aston Villa,Premier League (Inggris),-3,0.0086784587102579,45.15,68.5,-23.35
+621,Athletic Bilbao,LaLiga (Spanyol),0,0.000311056349388,0.0,22.0,-22.0
+4172,Pisa Sporting Club,Serie A (Italia),12,0.0065654182321944,0.0,21.9,-21.9
+3631,CF América,Liga MX Clausura (Meksiko),3,0.0077893641041513,2.0,21.6,-19.6
+964,AO FK Zenit Sankt-Peterburg,Premier Liga (Rusia),-7,0.0071383449744161,34.0,52.7,-18.700000000000003
+430,ACF Fiorentina,Serie A (Italia),-7,0.0101738004611698,61.86,80.3,-18.439999999999998
+12,Associazione Sportiva Roma,Serie A (Italia),-3,0.0089360697290378,59.25,77.1,-17.849999999999994
+88,Widzew Lodz,PKO BP Ekstraklasa (Polandia),6,0.0114836995365427,0.263,17.725,-17.462
+6711,Deportivo Guadalajara,Liga MX Clausura (Meksiko),-3,0.0075717395987806,4.6,21.5,-16.9
+2311,"SK Sigma Olomouc, a.s.",Chance Liga (Ceko),8,0.0051950560790404,0.0,16.55,-16.55
+6574,US Sassuolo,Serie A (Italia),4,0.0035642462812257,4.55,20.0,-15.45
+614,Clube de Regatas do Flamengo,Campeonato Brasileiro Série A (Brasil),-7,0.0099727433334074,82.35,97.2,-14.850000000000009
+121,FK Dinamo Moskva,Premier Liga (Rusia),0,0.0044310160611364,12.5,26.7,-14.2
+2239,US Cremonese,Serie A (Italia),12,0.0036114849960715,0.6,13.4,-12.8
+667,RC Strasbourg Alsace,Ligue 1 (Prancis),-3,0.0093938358726991,92.2,104.5,-12.299999999999997
+6890,Basaksehir FK,Süper Lig (Turki),3,0.0064498046285316,1.0,13.225,-12.225
+2440,D.C. United,Major League Soccer (Amerika Serikat),5,0.0044059279185928,0.0,11.592,-11.592
+210,Grêmio Foot-Ball Porto Alegrense,Campeonato Brasileiro Série A (Brasil),-1,0.0104494355947845,10.0,21.43,-11.43
+114,Beşiktaş Jimnastik Kulübü,Süper Lig (Turki),-4,0.0288281611780163,66.605,77.9,-11.295000000000002
+1091,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,Super League 1 (Yunani),1,0.0103583688560188,5.0,15.0,-10.0
+167,FC Augsburg,Bundesliga (Jerman),0,0.0072167567467598,16.0,25.75,-9.75
+6643,Real Salt Lake,Major League Soccer (Amerika Serikat),1,0.0060747971862336,2.205,11.91,-9.705
+4941,Club León FC,Liga MX Clausura (Meksiko),0,0.0111951395296863,3.45,12.869,-9.419
+9168,Houston Dynamo,Major League Soccer (Amerika Serikat),0,0.0072235393377701,1.85,11.208,-9.358
+1804,Deportivo Toluca,Liga MX Clausura (Meksiko),0,0.0043313823265623,7.0,16.2,-9.2
+2441,Athlitiki Enosi Konstantinoupoleos,Super League 1 (Yunani),2,0.0065162411823657,1.0,9.95,-8.95
+9840,Al-Shabab Club,Saudi Pro League (Arab Saudi),5,0.0111386212636167,3.4,11.85,-8.45
+40058,New York City Football Club,Major League Soccer (Amerika Serikat),-3,0.0064375554682384,1.0,8.83,-7.83
+152,Samsunspor,Süper Lig (Turki),5,0.0052102309200569,5.35,12.8,-7.450000000000001
+11141,Toronto FC,Major League Soccer (Amerika Serikat),2,0.0097328811526356,0.622,7.905,-7.283
 367,Rayo Vallecano,LaLiga (Spanyol),7,0.0,0.0,7.1,-7.1
-330,Clube Atlético Mineiro,Campeonato Brasileiro Série A (Brasil),0,0.013919373812685,21.8,28.65,-6.849999999999998
-82,VfL Wolfsburg,Bundesliga (Jerman),1,0.0079205650255012,36.0,42.65,-6.649999999999999
-32328,Al-Najma Sport Club,Saudi Pro League (Arab Saudi),13,0.0018049176219218,0.0,6.6,-6.6
-623,Red Bull New York,Major League Soccer (Amerika Serikat),-1,0.0115654155786468,1.686,8.278,-6.5920000000000005
-3711,CD Cruz Azul,Liga MX Clausura (Meksiko),-4,0.0014620064092561,12.3,18.78,-6.48
-91427,Al-Kholood Club,Saudi Pro League (Arab Saudi),8,0.0032904323810541,0.0,6.454,-6.454
-16704,FK Krasnodar,Premier Liga (Rusia),-2,0.0060596475961548,9.15,15.35,-6.199999999999999
-53646,FK Polissya Zhytomyr,Premier Liga (Ukraina),7,0.0090126501386163,1.2,7.39,-6.1899999999999995
-72309,Austin FC,Major League Soccer (Amerika Serikat),3,0.0041327486137897,5.543,11.28,-5.736999999999999
-4284,Sporting Kansas City,Major League Soccer (Amerika Serikat),5,0.0030376364828618,0.255,5.543,-5.288
-82686,St. Louis City Soccer Club,Major League Soccer (Amerika Serikat),4,0.0071403248812738,2.0,7.17,-5.17
-605,Aris Thessalonikis,Super League 1 (Yunani),8,0.009529076641189,0.0,4.9,-4.9
-78435,Charlotte Football Club,Major League Soccer (Amerika Serikat),2,0.0057955572561831,0.38,5.214,-4.8340000000000005
-55686,TOV FK Metalist 1925 Kharkiv,Premier Liga (Ukraina),1,0.0049184743522298,0.0,4.7,-4.7
-200,FC Utrecht,Eredivisie (Belanda),-1,0.0025069186601289,0.75,5.35,-4.6
-1247,Colorado Rapids,Major League Soccer (Amerika Serikat),5,0.0069811730551685,9.95,14.355,-4.405000000000001
-189,Club Atlético Boca Juniors,Torneo Apertura (Argentina),-13,0.0073189796582041,6.61,10.72,-4.11
-2410,PFK CSKA Moskva,Premier Liga (Rusia),-4,0.0130769019676006,15.5,19.5,-4.0
-86,SV Werder Bremen,Bundesliga (Jerman),1,0.0034307515700165,6.0,10.0,-4.0
-126,Caykur Rizespor,Süper Lig (Turki),5,0.0039389138458766,0.0,3.75,-3.75
-25467,Philadelphia Union,Major League Soccer (Amerika Serikat),-1,0.0035487810288155,4.55,8.165,-3.6149999999999993
-3725,RFK Akhmat Grozny,Premier Liga (Rusia),6,0.0037183123596353,1.5,5.0,-3.5
-2497,Real Oviedo,LaLiga (Spanyol),11,0.0039289928679732,0.0,3.5,-3.5
-501,Fotballklubben Bodø/Glimt,Eliteserien (Norwegia),1,0.0047809126619333,1.12,4.5,-3.38
-2462,Fluminense Football Club,Campeonato Brasileiro Série A (Brasil),-5,0.010197739574875,28.932,32.15,-3.218
-7633,UNAM Pumas,Liga MX Clausura (Meksiko),3,0.0083721641512395,7.7,10.855,-3.1550000000000002
-720,FC Porto,Liga Portugal (Portugal),-5,0.01614077167524,76.35,79.47,-3.1200000000000045
-679,Clube Atlético Paranaense,Campeonato Brasileiro Série A (Brasil),6,0.0058283890009933,5.35,8.4,-3.0500000000000007
-41231,FK Sochi,Premier Liga (Rusia),9,0.0029776745291284,0.0,3.0,-3.0
-1403,Santos Laguna,Liga MX Clausura (Meksiko),4,0.0009671038040075,0.0,2.95,-2.95
-7055,Tigres UANL,Liga MX Clausura (Meksiko),-4,0.0026588385790611,5.1,8.0,-2.9000000000000004
-9644,Raków Częstochowa,PKO BP Ekstraklasa (Polandia),-1,0.0082342723383807,4.3,7.12,-2.8200000000000003
-51663,Atlanta United Football Club,Major League Soccer (Amerika Serikat),-2,0.0125237258013728,4.003,6.8,-2.7969999999999997
-4291,Portland Timbers,Major League Soccer (Amerika Serikat),2,0.0058972587359844,7.7,10.45,-2.749999999999999
-687,Molde Fotballklubb,Eliteserien (Norwegia),-5,0.0068998716433585,1.85,4.4,-2.5500000000000003
-1234,Club Atlético Independiente de Avellaneda,Torneo Apertura (Argentina),-11,0.0124558799381953,5.724,8.23,-2.5060000000000002
-85465,Karpaty Lviv,Premier Liga (Ukraina),3,0.0087948878277557,3.5,6.0,-2.5
-294,SL Benfica,Liga Portugal (Portugal),-7,0.0138115292316191,98.9,101.35,-2.4499999999999886
-626,New England Revolution,Major League Soccer (Amerika Serikat),2,0.0012369124294968,0.127,1.9,-1.773
-10997,Clube do Remo,Campeonato Brasileiro Série A (Brasil),13,0.0019581321651681,0.0,1.7,-1.7
-2698,FC Rubin Kazan,Premier Liga (Rusia),1,0.0010295458136958,0.0,1.6,-1.6
-982,CD Nacional,Liga Portugal (Portugal),5,0.0022652256767069,0.0,1.6,-1.6
-3,1.FC Köln,Bundesliga (Jerman),-1,0.0045650946929371,4.0,5.5,-1.5
-124,Rangers FC,Scottish Premiership (Skotlandia),-1,0.0181972282043139,26.73,28.2,-1.4699999999999989
-238,Lech Poznan,PKO BP Ekstraklasa (Polandia),1,0.0064259009433186,3.0,4.4,-1.4000000000000004
-114977,San Diego Football Club,Major League Soccer (Amerika Serikat),4,0.0046120647806607,0.0,1.331,-1.331
-301,FCSB,Superliga (Rumania),-2,0.0051181527291225,0.3,1.62,-1.32
-1496,FK Pardubice,Chance Liga (Ceko),4,0.001392929069675,3.0,4.3,-1.2999999999999998
-41,Hamburger SV,Bundesliga (Jerman),7,0.0040100551365084,6.72,8.0,-1.2800000000000002
-144,HNK Rijeka,SuperSport HNL (Kroasia),-3,0.0043281906510043,0.0,1.2,-1.2
-6456,GKS GieKSa Katowice Spółka Akcyjna,PKO BP Ekstraklasa (Polandia),6,0.0021163711423334,0.7,1.85,-1.1500000000000001
-2293,Konyaspor,Süper Lig (Turki),5,0.0063163145954657,0.158,1.3,-1.1420000000000001
-2697,Sanfrecce Hiroshima,J1 League (Jepang),0,0.0017296118214979,0.0,1.05,-1.05
-432,Chicago Fire Soccer Club,Major League Soccer (Amerika Serikat),2,0.0055584951055685,4.25,5.28,-1.0300000000000002
-455,FC Rapid 1923,Superliga (Rumania),-1,0.0068987628716734,0.04,1.06,-1.02
-1061,Los Angeles Galaxy,Major League Soccer (Amerika Serikat),0,0.0016191686141169,1.928,2.935,-1.0070000000000001
-7179,CD Tondela,Liga Portugal (Portugal),4,0.0017103611068228,1.5,2.5,-1.0
-12179,Club Sportivo Independiente Rivadavia,Torneo Apertura (Argentina),8,0.0026559309862602,0.0,0.944,-0.944
-150,Real Betis Balompié,LaLiga (Spanyol),-2,0.0079928966965569,57.125,58.0,-0.875
-23568,Zelvia,J1 League (Jepang),2,0.0002475265970588,0.0,0.8,-0.8
-653,Omilos Filathlon Irakliou FC,Super League 1 (Yunani),5,0.0005439452476372,0.0,0.8,-0.8
-2832,Gaziantep FK,Süper Lig (Turki),5,0.0046291281937887,0.03,0.8,-0.77
-14687,Club Atlético Gimnasia y Esgrima de Mendoza,Torneo Apertura (Argentina),13,0.0003652155344845,0.128,0.85,-0.722
-40812,Universitatea Craiova,Superliga (Rumania),-2,0.0061352353094921,1.6,2.25,-0.6499999999999999
-6499,Foundation Coorperation Hana Financial Group Inc. Football Club,K League 1 (Korea Selatan),-3,0.0043935108524517,0.0,0.638,-0.638
+330,Clube Atlético Mineiro,Campeonato Brasileiro Série A (Brasil),-1,0.0133273925699239,21.8,28.65,-6.849999999999998
+82,VfL Wolfsburg,Bundesliga (Jerman),1,0.007665059070728,36.0,42.65,-6.649999999999999
+32328,Al-Najma Sport Club,Saudi Pro League (Arab Saudi),13,0.0015506381347661,0.0,6.6,-6.6
+623,Red Bull New York,Major League Soccer (Amerika Serikat),-1,0.0109955950903684,1.686,8.278,-6.5920000000000005
+3711,CD Cruz Azul,Liga MX Clausura (Meksiko),-5,0.0017619719286773,12.3,18.78,-6.48
+91427,Al-Kholood Club,Saudi Pro League (Arab Saudi),8,0.0029807755407028,0.0,6.454,-6.454
+16704,FK Krasnodar,Premier Liga (Rusia),-2,0.0058140373123142,9.15,15.35,-6.199999999999999
+53646,FK Polissya Zhytomyr,Premier Liga (Ukraina),7,0.0088578247271985,1.2,7.39,-6.1899999999999995
+72309,Austin FC,Major League Soccer (Amerika Serikat),3,0.0038116401293008,5.543,11.28,-5.736999999999999
+4284,Sporting Kansas City,Major League Soccer (Amerika Serikat),5,0.0023346728945738,0.255,5.543,-5.288
+82686,St. Louis City Soccer Club,Major League Soccer (Amerika Serikat),3,0.0085944155159988,2.0,7.17,-5.17
+605,Aris Thessalonikis,Super League 1 (Yunani),8,0.0094567244726913,0.0,4.9,-4.9
+78435,Charlotte Football Club,Major League Soccer (Amerika Serikat),2,0.0052424187399793,0.38,5.214,-4.8340000000000005
+55686,TOV FK Metalist 1925 Kharkiv,Premier Liga (Ukraina),0,0.0047639482956609,0.0,4.7,-4.7
+200,FC Utrecht,Eredivisie (Belanda),0,0.0024593498046055,0.75,5.35,-4.6
+1247,Colorado Rapids,Major League Soccer (Amerika Serikat),6,0.0077592468769497,9.95,14.355,-4.405000000000001
+189,Club Atlético Boca Juniors,Torneo Apertura (Argentina),-14,0.0077787042048187,6.61,10.72,-4.11
+2410,PFK CSKA Moskva,Premier Liga (Rusia),-4,0.0130969005675859,15.5,19.5,-4.0
+86,SV Werder Bremen,Bundesliga (Jerman),1,0.0031554557191727,6.0,10.0,-4.0
+126,Caykur Rizespor,Süper Lig (Turki),6,0.0042637979945275,0.0,3.75,-3.75
+25467,Philadelphia Union,Major League Soccer (Amerika Serikat),-1,0.0034181526673786,4.55,8.165,-3.6149999999999993
+3725,RFK Akhmat Grozny,Premier Liga (Rusia),6,0.0031806113376297,1.5,5.0,-3.5
+2497,Real Oviedo,LaLiga (Spanyol),10,0.0046286940307733,0.0,3.5,-3.5
+501,Fotballklubben Bodø/Glimt,Eliteserien (Norwegia),0,0.0043520605820828,1.12,4.5,-3.38
+2462,Fluminense Football Club,Campeonato Brasileiro Série A (Brasil),-5,0.010620010819559,28.932,32.15,-3.218
+7633,UNAM Pumas,Liga MX Clausura (Meksiko),3,0.0079753179087422,7.7,10.855,-3.1550000000000002
+720,FC Porto,Liga Portugal (Portugal),-5,0.0153968716221208,76.35,79.47,-3.1200000000000045
+679,Clube Atlético Paranaense,Campeonato Brasileiro Série A (Brasil),6,0.0050817762729537,5.35,8.4,-3.0500000000000007
+41231,FK Sochi,Premier Liga (Rusia),9,0.002961101463893,0.0,3.0,-3.0
+1403,Santos Laguna,Liga MX Clausura (Meksiko),4,0.0007459773745013,0.0,2.95,-2.95
+7055,Tigres UANL,Liga MX Clausura (Meksiko),-3,0.0030330986318781,5.1,8.0,-2.9000000000000004
+9644,Raków Częstochowa,PKO BP Ekstraklasa (Polandia),-2,0.0087257921759243,4.3,7.12,-2.8200000000000003
+51663,Atlanta United Football Club,Major League Soccer (Amerika Serikat),-2,0.0118682016492521,4.003,6.8,-2.7969999999999997
+4291,Portland Timbers,Major League Soccer (Amerika Serikat),2,0.0061927458360946,7.7,10.45,-2.749999999999999
+687,Molde Fotballklubb,Eliteserien (Norwegia),-4,0.0082739132176618,1.85,4.4,-2.5500000000000003
+1234,Club Atlético Independiente de Avellaneda,Torneo Apertura (Argentina),-10,0.0130905834048954,5.724,8.23,-2.5060000000000002
+85465,Karpaty Lviv,Premier Liga (Ukraina),3,0.0080942173766974,3.5,6.0,-2.5
+294,SL Benfica,Liga Portugal (Portugal),-7,0.0127922128531176,98.9,101.35,-2.4499999999999886
+626,New England Revolution,Major League Soccer (Amerika Serikat),2,0.0011441701079453,0.127,1.9,-1.773
+10997,Clube do Remo,Campeonato Brasileiro Série A (Brasil),13,0.0018673395540647,0.0,1.7,-1.7
+2698,FC Rubin Kazan,Premier Liga (Rusia),1,0.0009355267196776,0.0,1.6,-1.6
+982,CD Nacional,Liga Portugal (Portugal),5,0.0020284945071512,0.0,1.6,-1.6
+3,1.FC Köln,Bundesliga (Jerman),-2,0.0046460859408837,4.0,5.5,-1.5
+124,Rangers FC,Scottish Premiership (Skotlandia),-1,0.0172842837569679,26.73,28.2,-1.4699999999999989
+238,Lech Poznan,PKO BP Ekstraklasa (Polandia),2,0.0065125194655541,3.0,4.4,-1.4000000000000004
+114977,San Diego Football Club,Major League Soccer (Amerika Serikat),4,0.0044983234939137,0.0,1.331,-1.331
+301,FCSB,Superliga (Rumania),-2,0.0053097311132819,0.3,1.62,-1.32
+1496,FK Pardubice,Chance Liga (Ceko),5,0.0007763072946045,3.0,4.3,-1.2999999999999998
+41,Hamburger SV,Bundesliga (Jerman),7,0.0039180100709543,6.72,8.0,-1.2800000000000002
+144,HNK Rijeka,SuperSport HNL (Kroasia),-3,0.0041108458687472,0.0,1.2,-1.2
+6456,GKS GieKSa Katowice Spółka Akcyjna,PKO BP Ekstraklasa (Polandia),6,0.0020004211461392,0.7,1.85,-1.1500000000000001
+2293,Konyaspor,Süper Lig (Turki),5,0.0057790259911481,0.158,1.3,-1.1420000000000001
+2697,Sanfrecce Hiroshima,J1 League (Jepang),-1,0.0020247589084491,0.0,1.05,-1.05
+432,Chicago Fire Soccer Club,Major League Soccer (Amerika Serikat),1,0.0063404768217942,4.25,5.28,-1.0300000000000002
+455,FC Rapid 1923,Superliga (Rumania),-2,0.0070906085910072,0.04,1.06,-1.02
+1061,Los Angeles Galaxy,Major League Soccer (Amerika Serikat),1,0.0017962138155387,1.928,2.935,-1.0070000000000001
+7179,CD Tondela,Liga Portugal (Portugal),4,0.0016689108775443,1.5,2.5,-1.0
+12179,Club Sportivo Independiente Rivadavia,Torneo Apertura (Argentina),9,0.0023796775273446,0.0,0.944,-0.944
+150,Real Betis Balompié,LaLiga (Spanyol),-2,0.0079588716950756,57.125,58.0,-0.875
+23568,Zelvia,J1 League (Jepang),3,0.0002612471572983,0.0,0.8,-0.8
+653,Omilos Filathlon Irakliou FC,Super League 1 (Yunani),6,0.0005194254484017,0.0,0.8,-0.8
+2832,Gaziantep FK,Süper Lig (Turki),5,0.0042910558500654,0.03,0.8,-0.77
+14687,Club Atlético Gimnasia y Esgrima de Mendoza,Torneo Apertura (Argentina),13,0.0003762739142017,0.128,0.85,-0.722
+40812,Universitatea Craiova,Superliga (Rumania),-2,0.0062244072972506,1.6,2.25,-0.6499999999999999
+6499,Foundation Coorperation Hana Financial Group Inc. Football Club,K League 1 (Korea Selatan),-2,0.003083525920314,0.0,0.638,-0.638
 938,FC Thun,Super League (Swiss),4,0.0,0.0,0.635,-0.635
-45604,Orlando City Soccer Club,Major League Soccer (Amerika Serikat),-4,0.0091055786764463,8.845,9.48,-0.6349999999999998
-7945,IK Sirius,Allsvenskan (Swedia),0,0.0018556869763352,0.0,0.559,-0.559
-3527,Motor Lublin Spółka Akcyjna,PKO BP Ekstraklasa (Polandia),4,0.0016774459068045,0.0,0.534,-0.534
-43,Heart of Midlothian FC,Scottish Premiership (Skotlandia),0,0.0051976443373447,2.3,2.82,-0.52
-49702,FK Nizhny Novgorod,Premier Liga (Rusia),1,0.0011137644604822,0.84,1.34,-0.5000000000000001
-4000,Lechia Gdansk,PKO BP Ekstraklasa (Polandia),2,0.0011635883754587,0.0,0.5,-0.5
-38898,Football Club Anyang,K League 1 (Korea Selatan),1,0.0005414968013228,0.0,0.43,-0.43
-19775,Asociación de Fomento Deportivo Riestra Barrio Colón,Torneo Apertura (Argentina),3,0.0,0.0,0.43,-0.43
-593,Kyoto Purple Sanga,J1 League (Jepang),0,0.0044936804610241,0.0,0.425,-0.425
-63966,Nashville SC,Major League Soccer (Amerika Serikat),4,0.0021739592265021,3.37,3.775,-0.4049999999999998
-132,NAC Breda,Eredivisie (Belanda),0,0.0006958191428826,0.0,0.4,-0.4
-814,FK Teplice,Chance Liga (Ceko),3,0.0004369118677731,0.0,0.34,-0.34
-776,Coritiba Foot Ball Club,Campeonato Brasileiro Série A (Brasil),7,0.0069343299252251,0.9,1.232,-0.33199999999999996
-239,Viking Fotballklubb,Eliteserien (Norwegia),-2,0.0020821059792302,0.67,1.0,-0.32999999999999996
-3901,RAAL La Louvière,Jupiler Pro League (Belgia),6,0.0029180668317659,0.0,0.3,-0.3
-8024,FC Arouca,Liga Portugal (Portugal),3,0.0022000214647378,0.0,0.3,-0.3
-801,Idrottsföreningen Kamraterna Göteborg,Allsvenskan (Swedia),-4,0.0008228239350043,0.384,0.65,-0.266
-4309,Hamarkameratene,Eliteserien (Norwegia),2,0.0019074073701892,0.0,0.23,-0.23
-306,SC Heerenveen,Eredivisie (Belanda),-2,0.0072934639711998,2.69,2.85,-0.16000000000000014
-820,Gençlerbirliği Spor Kulübü,Süper Lig (Turki),8,0.0006784430347508,0.0,0.158,-0.158
+45604,Orlando City Soccer Club,Major League Soccer (Amerika Serikat),-4,0.008609767191301,8.845,9.48,-0.6349999999999998
+7945,IK Sirius,Allsvenskan (Swedia),0,0.0018596885100468,0.0,0.559,-0.559
+3527,Motor Lublin Spółka Akcyjna,PKO BP Ekstraklasa (Polandia),4,0.0019851575568661,0.0,0.534,-0.534
+43,Heart of Midlothian FC,Scottish Premiership (Skotlandia),-1,0.0051760621224204,2.3,2.82,-0.52
+49702,FK Nizhny Novgorod,Premier Liga (Rusia),1,0.0011851848839748,0.84,1.34,-0.5000000000000001
+4000,Lechia Gdansk,PKO BP Ekstraklasa (Polandia),2,0.0010673125530789,0.0,0.5,-0.5
+38898,Football Club Anyang,K League 1 (Korea Selatan),1,0.0005255215687712,0.0,0.43,-0.43
+19775,Asociación de Fomento Deportivo Riestra Barrio Colón,Torneo Apertura (Argentina),2,0.0002159554382725,0.0,0.43,-0.43
+593,Kyoto Purple Sanga,J1 League (Jepang),1,0.0039278494689588,0.0,0.425,-0.425
+63966,Nashville SC,Major League Soccer (Amerika Serikat),4,0.0021546538371511,3.37,3.775,-0.4049999999999998
+132,NAC Breda,Eredivisie (Belanda),0,0.0007525887158314,0.0,0.4,-0.4
+814,FK Teplice,Chance Liga (Ceko),6,0.0003572224088219,0.0,0.34,-0.34
+776,Coritiba Foot Ball Club,Campeonato Brasileiro Série A (Brasil),8,0.0067525553769017,0.9,1.232,-0.33199999999999996
+239,Viking Fotballklubb,Eliteserien (Norwegia),-3,0.0023790581191135,0.67,1.0,-0.32999999999999996
+3901,RAAL La Louvière,Jupiler Pro League (Belgia),6,0.0028605488397407,0.0,0.3,-0.3
+8024,FC Arouca,Liga Portugal (Portugal),5,0.002671698265562,0.0,0.3,-0.3
+801,Idrottsföreningen Kamraterna Göteborg,Allsvenskan (Swedia),-4,0.0008475587141002,0.384,0.65,-0.266
+4309,Hamarkameratene,Eliteserien (Norwegia),1,0.0019454576541918,0.0,0.23,-0.23
+306,SC Heerenveen,Eredivisie (Belanda),-3,0.0073723374165659,2.69,2.85,-0.16000000000000014
+820,Gençlerbirliği Spor Kulübü,Süper Lig (Turki),8,0.0005061333818193,0.0,0.158,-0.158
 5776,FC Fredericia,Superliga (Denmark),6,0.0,0.0,0.15,-0.15
-6429,FC Universitatea Cluj,Superliga (Rumania),0,0.0040153089312228,0.05,0.16,-0.11
-35759,Bucheon Football Club 1995,K League 1 (Korea Selatan),4,0.0023253552114407,0.0,0.085,-0.085
-370,Aberdeen FC,Scottish Premiership (Skotlandia),-3,0.0089138283198332,0.425,0.475,-0.04999999999999999
-41278,ACSC FC Arges,Superliga (Rumania),3,0.0014570720859781,0.0,0.04,-0.04
-37624,FC Metaloglobus Bucharest,Superliga (Rumania),1,0.0008039939624962,0.03,0.0,0.03
-5544,1.FC Slovacko,Chance Liga (Ceko),1,0.0020219007676411,0.085,0.0,0.085
-8819,FK Javor-Matis Ivanjica,Super Liga Srbije (Serbia),3,0.000754220944288,0.1,0.0,0.1
-6676,A.G.S Asteras Tripolis,Super League 1 (Yunani),-1,0.0030910017639295,0.1,0.0,0.1
-443,Vejle Boldklub,Superliga (Denmark),8,0.0023049867671174,0.85,0.74,0.10999999999999999
-7567,FK Radnicki Nis,Super Liga Srbije (Serbia),-3,0.001977105529261,0.15,0.0,0.15
-321,FC Sion,Super League (Swiss),2,0.004202769803275,2.5,2.313,0.18699999999999983
-1519,Dundee United FC,Scottish Premiership (Skotlandia),2,0.0019553893746032,0.7,0.5,0.19999999999999996
-49283,FC Juárez,Liga MX Clausura (Meksiko),4,0.0051503042888161,1.9,1.7,0.19999999999999996
-173,Odense Boldklub,Superliga (Denmark),1,0.000845083951803,1.0,0.77,0.22999999999999998
-353,Lillestrøm Sportsklubb,Eliteserien (Norwegia),3,0.0037786425177367,1.0,0.76,0.24
-14602,Asociación Atlética Estudiantes,Torneo Apertura (Argentina),9,0.0025390006816968,0.26,0.0,0.26
-24575,HNK Gorica,SuperSport HNL (Kroasia),0,0.0054540933121365,0.26,0.0,0.26
-26459,NK Veres Rivne,Premier Liga (Ukraina),3,0.0005031911888199,0.26,0.0,0.26
-456,HNK Vukovar 1991,SuperSport HNL (Kroasia),1,0.0015325506763567,0.33,0.0,0.33
-4467,TSV Hartberg,Bundesliga (Austria),3,0.0057974039006318,0.36,0.0,0.36
-312,FC Dinamo 1948,Superliga (Rumania),3,0.0031818616541548,0.97,0.6,0.37
-6112,Piast Gliwice,PKO BP Ekstraklasa (Polandia),-3,0.0026159639578785,0.4,0.0,0.4
-4633,FK Novi Pazar,Super Liga Srbije (Serbia),5,0.0042257813313773,0.41,0.0,0.41
-952,UTA Arad,Superliga (Rumania),5,0.0012159510682776,0.41,0.0,0.41
-6502,Jeonbuk Hyundai Motors,K League 1 (Korea Selatan),-1,0.0136684620062801,0.43,0.0,0.43
-21975,Football Club Mito HollyHock,J1 League (Jepang),-3,0.0026683901435375,0.45,0.0,0.45
-7831,Brisbane Roar,A-League Men (Australia),6,0.0011160804609357,0.45,0.0,0.45
-266,SV Ried,Bundesliga (Austria),-1,0.0004682384070234,0.5,0.0,0.5
-7006,Melbourne Victory,A-League Men (Australia),3,0.0031570632530514,0.5,0.0,0.5
-5545,FC Zlin,Chance Liga (Ceko),3,0.0001663558550252,0.5,0.0,0.5
-3205,Kayserispor,Süper Lig (Turki),9,0.0085517048232098,1.5,1.0,0.5
-4961,Querétaro FC,Liga MX Clausura (Meksiko),0,0.0015463061388213,0.549,0.0,0.549
-218,San Jose Earthquakes,Major League Soccer (Amerika Serikat),-7,0.0020087074855975,0.56,0.0,0.56
-1897,FC Hradec Kralove,Chance Liga (Ceko),7,0.0023108571604794,0.86,0.28,0.58
-798,Excelsior Rotterdam,Eredivisie (Belanda),3,0.0013323710200717,0.6,0.0,0.6
-19684,Jeju SK Football Club,K League 1 (Korea Selatan),1,0.0044179224572952,0.638,0.0,0.638
-7097,Club Atlético Unión,Torneo Apertura (Argentina),0,0.0009899130753105,0.64,0.0,0.64
-5619,Aalesunds Fotballklubb,Eliteserien (Norwegia),2,0.002701851177244,1.02,0.37,0.65
-316,Grazer AK 1902,Bundesliga (Austria),1,0.0013975975046386,0.7,0.0,0.7
-4959,SC Otelul Galati,Superliga (Rumania),3,0.0026591495930154,0.7,0.0,0.7
-63007,LNZ Cherkasy,Premier Liga (Ukraina),3,0.0067030811720552,4.8,4.05,0.75
-327,NK Osijek,SuperSport HNL (Kroasia),6,0.0093249135689627,1.0,0.25,0.75
-6418,Panetolikos Agrinio,Super League 1 (Yunani),2,0.0067033597303418,1.1,0.343,0.7570000000000001
+6429,FC Universitatea Cluj,Superliga (Rumania),0,0.004021730398257,0.05,0.16,-0.11
+35759,Bucheon Football Club 1995,K League 1 (Korea Selatan),5,0.0018264913232761,0.0,0.085,-0.085
+370,Aberdeen FC,Scottish Premiership (Skotlandia),-3,0.0091474841544748,0.425,0.475,-0.04999999999999999
+41278,ACSC FC Arges,Superliga (Rumania),3,0.001446633211449,0.0,0.04,-0.04
+37624,FC Metaloglobus Bucharest,Superliga (Rumania),1,0.0007483960958351,0.03,0.0,0.03
+5544,1.FC Slovacko,Chance Liga (Ceko),1,0.0019992888807063,0.085,0.0,0.085
+8819,FK Javor-Matis Ivanjica,Super Liga Srbije (Serbia),3,0.0006543048492152,0.1,0.0,0.1
+6676,A.G.S Asteras Tripolis,Super League 1 (Yunani),-1,0.0028522535110474,0.1,0.0,0.1
+443,Vejle Boldklub,Superliga (Denmark),8,0.0021855727948956,0.85,0.74,0.10999999999999999
+7567,FK Radnicki Nis,Super Liga Srbije (Serbia),-2,0.0042586878227419,0.15,0.0,0.15
+321,FC Sion,Super League (Swiss),2,0.0040140177814474,2.5,2.313,0.18699999999999983
+1519,Dundee United FC,Scottish Premiership (Skotlandia),2,0.0020829113171406,0.7,0.5,0.19999999999999996
+49283,FC Juárez,Liga MX Clausura (Meksiko),3,0.0066871324526286,1.9,1.7,0.19999999999999996
+173,Odense Boldklub,Superliga (Denmark),2,0.0007896484346109,1.0,0.77,0.22999999999999998
+353,Lillestrøm Sportsklubb,Eliteserien (Norwegia),2,0.0041187248717185,1.0,0.76,0.24
+14602,Asociación Atlética Estudiantes,Torneo Apertura (Argentina),10,0.0024989660651947,0.26,0.0,0.26
+24575,HNK Gorica,SuperSport HNL (Kroasia),0,0.0052950740271776,0.26,0.0,0.26
+26459,NK Veres Rivne,Premier Liga (Ukraina),3,0.0005053632521926,0.26,0.0,0.26
+456,HNK Vukovar 1991,SuperSport HNL (Kroasia),3,0.0017809547640073,0.33,0.0,0.33
+4467,TSV Hartberg,Bundesliga (Austria),3,0.0054765163595731,0.36,0.0,0.36
+312,FC Dinamo 1948,Superliga (Rumania),3,0.0032634273358355,0.97,0.6,0.37
+6112,Piast Gliwice,PKO BP Ekstraklasa (Polandia),-3,0.0024860554402344,0.4,0.0,0.4
+4633,FK Novi Pazar,Super Liga Srbije (Serbia),6,0.0044404700675296,0.41,0.0,0.41
+952,UTA Arad,Superliga (Rumania),5,0.0012294257523025,0.41,0.0,0.41
+6502,Jeonbuk Hyundai Motors,K League 1 (Korea Selatan),-1,0.0111043563053971,0.43,0.0,0.43
+21975,Football Club Mito HollyHock,J1 League (Jepang),-3,0.0015110855063047,0.45,0.0,0.45
+7831,Brisbane Roar,A-League Men (Australia),6,0.001169915739789,0.45,0.0,0.45
+266,SV Ried,Bundesliga (Austria),-1,0.0003901920211766,0.5,0.0,0.5
+7006,Melbourne Victory,A-League Men (Australia),4,0.0037201759934914,0.5,0.0,0.5
+5545,FC Zlin,Chance Liga (Ceko),3,0.0001486574853631,0.5,0.0,0.5
+3205,Kayserispor,Süper Lig (Turki),10,0.0082002090128315,1.5,1.0,0.5
+4961,Querétaro FC,Liga MX Clausura (Meksiko),-1,0.0016387733127496,0.549,0.0,0.549
+218,San Jose Earthquakes,Major League Soccer (Amerika Serikat),-7,0.0015650445491501,0.56,0.0,0.56
+1897,FC Hradec Kralove,Chance Liga (Ceko),7,0.0021870003572237,0.86,0.28,0.58
+798,Excelsior Rotterdam,Eredivisie (Belanda),3,0.0012115433686532,0.6,0.0,0.6
+19684,Jeju SK Football Club,K League 1 (Korea Selatan),0,0.0050308927964634,0.638,0.0,0.638
+7097,Club Atlético Unión,Torneo Apertura (Argentina),0,0.0011783495679532,0.64,0.0,0.64
+5619,Aalesunds Fotballklubb,Eliteserien (Norwegia),2,0.0027729905713593,1.02,0.37,0.65
+316,Grazer AK 1902,Bundesliga (Austria),1,0.0013395819574215,0.7,0.0,0.7
+4959,SC Otelul Galati,Superliga (Rumania),4,0.0030068948533314,0.7,0.0,0.7
+63007,LNZ Cherkasy,Premier Liga (Ukraina),3,0.0069325907086631,4.8,4.05,0.75
+327,NK Osijek,SuperSport HNL (Kroasia),6,0.0091843718417928,1.0,0.25,0.75
+6418,Panetolikos Agrinio,Super League 1 (Yunani),2,0.0065858391785855,1.1,0.343,0.7570000000000001
 875,Adelaide United,A-League Men (Australia),-2,0.0,0.769,0.0,0.769
-21101,Kristiansund Ballklubb,Eliteserien (Norwegia),3,0.0022043347151738,0.8,0.0,0.8
-311,Football Club Pohang Steelers,K League 1 (Korea Selatan),-2,0.0053961616078958,0.8,0.0,0.8
-25580,Melbourne City FC,A-League Men (Australia),-2,0.0030191954568978,0.83,0.0,0.83
-1829,Instituto Atlético Central Córdoba,Torneo Apertura (Argentina),0,0.002120040705121,0.86,0.0,0.86
-12454,Club Atlético Sarmiento,Torneo Apertura (Argentina),11,0.0004934752704397,0.87,0.0,0.87
-48332,Kolos Kovalivka,Premier Liga (Ukraina),0,0.0041044987834071,1.63,0.75,0.8799999999999999
-11831,Club Atlético Tigre,Torneo Apertura (Argentina),4,0.0031206275871418,3.67,2.745,0.9249999999999998
-2553,Kilmarnock FC,Scottish Premiership (Skotlandia),4,0.0041213305377675,0.93,0.0,0.93
-738,Le Havre AC,Ligue 1 (Prancis),5,0.008026792705473,1.0,0.0,1.0
-979,Moreirense FC,Liga Portugal (Portugal),-3,0.0021685832889014,1.0,0.0,1.0
-32113,FK IMT Belgrad,Super Liga Srbije (Serbia),1,0.0013345400727034,1.0,0.0,1.0
-29831,FCV Farul Constanta,Superliga (Rumania),-1,0.0003190589860556,1.0,0.0,1.0
-3385,Panserraikos Serres,Super League 1 (Yunani),-2,0.0047599882960206,1.0,0.0,1.0
-5724,Randers FC,Superliga (Denmark),1,0.0017787107894768,1.0,0.0,1.0
-6500,Football Club Seoul,K League 1 (Korea Selatan),-4,0.0166541966847665,1.05,0.0,1.05
-10090,Asociación Deportivo Pasto,Liga Kolombia (Kolombia),1,0.0024949610536205,1.1,0.0,1.1
-122,Sportklub Puntigamer Sturm Graz,Bundesliga (Austria),2,0.011985085847753,8.1,6.9,1.1999999999999993
-3329,FC Famalicão,Liga Portugal (Portugal),-1,0.002712438873783,10.25,9.0,1.25
-10503,Deportes Tolima,Liga Kolombia (Kolombia),0,0.0068646524829256,1.357,0.065,1.292
-242,FC Winterthur,Super League (Swiss),3,0.0015363531258944,1.4,0.1,1.2999999999999998
-267,Idrettsklubben Start,Eliteserien (Norwegia),-2,0.0001606842533826,1.3,0.0,1.3
-58049,FC Hermannstadt,Superliga (Rumania),4,0.0032813636062667,1.3,0.0,1.3
-9465,Petrolul Ploiesti,Superliga (Rumania),-1,0.0061210988704668,1.375,0.0,1.375
-32041,Fortaleza CEIF,Liga Kolombia (Kolombia),-3,0.0037037712626227,1.4,0.0,1.4
-1418,Club Atlético Rosario Central,Torneo Apertura (Argentina),-10,0.0059471410703755,1.445,0.0,1.445
-450,FK Dukla Prague,Chance Liga (Ceko),-1,0.004465830199281,1.58,0.1,1.48
-3368,Levante UD,LaLiga (Spanyol),8,0.0033198549717343,5.5,4.0,1.5
-6110,Korona Kielce,PKO BP Ekstraklasa (Polandia),-3,0.0018909713755259,1.5,0.0,1.5
-76,Vålerengens Idrettsforening,Eliteserien (Norwegia),3,0.0029838879974628,2.5,1.0,1.5
-504,Grasshopper Club Zurich,Super League (Swiss),2,0.0032901347989504,1.62,0.0,1.62
-7154,Radomiak Radom,PKO BP Ekstraklasa (Polandia),7,0.00241964663209,2.0,0.345,1.655
-6631,Tokyo Football Club,J1 League (Jepang),-2,0.0061887957086479,1.7,0.0,1.7
-7136,Envigado FC,Liga Kolombia (Kolombia),-1,0.0006244843624574,1.73,0.0,1.73
-13726,MFK Karvina,Chance Liga (Ceko),0,0.0033221796549875,1.825,0.0,1.825
-1293,Tromsø Idrettslag,Eliteserien (Norwegia),1,0.0009721766345803,4.0,2.15,1.85
-3060,APS Atromitos Athinon,Super League 1 (Yunani),2,0.0032324144459759,1.95,0.09,1.8599999999999999
-61,Servette FC,Super League (Swiss),1,0.0071197089839081,2.437,0.5,1.9369999999999998
-9010,FCV Dender EH,Jupiler Pro League (Belgia),2,0.0009520317956291,2.5,0.5,2.0
-14,Austria Vienna,Bundesliga (Austria),-1,0.0052938339245943,4.0,2.0,2.0
-589,Antalyaspor,Süper Lig (Turki),1,0.0018241061182278,2.0,0.0,2.0
-9131,Al-Hazem Sport Club,Saudi Pro League (Arab Saudi),2,0.00130750445362,2.55,0.5,2.05
-1106,Club de Gimnasia y Esgrima La Plata,Torneo Apertura (Argentina),-2,0.0026399423752993,2.125,0.0,2.125
-14554,Club Atlético Tucumán,Torneo Apertura (Argentina),3,0.0016929826449461,2.13,0.0,2.13
-23184,KFUM-Kameratene Oslo,Eliteserien (Norwegia),2,0.0044378045543347,2.14,0.0,2.14
-813,Columbus Crew,Major League Soccer (Amerika Serikat),-1,0.0010717266607445,2.315,0.17,2.145
-830,Club Atlético Banfield,Torneo Apertura (Argentina),-1,0.009397587026096,3.1,0.937,2.1630000000000003
-33328,FK Radnik Surdulica,Super Liga Srbije (Serbia),2,0.0029826876921925,2.2,0.03,2.1700000000000004
-385,Fortuna Sittardia Combinatie,Eredivisie (Belanda),-2,0.0083477035639262,2.45,0.25,2.2
-8816,FC Dallas,Major League Soccer (Amerika Serikat),1,0.0061611255310408,4.9,2.627,2.2730000000000006
-413,LASK,Bundesliga (Austria),-1,0.0073155492661716,3.2,0.91,2.29
-1011,Halmstads BK,Allsvenskan (Swedia),1,0.002864986044647,2.3,0.0,2.3
-434,FC Luzern,Super League (Swiss),-1,0.004910333498029,4.29,1.9,2.39
-928,Club Atlético Platense,Torneo Apertura (Argentina),9,0.0063399453409398,3.24,0.847,2.3930000000000002
-36100,Western Sydney Wanderers,A-League Men (Australia),-3,0.0106420102235992,2.475,0.0,2.475
-2118,Wisla Plock,PKO BP Ekstraklasa (Polandia),5,0.0032372689738538,2.5,0.0,2.5
-596,Gamba Osaka,J1 League (Jepang),-4,0.0013875111310605,2.5,0.0,2.5
-18303,FC Oleksandriya,Premier Liga (Ukraina),-6,0.0019729115226222,2.5,0.0,2.5
-4078,Club de Foot Montréal,Major League Soccer (Amerika Serikat),2,0.0121231565215692,4.757,2.21,2.5469999999999997
-2350,Millonarios FC,Liga Kolombia (Kolombia),-9,0.0097269153116597,2.55,0.0,2.55
-35,FC St. Pauli,Bundesliga (Jerman),3,0.0086773406646551,10.05,7.5,2.5500000000000007
-4645,FK Radnicki 1923 Kragujevac,Super Liga Srbije (Serbia),-4,0.0070668216541131,2.85,0.255,2.595
-12301,Club Atlético Aldosivi,Torneo Apertura (Argentina),11,0.0013487678024305,2.6,0.0,2.6
-5817,Sönderjyske Fodbold,Superliga (Denmark),-5,0.0,2.6,0.0,2.6
-272,Allmänna Idrottsklubben,Allsvenskan (Swedia),-4,0.0018665493892081,2.7,0.0,2.7
-324,Pogon Szczecin,PKO BP Ekstraklasa (Polandia),3,0.0139052174203518,4.5,1.785,2.715
-317,FC Twente Enschede,Eredivisie (Belanda),-2,0.0055493117719338,14.0,11.25,2.75
-1158,FC Lorient,Ligue 1 (Prancis),-2,0.00020283264927,2.8,0.0,2.8
-2423,CD Santa Clara,Liga Portugal (Portugal),1,0.0024541670949877,2.86,0.0,2.86
-30120,Athlitiki Enosi Kifisias,Super League 1 (Yunani),6,0.0047231256443127,3.0,0.1,2.9
-6321,Vancouver Whitecaps FC,Major League Soccer (Amerika Serikat),1,0.0052016080138952,5.05,2.15,2.9
-2425,Rio Ave FC,Liga Portugal (Portugal),11,0.0040099105093459,11.75,8.85,2.9000000000000004
-168,Zaglebie Lubin,PKO BP Ekstraklasa (Polandia),1,0.0016752957035545,2.95,0.0,2.95
-31008,Al-Riyadh Saudi Club,Saudi Pro League (Arab Saudi),0,0.0029828761593965,2.96,0.0,2.96
-6399,Sandefjord Fotball,Eliteserien (Norwegia),0,0.0037627467893335,3.83,0.85,2.98
-110302,Avs Futebol,Liga Portugal (Portugal),5,0.0081037689136697,3.0,0.0,3.0
-1465,GD Estoril Praia,Liga Portugal (Portugal),-1,0.0013063659578401,3.0,0.0,3.0
-1304,Heracles Almelo,Eredivisie (Belanda),8,0.0019639528606518,4.5,1.5,3.0
-660,FC Shakhtar Donetsk,Premier Liga (Ukraina),-10,0.0100573024000942,41.5,38.5,3.0
+21101,Kristiansund Ballklubb,Eliteserien (Norwegia),4,0.0021736718441118,0.8,0.0,0.8
+311,Football Club Pohang Steelers,K League 1 (Korea Selatan),-2,0.003487092597096,0.8,0.0,0.8
+25580,Melbourne City FC,A-League Men (Australia),-1,0.010493770814051,0.83,0.0,0.83
+1829,Instituto Atlético Central Córdoba,Torneo Apertura (Argentina),0,0.0021979790086896,0.86,0.0,0.86
+12454,Club Atlético Sarmiento,Torneo Apertura (Argentina),11,0.0005394434607333,0.87,0.0,0.87
+48332,Kolos Kovalivka,Premier Liga (Ukraina),-1,0.0039481243595485,1.63,0.75,0.8799999999999999
+11831,Club Atlético Tigre,Torneo Apertura (Argentina),4,0.0030493359912094,3.67,2.745,0.9249999999999998
+2553,Kilmarnock FC,Scottish Premiership (Skotlandia),5,0.0059446012655814,0.93,0.0,0.93
+738,Le Havre AC,Ligue 1 (Prancis),6,0.0084348337714083,1.0,0.0,1.0
+979,Moreirense FC,Liga Portugal (Portugal),-3,0.0019571722343759,1.0,0.0,1.0
+32113,FK IMT Belgrad,Super Liga Srbije (Serbia),2,0.0012246564785816,1.0,0.0,1.0
+29831,FCV Farul Constanta,Superliga (Rumania),-1,0.0003089608904048,1.0,0.0,1.0
+3385,Panserraikos Serres,Super League 1 (Yunani),-2,0.0045484607365492,1.0,0.0,1.0
+5724,Randers FC,Superliga (Denmark),1,0.0016487421358789,1.0,0.0,1.0
+6500,Football Club Seoul,K League 1 (Korea Selatan),-4,0.0132409508132869,1.05,0.0,1.05
+10090,Asociación Deportivo Pasto,Liga Kolombia (Kolombia),1,0.0024308841737556,1.1,0.0,1.1
+122,Sportklub Puntigamer Sturm Graz,Bundesliga (Austria),2,0.0115961179141513,8.1,6.9,1.1999999999999993
+3329,FC Famalicão,Liga Portugal (Portugal),-1,0.0023491959930504,10.25,9.0,1.25
+10503,Deportes Tolima,Liga Kolombia (Kolombia),2,0.0068696970033341,1.357,0.065,1.292
+242,FC Winterthur,Super League (Swiss),3,0.0015704927205545,1.4,0.1,1.2999999999999998
+267,Idrettsklubben Start,Eliteserien (Norwegia),-1,0.0002740922111317,1.3,0.0,1.3
+58049,FC Hermannstadt,Superliga (Rumania),4,0.003023536969323,1.3,0.0,1.3
+9465,Petrolul Ploiesti,Superliga (Rumania),-1,0.0057800908019918,1.375,0.0,1.375
+32041,Fortaleza CEIF,Liga Kolombia (Kolombia),-5,0.0042211745739043,1.4,0.0,1.4
+1418,Club Atlético Rosario Central,Torneo Apertura (Argentina),-9,0.0073421712718883,1.445,0.0,1.445
+450,FK Dukla Prague,Chance Liga (Ceko),2,0.0044924299469885,1.58,0.1,1.48
+3368,Levante UD,LaLiga (Spanyol),8,0.0032002524212745,5.5,4.0,1.5
+6110,Korona Kielce,PKO BP Ekstraklasa (Polandia),-3,0.0018428127269496,1.5,0.0,1.5
+76,Vålerengens Idrettsforening,Eliteserien (Norwegia),3,0.0027502561218314,2.5,1.0,1.5
+504,Grasshopper Club Zurich,Super League (Swiss),2,0.0034898588945685,1.62,0.0,1.62
+7154,Radomiak Radom,PKO BP Ekstraklasa (Polandia),7,0.0023208528246682,2.0,0.345,1.655
+6631,Tokyo Football Club,J1 League (Jepang),-2,0.0064778942445725,1.7,0.0,1.7
+7136,Envigado FC,Liga Kolombia (Kolombia),-2,0.0006031657075489,1.73,0.0,1.73
+13726,MFK Karvina,Chance Liga (Ceko),-1,0.0035144944547831,1.825,0.0,1.825
+1293,Tromsø Idrettslag,Eliteserien (Norwegia),1,0.0009698726612365,4.0,2.15,1.85
+3060,APS Atromitos Athinon,Super League 1 (Yunani),2,0.0030787682235285,1.95,0.09,1.8599999999999999
+61,Servette FC,Super League (Swiss),0,0.0095591399510749,2.437,0.5,1.9369999999999998
+9010,FCV Dender EH,Jupiler Pro League (Belgia),2,0.0008962504336011,2.5,0.5,2.0
+14,Austria Vienna,Bundesliga (Austria),-1,0.0040061508313104,4.0,2.0,2.0
+589,Antalyaspor,Süper Lig (Turki),1,0.0017747652936274,2.0,0.0,2.0
+9131,Al-Hazem Sport Club,Saudi Pro League (Arab Saudi),1,0.0013682901068617,2.55,0.5,2.05
+1106,Club de Gimnasia y Esgrima La Plata,Torneo Apertura (Argentina),-3,0.0024803672383939,2.125,0.0,2.125
+14554,Club Atlético Tucumán,Torneo Apertura (Argentina),2,0.0018229724019473,2.13,0.0,2.13
+23184,KFUM-Kameratene Oslo,Eliteserien (Norwegia),3,0.0045863952492403,2.14,0.0,2.14
+813,Columbus Crew,Major League Soccer (Amerika Serikat),-1,0.0010040804382521,2.315,0.17,2.145
+830,Club Atlético Banfield,Torneo Apertura (Argentina),-1,0.0091997622246828,3.1,0.937,2.1630000000000003
+33328,FK Radnik Surdulica,Super Liga Srbije (Serbia),2,0.0028508886589201,2.2,0.03,2.1700000000000004
+385,Fortuna Sittardia Combinatie,Eredivisie (Belanda),-2,0.0088391454065705,2.45,0.25,2.2
+8816,FC Dallas,Major League Soccer (Amerika Serikat),0,0.0066077313861614,4.9,2.627,2.2730000000000006
+413,LASK,Bundesliga (Austria),-1,0.0072865071655008,3.2,0.91,2.29
+1011,Halmstads BK,Allsvenskan (Swedia),3,0.0019280142969128,2.3,0.0,2.3
+434,FC Luzern,Super League (Swiss),-1,0.0049137901801802,4.29,1.9,2.39
+928,Club Atlético Platense,Torneo Apertura (Argentina),9,0.0057921701087424,3.24,0.847,2.3930000000000002
+36100,Western Sydney Wanderers,A-League Men (Australia),-3,0.0131745927681425,2.475,0.0,2.475
+2118,Wisla Plock,PKO BP Ekstraklasa (Polandia),5,0.0029700729924585,2.5,0.0,2.5
+596,Gamba Osaka,J1 League (Jepang),-4,0.0024969398652317,2.5,0.0,2.5
+18303,FC Oleksandriya,Premier Liga (Ukraina),-7,0.002524483041917,2.5,0.0,2.5
+4078,Club de Foot Montréal,Major League Soccer (Amerika Serikat),2,0.0118720911345989,4.757,2.21,2.5469999999999997
+2350,Millonarios FC,Liga Kolombia (Kolombia),-9,0.0101153596205107,2.55,0.0,2.55
+35,FC St. Pauli,Bundesliga (Jerman),3,0.0083202379946432,10.05,7.5,2.5500000000000007
+4645,FK Radnicki 1923 Kragujevac,Super Liga Srbije (Serbia),-4,0.0069266023031808,2.85,0.255,2.595
+12301,Club Atlético Aldosivi,Torneo Apertura (Argentina),12,0.0012012146600931,2.6,0.0,2.6
+5817,Sönderjyske Fodbold,Superliga (Denmark),-4,0.001203130570327,2.6,0.0,2.6
+272,Allmänna Idrottsklubben,Allsvenskan (Swedia),-6,0.0017721709218289,2.7,0.0,2.7
+324,Pogon Szczecin,PKO BP Ekstraklasa (Polandia),3,0.0137577749799703,4.5,1.785,2.715
+317,FC Twente Enschede,Eredivisie (Belanda),-1,0.0049646387863621,14.0,11.25,2.75
+1158,FC Lorient,Ligue 1 (Prancis),-2,0.0001971424966683,2.8,0.0,2.8
+2423,CD Santa Clara,Liga Portugal (Portugal),1,0.0024207062883089,2.86,0.0,2.86
+30120,Athlitiki Enosi Kifisias,Super League 1 (Yunani),6,0.0047790797831269,3.0,0.1,2.9
+6321,Vancouver Whitecaps FC,Major League Soccer (Amerika Serikat),1,0.0052507764316561,5.05,2.15,2.9
+2425,Rio Ave FC,Liga Portugal (Portugal),16,0.0038521801265086,11.75,8.85,2.9000000000000004
+168,Zaglebie Lubin,PKO BP Ekstraklasa (Polandia),1,0.0016275317763719,2.95,0.0,2.95
+31008,Al-Riyadh Saudi Club,Saudi Pro League (Arab Saudi),4,0.0036830280690266,2.96,0.0,2.96
+6399,Sandefjord Fotball,Eliteserien (Norwegia),0,0.0037550801056938,3.83,0.85,2.98
+110302,Avs Futebol,Liga Portugal (Portugal),5,0.0072898521459195,3.0,0.0,3.0
+1465,GD Estoril Praia,Liga Portugal (Portugal),-1,0.0012427919488562,3.0,0.0,3.0
+1304,Heracles Almelo,Eredivisie (Belanda),8,0.0021336552989253,4.5,1.5,3.0
+660,FC Shakhtar Donetsk,Premier Liga (Ukraina),-9,0.0108593582228751,41.5,38.5,3.0
 3654,Kalmar Fotbollförening,Allsvenskan (Swedia),-1,0.0,3.0,0.0,3.0
-697,FC Slovan Liberec,Chance Liga (Ceko),1,0.005181015847633,4.8,1.7,3.0999999999999996
-3876,Mirasol Futebol Clube,Campeonato Brasileiro Série A (Brasil),2,0.0038315694641898,3.6,0.426,3.174
-2402,Club Social y Deportivo Defensa y Justicia,Torneo Apertura (Argentina),-5,0.0019255589140378,3.875,0.68,3.195
-3641,Degerfors IF,Allsvenskan (Swedia),0,0.0054082296704635,3.2,0.0,3.2
-2741,FK Baltika,Premier Liga (Rusia),2,0.0007879709815009,4.6,1.38,3.2199999999999998
-448,FK Vojvodina Novi Sad,Super Liga Srbije (Serbia),-1,0.0095370328504735,4.0,0.7,3.3
-7009,Göteborgs Atlet- och Idrottssällskap,Allsvenskan (Swedia),1,0.00043601955125,3.3,0.0,3.3
-496,Malmö Fotbollförening,Allsvenskan (Swedia),-3,0.0071111213396331,7.15,3.775,3.3750000000000004
-3592,Kryvbas Kryvyi Rig,Premier Liga (Ukraina),-5,0.0003899064774514,3.4,0.0,3.4
-50531,Al-Fayha FC,Saudi Pro League (Arab Saudi),2,0.0024261843902114,3.4,0.0,3.4
-75231,Dinamo Makhachkala,Premier Liga (Rusia),-2,0.0012879112544391,4.9,1.5,3.4000000000000004
-2125,Esporte Clube Vitória,Campeonato Brasileiro Série A (Brasil),5,0.020370791680622,4.451,1.05,3.401
-669,FK Partizan Belgrade,Super Liga Srbije (Serbia),-11,0.0067405637440745,3.435,0.0,3.435
-5202,Västerås Sportklubb FK,Allsvenskan (Swedia),-2,0.0002128349317947,3.45,0.0,3.45
-59358,FK Zeleznicar Pancevo,Super Liga Srbije (Serbia),-3,0.0017170216670831,3.5,0.0,3.5
-5,AC Milan,Serie A (Italia),-10,0.0137713273355268,168.5,165.0,3.5
-10093,Independiente Medellín,Liga Kolombia (Kolombia),-8,0.0066391064913169,3.51,0.0,3.51
-89,1.FC Union Berlin,Bundesliga (Jerman),1,0.0027344928676073,17.0,13.4,3.5999999999999996
-14589,FC Orenburg,Premier Liga (Rusia),0,0.003320012656947,5.0,1.37,3.63
-131,FC Barcelona,LaLiga (Spanyol),-5,0.0031807635155461,31.2,27.5,3.6999999999999993
-1435,Go Ahead Eagles,Eredivisie (Belanda),-2,0.002211505759311,6.4,2.7,3.7
-53,OFK Beograd,Super Liga Srbije (Serbia),1,0.0023168119695936,3.9,0.0,3.9
-1083,FK Rostov,Premier Liga (Rusia),-2,0.0001738316902724,4.4,0.4,4.0
-5689,Cracovia,PKO BP Ekstraklasa (Polandia),4,0.00832623454088,5.0,1.0,4.0
-377,FC Baník Ostrava a.s.,Chance Liga (Ceko),0,0.0076296376618496,7.44,3.425,4.015000000000001
-40188,Atlético de San Luis,Liga MX Clausura (Meksiko),5,0.0042397511703948,4.5,0.4,4.1
-903,Hibernian FC,Scottish Premiership (Skotlandia),5,0.0057001036157202,7.05,2.81,4.24
-2719,Mjällby Almänna Idrottsförening,Allsvenskan (Swedia),-2,0.0033152018924878,4.95,0.7,4.25
-2790,FC Lugano,Super League (Swiss),2,0.006526031877496,5.0,0.75,4.25
-3137,FK TSC Backa Topola,Super Liga Srbije (Serbia),-1,0.0083341835970292,4.5,0.15,4.35
-1775,Club Atlético San Lorenzo de Almagro,Torneo Apertura (Argentina),0,0.0066153796509957,4.41,0.0,4.41
-56089,Minnesota United FC,Major League Soccer (Amerika Serikat),1,0.0076175019507653,10.65,6.218,4.432
-237,RCD Mallorca,LaLiga (Spanyol),1,0.0017402866621935,9.6,5.0,4.6
-5546,FK Mlada Boleslav,Chance Liga (Ceko),2,0.0035618980707995,4.8,0.0,4.8
-2696,PFK Krylya Sovetov Samara,Premier Liga (Rusia),5,0.0038615678556304,4.8,0.0,4.8
-190,FC Copenhagen,Superliga (Denmark),-4,0.0092727063146737,25.5,20.7,4.800000000000001
-678,Aarhus GF,Superliga (Denmark),-2,0.00345320283723,6.97,2.0,4.97
-4441,Wolfsberger AC,Bundesliga (Austria),2,0.0038196001937095,5.5,0.5,5.0
-11282,Alanyaspor,Süper Lig (Turki),1,0.0067548285174612,6.25,1.2,5.05
-8590,Atlas Guadalajara,Liga MX Clausura (Meksiko),0,0.0022438389268084,8.3,3.2,5.1000000000000005
-999,NK Istra 1961,SuperSport HNL (Kroasia),-3,0.0030465752143837,5.625,0.45,5.175
-11194,NK Lokomotiva Zagreb,SuperSport HNL (Kroasia),-1,0.0043849503092295,5.2,0.0,5.2
-288,Club Estudiantes de La Plata,Torneo Apertura (Argentina),-3,0.0035071462333451,5.25,0.0,5.25
-1286,Club Atlético Newell’s Old Boys,Torneo Apertura (Argentina),-3,0.0048819320872817,8.305,3.015,5.289999999999999
-354,KV Mechelen,Jupiler Pro League (Belgia),-4,0.0054946264827374,5.3,0.0,5.3
-13353,Club Tijuana,Liga MX Clausura (Meksiko),1,0.0022931939012524,6.85,1.5,5.35
-987,Motherwell FC,Scottish Premiership (Skotlandia),2,0.0029111540794915,5.5,0.135,5.365
-39,1.FSV Mainz 05,Bundesliga (Jerman),0,0.0092262710387608,23.6,18.15,5.450000000000003
-1075,SC Braga,Liga Portugal (Portugal),0,0.0072768457345752,41.05,35.57,5.479999999999997
-1063,Viborg FF,Superliga (Denmark),-5,0.0005400940221128,5.485,0.0,5.485
-7160,Eyüpspor,Süper Lig (Turki),10,0.0125585019843465,5.5,0.0,5.5
-1322,FK Jablonec,Chance Liga (Ceko),1,0.011269456587472,5.5,0.0,5.5
-533,TSG 1899 Hoffenheim,Bundesliga (Jerman),-9,0.0070321280771811,23.3,17.75,5.550000000000001
-2362,Slaven Belupo Koprivnica,SuperSport HNL (Kroasia),-3,0.0023198060382609,5.7,0.0,5.7
-1100,Sportsklubben Brann,Eliteserien (Norwegia),1,0.0041017973413046,11.92,6.1,5.82
-9598,Kawasaki Frontale,J1 League (Jepang),-2,0.0162056726293736,8.15,2.3,5.8500000000000005
-6621,FK Cukaricki,Super Liga Srbije (Serbia),0,0.0049861022703702,6.0,0.0,6.0
-11854,Junior FC,Liga Kolombia (Kolombia),2,0.0051483761361315,6.9,0.86,6.04
-2417,Club Atlético Belgrano,Torneo Apertura (Argentina),-3,0.0061919813870003,8.405,2.305,6.1
-60,SC Freiburg,Bundesliga (Jerman),-2,0.002720458390927,28.3,22.2,6.100000000000001
-3837,Fredrikstad Fotballklubb,Eliteserien (Norwegia),-1,0.0020101991021916,7.45,1.22,6.23
-333,Club Atlético Lanús,Torneo Apertura (Argentina),-4,0.0030095000189741,9.1,2.8,6.3
-2352,CD América de Cali,Liga Kolombia (Kolombia),-3,0.0077317768818603,6.31,0.0,6.31
-2521,FC Alverca,Liga Portugal (Portugal),11,0.0043982233651732,7.5,1.15,6.35
-12321,Girona FC,LaLiga (Spanyol),4,0.0047903572579957,33.5,27.15,6.350000000000001
-932,"Футбольный клуб ""Локомотив"" Москва",Premier Liga (Rusia),-5,0.0018309486923518,7.88,1.5,6.38
-9636,Seattle Sounders FC,Major League Soccer (Amerika Serikat),-1,0.0029218336283087,6.425,0.0,6.425
-10484,Kasimpasa,Süper Lig (Turki),10,0.0030087767493664,7.0,0.5,6.5
-331,CA Osasuna,LaLiga (Spanyol),-1,0.0012389345109652,12.0,5.5,6.5
-428,Górnik Zabrze,PKO BP Ekstraklasa (Polandia),1,0.0134711875189931,7.035,0.36,6.675
-2431,CF Estrela Amadora,Liga Portugal (Portugal),-1,0.0135535979643758,8.4,1.7,6.7
-2420,Vitória Guimarães SC,Liga Portugal (Portugal),-5,0.0065859943863298,8.45,1.6,6.85
-197,AC Sparta Prague,Chance Liga (Ceko),-5,0.0277482923547978,24.25,17.4,6.850000000000001
-10217,Sarpsborg 08 Fotballforening,Eliteserien (Norwegia),-1,0.010675811309067,7.7,0.67,7.03
-48726,Rukh Lviv,Premier Liga (Ukraina),-11,0.0004715012663029,7.1,0.0,7.1
-347,FC Metz,Ligue 1 (Prancis),-4,0.0091500124399963,12.7,5.6,7.1
-3057,Standard Liège,Jupiler Pro League (Belgia),0,0.0044080632345,9.0,1.7,7.3
-8172,Atlético Nacional,Liga Kolombia (Kolombia),-6,0.0140314553215146,11.0,3.65,7.35
-865,FC Midtjylland,Superliga (Denmark),-4,0.0039636867163791,17.37,10.0,7.370000000000001
-1044,Djurgårdens Idrottsförening,Allsvenskan (Swedia),-1,0.0030402179945943,11.2,3.75,7.449999999999999
-527,Football Club Lausanne-Sport,Super League (Swiss),2,0.0059370162220026,8.35,0.9,7.449999999999999
-202,FC Groningen,Eredivisie (Belanda),-1,0.000808832692462,7.45,0.0,7.45
-4035,CF Pachuca,Liga MX Clausura (Meksiko),-2,0.0019635668011548,10.48,3.0,7.48
-51772,Football Club Cincinnati,Major League Soccer (Amerika Serikat),0,0.002517838060316,7.49,0.0,7.49
-452,BSC Young Boys,Super League (Swiss),-7,0.0238949196516122,21.7,13.85,7.85
-7769,CFR Cluj,Superliga (Rumania),-6,0.0111252143177295,8.46,0.5,7.960000000000001
-2063,Club Atlético Huracán,Torneo Apertura (Argentina),0,0.0056116937156962,7.98,0.0,7.98
-2300,Jagiellonia Bialystok,PKO BP Ekstraklasa (Polandia),2,0.0096530306339512,9.02,0.89,8.129999999999999
-1101,Idrottsföreningen Elfsborg,Allsvenskan (Swedia),-1,0.0038553934831279,9.24,1.0,8.24
-371,Celtic FC,Scottish Premiership (Skotlandia),2,0.0194928951456874,23.32,14.85,8.47
-475,Sint-Truidense VV,Jupiler Pro League (Belgia),1,0.0057864679170549,13.8,5.25,8.55
-468,Sparta Rotterdam,Eredivisie (Belanda),3,0.0097070241145452,9.7,1.1,8.6
-257,FC St. Gallen 1879,Super League (Swiss),-3,0.0019564617672674,9.0,0.0,9.0
-3268,Casa Pia AC,Liga Portugal (Portugal),1,0.0036042550023675,10.28,0.53,9.75
-58,RSC Anderlecht,Jupiler Pro League (Belgia),3,0.0110718453538949,29.49,19.7,9.79
-1092,Idrottsföreningen  Brommapojkarna,Allsvenskan (Swedia),0,0.0038972385215445,11.193,1.2,9.993
-1390,Cagliari Calcio,Serie A (Italia),0,0.0049502815072069,42.7,32.7,10.0
-449,Trabzonspor,Süper Lig (Turki),-5,0.010404794259261,32.5,22.5,10.0
-172,Royal Charleroi Sporting Club,Jupiler Pro League (Belgia),-1,0.0077983427029079,13.85,3.4,10.45
-416,Torino FC,Serie A (Italia),3,0.0075062132114689,26.6,15.86,10.740000000000002
-27221,Al-Fateh Club,Saudi Pro League (Arab Saudi),1,0.00021744577126,10.9,0.0,10.9
-3508,Zulte Waregem,Jupiler Pro League (Belgia),3,0.0029044367564018,13.5,2.55,10.95
-170,Rapid Vienna,Bundesliga (Austria),0,0.005281183919243,18.4,7.15,11.249999999999998
-1049,Valencia CF,LaLiga (Spanyol),3,0.0049768500138531,25.9,14.6,11.299999999999999
-1109,BK Häcken,Allsvenskan (Swedia),-7,0.0033481780824931,11.75,0.4,11.35
-3709,Getafe CF,LaLiga (Spanyol),2,0.0048259762099885,12.6,1.2,11.4
-1444,Racing Club Asociación Civil de Avellaneda,Torneo Apertura (Argentina),-4,0.0099272435066244,21.15,9.69,11.459999999999999
-379,West Ham United,Premier League (Inggris),-2,0.0068935208511792,145.0,133.3,11.699999999999989
-3938,Club Atlético Talleres,Torneo Apertura (Argentina),-17,0.0103541048059102,16.059,4.31,11.749000000000002
-941,FC Viktoria Plzen,Chance Liga (Ceko),-1,0.005427058488902,17.0,4.61,12.39
-520,Cercle Brugge,Jupiler Pro League (Belgia),2,0.0030639133890888,16.8,3.2,13.600000000000001
-1030,Asociación Atlética Argentinos Juniors,Torneo Apertura (Argentina),-6,0.0082753376526374,17.1,3.32,13.780000000000001
-714,RCD Espanyol Barcelona,LaLiga (Spanyol),4,0.0026895168359005,25.0,11.2,13.8
-338,Dynamo Kyiv,Premier Liga (Ukraina),-13,0.0051251819914421,15.0,1.0,14.0
-383,PSV Eindhoven,Eredivisie (Belanda),-1,0.0089977034647552,78.0,63.8,14.200000000000003
-255,Legia Warszawa,PKO BP Ekstraklasa (Polandia),-4,0.006786287682046,17.2,2.8,14.399999999999999
-10010,Esporte Clube Bahia,Campeonato Brasileiro Série A (Brasil),-4,0.0069423476216105,25.8,11.4,14.4
-6070,Al-Khaleej Club (Saihat),Saudi Pro League (Arab Saudi),1,0.0047412039975615,14.43,0.0,14.43
-1146,Club Necaxa,Liga MX Clausura (Meksiko),2,0.0044446648992986,26.08,11.61,14.469999999999999
-221,Santos Futebol Clube,Campeonato Brasileiro Série A (Brasil),3,0.0105189797790234,28.8,14.12,14.680000000000001
-157,KAA Gent,Jupiler Pro League (Belgia),-6,0.0120638327510104,21.8,6.8,15.0
-968,KVC Westerlo,Jupiler Pro League (Belgia),0,0.0102331462367541,19.3,3.85,15.450000000000001
-276,Hellas Verona,Serie A (Italia),0,0.021945997461519,35.0,19.5,15.5
-800,Atalanta BC,Serie A (Italia),-6,0.0072330076448631,133.05,117.2,15.850000000000009
-8793,Red Bull Bragantino,Campeonato Brasileiro Série A (Brasil),-8,0.0037649566085882,25.4,9.5,15.899999999999999
-2727,Oud-Heverlee Leuven,Jupiler Pro League (Belgia),0,0.0058953225706865,17.5,1.45,16.05
-1420,Angers SCO,Ligue 1 (Prancis),-3,0.0005285824083638,16.25,0.0,16.25
-27,Bayern Munich,Bundesliga (Jerman),-12,0.0020648983289268,88.7,72.3,16.400000000000006
-290,AJ Auxerre,Ligue 1 (Prancis),4,0.0027730196022159,20.5,4.05,16.45
-1005,US Lecce,Serie A (Italia),1,0.0112133460918423,29.2,12.53,16.67
-398,Società Sportiva Lazio S.p.A.,Serie A (Italia),-2,0.0093168003029173,81.9,65.23,16.67
-683,Olympiakos Syndesmos Filathlon Peiraios,Super League 1 (Yunani),-7,0.0091620412541993,42.8,25.42,17.379999999999995
-206,Bröndby IF,Superliga (Denmark),-6,0.0206613936143332,25.45,7.8,17.65
-6195,SSC Napoli,Serie A (Italia),-7,0.0064994833595024,120.4,102.0,18.400000000000006
-7732,Al-Ettifaq Football Club,Saudi Pro League (Arab Saudi),-5,0.0049381035024261,19.04,0.4,18.64
-1050,Villarreal CF,LaLiga (Spanyol),-1,0.0075079836481208,107.5,88.5,19.0
-265,Panathinaikos Athlitikos Omilos,Super League 1 (Yunani),-2,0.0249501155353436,41.5,22.23,19.27
-209,Club Atlético River Plate,Torneo Apertura (Argentina),-13,0.0123255242780133,53.6,33.92,19.68
-2407,CF Monterrey,Liga MX Clausura (Meksiko),-5,0.0041502237537845,29.04,9.32,19.72
-447,HNK Hajduk Split,SuperSport HNL (Kroasia),0,0.0070730306842237,20.8,0.375,20.425
-1059,Hammarby IF,Allsvenskan (Swedia),-6,0.0085225341591968,24.786,4.04,20.746000000000002
-28844,Al-Taawoun Football Club,Saudi Pro League (Arab Saudi),4,0.0022522850876721,22.25,1.26,20.99
-1023,Sociedade Esportiva Palmeiras,Campeonato Brasileiro Série A (Brasil),-10,0.0097036922935514,96.0,74.12,21.879999999999995
-195,Rosenborg Ballklub,Eliteserien (Norwegia),-5,0.008770638048459,25.2,3.3,21.9
-1108,Deportivo Alavés,LaLiga (Spanyol),0,0.0079820109874417,24.0,1.32,22.68
-18,Borussia Mönchengladbach,Bundesliga (Jerman),-2,0.0042772151549426,26.8,4.0,22.8
-467,NEC Nijmegen,Eredivisie (Belanda),-2,0.0062209463550298,23.3,0.5,22.8
-3911,Stade Brestois 29,Ligue 1 (Prancis),1,0.0012191016395468,26.3,2.0,24.3
-1531,Elche CF,LaLiga (Spanyol),6,0.005923567286871,31.5,6.75,24.75
-585,São Paulo Futebol Clube,Campeonato Brasileiro Série A (Brasil),-3,0.013113393842176,33.55,8.2,25.349999999999998
-26,FC Basel 1893,Super League (Swiss),-10,0.0106707413112321,31.685,6.2,25.485
-62,SK Slavia Prague,Chance Liga (Ceko),-15,0.0147263237438375,38.1,12.6,25.5
-1467,Göztepe,Süper Lig (Turki),-6,0.008215098035118,28.2,2.037,26.163
-159,Red Star Belgrade,Super Liga Srbije (Serbia),-8,0.0206731037050826,43.3,16.35,26.949999999999996
-419,GNK Dinamo Zagreb,SuperSport HNL (Kroasia),-8,0.0139604694010241,36.85,9.9,26.950000000000003
-978,Club de Regatas Vasco da Gama,Campeonato Brasileiro Série A (Brasil),-4,0.0097748605353845,41.75,14.7,27.05
-631,Chelsea FC,Premier League (Inggris),-18,0.0060980483053307,318.45,291.35,27.099999999999966
-2778,FC Nordsjaelland,Superliga (Denmark),-2,0.0052732863326816,34.865,4.85,30.015
-1029,Club Atlético Vélez Sársfield,Torneo Apertura (Argentina),-11,0.005862210861282,30.366,0.0,30.366
-995,FC Nantes,Ligue 1 (Prancis),3,0.0122634401141591,35.5,4.1,31.4
-2424,Gil Vicente FC,Liga Portugal (Portugal),0,0.0049625608540984,31.7,0.25,31.45
-1090,AZ Alkmaar,Eredivisie (Belanda),-6,0.0124183538426842,51.8,19.5,32.3
-415,FC Toulouse,Ligue 1 (Prancis),-4,0.005787746546328,42.5,9.9,32.6
-273,Stade Rennais FC,Ligue 1 (Prancis),-14,0.0082215563945446,117.9,84.5,33.400000000000006
-6600,Sport Club Internacional,Campeonato Brasileiro Série A (Brasil),-1,0.0102607231847898,43.0,8.71,34.29
-537,S. A. F. Botafogo,Campeonato Brasileiro Série A (Brasil),-3,0.0116041773342198,84.87,49.2,35.67
-1025,Bologna Football Club 1909,Serie A (Italia),-6,0.0127857462575048,84.7,49.0,35.7
-940,Celta de Vigo,LaLiga (Spanyol),-3,0.0043483985442366,56.7,14.0,42.7
-244,Olympique Marseille,Ligue 1 (Prancis),-7,0.0141770108844761,127.5,84.45,43.05
-1096,Royal Antwerp FC,Jupiler Pro League (Belgia),4,0.0082859954489911,47.7,4.0,43.7
-826,RC Lens,Ligue 1 (Prancis),-9,0.0243172100707689,98.5,54.45,44.05
-252,Genoa CFC,Serie A (Italia),-1,0.0076894203400397,55.0,10.2,44.8
-130,Parma Calcio 1913,Serie A (Italia),-3,0.0139928126222799,84.0,37.97,46.03
-24,Eintracht Frankfurt,Bundesliga (Jerman),-4,0.0061159413021851,111.2,65.1,46.10000000000001
-15,Bayer 04 Leverkusen,Bundesliga (Jerman),-3,0.009278929411022,225.3,177.7,47.60000000000002
-1184,KRC Genk,Jupiler Pro League (Belgia),-2,0.0055113218154893,60.3,12.4,47.9
-1148,Brentford FC,Premier League (Inggris),1,0.0019529320967656,155.3,105.1,50.20000000000002
-610,Ajax Amsterdam,Eredivisie (Belanda),-7,0.0138219680856628,99.03,46.25,52.78
-1237,Brighton & Hove Albion,Premier League (Inggris),-12,0.0055376514917683,134.1,80.0,54.099999999999994
-368,Sevilla FC,LaLiga (Spanyol),1,0.0045857923266157,55.0,0.0,55.0
-3948,Union Saint-Gilloise,Jupiler Pro League (Belgia),-10,0.0080071596758002,70.0,14.88,55.12
-234,Feyenoord Rotterdam,Eredivisie (Belanda),-12,0.0198392361781694,102.16,46.75,55.41
-410,Udinese Calcio,Serie A (Italia),-9,0.013544417886279,84.85,26.0,58.849999999999994
-1082,LOSC Lille,Ligue 1 (Prancis),-2,0.0226615957078672,109.6,48.0,61.599999999999994
-1041,Olympique Lyon,Ligue 1 (Prancis),-3,0.0124509843889595,108.242,45.78,62.462
-409,Fußballclub Red Bull Salzburg,Bundesliga (Austria),-10,0.0088251629674369,75.15,11.2,63.95
-681,Real Sociedad,LaLiga (Spanyol),-3,0.001866663097692,85.0,21.0,64.0
-2282,Club Brugge KV,Jupiler Pro League (Belgia),-4,0.0017566083223251,93.5,28.0,65.5
-336,Sporting CP,Liga Portugal (Portugal),-6,0.0200854065713426,127.67,60.921,66.749
-79,VfB Stuttgart,Bundesliga (Jerman),-5,0.0030493933473583,115.15,45.0,70.15
-23826,RB Leipzig,Bundesliga (Jerman),-7,0.0114462053723852,188.5,116.1,72.4
-417,OGC Nice,Ligue 1 (Prancis),-3,0.0055055650963969,103.75,24.5,79.25
-543,Wolverhampton Wanderers,Premier League (Inggris),-6,0.0100332073846431,230.2,117.5,112.69999999999999
-162,AS Monaco,Ligue 1 (Prancis),-7,0.0022587597977392,149.57,13.0,136.57
-989,AFC Bournemouth,Premier League (Inggris),-7,0.0122840303452982,306.3,165.1,141.20000000000002
+697,FC Slovan Liberec,Chance Liga (Ceko),1,0.0058862212962417,4.8,1.7,3.0999999999999996
+3876,Mirasol Futebol Clube,Campeonato Brasileiro Série A (Brasil),2,0.0030867045488157,3.6,0.426,3.174
+2402,Club Social y Deportivo Defensa y Justicia,Torneo Apertura (Argentina),-6,0.0037395312447911,3.875,0.68,3.195
+3641,Degerfors IF,Allsvenskan (Swedia),1,0.0051998151192163,3.2,0.0,3.2
+2741,FK Baltika,Premier Liga (Rusia),1,0.0014096076326431,4.6,1.38,3.2199999999999998
+448,FK Vojvodina Novi Sad,Super Liga Srbije (Serbia),-1,0.0089905143081129,4.0,0.7,3.3
+7009,Göteborgs Atlet- och Idrottssällskap,Allsvenskan (Swedia),1,0.0004321588486448,3.3,0.0,3.3
+496,Malmö Fotbollförening,Allsvenskan (Swedia),-3,0.0069413095516737,7.15,3.775,3.3750000000000004
+3592,Kryvbas Kryvyi Rig,Premier Liga (Ukraina),-5,0.0003883725278417,3.4,0.0,3.4
+50531,Al-Fayha FC,Saudi Pro League (Arab Saudi),2,0.0023237322004911,3.4,0.0,3.4
+75231,Dinamo Makhachkala,Premier Liga (Rusia),-2,0.0011291494128452,4.9,1.5,3.4000000000000004
+2125,Esporte Clube Vitória,Campeonato Brasileiro Série A (Brasil),5,0.0164454140281991,4.451,1.05,3.401
+669,FK Partizan Belgrade,Super Liga Srbije (Serbia),-12,0.0068805374533298,3.435,0.0,3.435
+5202,Västerås Sportklubb FK,Allsvenskan (Swedia),-1,0.0001383642795959,3.45,0.0,3.45
+59358,FK Zeleznicar Pancevo,Super Liga Srbije (Serbia),-3,0.0016794763746306,3.5,0.0,3.5
+5,AC Milan,Serie A (Italia),-11,0.0141965235489535,168.5,165.0,3.5
+10093,Independiente Medellín,Liga Kolombia (Kolombia),-7,0.007851345476278,3.51,0.0,3.51
+89,1.FC Union Berlin,Bundesliga (Jerman),1,0.0026464641880054,17.0,13.4,3.5999999999999996
+14589,FC Orenburg,Premier Liga (Rusia),-1,0.0044785730197188,5.0,1.37,3.63
+131,FC Barcelona,LaLiga (Spanyol),-6,0.0034562195785065,31.2,27.5,3.6999999999999993
+1435,Go Ahead Eagles,Eredivisie (Belanda),-2,0.0021310632585193,6.4,2.7,3.7
+53,OFK Beograd,Super Liga Srbije (Serbia),3,0.0022749511287643,3.9,0.0,3.9
+1083,FK Rostov,Premier Liga (Rusia),-3,0.00025161763649,4.4,0.4,4.0
+5689,Cracovia,PKO BP Ekstraklasa (Polandia),4,0.0077057163219991,5.0,1.0,4.0
+377,FC Baník Ostrava a.s.,Chance Liga (Ceko),-2,0.0062936752405225,7.44,3.425,4.015000000000001
+40188,Atlético de San Luis,Liga MX Clausura (Meksiko),5,0.003710593692029,4.5,0.4,4.1
+903,Hibernian FC,Scottish Premiership (Skotlandia),5,0.0054919351587591,7.05,2.81,4.24
+2719,Mjällby Almänna Idrottsförening,Allsvenskan (Swedia),-1,0.0036164996882929,4.95,0.7,4.25
+2790,FC Lugano,Super League (Swiss),3,0.0074912288770216,5.0,0.75,4.25
+3137,FK TSC Backa Topola,Super Liga Srbije (Serbia),-1,0.0086395016681924,4.5,0.15,4.35
+1775,Club Atlético San Lorenzo de Almagro,Torneo Apertura (Argentina),0,0.0062266741058255,4.41,0.0,4.41
+56089,Minnesota United FC,Major League Soccer (Amerika Serikat),1,0.0073447759984298,10.65,6.218,4.432
+237,RCD Mallorca,LaLiga (Spanyol),1,0.0016550528964001,9.6,5.0,4.6
+5546,FK Mlada Boleslav,Chance Liga (Ceko),0,0.0035843269711979,4.8,0.0,4.8
+2696,PFK Krylya Sovetov Samara,Premier Liga (Rusia),6,0.0035259509698441,4.8,0.0,4.8
+190,FC Copenhagen,Superliga (Denmark),-5,0.0087993670025415,25.5,20.7,4.800000000000001
+678,Aarhus GF,Superliga (Denmark),-2,0.0029273984313149,6.97,2.0,4.97
+4441,Wolfsberger AC,Bundesliga (Austria),2,0.0037126372562866,5.5,0.5,5.0
+11282,Alanyaspor,Süper Lig (Turki),1,0.006662013265792,6.25,1.2,5.05
+8590,Atlas Guadalajara,Liga MX Clausura (Meksiko),0,0.0021421557300127,8.3,3.2,5.1000000000000005
+999,NK Istra 1961,SuperSport HNL (Kroasia),-3,0.002954292290562,5.625,0.45,5.175
+11194,NK Lokomotiva Zagreb,SuperSport HNL (Kroasia),-2,0.0041990724792094,5.2,0.0,5.2
+288,Club Estudiantes de La Plata,Torneo Apertura (Argentina),-3,0.0030748881318072,5.25,0.0,5.25
+1286,Club Atlético Newell’s Old Boys,Torneo Apertura (Argentina),-4,0.0049472745998093,8.305,3.015,5.289999999999999
+354,KV Mechelen,Jupiler Pro League (Belgia),-5,0.0054259195869939,5.3,0.0,5.3
+13353,Club Tijuana,Liga MX Clausura (Meksiko),2,0.0019968300439123,6.85,1.5,5.35
+987,Motherwell FC,Scottish Premiership (Skotlandia),3,0.0031786726893216,5.5,0.135,5.365
+39,1.FSV Mainz 05,Bundesliga (Jerman),0,0.0091441067634743,23.6,18.15,5.450000000000003
+1075,SC Braga,Liga Portugal (Portugal),0,0.0072903989996661,41.05,35.57,5.479999999999997
+1063,Viborg FF,Superliga (Denmark),-5,0.0005094334502723,5.485,0.0,5.485
+7160,Eyüpspor,Süper Lig (Turki),10,0.0122077864883439,5.5,0.0,5.5
+1322,FK Jablonec,Chance Liga (Ceko),3,0.0111134012916907,5.5,0.0,5.5
+533,TSG 1899 Hoffenheim,Bundesliga (Jerman),-10,0.0074595622844946,23.3,17.75,5.550000000000001
+2362,Slaven Belupo Koprivnica,SuperSport HNL (Kroasia),-3,0.0022052685905393,5.7,0.0,5.7
+1100,Sportsklubben Brann,Eliteserien (Norwegia),1,0.0040237575228645,11.92,6.1,5.82
+9598,Kawasaki Frontale,J1 League (Jepang),-2,0.0150340218910043,8.15,2.3,5.8500000000000005
+6621,FK Cukaricki,Super Liga Srbije (Serbia),0,0.0054891119673805,6.0,0.0,6.0
+11854,Junior FC,Liga Kolombia (Kolombia),2,0.0051742127281202,6.9,0.86,6.04
+2417,Club Atlético Belgrano,Torneo Apertura (Argentina),-3,0.0058542686469821,8.405,2.305,6.1
+60,SC Freiburg,Bundesliga (Jerman),-2,0.0025756259644774,28.3,22.2,6.100000000000001
+3837,Fredrikstad Fotballklubb,Eliteserien (Norwegia),0,0.0023156641961454,7.45,1.22,6.23
+333,Club Atlético Lanús,Torneo Apertura (Argentina),-4,0.0028262011152783,9.1,2.8,6.3
+2352,CD América de Cali,Liga Kolombia (Kolombia),-3,0.0072442180318638,6.31,0.0,6.31
+2521,FC Alverca,Liga Portugal (Portugal),11,0.0038905899011867,7.5,1.15,6.35
+12321,Girona FC,LaLiga (Spanyol),4,0.0045080987333827,33.5,27.15,6.350000000000001
+932,"Футбольный клуб ""Локомотив"" Москва",Premier Liga (Rusia),-5,0.0013649085220003,7.88,1.5,6.38
+9636,Seattle Sounders FC,Major League Soccer (Amerika Serikat),-1,0.0026274376129951,6.425,0.0,6.425
+10484,Kasimpasa,Süper Lig (Turki),10,0.0029687274058036,7.0,0.5,6.5
+331,CA Osasuna,LaLiga (Spanyol),-1,0.0012237411998891,12.0,5.5,6.5
+428,Górnik Zabrze,PKO BP Ekstraklasa (Polandia),2,0.0125172944658231,7.035,0.36,6.675
+2431,CF Estrela Amadora,Liga Portugal (Portugal),-1,0.0128025394004475,8.4,1.7,6.7
+2420,Vitória Guimarães SC,Liga Portugal (Portugal),-5,0.0061441231376201,8.45,1.6,6.85
+197,AC Sparta Prague,Chance Liga (Ceko),-6,0.0283279236646963,24.25,17.4,6.850000000000001
+10217,Sarpsborg 08 Fotballforening,Eliteserien (Norwegia),-1,0.0105835555827637,7.7,0.67,7.03
+48726,Rukh Lviv,Premier Liga (Ukraina),-10,0.0006147124821509,7.1,0.0,7.1
+347,FC Metz,Ligue 1 (Prancis),-3,0.0113947286301652,12.7,5.6,7.1
+3057,Standard Liège,Jupiler Pro League (Belgia),1,0.0043224142313342,9.0,1.7,7.3
+8172,Atlético Nacional,Liga Kolombia (Kolombia),-5,0.0140009870577314,11.0,3.65,7.35
+865,FC Midtjylland,Superliga (Denmark),-4,0.003634186126868,17.37,10.0,7.370000000000001
+1044,Djurgårdens Idrottsförening,Allsvenskan (Swedia),0,0.0033970874751316,11.2,3.75,7.449999999999999
+527,Football Club Lausanne-Sport,Super League (Swiss),2,0.0055863549266741,8.35,0.9,7.449999999999999
+202,FC Groningen,Eredivisie (Belanda),-1,0.0005311203713493,7.45,0.0,7.45
+4035,CF Pachuca,Liga MX Clausura (Meksiko),-2,0.0020807186172436,10.48,3.0,7.48
+51772,Football Club Cincinnati,Major League Soccer (Amerika Serikat),1,0.0028605076937506,7.49,0.0,7.49
+452,BSC Young Boys,Super League (Swiss),-7,0.0231154971393759,21.7,13.85,7.85
+7769,CFR Cluj,Superliga (Rumania),-5,0.0118310264533794,8.46,0.5,7.960000000000001
+2063,Club Atlético Huracán,Torneo Apertura (Argentina),0,0.0053332151020739,7.98,0.0,7.98
+2300,Jagiellonia Bialystok,PKO BP Ekstraklasa (Polandia),2,0.0092619829999976,9.02,0.89,8.129999999999999
+1101,Idrottsföreningen Elfsborg,Allsvenskan (Swedia),-2,0.0036878481242223,9.24,1.0,8.24
+371,Celtic FC,Scottish Premiership (Skotlandia),1,0.0191263264333453,23.32,14.85,8.47
+475,Sint-Truidense VV,Jupiler Pro League (Belgia),1,0.0061852946353828,13.8,5.25,8.55
+468,Sparta Rotterdam,Eredivisie (Belanda),4,0.0117533472332242,9.7,1.1,8.6
+257,FC St. Gallen 1879,Super League (Swiss),-3,0.0018399372031305,9.0,0.0,9.0
+3268,Casa Pia AC,Liga Portugal (Portugal),1,0.0035706912580227,10.28,0.53,9.75
+58,RSC Anderlecht,Jupiler Pro League (Belgia),3,0.0108997021776489,29.49,19.7,9.79
+1092,Idrottsföreningen  Brommapojkarna,Allsvenskan (Swedia),0,0.0040150996078583,11.193,1.2,9.993
+1390,Cagliari Calcio,Serie A (Italia),1,0.0045590697721283,42.7,32.7,10.0
+449,Trabzonspor,Süper Lig (Turki),-5,0.0099287639112879,32.5,22.5,10.0
+172,Royal Charleroi Sporting Club,Jupiler Pro League (Belgia),-1,0.0076855671302847,13.85,3.4,10.45
+416,Torino FC,Serie A (Italia),4,0.0066571334483719,26.6,15.86,10.740000000000002
+27221,Al-Fateh Club,Saudi Pro League (Arab Saudi),1,0.0001945997671932,10.9,0.0,10.9
+3508,Zulte Waregem,Jupiler Pro League (Belgia),3,0.0027731255353547,13.5,2.55,10.95
+170,Rapid Vienna,Bundesliga (Austria),0,0.0052103788790643,18.4,7.15,11.249999999999998
+1049,Valencia CF,LaLiga (Spanyol),4,0.0046179068644861,25.9,14.6,11.299999999999999
+1109,BK Häcken,Allsvenskan (Swedia),-7,0.0031113064537828,11.75,0.4,11.35
+3709,Getafe CF,LaLiga (Spanyol),2,0.004766043190048,12.6,1.2,11.4
+1444,Racing Club Asociación Civil de Avellaneda,Torneo Apertura (Argentina),-4,0.0097271523252475,21.15,9.69,11.459999999999999
+379,West Ham United,Premier League (Inggris),-3,0.0070146864657927,145.0,133.3,11.699999999999989
+3938,Club Atlético Talleres,Torneo Apertura (Argentina),-18,0.0126906689735994,16.059,4.31,11.749000000000002
+941,FC Viktoria Plzen,Chance Liga (Ceko),-3,0.0053916232676207,17.0,4.61,12.39
+520,Cercle Brugge,Jupiler Pro League (Belgia),1,0.003157043224922,16.8,3.2,13.600000000000001
+1030,Asociación Atlética Argentinos Juniors,Torneo Apertura (Argentina),-5,0.0103015762461474,17.1,3.32,13.780000000000001
+714,RCD Espanyol Barcelona,LaLiga (Spanyol),4,0.0027685289538907,25.0,11.2,13.8
+338,Dynamo Kyiv,Premier Liga (Ukraina),-13,0.0051261748234287,15.0,1.0,14.0
+383,PSV Eindhoven,Eredivisie (Belanda),-1,0.0088389010002064,78.0,63.8,14.200000000000003
+255,Legia Warszawa,PKO BP Ekstraklasa (Polandia),-4,0.0075005280456917,17.2,2.8,14.399999999999999
+10010,Esporte Clube Bahia,Campeonato Brasileiro Série A (Brasil),-3,0.0068988504874319,25.8,11.4,14.4
+6070,Al-Khaleej Club (Saihat),Saudi Pro League (Arab Saudi),1,0.0046942229587109,14.43,0.0,14.43
+1146,Club Necaxa,Liga MX Clausura (Meksiko),3,0.004662675298757,26.08,11.61,14.469999999999999
+221,Santos Futebol Clube,Campeonato Brasileiro Série A (Brasil),-1,0.0123011548233312,28.8,14.12,14.680000000000001
+157,KAA Gent,Jupiler Pro League (Belgia),-6,0.0117330241998774,21.8,6.8,15.0
+968,KVC Westerlo,Jupiler Pro League (Belgia),0,0.0096984720626247,19.3,3.85,15.450000000000001
+276,Hellas Verona,Serie A (Italia),1,0.0201627122607268,35.0,19.5,15.5
+800,Atalanta BC,Serie A (Italia),-7,0.0084596528004444,133.05,117.2,15.850000000000009
+8793,Red Bull Bragantino,Campeonato Brasileiro Série A (Brasil),-8,0.0039078515601437,25.4,9.5,15.899999999999999
+2727,Oud-Heverlee Leuven,Jupiler Pro League (Belgia),0,0.0055772661114458,17.5,1.45,16.05
+1420,Angers SCO,Ligue 1 (Prancis),-3,0.0005078195964579,16.25,0.0,16.25
+27,Bayern Munich,Bundesliga (Jerman),-12,0.0023154798500315,88.7,72.3,16.400000000000006
+290,AJ Auxerre,Ligue 1 (Prancis),4,0.0029421795124015,20.5,4.05,16.45
+1005,US Lecce,Serie A (Italia),0,0.012564552383636,29.2,12.53,16.67
+398,Società Sportiva Lazio S.p.A.,Serie A (Italia),-2,0.0089650013969341,81.9,65.23,16.67
+683,Olympiakos Syndesmos Filathlon Peiraios,Super League 1 (Yunani),-10,0.0087202391779426,42.8,25.42,17.379999999999995
+206,Bröndby IF,Superliga (Denmark),-6,0.0200549881437232,25.45,7.8,17.65
+6195,SSC Napoli,Serie A (Italia),-7,0.0063116413662163,120.4,102.0,18.400000000000006
+7732,Al-Ettifaq Football Club,Saudi Pro League (Arab Saudi),-6,0.0056596413530463,19.04,0.4,18.64
+1050,Villarreal CF,LaLiga (Spanyol),-1,0.007259300486127,107.5,88.5,19.0
+265,Panathinaikos Athlitikos Omilos,Super League 1 (Yunani),-2,0.0254802855098393,41.5,22.23,19.27
+209,Club Atlético River Plate,Torneo Apertura (Argentina),-13,0.0116138114013011,53.6,33.92,19.68
+2407,CF Monterrey,Liga MX Clausura (Meksiko),-5,0.0042067398434201,29.04,9.32,19.72
+447,HNK Hajduk Split,SuperSport HNL (Kroasia),0,0.0067911901960162,20.8,0.375,20.425
+1059,Hammarby IF,Allsvenskan (Swedia),-7,0.0082767536138772,24.786,4.04,20.746000000000002
+28844,Al-Taawoun Football Club,Saudi Pro League (Arab Saudi),5,0.0022801600520098,22.25,1.26,20.99
+1023,Sociedade Esportiva Palmeiras,Campeonato Brasileiro Série A (Brasil),-10,0.0090205602207294,96.0,74.12,21.879999999999995
+195,Rosenborg Ballklub,Eliteserien (Norwegia),-5,0.007980017130541,25.2,3.3,21.9
+1108,Deportivo Alavés,LaLiga (Spanyol),0,0.0078879609027504,24.0,1.32,22.68
+18,Borussia Mönchengladbach,Bundesliga (Jerman),-3,0.0043468761943387,26.8,4.0,22.8
+467,NEC Nijmegen,Eredivisie (Belanda),-2,0.0061066757458719,23.3,0.5,22.8
+3911,Stade Brestois 29,Ligue 1 (Prancis),1,0.0012745479441493,26.3,2.0,24.3
+1531,Elche CF,LaLiga (Spanyol),6,0.0075326831876104,31.5,6.75,24.75
+585,São Paulo Futebol Clube,Campeonato Brasileiro Série A (Brasil),-2,0.0131913509030019,33.55,8.2,25.349999999999998
+26,FC Basel 1893,Super League (Swiss),-10,0.0102010783526081,31.685,6.2,25.485
+62,SK Slavia Prague,Chance Liga (Ceko),-15,0.0162726972013809,38.1,12.6,25.5
+1467,Göztepe,Süper Lig (Turki),-6,0.0069641542035346,28.2,2.037,26.163
+159,Red Star Belgrade,Super Liga Srbije (Serbia),-11,0.0231696444381324,43.3,16.35,26.949999999999996
+419,GNK Dinamo Zagreb,SuperSport HNL (Kroasia),-9,0.0147151404172446,36.85,9.9,26.950000000000003
+978,Club de Regatas Vasco da Gama,Campeonato Brasileiro Série A (Brasil),-5,0.0093989978079997,41.75,14.7,27.05
+631,Chelsea FC,Premier League (Inggris),-19,0.005812206783352,318.45,291.35,27.099999999999966
+2778,FC Nordsjaelland,Superliga (Denmark),-3,0.0063195246438373,34.865,4.85,30.015
+1029,Club Atlético Vélez Sársfield,Torneo Apertura (Argentina),-11,0.0057436337873296,30.366,0.0,30.366
+995,FC Nantes,Ligue 1 (Prancis),3,0.0120411441560124,35.5,4.1,31.4
+2424,Gil Vicente FC,Liga Portugal (Portugal),0,0.0045466909900558,31.7,0.25,31.45
+1090,AZ Alkmaar,Eredivisie (Belanda),-7,0.0119441433647331,51.8,19.5,32.3
+415,FC Toulouse,Ligue 1 (Prancis),-4,0.0055831797911807,42.5,9.9,32.6
+273,Stade Rennais FC,Ligue 1 (Prancis),-14,0.0082286219450399,117.9,84.5,33.400000000000006
+6600,Sport Club Internacional,Campeonato Brasileiro Série A (Brasil),-1,0.0099898131862697,43.0,8.71,34.29
+537,S. A. F. Botafogo,Campeonato Brasileiro Série A (Brasil),-2,0.011994868783351,84.87,49.2,35.67
+1025,Bologna Football Club 1909,Serie A (Italia),-5,0.0129125362785048,84.7,49.0,35.7
+940,Celta de Vigo,LaLiga (Spanyol),-4,0.0033929169060315,56.7,14.0,42.7
+244,Olympique Marseille,Ligue 1 (Prancis),-6,0.0161282579233069,127.5,84.45,43.05
+1096,Royal Antwerp FC,Jupiler Pro League (Belgia),5,0.007829228488373,47.7,4.0,43.7
+826,RC Lens,Ligue 1 (Prancis),-9,0.024382367319132,98.5,54.45,44.05
+252,Genoa CFC,Serie A (Italia),1,0.0079044975465696,55.0,10.2,44.8
+130,Parma Calcio 1913,Serie A (Italia),-3,0.0133461384649261,84.0,37.97,46.03
+24,Eintracht Frankfurt,Bundesliga (Jerman),-4,0.0059894650016434,111.2,65.1,46.10000000000001
+15,Bayer 04 Leverkusen,Bundesliga (Jerman),-3,0.0082769705811942,225.3,177.7,47.60000000000002
+1184,KRC Genk,Jupiler Pro League (Belgia),-2,0.005549083454864,60.3,12.4,47.9
+1148,Brentford FC,Premier League (Inggris),1,0.0019111185971253,155.3,105.1,50.20000000000002
+610,Ajax Amsterdam,Eredivisie (Belanda),-7,0.0131645818520988,99.03,46.25,52.78
+1237,Brighton & Hove Albion,Premier League (Inggris),-12,0.0054712467036182,134.1,80.0,54.099999999999994
+368,Sevilla FC,LaLiga (Spanyol),1,0.0045645518972373,55.0,0.0,55.0
+3948,Union Saint-Gilloise,Jupiler Pro League (Belgia),-10,0.0078802372307885,70.0,14.88,55.12
+234,Feyenoord Rotterdam,Eredivisie (Belanda),-13,0.0187050801107951,102.16,46.75,55.41
+410,Udinese Calcio,Serie A (Italia),-10,0.0142221547963201,84.85,26.0,58.849999999999994
+1082,LOSC Lille,Ligue 1 (Prancis),-2,0.0220458655368674,109.6,48.0,61.599999999999994
+1041,Olympique Lyon,Ligue 1 (Prancis),-3,0.0125240128579304,108.242,45.78,62.462
+409,Fußballclub Red Bull Salzburg,Bundesliga (Austria),-9,0.0089624922355466,75.15,11.2,63.95
+681,Real Sociedad,LaLiga (Spanyol),-3,0.0017433603669188,85.0,21.0,64.0
+2282,Club Brugge KV,Jupiler Pro League (Belgia),-4,0.0017371744081135,93.5,28.0,65.5
+336,Sporting CP,Liga Portugal (Portugal),-6,0.0177210144422615,127.67,60.921,66.749
+79,VfB Stuttgart,Bundesliga (Jerman),-7,0.0035815406121706,115.15,45.0,70.15
+23826,RB Leipzig,Bundesliga (Jerman),-7,0.0110405308229123,188.5,116.1,72.4
+417,OGC Nice,Ligue 1 (Prancis),-4,0.0054107308881647,103.75,24.5,79.25
+543,Wolverhampton Wanderers,Premier League (Inggris),-8,0.0110559049907028,230.2,117.5,112.69999999999999
+162,AS Monaco,Ligue 1 (Prancis),-7,0.0020428999584237,149.57,13.0,136.57
+989,AFC Bournemouth,Premier League (Inggris),-7,0.0116899571996572,306.3,165.1,141.20000000000002

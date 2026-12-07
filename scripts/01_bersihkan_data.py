@@ -5,30 +5,32 @@ Membaca data mentah di dataset/ (tidak diubah) dan menulis tiga tabel bersih
 ke data_olahan/:
     klub.csv      klub aktif 2025/26 beserta liga dan konfederasinya
     pemain.csv    pemain aktif yang punya nilai pasar, di klub aktif
-    transfer.csv  transfer musim 25/26 antar-klub aktif
-
-Nomor keputusan (K-xx) merujuk ke catatan/KEPUTUSAN.md.
+    transfer.csv  transfer musim 25/26 antar-klub aktif, tanpa kepulangan pinjaman
 
 Jalankan dari folder proyek:
     python scripts/01_bersihkan_data.py
 """
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.stdout.reconfigure(encoding="utf-8")  # nama klub tidak muat di cp1252 Windows
 
 ROOT = Path(__file__).resolve().parent.parent
 MENTAH = ROOT / "dataset"
 OLAHAN = ROOT / "data_olahan"
 
-MUSIM_AKTIF = 2025           # K-09: klub dan pemain yang masih aktif
-MUSIM_TRANSFER = "25/26"     # K-14
-TANGGAL_DATA = "2026-07-06"  # K-06, K-43: batas mutakhir dataset (updates paused)
+MUSIM_AKTIF = 2025           # klub dan pemain yang masih aktif
+MUSIM_TRANSFER = "25/26"     # satu musim lengkap, sezaman dengan nilai pasar
+TANGGAL_DATA = "2026-07-06"  # batas mutakhir dataset (pembaruan dihentikan)
+BATAS_HARI_PINJAMAN = 731    # selang maksimum keberangkatan–kepulangan (2 tahun)
 
 # --- 1. Liga --------------------------------------------------------------
 liga = pd.read_csv(MENTAH / "competitions.csv")
 liga = liga[liga["type"] == "domestic_league"]
 
-# K-08: COL1 dipakai di clubs.csv tetapi tidak ada di competitions.csv.
+# COL1 dipakai di clubs.csv tetapi tidak ada di competitions.csv.
 # Negara dan konfederasi diambil dari countries.csv (Colombia, id 83, amerika).
 # Nama liga tidak tersedia di data, jadi diberi nama netral.
 col1 = pd.DataFrame([{
@@ -47,7 +49,7 @@ liga = liga[["competition_id", "name", "country_name", "confederation"]].rename(
     }
 )
 
-# --- 2. Klub aktif (K-09) -------------------------------------------------
+# --- 2. Klub aktif --------------------------------------------------------
 klub = pd.read_csv(MENTAH / "clubs.csv")
 klub = klub[klub["last_season"] == MUSIM_AKTIF]
 klub = klub[["club_id", "name", "domestic_competition_id"]].rename(
@@ -56,7 +58,7 @@ klub = klub[["club_id", "name", "domestic_competition_id"]].rename(
 klub = klub.merge(liga, on="liga_id", how="left", validate="many_to_one")
 klub_aktif = set(klub["club_id"])
 
-# --- 3. Pemain (K-23) -----------------------------------------------------
+# --- 3. Pemain ------------------------------------------------------------
 # Punya nilai pasar, masih aktif, dan klubnya termasuk klub aktif.
 pemain = pd.read_csv(MENTAH / "players.csv")
 pemain = pemain[
@@ -72,23 +74,46 @@ pemain = pemain[["player_id", "name", "current_club_id", "position",
     "market_value_in_eur": "nilai_pasar_eur",
 })
 
-# --- 4. Transfer (K-06, K-14, K-24, K-25, K-36) ---------------------------
+# --- 4. Transfer ----------------------------------------------------------
 transfer = pd.read_csv(MENTAH / "transfers.csv", parse_dates=["transfer_date"])
 
-# K-36: tandai "kaki pulang" = pemain kembali ke klub asal tanpa biaya, persis
-# membalik transfer sebelumnya (umumnya akhir masa pinjaman). Dihitung dari
-# riwayat penuh tiap pemain SEBELUM filter musim, agar pinjaman yang berangkat
-# musim lalu juga terdeteksi.
+
+def tandai_kepulangan(t):
+    """Tandai kepulangan pinjaman; t harus terurut per pemain dan tanggal.
+
+    Data tidak punya penanda pinjaman, jadi dipakai aturan: transfer tanpa biaya
+    B→A dianggap kepulangan jika membalik keberangkatan A→B yang (1) juga tanpa
+    biaya, (2) belum pernah dibalik, dan (3) terjadi paling lama dua tahun
+    sebelumnya. Keberangkatan dicari di seluruh riwayat pemain, bukan hanya di
+    baris sebelumnya, karena bisa ada transfer lain di antaranya (termasuk pada
+    tanggal yang sama).
+    """
+    hasil = []
+    pemain_ini, terbuka = None, {}  # (asal, tujuan) → tanggal keberangkatan
+    for pid, tanggal, asal, tujuan, biaya in zip(
+            t["player_id"], t["transfer_date"], t["from_club_id"],
+            t["to_club_id"], t["transfer_fee"]):
+        if pid != pemain_ini:
+            pemain_ini, terbuka = pid, {}
+        berbayar = biaya > 0
+        berangkat = terbuka.get((tujuan, asal))
+        pulang = (not berbayar and bool(berangkat)
+                  and (tanggal - berangkat[-1]).days <= BATAS_HARI_PINJAMAN)
+        if pulang:
+            berangkat.pop()
+        elif not berbayar:
+            terbuka.setdefault((asal, tujuan), []).append(tanggal)
+        hasil.append(pulang)
+    return hasil
+
+
+# Dihitung dari riwayat penuh tiap pemain SEBELUM filter musim, agar pinjaman
+# yang berangkat musim lalu juga terdeteksi.
 transfer = transfer.sort_values(["player_id", "transfer_date"])
-sebelumnya = transfer.groupby("player_id")[["from_club_id", "to_club_id"]].shift()
-transfer["kaki_pulang"] = (
-    (transfer["from_club_id"] == sebelumnya["to_club_id"])
-    & (transfer["to_club_id"] == sebelumnya["from_club_id"])
-    & ~(transfer["transfer_fee"] > 0)
-)
+transfer["kaki_pulang"] = tandai_kepulangan(transfer)
 
 # Musim 25/26, tidak bertanggal di masa depan, kedua klub aktif,
-# bukan transfer ke klub yang sama (K-25).
+# bukan transfer ke klub yang sama.
 transfer = transfer[
     (transfer["transfer_season"] == MUSIM_TRANSFER)
     & (transfer["transfer_date"] <= TANGGAL_DATA)
@@ -111,9 +136,9 @@ transfer = transfer[["player_id", "player_name", "transfer_date",
 
 # --- 5. Simpan ------------------------------------------------------------
 OLAHAN.mkdir(exist_ok=True)
-klub.to_csv(OLAHAN / "klub.csv", index=False)
-pemain.to_csv(OLAHAN / "pemain.csv", index=False)
-transfer.to_csv(OLAHAN / "transfer.csv", index=False)
+klub.to_csv(OLAHAN / "klub.csv", index=False, lineterminator="\n")
+pemain.to_csv(OLAHAN / "pemain.csv", index=False, lineterminator="\n")
+transfer.to_csv(OLAHAN / "transfer.csv", index=False, lineterminator="\n")
 
 # --- 6. Ringkasan untuk dicek ---------------------------------------------
 node = set(transfer["dari_club_id"]) | set(transfer["ke_club_id"])
@@ -122,6 +147,6 @@ nilai_konf = (pemain.merge(klub, on="club_id")
 print(f"Klub aktif          : {len(klub)}  (tanpa liga: {klub['liga'].isna().sum()})")
 print(f"Pemain              : {len(pemain)}")
 print(f"Transfer {MUSIM_TRANSFER}      : {len(transfer)}  (node klub: {len(node)}, "
-      f"kaki pulang dibuang: {jumlah_kaki_pulang})")
+      f"kepulangan pinjaman dibuang: {jumlah_kaki_pulang})")
 print("Nilai pasar per konfederasi (miliar EUR):")
 print(nilai_konf.round(1).to_string())

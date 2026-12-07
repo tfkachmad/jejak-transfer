@@ -1,33 +1,33 @@
 liga_id,liga,konfederasi,label,komunitas,volume_antarliga
-IT1,Serie A (Italia),Eropa,Italia,1,292
-FR1,Ligue 1 (Prancis),Eropa,Prancis,1,289
-GB1,Premier League (Inggris),Eropa,Inggris,1,286
-L1,Bundesliga (Jerman),Eropa,Jerman,1,215
-ES1,LaLiga (Spanyol),Eropa,Spanyol,1,181
-BE1,Jupiler Pro League (Belgia),Eropa,Belgia,1,154
-PO1,Liga Portugal (Portugal),Eropa,Portugal,5,222
-BRA1,Campeonato Brasileiro Série A (Brasil),Amerika,Brasil,5,213
-RU1,Premier Liga (Rusia),Eropa,Rusia,5,63
-PL1,PKO BP Ekstraklasa (Polandia),Eropa,Polandia,3,142
-GR1,Super League 1 (Yunani),Eropa,Yunani,3,137
-TS1,Chance Liga (Ceko),Eropa,Ceko,3,75
-KR1,SuperSport HNL (Kroasia),Eropa,Kroasia,3,64
-NL1,Eredivisie (Belanda),Eropa,Belanda,6,140
-C1,Super League (Swiss),Eropa,Swiss,6,101
-A1,Bundesliga (Austria),Eropa,Austria,6,83
-ARG1,Torneo Apertura (Argentina),Amerika,Argentina,2,142
-MEX1,Liga MX Clausura (Meksiko),Amerika,Meksiko,2,98
-COL1,Liga Kolombia (Kolombia),Amerika,Kolombia,2,72
-MLS1,Major League Soccer (Amerika Serikat),Amerika,Amerika Serikat,4,176
+FR1,Ligue 1 (Prancis),Eropa,Prancis,1,295
+IT1,Serie A (Italia),Eropa,Italia,1,294
+GB1,Premier League (Inggris),Eropa,Inggris,1,293
+L1,Bundesliga (Jerman),Eropa,Jerman,1,222
+ES1,LaLiga (Spanyol),Eropa,Spanyol,1,184
+BE1,Jupiler Pro League (Belgia),Eropa,Belgia,1,156
+C1,Super League (Swiss),Eropa,Swiss,1,104
+PO1,Liga Portugal (Portugal),Eropa,Portugal,5,229
+BRA1,Campeonato Brasileiro Série A (Brasil),Amerika,Brasil,5,219
+RU1,Premier Liga (Rusia),Eropa,Rusia,5,67
+PL1,PKO BP Ekstraklasa (Polandia),Eropa,Polandia,2,145
+GR1,Super League 1 (Yunani),Eropa,Yunani,2,143
+TS1,Chance Liga (Ceko),Eropa,Ceko,2,77
+KR1,SuperSport HNL (Kroasia),Eropa,Kroasia,2,64
+NL1,Eredivisie (Belanda),Eropa,Belanda,6,143
+DK1,Superliga (Denmark),Eropa,Denmark,6,100
+NO1,Eliteserien (Norwegia),Eropa,Norwegia,6,83
+SE1,Allsvenskan (Swedia),Eropa,Swedia,6,82
+TR1,Süper Lig (Turki),Eropa,Turki,8,198
+SA1,Saudi Pro League (Arab Saudi),Asia,Arab Saudi,8,103
+MLS1,Major League Soccer (Amerika Serikat),Amerika,Amerika Serikat,7,183
+MEX1,Liga MX Clausura (Meksiko),Amerika,Meksiko,7,101
+ARG1,Torneo Apertura (Argentina),Amerika,Argentina,3,149
+COL1,Liga Kolombia (Kolombia),Amerika,Kolombia,3,75
 SC1,Scottish Premiership (Skotlandia),Eropa,Skotlandia,4,89
-AUS1,A-League Men (Australia),Asia,Australia,4,35
-TR1,Süper Lig (Turki),Eropa,Turki,8,195
-SER1,Super Liga Srbije (Serbia),Eropa,Serbia,8,80
-DK1,Superliga (Denmark),Eropa,Denmark,7,98
-NO1,Eliteserien (Norwegia),Eropa,Norwegia,7,80
-SE1,Allsvenskan (Swedia),Eropa,Swedia,7,79
-SA1,Saudi Pro League (Arab Saudi),Asia,Arab Saudi,10,100
-JAP1,J1 League (Jepang),Asia,Jepang,9,39
-RSK1,K League 1 (Korea Selatan),Asia,Korea Selatan,9,13
-RO1,Superliga (Rumania),Eropa,Rumania,11,41
-UKR1,Premier Liga (Ukraina),Eropa,Ukraina,12,34
+JAP1,J1 League (Jepang),Asia,Jepang,4,41
+AUS1,A-League Men (Australia),Asia,Australia,4,37
+RSK1,K League 1 (Korea Selatan),Asia,Korea Selatan,4,15
+A1,Bundesliga (Austria),Eropa,Austria,9,86
+SER1,Super Liga Srbije (Serbia),Eropa,Serbia,9,82
+RO1,Superliga (Rumania),Eropa,Rumania,10,42
+UKR1,Premier Liga (Ukraina),Eropa,Ukraina,11,35

@@ -1,5 +1,5 @@
 """
-Langkah 4 – Visualisasi hierarkis (K-21).
+Langkah 4 – Visualisasi hierarkis.
 
 Empat teknik dari data yang sama (data_olahan/hierarki.csv):
     treemap, sunburst, icicle  → Plotly, disimpan .html (interaktif) dan .png
@@ -12,12 +12,15 @@ Ringkasan angka untuk slide disimpan di output/tabel/.
 Jalankan dari folder proyek:
     python scripts/03_hierarki.py
 """
+import sys
 from pathlib import Path
 
 import circlify
 import matplotlib.pyplot as plt
 import pandas as pd
 import plotly.express as px
+
+sys.stdout.reconfigure(encoding="utf-8")  # nama klub tidak muat di cp1252 Windows
 
 ROOT = Path(__file__).resolve().parent.parent
 OLAHAN = ROOT / "data_olahan"
@@ -28,8 +31,11 @@ TABEL = ROOT / "output" / "tabel"
 # lolos validator (all-pairs). Aqua < 3:1 → setiap konfederasi diberi label.
 WARNA = {"Eropa": "#2a78d6", "Amerika": "#eb6834", "Asia": "#1baf7a",
          "(?)": "#e1e0d9"}  # "(?)" = simpul akar yang anaknya campuran
-SUMBER = ("Sumber: Transfermarkt via Kaggle (davidcariboo/player-scores). "
-          "Nilai pasar 16.013 pemain aktif di 548 klub divisi utama, 2025/26.")
+h = pd.read_csv(OLAHAN / "hierarki.csv")
+JUMLAH_KLUB = h["klub"].nunique()
+SUMBER = ("Sumber: Transfermarkt via Kaggle (davidcariboo/player-scores). Nilai pasar "
+          + f"{h['jumlah_pemain'].sum():,}".replace(",", ".")  # format Indonesia
+          + f" pemain aktif di {JUMLAH_KLUB} klub divisi utama, 2025/26.")
 JUDUL = "Sebaran nilai pasar pemain: konfederasi → liga → klub"
 # Keterangan warna: irisan Asia terlalu kecil untuk memuat label sendiri,
 # jadi identitas warna ditulis di subjudul (tidak bergantung pada warna saja).
@@ -37,10 +43,9 @@ KETERANGAN = " ".join(f"<span style='color:{w}'>■</span> {k}"
                       for k, w in WARNA.items() if k != "(?)")
 UKURAN_PNG = dict(width=1600, height=900, scale=2)
 
-h = pd.read_csv(OLAHAN / "hierarki.csv")
 h["akar"] = "Semua liga"
 h["nilai_juta"] = h["nilai_pasar_eur"] / 1e6
-# K-34: nama klub panjang dipecah dua baris agar tetap muat sebagai label
+# Nama klub panjang dipecah dua baris agar tetap muat sebagai label
 # (mis. "Atlético<br>de Madrid", jawaban pertanyaan uji perbandingan).
 h["klub_label"] = h["klub"].where(h["klub"].str.len() <= 12,
                                   h["klub"].str.replace(" ", "<br>", n=1))
@@ -97,7 +102,8 @@ lingkaran = circlify.circlify(data, show_enclosure=False)
 total = klub["nilai_juta"].sum()
 nilai_konf = klub.groupby("konfederasi")["nilai_juta"].sum()
 liga_besar = set(klub.groupby("liga")["nilai_juta"].sum().nlargest(8).index)
-# Label: 10 klub terbesar + 3 klub terbesar LaLiga (pertanyaan uji, K-34).
+# Label: 10 klub terbesar + 3 klub terbesar LaLiga. Yang terakhir menjawab
+# pertanyaan uji perbandingan teknik ("klub mana ketiga termahal di LaLiga?").
 klub_besar = (set(klub.nlargest(10, "nilai_juta")["klub"])
               | set(klub[klub["liga"] == "LaLiga (Spanyol)"]
                     .nlargest(3, "nilai_juta")["klub"]))
@@ -156,12 +162,12 @@ liga = (h.groupby(["konfederasi", "liga"], as_index=False)
              jumlah_pemain=("jumlah_pemain", "sum"))
         .sort_values("nilai_juta", ascending=False))
 liga["porsi_total"] = liga["nilai_juta"] / total
-liga.to_csv(TABEL / "hierarki_nilai_per_liga.csv", index=False)
+liga.to_csv(TABEL / "hierarki_nilai_per_liga.csv", index=False, lineterminator="\n")
 
 posisi = h.pivot_table(index="konfederasi", columns="posisi",
                        values="nilai_juta", aggfunc="sum")
 posisi = posisi.div(posisi.sum(axis=1), axis=0)
-posisi.to_csv(TABEL / "hierarki_porsi_posisi_per_konfederasi.csv")
+posisi.to_csv(TABEL / "hierarki_porsi_posisi_per_konfederasi.csv", lineterminator="\n")
 
 konf = h.groupby("konfederasi")["nilai_juta"].sum() / total
 top10 = klub.nlargest(10, "nilai_juta")["nilai_juta"].sum() / total
@@ -169,7 +175,7 @@ laliga = klub[klub["liga"] == "LaLiga (Spanyol)"].nlargest(3, "nilai_juta")
 print("Porsi konfederasi:", (konf * 100).round(1).to_dict())
 print("5 liga terbesar:\n" + liga.head(5)[["liga", "nilai_juta", "porsi_total"]]
       .to_string(index=False))
-print(f"Porsi 10 klub terbesar: {top10:.1%} (dari 548 klub)")
+print(f"Porsi 10 klub terbesar: {top10:.1%} (dari {JUMLAH_KLUB} klub)")
 print("Pertanyaan uji – 3 klub terbesar LaLiga:\n"
       + laliga[["klub", "nilai_juta"]].to_string(index=False))
 print("Porsi posisi per konfederasi (%):\n" + (posisi * 100).round(1).to_string())

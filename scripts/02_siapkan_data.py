@@ -9,28 +9,30 @@ menulis empat file analisis ke data_olahan/:
     edges_liga.csv  liga asal → liga tujuan, jumlah transfer dan biaya
                     (termasuk transfer di dalam liga yang sama / diagonal)
 
-Nomor keputusan (K-xx) merujuk ke catatan/KEPUTUSAN.md.
-
 Jalankan dari folder proyek:
     python scripts/02_siapkan_data.py
 """
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.stdout.reconfigure(encoding="utf-8")  # nama klub tidak muat di cp1252 Windows
 
 ROOT = Path(__file__).resolve().parent.parent
 OLAHAN = ROOT / "data_olahan"
 
 KONFEDERASI = {"europa": "Eropa", "amerika": "Amerika", "asien": "Asia"}
-POSISI = {  # K-27: posisi "Missing" menjadi "Tidak diketahui"
+POSISI = {  # "Missing" tetap dihitung agar total nilai pasar tidak berkurang
     "Goalkeeper": "Penjaga gawang",
     "Defender": "Belakang",
     "Midfield": "Tengah",
     "Attack": "Depan",
     "Missing": "Tidak diketahui",
 }
-# K-28, K-31: label liga = nama liga + negara (bahasa Indonesia). Nama liga
-# berasal dari slug di competitions.csv; hanya kapitalisasi/aksen dirapikan.
+# Label liga = nama liga + negara (bahasa Indonesia), karena beberapa nama liga
+# kembar antarnegara. Nama liga berasal dari slug di competitions.csv; hanya
+# kapitalisasi dan aksen yang dirapikan.
 LABEL_LIGA = {
     "GB1": "Premier League (Inggris)",
     "ES1": "LaLiga (Spanyol)",
@@ -59,13 +61,13 @@ LABEL_LIGA = {
     "ARG1": "Torneo Apertura (Argentina)",
     "MEX1": "Liga MX Clausura (Meksiko)",
     "MLS1": "Major League Soccer (Amerika Serikat)",
-    "COL1": "Liga Kolombia (Kolombia)",   # K-26: nama netral
+    "COL1": "Liga Kolombia (Kolombia)",   # nama netral: tidak tersedia di data
     "JAP1": "J1 League (Jepang)",
     "RSK1": "K League 1 (Korea Selatan)",
     "SA1": "Saudi Pro League (Arab Saudi)",
     "AUS1": "A-League Men (Australia)",
 }
-LIGA_TOP5 = ["GB1", "ES1", "IT1", "L1", "FR1"]   # dipakai untuk ringkasan K-16
+LIGA_TOP5 = ["GB1", "ES1", "IT1", "L1", "FR1"]   # dipakai untuk ringkasan cakupan
 LIGA_TOP7 = LIGA_TOP5 + ["PO1", "NL1"]
 
 klub = pd.read_csv(OLAHAN / "klub.csv")
@@ -75,8 +77,11 @@ transfer = pd.read_csv(OLAHAN / "transfer.csv")
 # --- 1. Label yang mudah dibaca -----------------------------------------
 klub["konfederasi"] = klub["konfederasi"].map(KONFEDERASI)
 klub["liga"] = klub["liga_id"].map(LABEL_LIGA)
-assert klub["liga"].notna().all(), "Ada liga_id tanpa label di LABEL_LIGA"
 pemain["posisi"] = pemain["posisi"].map(POSISI)
+# Nilai yang tidak ada di kamus menjadi NaN dan akan dibuang diam-diam oleh groupby.
+assert klub["liga"].notna().all(), "Ada liga_id tanpa label di LABEL_LIGA"
+assert klub["konfederasi"].notna().all(), "Ada konfederasi tanpa label di KONFEDERASI"
+assert pemain["posisi"].notna().all(), "Ada posisi tanpa label di POSISI"
 
 # --- 2. hierarki.csv ------------------------------------------------------
 hierarki = (
@@ -87,7 +92,8 @@ hierarki = (
 )
 
 # --- 3. edges_klub.csv ----------------------------------------------------
-# K-05: bobot utama = jumlah transfer; biaya hanya untuk transfer berbayar.
+# Bobot utama = jumlah transfer, karena sebagian besar transfer tanpa biaya
+# atau biayanya kosong.
 transfer["berbayar"] = transfer["biaya_eur"] > 0
 edges_klub = (
     transfer.groupby(["dari_club_id", "ke_club_id"], as_index=False)
@@ -97,8 +103,9 @@ edges_klub = (
 )
 
 # --- 4. nodes_klub.csv ----------------------------------------------------
-# Node = klub yang muncul minimal sekali di transfer 25/26 (K-24).
-# Nilai pasar klub = jumlah nilai pasar pemainnya (K-03), untuk P4.
+# Node = klub yang muncul minimal sekali di transfer 25/26.
+# Nilai pasar klub = jumlah nilai pasar pemainnya, untuk membandingkan peran
+# perantara dengan kekayaan skuad.
 nilai_klub = pemain.groupby("club_id")["nilai_pasar_eur"].sum()
 id_node = set(edges_klub["dari_club_id"]) | set(edges_klub["ke_club_id"])
 nodes_klub = klub[klub["club_id"].isin(id_node)].copy()
@@ -120,10 +127,10 @@ edges_liga.insert(2, "dari_liga", edges_liga["dari_liga_id"].map(label_liga))
 edges_liga.insert(3, "ke_liga", edges_liga["ke_liga_id"].map(label_liga))
 
 # --- 6. Simpan ------------------------------------------------------------
-hierarki.to_csv(OLAHAN / "hierarki.csv", index=False)
-nodes_klub.to_csv(OLAHAN / "nodes_klub.csv", index=False)
-edges_klub.to_csv(OLAHAN / "edges_klub.csv", index=False)
-edges_liga.to_csv(OLAHAN / "edges_liga.csv", index=False)
+hierarki.to_csv(OLAHAN / "hierarki.csv", index=False, lineterminator="\n")
+nodes_klub.to_csv(OLAHAN / "nodes_klub.csv", index=False, lineterminator="\n")
+edges_klub.to_csv(OLAHAN / "edges_klub.csv", index=False, lineterminator="\n")
+edges_liga.to_csv(OLAHAN / "edges_liga.csv", index=False, lineterminator="\n")
 
 # --- 7. Ringkasan untuk dicek ---------------------------------------------
 print(f"hierarki.csv   : {len(hierarki)} baris, "
@@ -138,7 +145,7 @@ print(f"edges_liga.csv : {len(edges_liga)} pasangan liga, "
       f"di dalam liga {edges_liga.loc[diagonal, 'jumlah_transfer'].sum()}, "
       f"antarliga {edges_liga.loc[~diagonal, 'jumlah_transfer'].sum()}")
 
-# Ukuran cakupan node-link (K-16), dihitung ulang dengan definisi K-24.
+# Ukuran cakupan node-link: hanya transfer yang kedua klubnya ada di daftar liga.
 for nama, daftar in [("5 liga top", LIGA_TOP5), ("7 liga", LIGA_TOP7)]:
     s = transfer[transfer["dari_liga_id"].isin(daftar)
                  & transfer["ke_liga_id"].isin(daftar)]

@@ -1,18 +1,20 @@
 """
-Langkah 6a – Node-link diagram tingkat klub dan penanganan hairball.
+Langkah 6 – Node-link diagram tingkat klub dan penanganan hairball.
 
-Tiga versi dari jaringan transfer 25/26 yang sama (K-16, K-39):
+Tiga versi dari jaringan transfer 25/26 yang sama, semuanya dengan tata letak
+force-directed Fruchterman-Reingold:
     01_hairball_547klub.png   semua klub, tanpa penanganan → contoh hairball
     02_nodelink_5liga.png     filter 5 liga top; ukuran = betweenness, warna = saldo
     03_nodelink_7liga.png     filter 7 liga; ukuran = betweenness, warna = komunitas
     03_nodelink_7liga.html    versi interaktif (pyvis) dari gambar 03
 
 Ukuran jaringan diambil dari output/tabel/jaringan_ukuran_klub.csv, yang
-dihitung pada jaringan PENUH (K-17), bukan pada subset yang digambar.
+dihitung pada jaringan PENUH, bukan pada subset yang digambar.
 
 Jalankan dari folder proyek:
     python scripts/05_jaringan_klub.py
 """
+import sys
 from pathlib import Path
 
 import matplotlib.patheffects as pe
@@ -22,6 +24,8 @@ import pandas as pd
 from matplotlib.collections import LineCollection
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from pyvis.network import Network
+
+sys.stdout.reconfigure(encoding="utf-8")  # nama klub tidak muat di cp1252 Windows
 
 ROOT = Path(__file__).resolve().parent.parent
 OLAHAN = ROOT / "data_olahan"
@@ -33,12 +37,9 @@ LIGA_TOP5 = ["GB1", "ES1", "IT1", "L1", "FR1"]
 LIGA_TOP7 = LIGA_TOP5 + ["PO1", "NL1"]
 SUMBER = ("Sumber: Transfermarkt via Kaggle (davidcariboo/player-scores). "
           "Transfer antar-klub divisi utama musim 2025/26, tanpa kepulangan pinjaman.")
-# Warna komunitas (K-39): violet, magenta, hijau; lolos validator all-pairs.
+# Warna komunitas: violet, magenta, hijau; lolos validator semua pasangan warna.
 # Berbeda dari warna konfederasi agar tidak tertukar. Komunitas lain = abu-abu.
-WARNA_KOMUNITAS = {1: "#6250d6", 6: "#e87ba4", 5: "#008300"}
-NAMA_KOMUNITAS = {1: "Komunitas 1: pasar 5 liga top",
-                  6: "Komunitas 6: Belanda–Swiss–Austria",
-                  5: "Komunitas 5: Brasil–Portugal–Rusia"}
+PALET_KOMUNITAS = ["#6250d6", "#e87ba4", "#008300"]
 ABU = "#898781"
 # Divergen saldo: merah = penjual bersih, abu netral, biru = pembeli bersih.
 CMAP_SALDO = LinearSegmentedColormap.from_list("saldo", ["#e34948", "#f0efec", "#2a78d6"])
@@ -65,7 +66,10 @@ def gambar(G, nama, judul, warna, ukuran, label, legenda=None, colorbar=None):
     # k = jarak ideal antarnode; 2,5× nilai bawaan (1/√n) agar inti graf
     # lebih renggang dan label tidak bertumpuk.
     k = 2.5 / G.number_of_nodes() ** 0.5
-    pos = nx.spring_layout(G, weight="weight", seed=SEED, iterations=300, k=k)
+    # method="force" ditulis tegas: bawaan networkx beralih ke algoritme lain
+    # untuk graf 500 node ke atas, sehingga hairball tidak bisa dibandingkan.
+    pos = nx.spring_layout(G, weight="weight", seed=SEED, iterations=300, k=k,
+                           method="force")
     fig, ax = plt.subplots(figsize=(16, 9), dpi=200)
     fig.patch.set_facecolor("#fcfcfb")
     ax.axis("off")
@@ -86,7 +90,9 @@ def gambar(G, nama, judul, warna, ukuran, label, legenda=None, colorbar=None):
     fig.suptitle(judul, x=0.01, ha="left", fontsize=15, color="#0b0b0b")
     fig.text(0.01, 0.935, SUMBER, fontsize=9, color="#52514e")
     if legenda:
-        ax.legend(handles=legenda, loc="lower left", frameon=False, fontsize=9)
+        # Di bawah area gambar agar tidak menutupi node.
+        ax.legend(handles=legenda, loc="upper left", bbox_to_anchor=(0, 0), ncol=2,
+                  frameon=False, fontsize=9)
     if colorbar:
         cb = fig.colorbar(sc, ax=ax, shrink=0.5, pad=0.01)
         cb.set_label(colorbar["label"], fontsize=9, color="#52514e")
@@ -129,13 +135,29 @@ gambar(G5, "02_nodelink_5liga.png",
 
 # --- 3. Filter 7 liga: ukuran = betweenness, warna = komunitas -------------
 G7 = subgraf(LIGA_TOP7)
+
+
+def nama_komunitas(nomor):
+    """Nama diturunkan dari isi komunitas, karena nomornya bisa berubah."""
+    anggota = klub[klub["komunitas"] == nomor]
+    if anggota["liga_id"].isin(LIGA_TOP5).mean() > 0.5:
+        return f"Komunitas {nomor}: pasar 5 liga top"
+    negara = anggota["liga"].str.extract(r"\((.*)\)$")[0].value_counts().head(3).index
+    return f"Komunitas {nomor}: " + "–".join(negara)
+
+
+# Tiga komunitas dengan klub terbanyak di subset ini yang diberi warna.
+tiga_besar = klub.loc[list(G7.nodes()), "komunitas"].value_counts().head(3).index
+WARNA_KOMUNITAS = dict(zip(tiga_besar, PALET_KOMUNITAS))
 warna_kom = lambda n: WARNA_KOMUNITAS.get(klub.at[n, "komunitas"], ABU)
 legenda = [plt.Line2D([], [], marker="o", linestyle="", color=w, markersize=9,
-                      label=NAMA_KOMUNITAS[k]) for k, w in WARNA_KOMUNITAS.items()]
+                      label=nama_komunitas(k)) for k, w in WARNA_KOMUNITAS.items()]
 legenda.append(plt.Line2D([], [], marker="o", linestyle="", color=ABU,
                           markersize=9, label="Komunitas lain"))
 legenda.append(plt.Line2D([], [], linestyle="", label="Ukuran node = betweenness "
-                          "(dihitung di jaringan penuh 547 klub)"))
+                          f"(dihitung di jaringan penuh {len(klub)} klub)"))
+legenda.append(plt.Line2D([], [], linestyle="", label="Nama komunitas menggambarkan "
+                          "anggotanya di seluruh jaringan, termasuk liga yang tidak digambar"))
 gambar(G7, "03_nodelink_7liga.png",
        f"5 liga top + Portugal + Belanda ({G7.number_of_nodes()} klub): "
        "ukuran = betweenness, warna = komunitas Louvain",
@@ -158,7 +180,21 @@ for n in G7.nodes():
 for a, b, d in G7.edges(data=True):
     net.add_edge(int(a), int(b), value=d["weight"], color="#c3c2b7")
 net.barnes_hut(gravity=-6000, spring_length=120, spring_strength=0.02)
-net.write_html(str(OUT / "03_nodelink_7liga.html"), notebook=False)
+
+# Judul, sumber, dan arti warna disisipkan sendiri: heading bawaan pyvis tampil
+# dua kali, dan write_html-nya tidak menulis UTF-8 di Windows.
+arti_warna = " &nbsp; ".join(
+    f"<span style='color:{w}'>●</span> {nama_komunitas(k)}"
+    for k, w in WARNA_KOMUNITAS.items())
+keterangan = (
+    "<div style='font-family:Segoe UI,sans-serif;padding:8px 12px'>"
+    f"<h3 style='margin:0'>5 liga top + Portugal + Belanda ({G7.number_of_nodes()} klub)</h3>"
+    f"<p style='margin:4px 0'>Ukuran = betweenness, warna = komunitas Louvain. {arti_warna} "
+    f"&nbsp; <span style='color:{ABU}'>●</span> Komunitas lain</p>"
+    f"<p style='margin:0;color:#52514e'>{SUMBER}</p></div>")
+html = net.generate_html(notebook=False).replace("<body>", "<body>" + keterangan, 1)
+assert keterangan in html, "Keterangan tidak tersisip di HTML pyvis"
+(OUT / "03_nodelink_7liga.html").write_text(html, encoding="utf-8")
 
 # --- 4. Ringkasan untuk dicek ---------------------------------------------
 for nama, G in [("semua", G_semua), ("5 liga", G5), ("7 liga", G7)]:

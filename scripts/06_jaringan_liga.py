@@ -1,23 +1,24 @@
 """
-Langkah 6b – Jaringan tingkat liga: empat teknik dari data yang sama (K-15).
+Langkah 6 – Jaringan tingkat liga: empat teknik dari data yang sama.
 
 Data: data_olahan/edges_liga.csv, hanya transfer ANTARLIGA (diagonal = transfer
 di dalam liga tidak digambar sebagai arus). Semua teknik memakai urutan liga
-yang sama (per komunitas, K-40) dan warna konfederasi liga asal (K-33).
+yang sama (per komunitas) dan warna konfederasi liga asal.
 
 Output (output/jaringan/):
     04_matriks.png/.html          adjacency matrix, data penuh
-    05_chord_penuh.png            chord, 556 arus
+    05_chord_penuh.png            chord, semua arus
     05_chord_top40.png            chord, 40 arus terbesar
-    06_sankey_penuh.png/.html     Sankey asal → tujuan, 556 arus
+    06_sankey_penuh.png/.html     Sankey asal → tujuan, semua arus
     06_sankey_top40.png/.html     Sankey, 40 arus terbesar
-    07_arc_penuh.png              arc diagram, 556 arus
+    07_arc_penuh.png              arc diagram, semua arus
     07_arc_top40.png              arc diagram, 40 arus terbesar
     output/tabel/jaringan_urutan_liga.csv   urutan dan komunitas tiap liga
 
 Jalankan dari folder proyek:
     python scripts/06_jaringan_liga.py
 """
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -26,6 +27,8 @@ import pandas as pd
 import plotly.graph_objects as go
 from matplotlib.patches import Arc, PathPatch, Wedge
 from matplotlib.path import Path as MPath
+
+sys.stdout.reconfigure(encoding="utf-8")  # nama klub tidak muat di cp1252 Windows
 
 ROOT = Path(__file__).resolve().parent.parent
 OLAHAN = ROOT / "data_olahan"
@@ -39,9 +42,9 @@ SUMBER = ("Sumber: Transfermarkt via Kaggle (davidcariboo/player-scores). Transf
 UKURAN_PNG = dict(width=1600, height=900, scale=2)
 
 edges = pd.read_csv(OLAHAN / "edges_liga.csv")
-klub = pd.read_csv(TABEL / "jaringan_ukuran_klub.csv")  # label liga sudah rapi (K-31)
+klub = pd.read_csv(TABEL / "jaringan_ukuran_klub.csv")  # label liga sudah rapi
 
-# --- 1. Atribut dan urutan liga (K-40) ------------------------------------
+# --- 1. Atribut dan urutan liga -------------------------------------------
 # Label singkat = nama negara di dalam kurung, mis. "Premier League (Inggris)" → "Inggris".
 liga = klub.drop_duplicates("liga_id").set_index("liga_id")[["liga", "konfederasi"]]
 liga["label"] = liga["liga"].str.extract(r"\((.*)\)$")[0]
@@ -64,7 +67,7 @@ antar["warna"] = antar["dari_liga_id"].map(liga["konfederasi"]).map(WARNA)
 top = antar.nlargest(TOP_N, "jumlah_transfer")
 
 OUT.mkdir(parents=True, exist_ok=True)
-liga.drop(columns="vol_kom").to_csv(TABEL / "jaringan_urutan_liga.csv")
+liga.drop(columns="vol_kom").to_csv(TABEL / "jaringan_urutan_liga.csv", lineterminator="\n")
 
 
 def tata_plotly(fig, judul):
@@ -187,6 +190,10 @@ chord(top, "05_chord_top40.png",
 
 
 # --- 4. Sankey (Plotly) ---------------------------------------------------
+MARGIN_SANKEY = dict(t=90, l=20, r=20, b=40)
+PAD_SANKEY = 6  # jarak antarnode, piksel
+
+
 def sankey(data, nama, judul):
     """Kiri = liga asal (penjual), kanan = liga tujuan (pembeli)."""
     kiri = sorted(data["i"].unique())
@@ -195,10 +202,24 @@ def sankey(data, nama, judul):
     idx_kanan = {j: len(kiri) + n for n, j in enumerate(kanan)}
     simpul = [liga.at[urutan[i], "label"] for i in kiri + kanan]
     warna_simpul = [WARNA[liga.at[urutan[i], "konfederasi"]] for i in kiri + kanan]
+
+    # Posisi node ditetapkan sendiri agar urutan liga sama dengan matriks,
+    # chord, dan arc; tanpa ini Plotly menyusun ulang menurut ukurannya.
+    tinggi = UKURAN_PNG["height"] - MARGIN_SANKEY["t"] - MARGIN_SANKEY["b"]
+    kolom = [data.groupby(sisi)["jumlah_transfer"].sum().sort_index() for sisi in ("i", "j")]
+    skala = min((tinggi - PAD_SANKEY * (len(k) - 1)) / k.sum() for k in kolom)  # piksel per transfer
+    x, y = [], []
+    for posisi_x, nilai in zip((0.001, 0.999), kolom):
+        atas = 0.0
+        for v in nilai:
+            x.append(posisi_x)
+            y.append((atas + v * skala / 2) / tinggi)
+            atas += v * skala + PAD_SANKEY
+
     fig = go.Figure(go.Sankey(
         arrangement="snap",
-        node=dict(label=simpul, color=warna_simpul, pad=6, thickness=12,
-                  line=dict(width=0)),
+        node=dict(label=simpul, color=warna_simpul, pad=PAD_SANKEY, thickness=12,
+                  line=dict(width=0), x=x, y=y),
         link=dict(source=data["i"].map(idx_kiri), target=data["j"].map(idx_kanan),
                   value=data["jumlah_transfer"],
                   color=data["warna"].str.replace(
@@ -209,7 +230,7 @@ def sankey(data, nama, judul):
                                 "<extra></extra>"),
     ))
     tata_plotly(fig, judul)
-    fig.update_layout(margin=dict(t=90, l=20, r=20, b=40),
+    fig.update_layout(margin=MARGIN_SANKEY,
                       annotations=[dict(text="← liga asal (penjual)", x=0, y=-0.05,
                                         xref="paper", yref="paper", showarrow=False,
                                         xanchor="left", font=dict(color="#898781")),
@@ -262,7 +283,7 @@ arc(top, "07_arc_top40.png", f"Arc diagram: {TOP_N} arus antarliga terbesar")
 
 # --- 6. Ringkasan untuk dicek ---------------------------------------------
 print(f"Arus antarliga: {len(antar)} pasangan, {antar['jumlah_transfer'].sum()} transfer")
-print(f"40 arus terbesar mencakup {top['jumlah_transfer'].sum()} transfer "
+print(f"{TOP_N} arus terbesar mencakup {top['jumlah_transfer'].sum()} transfer "
       f"({top['jumlah_transfer'].sum() / antar['jumlah_transfer'].sum():.0%})")
 print("Urutan liga (komunitas):",
       ", ".join(f"{liga.at[l, 'label']}({liga.at[l, 'komunitas']})" for l in urutan))

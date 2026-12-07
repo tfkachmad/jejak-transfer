@@ -1,0 +1,9 @@
+pandas==3.0.6
+numpy==2.5.4
+networkx==3.7
+scipy==1.18.1
+matplotlib==3.11.2
+plotly==7.1.0
+kaleido==1.5.2
+pyvis==0.3.2
+circlify==0.16.0
