@@ -1,0 +1,42 @@
+/* Warna dan huruf dasar seluruh halaman. */
+:root {
+	color-scheme: light;
+	--latar: #fcfcfb;
+	--tinta: #0b0b0b;
+	--tinta2: #52514e;
+	--garis: #8d8c85;
+	--aksen: #005a8c;
+	--fokus: #0072b2;
+	--huruf: 'Archivo Variable', system-ui, sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--latar);
+	color: var(--tinta);
+	font: 15px/1.5 var(--huruf);
+}
+
+::selection {
+	background: #cde2fb;
+}
+
+:focus-visible {
+	outline: 3px solid var(--fokus);
+	outline-offset: 2px;
+}
+
+a {
+	color: var(--aksen);
+	text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
+}

@@ -28,6 +28,8 @@ OLAHAN = ROOT / "data_olahan"
 TABEL = ROOT / "output" / "tabel"
 OUT = ROOT / "web" / "static" / "data"
 JUMLAH_KLUB_BIAYA = 10  # klub belanja bersih dan pendapatan bersih terbesar
+# Satu nama di data sumber memakai huruf Kiril; di website ditulis Latin.
+NAMA_LATIN = {'Футбольный клуб "Локомотив" Москва': "Lokomotiv Moskow"}
 
 META = {
     "sumber": "Football Data from Transfermarkt (Kaggle, davidcariboo/player-scores)",
@@ -94,6 +96,8 @@ ukuran_liga = pd.read_csv(TABEL / "jaringan_ukuran_liga.csv")
 urutan = pd.read_csv(TABEL / "jaringan_urutan_liga.csv")
 biaya_liga = pd.read_csv(TABEL / "biaya_liga.csv", index_col=0).rename_axis("liga").reset_index()
 biaya_klub = pd.read_csv(TABEL / "biaya_klub.csv", index_col=0).rename_axis("id").reset_index()
+hierarki["klub"] = hierarki["klub"].replace(NAMA_LATIN)
+klub["klub"] = klub["klub"].replace(NAMA_LATIN)
 
 # --- 1. Hierarki: konfederasi → liga → klub → posisi ------------------------
 KOLOM_TINGKAT = ["konfederasi", "liga", "klub"]
