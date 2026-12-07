@@ -1,5 +1,5 @@
 """
-Langkah 4 – Visualisasi hierarkis.
+Visualisasi hierarkis.
 
 Empat teknik dari data yang sama (data_olahan/hierarki.csv):
     treemap, sunburst, icicle  → Plotly, disimpan .html (interaktif) dan .png
@@ -20,6 +20,8 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import plotly.express as px
 
+import tema
+
 sys.stdout.reconfigure(encoding="utf-8")  # nama klub tidak muat di cp1252 Windows
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,10 +29,7 @@ OLAHAN = ROOT / "data_olahan"
 OUT = ROOT / "output" / "hierarki"
 TABEL = ROOT / "output" / "tabel"
 
-# Warna kategorikal konfederasi: slot 1–3 palet referensi skill dataviz,
-# lolos validator (all-pairs). Aqua < 3:1 → setiap konfederasi diberi label.
-WARNA = {"Eropa": "#2a78d6", "Amerika": "#eb6834", "Asia": "#1baf7a",
-         "(?)": "#e1e0d9"}  # "(?)" = simpul akar yang anaknya campuran
+WARNA = {**tema.KONFEDERASI, "(?)": tema.GARIS}  # "(?)" = simpul akar campuran
 h = pd.read_csv(OLAHAN / "hierarki.csv")
 JUMLAH_KLUB = h["klub"].nunique()
 SUMBER = ("Sumber: Transfermarkt via Kaggle (davidcariboo/player-scores). Nilai pasar "
@@ -63,19 +62,20 @@ def simpan_plotly(fig, nama, kedalaman_png):
         hovertemplate=("<b>%{label}</b><br>Nilai pasar: €%{value:,.0f} juta"
                        "<br>%{percentParent:.1%} dari %{parent}"
                        "<br>%{percentRoot:.1%} dari total<extra></extra>"),
-        marker_line_color="#fcfcfb",
+        marker_line_color=tema.LATAR,
     )
     fig.update_layout(
         title=dict(text=f"{JUDUL}<br><sup>{KETERANGAN}   ·   {SUMBER}</sup>",
                    x=0.01),
         separators=",.",  # format angka Indonesia: 1.234,5
-        font=dict(family="Segoe UI, sans-serif", color="#0b0b0b"),
-        paper_bgcolor="#fcfcfb",
+        font=dict(family="Segoe UI, sans-serif", color=tema.TINTA),
+        paper_bgcolor=tema.LATAR,
         margin=dict(t=90, l=10, r=10, b=10),
         uniformtext=dict(minsize=10, mode="hide"),  # label yang tak muat disembunyikan
     )
     fig.update_traces(maxdepth=3)  # HTML: klik untuk turun ke klub dan posisi
     fig.write_html(OUT / f"{nama}.html", include_plotlyjs="cdn")
+    tema.rapikan_html(OUT / f"{nama}.html", f"{nama[3:].capitalize()}: {JUDUL}")
     fig.update_traces(maxdepth=kedalaman_png)
     fig.write_image(OUT / f"{nama}.png", **UKURAN_PNG)
 
@@ -119,17 +119,30 @@ def format_angka_id(x, desimal=1):
 
 
 fig, ax = plt.subplots(figsize=(16, 9), dpi=200)
-fig.patch.set_facecolor("#fcfcfb")
+fig.patch.set_facecolor(tema.LATAR)
 ax.axis("off")
+LABEL_PENDEK = {"Campeonato Brasileiro Série A (Brasil)": "Série A Brasil"}
+# Posisi label diatur khusus agar tidak menimpa lingkaran tetangga.
+LABEL_DI_BAWAH = {"Campeonato Brasileiro Série A (Brasil)"}
+LABEL_DI_ATAS = {"Asia"}
 for c in lingkaran:
     nama = c.ex["id"]
     alpha = {1: 0.10, 2: 0.25, 3: 0.85}[c.level]  # makin dalam makin pekat
     ax.add_patch(plt.Circle((c.x, c.y), c.r, facecolor=WARNA[konf_dari[nama]],
-                            alpha=alpha, edgecolor="#fcfcfb", linewidth=0.6))
+                            alpha=alpha, edgecolor=tema.LATAR, linewidth=0.6))
     if c.level == 2 and nama in liga_besar:
-        ax.annotate(nama.split(" (")[0], (c.x, c.y + c.r), ha="center",
-                    va="bottom", fontsize=8, color="#52514e")
-    elif c.level == 3 and nama in klub_besar:
+        bawah = nama in LABEL_DI_BAWAH
+        ax.annotate(LABEL_PENDEK.get(nama, nama.split(" (")[0]),
+                    (c.x, c.y - c.r if bawah else c.y + c.r), ha="center",
+                    va="top" if bawah else "bottom", fontsize=8, color=tema.TINTA_2)
+    elif c.level == 1:
+        # Nama konfederasi ditulis di lingkarannya: warna Eropa dan Asia mirip
+        # bagi pembaca tritanopia.
+        atas = nama in LABEL_DI_ATAS
+        ax.annotate(nama, (c.x, c.y + c.r if atas else c.y - c.r), ha="center",
+                    va="bottom" if atas else "top", fontsize=11,
+                    fontweight="bold", color=tema.TINTA)
+    if c.level == 3 and nama in klub_besar:
         # Nama dipecah dua baris dan ukuran huruf mengikuti jari-jari,
         # supaya label tidak meluber keluar lingkaran.
         ax.annotate(nama.replace(" ", "\n", 1), (c.x, c.y), ha="center",
@@ -139,10 +152,10 @@ for c in lingkaran:
 # Batas gambar mengikuti lingkaran konfederasi (bukan lingkaran satuan).
 luar = [c for c in lingkaran if c.level == 1]
 ax.set_xlim(min(c.x - c.r for c in luar) - 0.02, max(c.x + c.r for c in luar) + 0.02)
-ax.set_ylim(min(c.y - c.r for c in luar) - 0.02, max(c.y + c.r for c in luar) + 0.04)
+ax.set_ylim(min(c.y - c.r for c in luar) - 0.08, max(c.y + c.r for c in luar) + 0.04)
 ax.set_aspect("equal")
-fig.suptitle(JUDUL, x=0.01, ha="left", fontsize=15, color="#0b0b0b")
-fig.text(0.01, 0.935, SUMBER, fontsize=9, color="#52514e")
+fig.suptitle(JUDUL, x=0.01, ha="left", fontsize=15, color=tema.TINTA)
+fig.text(0.01, 0.935, SUMBER, fontsize=9, color=tema.TINTA_2)
 fig.legend(handles=[plt.Line2D([], [], marker="o", linestyle="", markersize=9,
                                color=WARNA[k],
                                label=f"{k}: €{format_angka_id(nilai_konf[k] / 1e3)} M "
@@ -151,7 +164,7 @@ fig.legend(handles=[plt.Line2D([], [], marker="o", linestyle="", markersize=9,
            loc="upper right", bbox_to_anchor=(0.99, 0.9), frameon=False,
            ncol=1, fontsize=10)
 fig.text(0.99, 0.02, "Label: 8 liga dan 10 klub dengan nilai pasar terbesar, ditambah 3 klub terbesar LaLiga. M = miliar EUR.",
-         ha="right", fontsize=8, color="#898781")
+         ha="right", fontsize=8, color=tema.TINTA_3)
 fig.savefig(OUT / "04_circle_packing.png", facecolor=fig.get_facecolor(),
             bbox_inches="tight")
 plt.close(fig)

@@ -1,5 +1,5 @@
 """
-Langkah 2 – Pembersihan data.
+Pembersihan data.
 
 Membaca data mentah di dataset/ (tidak diubah) dan menulis tiga tabel bersih
 ke data_olahan/:

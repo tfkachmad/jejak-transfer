@@ -1,5 +1,5 @@
 """
-Langkah 5 – Analisis jaringan (≥ 3 ukuran).
+Analisis jaringan (≥ 3 ukuran).
 
 Membaca jaringan transfer 25/26 dari data_olahan/ dan menghitung ukuran
 jaringan pada jaringan PENUH (semua klub), lalu pada tingkat liga.

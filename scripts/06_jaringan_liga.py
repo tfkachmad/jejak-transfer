@@ -1,5 +1,5 @@
 """
-Langkah 6 – Jaringan tingkat liga: empat teknik dari data yang sama.
+Jaringan tingkat liga: empat teknik dari data yang sama.
 
 Data: data_olahan/edges_liga.csv, hanya transfer ANTARLIGA (diagonal = transfer
 di dalam liga tidak digambar sebagai arus). Semua teknik memakai urutan liga
@@ -28,6 +28,8 @@ import plotly.graph_objects as go
 from matplotlib.patches import Arc, PathPatch, Wedge
 from matplotlib.path import Path as MPath
 
+import tema
+
 sys.stdout.reconfigure(encoding="utf-8")  # nama klub tidak muat di cp1252 Windows
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,7 +38,7 @@ TABEL = ROOT / "output" / "tabel"
 OUT = ROOT / "output" / "jaringan"
 TOP_N = 40  # jumlah arus untuk versi tersaring (sama untuk chord, Sankey, arc)
 
-WARNA = {"Eropa": "#2a78d6", "Amerika": "#eb6834", "Asia": "#1baf7a"}
+WARNA = tema.KONFEDERASI
 SUMBER = ("Sumber: Transfermarkt via Kaggle (davidcariboo/player-scores). Transfer antarliga "
           "musim 2025/26, tanpa kepulangan pinjaman. Liga ditandai dengan nama negaranya.")
 UKURAN_PNG = dict(width=1600, height=900, scale=2)
@@ -73,15 +75,15 @@ liga.drop(columns="vol_kom").to_csv(TABEL / "jaringan_urutan_liga.csv", lineterm
 def tata_plotly(fig, judul):
     fig.update_layout(
         title=dict(text=f"{judul}<br><sup>{SUMBER}</sup>", x=0.01),
-        separators=",.", paper_bgcolor="#fcfcfb", plot_bgcolor="#fcfcfb",
-        font=dict(family="Segoe UI, sans-serif", color="#0b0b0b", size=11),
+        separators=",.", paper_bgcolor=tema.LATAR, plot_bgcolor=tema.LATAR,
+        font=dict(family="Segoe UI, sans-serif", color=tema.TINTA, size=11),
     )
 
 
 def judul_mpl(fig, judul):
-    fig.patch.set_facecolor("#fcfcfb")
-    fig.suptitle(judul, x=0.01, ha="left", fontsize=15, color="#0b0b0b")
-    fig.text(0.01, 0.935, SUMBER, fontsize=9, color="#52514e")
+    fig.patch.set_facecolor(tema.LATAR)
+    fig.suptitle(judul, x=0.01, ha="left", fontsize=15, color=tema.TINTA)
+    fig.text(0.01, 0.935, SUMBER, fontsize=9, color=tema.TINTA_2)
     fig.legend(handles=[plt.Line2D([], [], color=w, lw=4, label=f"Asal: {k}")
                         for k, w in WARNA.items()],
                loc="upper right", bbox_to_anchor=(0.99, 0.92), frameon=False, fontsize=9)
@@ -95,14 +97,15 @@ for r in antar.itertuples():
 np.fill_diagonal(M, np.nan)  # diagonal = di dalam liga, tidak digambar
 fig = go.Figure(go.Heatmap(
     z=M, x=label, y=label, xgap=1, ygap=1,
-    colorscale=[[0, "#fcfcfb"], [0.001, "#cde2fb"], [1, "#0d366b"]],
+    colorscale=[[0, tema.LATAR], [0.001, tema.SEKUENSIAL[0]], [0.5, tema.SEKUENSIAL[1]],
+                [1, tema.SEKUENSIAL[2]]],
     colorbar=dict(title="Jumlah<br>transfer"),
     hovertemplate="%{y} → %{x}: %{z} transfer<extra></extra>",
 ))
 # Sel diagonal (di dalam liga) digambar abu-abu sebagai lapisan terpisah.
 fig.add_trace(go.Heatmap(
     z=np.where(np.eye(len(urutan)) == 1, 1, np.nan), x=label, y=label,
-    xgap=1, ygap=1, colorscale=[[0, "#e1e0d9"], [1, "#e1e0d9"]],
+    xgap=1, ygap=1, colorscale=[[0, tema.GARIS], [1, tema.GARIS]],
     showscale=False, hoverinfo="skip",
 ))
 # Garis batas antar-komunitas agar blok terlihat.
@@ -111,7 +114,7 @@ batas = [i for i in range(1, len(urutan))
 for b in batas:
     for kw in (dict(x0=b - 0.5, x1=b - 0.5, y0=-0.5, y1=len(urutan) - 0.5),
                dict(y0=b - 0.5, y1=b - 0.5, x0=-0.5, x1=len(urutan) - 0.5)):
-        fig.add_shape(type="line", line=dict(color="#52514e", width=1), **kw)
+        fig.add_shape(type="line", line=dict(color=tema.TINTA_2, width=1), **kw)
 tata_plotly(fig, "Adjacency matrix arus pemain antarliga (baris = asal/penjual, "
                  "kolom = tujuan/pembeli)")
 fig.update_layout(
@@ -123,9 +126,10 @@ fig.update_layout(
     annotations=[dict(text="Garis = batas komunitas Louvain · sel abu-abu = "
                            "diagonal (di dalam liga, tidak digambar)",
                       x=1, y=-0.16, xref="paper", yref="paper", showarrow=False,
-                      xanchor="right", font=dict(size=10, color="#898781"))],
+                      xanchor="right", font=dict(size=10, color=tema.TINTA_3))],
 )
 fig.write_html(OUT / "04_matriks.html", include_plotlyjs="cdn")
+tema.rapikan_html(OUT / "04_matriks.html", "Adjacency matrix arus pemain antarliga")
 fig.write_image(OUT / "04_matriks.png", width=1600, height=1300, scale=2)
 
 
@@ -176,7 +180,7 @@ def chord(data, nama, judul):
         ax.text(1.1 * np.cos(tengah), 1.1 * np.sin(tengah), liga.at[l, "label"],
                 rotation=rot + 180 if kiri else rot, rotation_mode="anchor",
                 ha="right" if kiri else "left", va="center", fontsize=8,
-                color="#0b0b0b")
+                color=tema.TINTA)
     ax.set_xlim(-1.45, 1.45)
     ax.set_ylim(-1.3, 1.3)
     fig.savefig(OUT / nama, facecolor=fig.get_facecolor(), bbox_inches="tight")
@@ -233,11 +237,12 @@ def sankey(data, nama, judul):
     fig.update_layout(margin=MARGIN_SANKEY,
                       annotations=[dict(text="← liga asal (penjual)", x=0, y=-0.05,
                                         xref="paper", yref="paper", showarrow=False,
-                                        xanchor="left", font=dict(color="#898781")),
+                                        xanchor="left", font=dict(color=tema.TINTA_3)),
                                    dict(text="liga tujuan (pembeli) →", x=1, y=-0.05,
                                         xref="paper", yref="paper", showarrow=False,
-                                        xanchor="right", font=dict(color="#898781"))])
+                                        xanchor="right", font=dict(color=tema.TINTA_3))])
     fig.write_html(OUT / f"{nama}.html", include_plotlyjs="cdn")
+    tema.rapikan_html(OUT / f"{nama}.html", judul)
     fig.write_image(OUT / f"{nama}.png", **UKURAN_PNG)
 
 
@@ -262,16 +267,16 @@ def arc(data, nama, judul):
                          alpha=0.45))
     vol = liga["volume_antarliga"].to_numpy()
     ax.scatter(range(len(urutan)), np.zeros(len(urutan)), s=20 + 300 * vol / vol.max(),
-               c=[WARNA[k] for k in liga["konfederasi"]], edgecolors="#fcfcfb",
+               c=[WARNA[k] for k in liga["konfederasi"]], edgecolors=tema.LATAR,
                linewidths=0.8, zorder=3)
     for i, l in enumerate(urutan):
         ax.text(i, -0.6, liga.at[l, "label"], rotation=90, ha="center", va="top",
-                fontsize=8, color="#0b0b0b",
-                bbox=dict(facecolor="#fcfcfb", edgecolor="none", pad=0.5))
+                fontsize=8, color=tema.TINTA,
+                bbox=dict(facecolor=tema.LATAR, edgecolor="none", pad=0.5))
     ax.text(len(urutan) - 1, len(urutan) * 0.42, "busur atas: arus ke kanan →",
-            ha="right", fontsize=9, color="#898781")
+            ha="right", fontsize=9, color=tema.TINTA_3)
     ax.text(0, -len(urutan) * 0.42, "← busur bawah: arus ke kiri",
-            ha="left", fontsize=9, color="#898781")
+            ha="left", fontsize=9, color=tema.TINTA_3)
     ax.set_xlim(-1, len(urutan))
     ax.set_ylim(-len(urutan) * 0.47, len(urutan) * 0.47)
     fig.savefig(OUT / nama, facecolor=fig.get_facecolor(), bbox_inches="tight")
