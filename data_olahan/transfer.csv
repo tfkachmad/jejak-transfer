@@ -7,6 +7,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 28396,Edin Dzeko,2025-07-10,36,430,0.0
 29241,Thiago Silva,2026-01-01,2462,720,0.0
 31406,Haroune Camara,2025-09-06,9840,18544,3400000.0
+31406,Haroune Camara,2026-02-02,18544,9840,0.0
 34400,Vladimir Stojkovic,2026-01-19,4645,6621,0.0
 35047,Axel Witsel,2025-08-12,13,12321,0.0
 40433,Alexis Sánchez,2025-09-01,410,368,0.0
@@ -16,6 +17,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 45320,Ángel Di María,2025-07-01,294,1418,0.0
 45671,Cenk Tosun,2026-01-15,36,10484,0.0
 45672,Kevin Trapp,2025-08-19,24,10004,1000000.0
+47592,Fagner,2026-01-07,199,609,0.0
 48015,Lukas Hradecky,2025-08-08,15,162,3000000.0
 50200,Kosta Barbarouses,2025-07-01,8445,36100,0.0
 50669,Nacho Fernández,2026-01-14,209,1106,0.0
@@ -33,6 +35,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 57500,César Azpilicueta,2025-08-29,13,368,0.0
 58088,Fernando Muslera,2025-07-06,141,288,0.0
 58358,Thomas Müller,2025-08-06,27,6321,0.0
+58864,Pierre-Emerick Aubameyang,2025-07-31,26069,244,0.0
 58995,Anthony Jung,2025-07-01,86,60,0.0
 59082,Heinz Lindner,2025-07-01,321,452,0.0
 59970,Taras Stepanenko,2026-03-01,7160,48332,0.0
@@ -48,6 +51,8 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 69400,Weverton,2026-01-15,1023,210,0.0
 70412,Nemanja Milunovic,2025-08-01,59358,15276,0.0
 70699,Jan Kalabiska,2025-07-01,1496,5545,0.0
+71401,Rodolfo Cota,2025-07-01,4941,3631,0.0
+72441,Rafael Tolói,2025-08-15,800,585,0.0
 72522,Luuk de Jong,2025-08-03,383,720,0.0
 74065,Wilson Morelo,2026-01-04,20590,10090,0.0
 74440,Ayron del Valle,2025-07-01,17425,22902,0.0
@@ -76,15 +81,19 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 81796,Sung-yueng Ki,2025-07-03,6500,311,
 81801,Chung-yong Lee,2026-02-11,3535,2996,
 82442,Olivier Giroud,2025-07-01,51828,1082,0.0
+82657,Christopher Braun,2026-01-18,455,7769,0.0
 82873,Pascal Groß,2026-01-02,16,1237,2000000.0
 84377,Jonatan Gómez,2025-07-06,1418,12454,0.0
+84695,Maicon,2026-01-01,978,776,0.0
 85627,Scott Bain,2025-07-01,371,1191,0.0
+85791,Stefan Lainer,2025-06-08,18,409,0.0
 85941,Stefan Ortega,2026-02-01,281,703,580000.0
 87518,Ignacio Malcorra,2026-01-14,1418,1234,0.0
 88049,Ramón Ábila,2026-01-27,2063,14602,0.0
 88103,James Rodríguez,2026-02-06,4941,56089,0.0
 88542,Rubén Botta,2026-01-14,3938,2402,0.0
 88755,Kevin De Bruyne,2025-07-01,281,6195,0.0
+89200,Rasmus Falk,2025-07-02,190,173,0.0
 91059,Joshua King,2025-07-15,415,6070,0.0
 91845,Heung-min Son,2025-08-06,148,51828,22000000.0
 91970,Juan Cuadrado,2025-08-06,800,4172,0.0
@@ -116,6 +125,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 107612,Daniel Sundgren,2025-07-08,60949,3641,0.0
 108866,Dmytro Pospelov,2025-07-01,29700,952,0.0
 110078,Eduardo,2026-01-06,609,3876,0.0
+110292,Geoffry Hairemans,2025-07-01,354,1096,0.0
 111455,Granit Xhaka,2025-07-30,15,289,15000000.0
 111819,Neto,2025-08-08,989,537,0.0
 112052,Bruno Martins Indi,2025-07-15,1090,468,0.0
@@ -183,11 +193,13 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 139503,Enner Valencia,2025-09-11,6600,4035,0.0
 140676,Kyrylo Kovalets,2026-01-27,18303,84122,0.0
 143029,Stefan Mitrovic,2026-01-29,157,669,0.0
+143798,Pavel Kaderabek,2025-07-01,533,197,0.0
 143812,Matías Vecino,2026-02-02,398,940,0.0
 144244,Pantelis Hatzidiakos,2025-07-01,1390,190,1500000.0
 144304,Ognjen Ozegovic,2025-08-04,49702,3060,90000.0
 144304,Ognjen Ozegovic,2026-01-30,3060,2672,0.0
 145115,Valon Berisha,2026-02-11,413,260,
+145339,Radomir Milosavljevic,2025-07-01,2241,7567,0.0
 146017,Marko Milosevic,2025-07-01,4645,669,0.0
 146712,Jakub Jugas,2026-01-01,5689,5545,0.0
 147361,Mayke,2025-07-30,1023,221,0.0
@@ -208,6 +220,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 155025,Fábio Cardoso,2025-09-01,720,368,0.0
 155158,Filip Bednarek,2025-07-01,238,468,0.0
 155604,Miloje Prekovic,2025-07-01,788,4633,0.0
+156561,Frank Fabra,2026-02-11,189,10093,0.0
 156779,Erik Thommy,2026-01-29,4284,1061,0.0
 157113,Nazım Sangaré,2025-08-07,1467,2832,0.0
 157396,Rob Schoofs,2025-09-01,354,3948,1400000.0
@@ -241,6 +254,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 170929,Massadio Haïdara,2025-07-03,3911,120,0.0
 170961,Thomas Delaine,2025-07-13,667,738,0.0
 171593,Lucas Rodríguez,2026-01-14,1829,12301,0.0
+171915,Yasser Al-Shahrani,2025-07-28,1114,26069,0.0
 172015,Fernando Pacheco,2025-09-10,714,27221,0.0
 172333,Bill Tuiloma,2026-01-14,78435,8445,0.0
 173573,Robin Lod,2025-12-26,56089,432,0.0
@@ -255,6 +269,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 178459,Davie Selke,2025-07-11,41,6890,0.0
 179643,Vladimír Darida,2025-07-01,605,1897,0.0
 180090,Nikola Boranijasevic,2025-09-15,2293,6622,0.0
+181375,Sébastien Haller,2025-08-18,16,200,0.0
 181380,Arthur Masuaku,2025-08-10,114,289,0.0
 181380,Arthur Masuaku,2026-01-27,289,826,0.0
 181579,James Ward-Prowse,2026-01-28,379,1132,0.0
@@ -265,6 +280,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 181778,Emerson,2025-09-01,379,244,700000.0
 181780,Rodrigo Dourado,2026-01-01,40188,3631,
 181985,Veton Berisha,2025-08-05,687,239,0.0
+182122,Didier Moreno,2026-01-08,11854,10093,
 182185,Milan Rundic,2025-08-20,9644,5544,0.0
 182201,Ally Samatta,2025-08-05,1091,738,0.0
 182712,João Cancelo,2026-01-13,1114,131,0.0
@@ -272,6 +288,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 182877,Anthony Martial,2025-09-12,2441,2407,1000000.0
 182893,Seko Fofana,2026-02-02,273,720,0.0
 182894,Jean-Philippe Gbamin,2025-07-15,260,347,0.0
+182904,Clément Lenglet,2025-06-09,131,13,0.0
 182913,Adrien Rabiot,2025-09-01,244,5,7000000.0
 183120,Nikola Storm,2025-08-04,354,589,
 183292,Svend Brodersen,2026-01-12,22171,9598,
@@ -307,6 +324,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 193256,Gauthier Gallon,2026-01-13,273,9010,0.0
 193881,Jordan McGhee,2025-07-01,511,987,0.0
 195736,Florian Grillitsch,2025-08-29,533,1075,0.0
+195778,Alexander Nübel,2026-06-30,79,27,0.0
 196227,Donis Avdijaj,2025-07-01,4467,4441,0.0
 196357,Jonathan Tah,2025-06-09,15,27,2000000.0
 196782,Jonathan Scherzer,2025-07-01,4441,266,0.0
@@ -342,6 +360,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 204103,Adama Traoré,2026-01-28,931,379,2300000.0
 204176,Taylan Antalyalı,2025-08-20,141,126,0.0
 204201,Emre Taşdemir,2025-09-12,2832,10484,0.0
+205041,Everaldo,2026-02-06,2462,10010,0.0
 205128,Mattijs Branderhorst,2025-07-01,200,385,250000.0
 205227,Mattias Käit,2025-07-15,455,938,
 205562,Thomas Lemar,2025-07-30,13,12321,0.0
@@ -374,6 +393,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 213751,Sebastian Schonlau,2025-08-21,41,6321,150000.0
 213841,Matheus Dória,2026-01-12,8590,585,0.0
 214073,Carljohan Eriksson,2025-08-01,10217,6399,0.0
+214238,Nikita Chernov,2025-08-07,232,2696,0.0
 214269,Bryan Urueña,2026-01-01,38628,20590,0.0
 214316,Luciano Vietto,2026-01-27,1444,1775,0.0
 214715,Branko Jovicic,2025-07-16,413,3137,0.0
@@ -397,6 +417,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 221285,Furkan Soyalp,2025-09-08,2832,3205,0.0
 221289,Vojtech Vorel,2026-01-28,197,5546,0.0
 221316,Lucas Vázquez,2025-08-26,418,15,0.0
+221805,Ignacio Rivero,2026-01-06,3711,13353,
 221958,Roman Yaremchuk,2026-02-02,683,1041,0.0
 221968,Kosuke Kinoshita,2025-06-02,6632,2697,
 222813,Marko Grujić,2025-09-02,720,2441,0.0
@@ -422,7 +443,6 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 226524,Morten Thorsby,2026-02-02,252,2239,2200000.0
 226530,Bjørn Inge Utvik,2025-08-21,6321,10217,250000.0
 226739,Anthony Cáceres,2025-07-01,8054,71085,0.0
-226980,Viktor Budinsky,2025-07-01,1496,377,
 227039,Younes Namli,2025-08-06,1269,738,0.0
 227081,Joaquín Correa,2025-06-10,46,537,0.0
 227110,Jordan Torunarigha,2025-07-01,157,41,0.0
@@ -435,6 +455,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 229616,Elias Andersson,2025-09-08,238,5724,0.0
 229625,Dino Mikanovic,2025-08-01,24575,6429,0.0
 229736,Alisson,2026-03-06,585,2462,0.0
+229817,Ali Sowe,2025-07-17,1083,126,0.0
 229877,Ali Al-Bulayhi,2026-02-01,1114,9840,0.0
 229940,Saleh Al-Amri,2025-08-09,8023,6070,
 230336,Sigurd Rosted,2026-01-30,11141,10217,0.0
@@ -446,11 +467,13 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 232271,Sofiane Boufal,2026-01-14,3948,738,0.0
 232418,Ondrej Duda,2025-07-16,276,7732,0.0
 233235,Jan Fortelny,2025-09-08,1322,814,
+234153,Lukas Masopust,2025-07-01,62,697,
 234509,André Onana,2025-09-11,985,449,0.0
 234523,Antonio Sanabria,2025-08-21,416,2239,2500000.0
 234538,Victor Luís,2026-02-12,978,3876,
 234733,Panagiotis Deligiannidis,2025-07-01,3385,4603,0.0
 234733,Panagiotis Deligiannidis,2026-01-21,4603,6676,0.0
+234781,Maxwel Cornet,2025-09-01,379,252,0.0
 234811,Rui Silva,2025-07-01,150,336,4000000.0
 234850,Georgios Giakoumakis,2025-08-13,3711,1091,0.0
 234918,Rodolfo Pizarro,2025-07-01,82696,49283,0.0
@@ -459,6 +482,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 235347,Maksim Rudakov,2026-02-11,41231,14589,0.0
 236468,Artem Shabanov,2025-07-01,18303,55686,0.0
 236590,Christian Ramirez,2026-02-27,1061,72309,0.0
+236734,Axel Werner,2025-07-01,1531,1418,0.0
 236734,Axel Werner,2026-01-16,1418,12301,0.0
 237623,Oleksandr Filippov,2025-07-01,18303,53646,0.0
 237658,Michel Aebischer,2025-08-03,1025,4172,0.0
@@ -491,6 +515,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 243633,Aaron Tshibola,2026-02-02,2672,2553,0.0
 243714,Kingsley Coman,2025-08-15,27,18544,25000000.0
 243879,Charles Pickel,2025-08-27,2239,714,0.0
+244256,Greg Kiltie,2025-07-01,465,2553,
 244275,Gabriel Barbosa,2026-01-03,609,221,0.0
 245337,Walker Zimmerman,2026-01-02,63966,11141,0.0
 247555,Edimilson Fernandes,2025-07-14,39,452,600000.0
@@ -498,6 +523,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 248030,Renzo López,2025-07-10,50531,2125,0.0
 248271,Umut Nayir,2026-01-29,2293,449,0.0
 248355,Vaclav Jurecka,2026-01-02,126,377,0.0
+248395,Pawel Bochniewicz,2026-01-26,306,428,
 248938,Maksym Tretyakov,2026-02-27,48332,39097,0.0
 249102,Anton Salétros,2026-01-26,272,432,2700000.0
 249157,Fredrik Jensen,2025-07-11,167,605,0.0
@@ -555,6 +581,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 261010,Vlasiy Sinyavskiy,2026-01-16,715,377,
 261407,Sang-min Sim,2025-06-13,3535,30925,0.0
 261503,Álvaro Fidalgo,2026-02-01,3631,150,2000000.0
+261913,Milan Havel,2026-01-23,941,715,
 261935,Albert Vallci,2026-02-06,257,122,0.0
 262022,Jamal Thiaré,2026-02-02,51663,813,170000.0
 262262,Ángel Romero,2026-01-27,199,189,0.0
@@ -605,6 +632,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 273738,Héctor Hernández,2026-01-27,199,2424,0.0
 274340,Andrija Majdevac,2025-07-01,6418,788,0.0
 274373,Rami Kaib,2025-07-15,1101,1011,0.0
+274373,Rami Kaib,2026-02-03,1101,1011,
 274862,Moses Simon,2025-07-01,995,10004,7000000.0
 275218,Augusto Batalla,2025-07-01,209,367,1600000.0
 275303,Hans Hateboer,2025-10-17,273,1041,0.0
@@ -650,6 +678,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 285323,Baptiste Santamaria,2025-08-07,273,1049,2000000.0
 285548,Fabián Balbuena,2025-07-26,121,210,0.0
 285775,Nikola Mileusnic,2025-08-13,970,8445,0.0
+285810,Omar Fernández,2026-01-01,4941,11648,0.0
 286170,Tarık Çetin,2025-07-13,126,36,0.0
 286384,Eric Bailly,2025-08-18,1050,2497,0.0
 286415,Pau López,2025-07-01,244,1804,4800000.0
@@ -681,6 +710,8 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 292130,Milosz Trojak,2025-06-05,6110,3535,0.0
 292199,Uğurcan Çakır,2025-09-01,449,141,27500000.0
 292265,Seung-kyum Im,2026-03-26,38898,30925,
+292356,Lazaros Lamprou,2025-07-01,9644,60949,0.0
+292520,Petr Kodes,2026-01-16,1897,814,0.0
 292666,Petar Bockaj,2025-07-02,419,599,0.0
 292731,Danielzinho,2026-01-01,3876,585,0.0
 292985,Álvaro Montero,2025-07-17,2350,1029,0.0
@@ -759,6 +790,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 318112,Antonin Rusek,2025-09-08,2311,1322,0.0
 318508,Olivier Boscagli,2025-07-02,383,1237,0.0
 318523,Romain Perraud,2025-08-08,150,1082,3000000.0
+318541,Harrison Delbridge,2026-01-23,2996,25580,0.0
 319202,Radu Boboc,2025-07-01,6429,15906,0.0
 319231,Claudiu Micovschi,2026-01-13,455,41278,40000.0
 319253,Alexandru Țîrlea,2026-02-06,7769,37624,0.0
@@ -789,8 +821,10 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 324690,Jonathan Ikoné,2025-09-01,430,10004,2000000.0
 324795,Mahdi Camara,2025-08-13,3911,273,8000000.0
 324811,Arnaud Nordin,2026-02-02,39,273,0.0
+325097,Luis Vásquez,2026-01-06,10093,6495,
 325179,Oscar Hedvall,2025-07-23,1063,76,
 325443,Viktor Gyökeres,2025-07-26,336,11,66900000.0
+325598,Víctor Guzmán,2025-07-01,6711,4035,0.0
 325603,Daniel Ríos,2026-01-26,6711,4078,0.0
 325887,Filip Uremovic,2025-08-02,447,9598,800000.0
 325924,Ahmed Touba,2025-07-01,6890,265,1000000.0
@@ -801,11 +835,13 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 328609,Derek Cornelius,2025-09-01,244,124,0.0
 329145,Diego Carlos,2025-09-01,36,1047,0.0
 329373,Carlo Boukhalfa,2025-07-01,35,257,0.0
+329401,Rajmund Mikus,2025-07-01,13726,450,0.0
 329517,Georgios Masouras,2025-08-13,683,6070,0.0
 329813,João Virgínia,2025-07-25,29,336,0.0
 330208,Alessandro Vogliacco,2025-08-31,252,1091,0.0
 330876,Kubilay Kanatsızkuş,2025-07-01,1467,10484,0.0
 331245,Juan Franco,2026-01-14,1829,14687,0.0
+331575,Birk Risa,2025-07-14,40058,687,
 331726,Tammy Abraham,2025-07-01,12,114,0.0
 331726,Tammy Abraham,2026-01-26,12,114,15000000.0
 331726,Tammy Abraham,2026-01-27,114,405,21000000.0
@@ -835,11 +871,10 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 338070,Konstantinos Tsimikas,2025-08-31,31,12,0.0
 338285,Unai Núñez,2025-07-25,940,276,0.0
 338285,Unai Núñez,2026-01-24,940,1049,0.0
-338285,Unai Núñez,2026-01-24,276,940,0.0
-338285,Unai Núñez,2026-06-30,1049,940,0.0
 338629,Sebastiaan Bornauw,2025-07-01,82,399,6000000.0
 338635,Hannes Delcroix,2026-01-15,1132,2790,0.0
 338637,Daam Foulon,2025-07-01,354,1096,0.0
+338962,Alfredo Morelos,2026-01-24,221,8172,0.0
 339041,Hugo Jan Backovsky,2026-01-23,697,450,
 339080,Richard Sedlacek,2025-09-08,814,1322,
 339332,Noa Lang,2025-07-17,383,6195,25000000.0
@@ -853,6 +888,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 340166,Alessio Castro-Montes,2025-09-01,3948,3,2000000.0
 340172,Lindon Selahi,2025-07-01,144,88,0.0
 340251,Burak Kapacak,2025-07-12,36,3205,0.0
+340251,Burak Kapacak,2026-01-09,36,3205,0.0
 340325,Reiss Nelson,2025-09-01,11,1148,0.0
 340491,Joca,2025-07-18,820,60949,0.0
 340918,Caoimhín Kelleher,2025-07-01,31,1148,14800000.0
@@ -925,7 +961,9 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 353404,Gaëtan Perrin,2026-02-02,16704,1082,5000000.0
 353785,Ryoya Ogawa,2025-06-09,475,2241,
 353792,Asahi Masuyama,2025-07-07,23581,23568,
+353826,Robert Gumny,2025-07-01,167,238,0.0
 353878,Mitsuki Saito,2025-07-22,3958,593,0.0
+353878,Mitsuki Saito,2026-02-01,3958,593,
 353880,Yuto Iwasaki,2026-01-12,9597,23581,
 353886,Keigo Tsunemoto,2025-07-01,61,26,1900000.0
 353900,Toshiki Takahashi,2025-07-25,828,1062,
@@ -952,6 +990,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 357117,Alban Lafont,2025-07-17,995,265,0.0
 357162,Florentino,2025-09-01,294,1132,0.0
 357163,Filipe Soares,2025-07-22,1091,982,0.0
+357165,João Lameira,2025-07-01,2741,4959,0.0
 357628,Alfon González,2025-07-01,940,368,0.0
 357628,Alfon González,2026-01-27,368,1050,0.0
 357658,Mark Travers,2025-07-15,989,29,4600000.0
@@ -988,6 +1027,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 364244,Godfried Frimpong,2025-08-07,979,10484,0.0
 364257,Ivan,2026-01-30,6600,10997,0.0
 364406,João Gamboa,2025-07-07,324,6502,
+364450,Fawaz Al-Sqoor,2026-01-31,8023,9840,0.0
 364450,Fawaz Al-Sqoor,2026-06-30,7732,8023,0.0
 364773,Nader Al-Sharari,2025-07-16,9840,18544,0.0
 364861,Fousseni Diabaté,2025-09-08,527,10484,0.0
@@ -997,6 +1037,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 365108,Dan Ndoye,2025-07-31,1025,703,42000000.0
 365175,Benson Sakala,2025-07-01,5546,715,0.0
 365544,Pontus Dahlberg,2026-01-30,801,353,250000.0
+365756,Cristian Arrieta,2026-01-01,10090,10503,
 366045,Ablie Jallow,2025-07-01,347,61,0.0
 366194,Abdurrahim Dursun,2025-08-01,589,820,0.0
 366324,Álvaro Angulo,2025-07-15,1234,7633,425000.0
@@ -1037,6 +1078,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 371000,David Colina,2025-07-26,167,327,0.0
 371009,Rony,2026-01-30,330,221,3000000.0
 371141,Stanley Nsoki,2025-07-24,533,89,0.0
+371168,Roberto de la Rosa,2025-07-01,4035,2407,
 371169,Haret Ortega,2025-07-01,49283,1403,0.0
 371171,Alexis Gutiérrez,2025-07-01,3711,3631,4300000.0
 371256,Tetê,2026-01-11,265,210,6200000.0
@@ -1059,6 +1101,8 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 375376,Pedro Álvaro,2025-07-01,1465,605,0.0
 375378,Afonso Sousa,2025-08-15,238,152,3000000.0
 375383,Romário Baró,2025-08-22,720,7154,0.0
+375391,Joel Asoro,2026-03-25,347,1044,0.0
+375403,Kristoffer Tønnessen,2026-01-30,353,267,0.0
 375667,Daniil Utkin,2025-07-01,1083,2741,0.0
 375857,Kristijan Bistrovic,2025-09-06,2410,71985,0.0
 376127,Stefan Kovac,2025-07-01,669,2741,1200000.0
@@ -1085,6 +1129,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 380415,Henry Onyekuru,2025-07-21,50531,820,0.0
 380919,Nihad Mujakic,2025-07-01,669,7160,0.0
 380919,Nihad Mujakic,2026-01-08,669,2832,0.0
+381349,Nökkvi Thórisson,2025-07-01,82686,468,
 381349,Nökkvi Thórisson,2026-02-03,468,1434,0.0
 381469,Steven Benda,2026-02-03,931,234,0.0
 381714,Danil Prutsev,2025-08-28,232,932,0.0
@@ -1101,12 +1146,14 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 384823,Oskar Repka,2025-07-04,6456,9644,700000.0
 385105,Gabriel Suazo,2025-07-12,415,368,0.0
 385271,Allan,2026-02-06,614,199,0.0
+385394,Alberto Dossena,2026-01-21,1047,1390,0.0
 386047,Axel Disasi,2026-02-02,631,379,0.0
 386455,Riccardo Sottil,2025-08-10,430,1005,0.0
 386685,Matheo Raab,2025-07-11,41,89,400000.0
 386786,Darko Churlinov,2025-09-01,1132,120,
 387105,Luka Ivanušec,2025-07-13,234,1091,0.0
 387191,Daiki Hashioka,2026-02-02,62,157,0.0
+387502,Go Hatano,2026-01-12,6631,23581,
 387579,Scott Tiffoney,2025-07-01,511,2553,0.0
 387611,Lima,2026-02-09,2462,3631,0.0
 387626,Leon Bailey,2025-08-20,405,12,0.0
@@ -1125,12 +1172,14 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 391780,Derrick Köhn,2025-08-19,141,89,4000000.0
 391907,Aleksandr Ektov,2025-07-01,16704,49702,500000.0
 392085,Nicolò Zaniolo,2025-09-01,141,410,0.0
+392538,Tommaso Pobega,2025-07-22,5,1025,0.0
 392576,Jani Atanasov,2025-07-29,5689,4603,0.0
 392757,Marc Guéhi,2026-01-19,873,281,23000000.0
 392763,Ian Poveda,2026-03-02,289,17425,0.0
 392767,Danny Namaso,2025-08-17,720,290,0.0
 392770,Angel Gomes,2025-07-04,1082,244,0.0
 392770,Angel Gomes,2026-02-02,244,543,0.0
+392777,Jonathan Panzo,2025-07-01,703,2425,0.0
 392966,Nadir Zortea,2025-08-20,1390,1025,7500000.0
 393238,Zakaria Aboukhlal,2025-07-29,415,416,7500000.0
 393239,Mitchell van Bergen,2025-08-18,317,468,500000.0
@@ -1138,6 +1187,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 393621,Douglas Augusto,2025-07-12,995,16704,6500000.0
 393686,Tobias Lawal,2025-07-09,413,1184,3200000.0
 393696,Kelvin Osorio,2026-01-01,9811,38628,0.0
+393745,Jusuf Gazibegovic,2026-01-01,3,122,0.0
 393825,Silvio Gorican,2026-01-27,11194,999,150000.0
 393858,Aleksandr Soldatenkov,2025-09-11,2696,41231,1000000.0
 394018,Lukas Fadinger,2025-07-01,3551,987,0.0
@@ -1145,6 +1195,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 394127,Mouhamed Belkheir,2025-07-01,385,3901,300000.0
 394236,Filip Ugrinic,2025-08-08,452,1049,4000000.0
 394872,Rayyan Baniya,2026-02-04,449,2293,1000000.0
+395122,Santiago Colombatto,2026-06-30,2497,4941,0.0
 395234,Batista Mendy,2025-09-01,449,368,0.0
 395236,Yacine Adli,2025-09-10,5,9840,7000000.0
 395512,Antoine Bernede,2025-07-01,527,276,2000000.0
@@ -1191,11 +1242,13 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 402112,Morlaye Sylla,2025-08-26,8024,50532,0.0
 402151,Sang-heon Lee,2025-11-17,21459,6505,0.0
 402160,Jin-ya Kim,2025-06-20,6500,6499,
+402167,Se-hun Oh,2026-06-30,1062,23568,0.0
 402168,Ju-hyeon Lee,2026-01-16,35759,6502,0.0
 402825,Luquinhas,2026-01-26,2423,7154,60000.0
 403187,Dani Fernández,2026-01-21,6676,2696,0.0
 403290,Dario Špikić,2025-08-15,419,2425,600000.0
 403568,Stephen Welsh,2025-09-01,371,987,0.0
+403568,Stephen Welsh,2026-02-02,371,987,0.0
 403673,Mikael Anderson,2025-07-08,678,1044,2000000.0
 403690,Japhet Sery Larsen,2026-01-26,1100,25467,1500000.0
 403723,Hrvoje Babec,2026-01-16,327,6500,
@@ -1230,6 +1283,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 410158,Rodrigo Becão,2026-01-15,36,10484,0.0
 410281,Renato Pantalon,2025-09-08,2431,1322,0.0
 411838,Bruno Viana,2025-08-04,776,11282,0.0
+412366,Brenner,2025-08-21,410,51772,0.0
 412366,Brenner,2026-01-28,410,978,5000000.0
 412372,Lucão,2026-01-16,8793,2424,
 412513,Thomas Henry,2025-07-03,276,3057,0.0
@@ -1244,11 +1298,14 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 413461,Giotto Morandi,2025-07-01,504,61,0.0
 413558,Geovanni Banguera,2026-01-13,20590,10090,0.0
 413658,Duván Vergara,2025-07-06,2352,1444,850000.0
+413983,Diego Valoyes,2026-01-19,49283,3938,0.0
+414775,Jordy Monroy,2025-12-31,9811,11648,0.0
 414908,Marshall Munetsi,2026-01-16,543,10004,0.0
 414956,Bruno Goda,2025-07-02,144,419,0.0
 415035,Koki Machida,2025-07-01,3948,533,4750000.0
 415383,Hervé Koffi,2025-07-01,826,1420,0.0
 415550,Joaquín Ardaiz,2025-07-06,1030,12454,0.0
+416660,Ramiz Zerrouki,2025-07-30,234,317,0.0
 416802,Thierry Lutonda,2025-08-07,1269,3901,
 417084,Keiller,2026-03-03,6600,776,0.0
 417228,Danylo Sikan,2026-01-21,449,58,4000000.0
@@ -1272,11 +1329,13 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 420210,Lutsharel Geertruida,2025-09-01,23826,289,0.0
 420213,Quinten Timber,2026-01-23,234,244,4500000.0
 420465,Tiago Djaló,2025-08-27,506,114,3500000.0
+421011,Adrián Parra,2026-01-01,32041,10503,
 421194,Joaquín Varela,2025-07-10,20590,9961,0.0
 421710,Patryk Szysz,2025-09-02,6890,6107,0.0
 421823,Matteo Di Giusto,2025-07-21,242,434,1000000.0
 421873,Elia Caprile,2025-07-01,6195,1390,8200000.0
 421927,Adrian Rus,2025-09-02,4172,40812,0.0
+421935,Maycon,2025-12-31,199,660,0.0
 421935,Maycon,2026-01-10,660,330,0.0
 422281,Muhammed Cham,2025-08-30,449,62,0.0
 422401,Milton Valenzuela,2025-07-16,2790,1234,0.0
@@ -1296,6 +1355,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 424072,Mathias Pereira Lage,2025-07-01,3911,35,0.0
 424237,Tomas Zlatohlavek,2026-01-16,377,814,340000.0
 424676,Juninho,2026-01-01,614,7633,5000000.0
+424881,Omar Richards,2025-09-01,703,2425,0.0
 425028,José Luis Rodríguez,2025-07-01,159,49283,1700000.0
 425306,Matt Turner,2025-08-01,703,1041,8000000.0
 425306,Matt Turner,2025-08-02,1041,626,0.0
@@ -1335,6 +1395,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 432175,Marcos López,2025-07-01,234,190,1200000.0
 432400,Fuki Yamada,2026-01-12,593,6631,
 432407,Jun Nishikawa,2026-02-01,1022,22171,
+432658,Yuriy Kopyna,2025-08-06,18303,48726,0.0
 432682,Lars Olden Larsen,2025-08-22,467,1293,0.0
 432682,Lars Olden Larsen,2026-01-30,467,1293,300000.0
 432914,John Victor,2025-08-31,537,703,8000000.0
@@ -1376,6 +1437,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 442552,Houboulang Mendes,2026-01-21,385,61,
 444100,Alexis Maldonado,2025-08-31,830,2417,430000.0
 444380,Youssef El Kachati,2025-07-01,1434,467,0.0
+444387,Lamin Jawo,2025-07-03,5546,1322,
 444523,Lucas Paquetá,2026-01-28,379,614,42000000.0
 444920,Guilherme,2026-01-26,221,9168,1800000.0
 445101,Rodrigues,2026-01-15,218,3876,0.0
@@ -1422,12 +1484,15 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 457673,Gabriel Strefezza,2026-02-02,683,130,0.0
 457738,Jovo Lukić,2025-07-01,40812,6429,0.0
 457931,Luiz Felipe,2025-07-07,244,367,0.0
+458047,Rodrigo Fernández Cedrés,2026-01-14,221,1234,0.0
 458251,Everton Galdino,2026-01-20,6631,3876,0.0
 458715,Robson Bambu,2025-09-12,1075,40188,400000.0
 459115,Jan Hurtado,2026-01-28,1106,60949,0.0
 459128,Marco Brescianini,2026-01-09,800,430,0.0
 459242,Franco Negri,2026-01-27,114977,9168,0.0
+459390,Tore André Sørås,2026-02-18,4309,23184,0.0
 459467,Jorman Campuzano,2025-07-14,189,8172,1450000.0
+459661,Eddie Salcedo,2025-07-02,46,653,0.0
 460651,Antoine Makoumbou,2025-07-02,1390,152,1500000.0
 460939,Tijjani Reijnders,2025-06-10,5,281,54900000.0
 461607,Estéban Lepaul,2025-08-28,1420,273,13500000.0
@@ -1495,6 +1560,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 470394,Kenneth Taylor,2026-01-09,610,398,16850000.0
 470607,Brennan Johnson,2026-01-02,148,873,40000000.0
 470789,Zlatan Sehovic,2025-07-09,669,450,0.0
+470796,Boris Popović,2025-07-01,520,8024,0.0
 470800,Radivoj Bosic,2026-01-19,7567,3137,150000.0
 470811,Neta Lavi,2025-08-12,596,23568,800000.0
 470986,Sam Sutton,2025-07-01,8445,970,0.0
@@ -1508,6 +1574,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 474967,Abdulrahman Al-Dawsari,2025-08-22,26069,91427,
 475188,Kiernan Dewsbury-Hall,2025-08-06,631,29,28650000.0
 475407,Dani Figueira,2025-07-07,1465,2424,0.0
+475413,Sacha Boey,2026-02-05,27,141,0.0
 475949,Benjamin Nygren,2025-07-01,2778,371,1500000.0
 476102,Marcão,2025-07-18,18487,3535,0.0
 476219,Bojan Miovski,2025-08-30,12321,124,3000000.0
@@ -1540,6 +1607,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 482102,Andreas Pyndt,2025-07-07,7945,5776,0.0
 482141,Mike Eerdhuijzen,2025-07-01,468,200,1300000.0
 482647,Stefan Cleveland,2025-12-10,72309,4284,43000.0
+483063,Berat Özdemir,2025-07-01,7732,6890,0.0
 484387,Matty Longstaff,2025-08-13,11141,4078,192000.0
 484547,Jeremie Frimpong,2025-07-01,15,31,40000000.0
 484756,Djordje Mihailovic,2025-08-07,1247,11141,6850000.0
@@ -1575,6 +1643,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 490971,Kristall Máni Ingason,2026-01-30,5817,1100,1400000.0
 491039,Marko Bulat,2025-08-01,419,9644,800000.0
 491296,Anass Zaroury,2025-08-03,826,265,0.0
+491533,Kevin Moreno,2026-01-01,9961,22902,0.0
 491587,Alexis Duarte,2025-09-02,232,221,3400000.0
 491596,Braian Ojeda,2026-01-02,6643,45604,1000000.0
 491603,Blas Armoa,2026-01-21,11831,14687,0.0
@@ -1587,6 +1656,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 492319,Franco Israel,2025-07-27,336,416,4500000.0
 492634,Henok Teklab,2025-09-05,3948,2727,0.0
 492728,Motoki Nagakura,2025-06-07,828,6631,0.0
+492728,Motoki Nagakura,2026-02-01,828,6631,
 492955,Frantzdy Pierrot,2026-02-05,2441,126,0.0
 493513,Karl Hein,2025-08-22,11,86,0.0
 494177,Noah Holm,2025-09-02,195,1100,1300000.0
@@ -1598,9 +1668,11 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 495722,Devis Vásquez,2026-02-06,12,114,0.0
 495752,Taichi Hara,2026-01-31,593,35,0.0
 495839,Andrias Edmundsson,2026-02-02,2118,276,2500000.0
+495923,Oleg Ilyin,2025-09-04,48332,39097,0.0
 496341,Mads Hedenstad,2026-01-19,353,678,0.0
 496606,Dominick Zator,2025-07-01,6110,6107,0.0
 496745,Emil Holm,2026-02-02,1025,506,0.0
+496767,Juan José Perea,2025-07-26,79,260,0.0
 496857,Edon Zhegrova,2025-09-01,1082,506,15500000.0
 497175,Aurélien Scheidler,2025-08-19,9010,172,1500000.0
 498237,David Carmo,2025-08-29,703,2497,0.0
@@ -1628,6 +1700,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 501749,Seiji Kimura,2025-08-08,6631,968,700000.0
 501818,Johannes Nuñez,2025-08-18,23184,3837,500000.0
 502017,Balsa Popovic,2025-07-07,53,159,900000.0
+502017,Balsa Popovic,2025-07-08,159,53,0.0
 502239,Michel-Ange Balikwisha,2025-08-28,1096,371,5200000.0
 502247,Louis Patris,2025-07-01,58,475,1750000.0
 502247,Louis Patris,2025-09-02,475,3948,3800000.0
@@ -1669,13 +1742,15 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 508134,Juan Ignacio Méndez,2025-07-24,1286,1829,0.0
 508371,Emil Konradsen Ceide,2025-07-11,6574,195,1800000.0
 508639,Naci Ünüvar,2026-01-27,317,1304,0.0
-509575,Daiki Miya,2026-03-27,1066,9597,
+509390,Miguel Navarro,2026-02-17,3938,1247,0.0
 509875,Amin Al-Bukhari,2025-08-26,18544,27221,0.0
 509893,Awn Al-Saluli,2025-09-09,28844,34911,0.0
 509898,Ali Al-Asmari,2026-01-26,34911,9840,0.0
+509912,Fahad Al-Rashidi,2026-01-30,18487,28844,0.0
 509916,Tom Barlow,2026-01-12,432,51772,0.0
 510241,Tonio Teklic,2025-07-22,449,88,0.0
 510241,Tonio Teklic,2026-01-10,88,327,0.0
+510244,Chang-rae Ha,2026-01-16,1066,6499,
 510310,Sivert Mannsverk,2025-08-20,610,197,0.0
 510963,Miguel Muñoz,2025-07-24,6112,8818,0.0
 511119,Halil Yeral,2025-08-01,152,7160,0.0
@@ -1733,6 +1808,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 529425,Ennio van der Gouw,2026-02-02,3508,2425,0.0
 529548,Michal Rakoczy,2026-01-26,5689,428,
 530131,Panagiotis Katsikas,2025-07-15,3385,653,0.0
+530447,Tae-hyun An,2026-01-16,19684,35759,0.0
 530737,Richard,2025-07-17,11282,6600,
 531065,Oussama El Azzouzi,2025-08-01,1025,290,0.0
 531289,Fabian Wohlmuth,2025-07-01,266,4441,500000.0
@@ -1776,9 +1852,12 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 538918,Sebastiano Esposito,2025-08-12,46,1390,0.0
 538971,Naouirou Ahamada,2026-01-07,873,290,0.0
 538974,Janis Antiste,2025-07-17,6574,170,0.0
+538998,Timothée Pembélé,2026-01-06,289,738,0.0
 539043,Luis Palma,2025-07-21,371,238,0.0
 539067,Nicolás Díaz,2025-07-01,13353,5662,0.0
 539134,Daniel Maldini,2026-01-27,800,398,0.0
+539232,Jessy Deminguet,2025-07-01,667,347,
+539287,Callum Timmins,2025-07-01,5551,970,0.0
 539662,Brage Skaret,2025-08-18,3837,23184,0.0
 539677,Sebastian Tounekti,2025-09-01,1059,371,6400000.0
 539738,Oleg Gorin,2025-07-23,48726,63007,0.0
@@ -1800,13 +1879,12 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 543727,Botond Balogh,2025-09-07,130,120,0.0
 543771,Kristjan Asllani,2025-08-25,46,416,0.0
 543771,Kristjan Asllani,2026-01-30,46,114,0.0
-543771,Kristjan Asllani,2026-01-30,416,46,0.0
-543771,Kristjan Asllani,2026-06-30,114,46,0.0
 544148,Tomas Cvancara,2025-07-26,18,589,0.0
 544148,Tomas Cvancara,2026-01-22,18,371,0.0
 544931,Christian Cappis,2025-07-24,239,8816,500000.0
 545503,Seong-hoon Cheon,2025-07-24,6499,6500,
 546000,Diego Pituca,2025-08-08,221,23581,0.0
+546172,Nonato,2026-01-01,221,2462,
 546186,Georgios Vagiannidis,2025-08-06,265,336,13000000.0
 546543,Darwin Núñez,2025-08-09,31,1114,53000000.0
 547754,Ianis Stoica,2025-07-28,58049,2431,1300000.0
@@ -1826,6 +1904,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 549012,Gustavo Furtado,2026-02-19,16704,41231,0.0
 549016,Iuri Tavares,2025-07-09,78435,599,0.0
 549027,Martim Neto,2025-07-30,294,1531,1500000.0
+549039,Matous Trmal,2025-07-01,5546,814,
 549294,Fernando Beltrán,2025-07-01,6711,4941,2600000.0
 549378,Sander Tangvik,2026-01-22,195,41,2600000.0
 549966,Jackson Muleka,2025-07-03,114,91427,1500000.0
@@ -1890,6 +1969,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 565981,Martín Barrios,2026-01-25,1444,928,0.0
 566068,Jonathan Cissé,2025-07-01,4959,6429,0.0
 566410,Elias Hagen,2026-03-25,76,5619,0.0
+566677,Nelson Abbey,2025-07-01,683,2425,0.0
 566799,James Trafford,2025-07-29,1132,281,31200000.0
 566911,Yassin Oukili,2026-02-02,3268,385,
 566931,Xavi Simons,2025-08-29,23826,148,65000000.0
@@ -1925,6 +2005,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 571896,Johan Caballero,2026-01-01,20590,17425,0.0
 571908,Neyder Moreno,2026-02-06,6495,830,0.0
 571912,Daniel Mantilla,2025-07-24,9961,38628,0.0
+571912,Daniel Mantilla,2026-01-01,9961,38628,0.0
 572042,Johan Carbonero,2026-01-01,1444,6600,3410000.0
 572076,Jean Carlos Pestaña,2026-01-14,9811,11854,0.0
 572077,Edwar López,2026-01-06,11648,10503,0.0
@@ -1933,6 +2014,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 572265,Lorenzo Lucca,2026-01-23,6195,703,0.0
 572326,Christopher Wooh,2025-09-05,273,232,0.0
 572867,Jader Quiñónes,2026-01-17,10503,6984,0.0
+574660,Strahinja Erakovic,2026-02-04,964,159,0.0
 574670,Luka Bijelovic,2025-09-08,15276,4633,0.0
 574758,Garcia,2025-07-06,1023,3329,2000000.0
 575367,Richard Ledezma,2025-07-01,383,6711,0.0
@@ -1959,6 +2041,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 579284,Joe Mendes,2025-07-10,1075,152,1200000.0
 579287,Daniel Svensson,2025-07-01,2778,16,6500000.0
 579459,Albian Hajdari,2025-08-25,2790,533,5000000.0
+579628,Leonard Owusu,2026-03-11,669,3837,0.0
 580117,Filip Lehky,2025-07-01,450,5546,
 580120,David Tkac,2025-07-04,5545,2311,500000.0
 580129,Vojtech Sychra,2026-01-16,1496,697,
@@ -1969,6 +2052,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 580560,Jon Pacheco,2025-08-25,681,1108,0.0
 580623,Elias Scherf,2026-02-06,4467,3551,
 580978,Christos Zafeiris,2025-08-26,62,1091,10500000.0
+580978,Christos Zafeiris,2025-08-27,1091,62,0.0
 581109,Odin Thiago Holm,2026-03-31,371,76,0.0
 581326,Ville Koski,2026-01-31,999,1108,0.0
 581329,Archie Brown,2025-07-12,157,36,8000000.0
@@ -1977,7 +2061,6 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 581671,Yimy Gómez,2025-07-08,10093,17425,0.0
 581671,Yimy Gómez,2026-02-05,10093,9811,0.0
 581672,Samuel Iling-Junior,2026-02-02,405,4172,0.0
-581672,Samuel Iling-Junior,2026-06-30,4172,405,0.0
 581977,Min-kyu Song,2026-01-21,6502,6500,0.0
 582074,Timur Suleymanov,2025-07-01,932,1083,400000.0
 582982,Hayen Palacios,2026-02-09,679,10093,0.0
@@ -2028,6 +2111,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 590841,Migouel Alfarela,2025-09-12,255,605,700000.0
 591193,Niels Nkounkou,2025-09-01,24,416,0.0
 591880,Mimeirhel Benita,2025-07-01,234,1304,1000000.0
+592347,Júnior Santos,2026-03-06,330,537,0.0
 592373,Lucas Oliveira,2026-01-01,978,3876,0.0
 592387,Sebastian Sebulonsen,2025-07-18,206,3,2500000.0
 592403,Adem Zorgane,2025-07-01,172,3948,4300000.0
@@ -2043,12 +2127,14 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 594926,Naïs Djouahra,2025-07-02,144,8024,0.0
 594991,Mohamed Bayo,2025-08-31,1082,2832,0.0
 595650,Nikola Stulic,2025-08-27,172,1005,5000000.0
+595940,Zico Buurmeester,2025-09-01,1090,1269,0.0
 596055,Mihailo Orescanin,2025-07-01,33328,6622,0.0
 596067,Felippe Cardoso,2026-02-02,3725,32328,1500000.0
 596148,Djevencio van der Kust,2025-07-18,468,1304,
 596178,Rick Meissen,2025-08-04,468,798,
 597165,Samuel Teles,2025-07-01,4959,40812,0.0
 597727,Daniel Gutiérrez,2026-01-04,82696,5662,
+598148,Marios Pourzitidis,2025-07-01,697,450,0.0
 598577,Florian Wirtz,2025-07-01,15,31,125000000.0
 598791,Tsuyoshi Watanabe,2025-07-23,157,234,8000000.0
 598838,Adonis Frías,2025-09-02,4941,221,3450000.0
@@ -2088,6 +2174,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 607223,Rayan Cherki,2025-06-10,1041,281,36500000.0
 607226,Loum Tchaouna,2025-07-02,398,1132,13000000.0
 607922,Dragan Bojat,2026-01-19,159,788,0.0
+607922,Dragan Bojat,2026-02-11,159,788,0.0
 608172,Ardon Jashari,2025-08-06,2282,5,36000000.0
 608216,Gabriel Menino,2026-01-14,330,221,0.0
 608469,Adolfo Gaich,2025-08-29,2410,2696,0.0
@@ -2097,12 +2184,14 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 608943,Lucas Silva,2026-01-27,6500,2125,0.0
 609518,Luís Esteves,2025-07-01,982,2424,0.0
 610083,Unai Vencedor,2025-09-01,621,3368,0.0
+610228,Mateo Bajamich,2026-01-14,14554,14602,0.0
 610335,Iván Jaime,2025-08-21,720,4078,0.0
 610400,William Bøving,2025-09-01,122,39,3500000.0
 610417,Andrew,2026-01-15,2424,614,1500000.0
 610440,Valdemar Lund,2025-08-18,687,443,0.0
 610442,Rasmus Højlund,2025-09-01,985,6195,0.0
 610484,Adel Bettaieb,2025-07-13,6429,41278,0.0
+610566,Joan Parra,2026-01-01,7136,6984,
 610590,Agustín Palavecino,2025-06-01,1146,4035,0.0
 610590,Agustín Palavecino,2026-01-06,1146,3711,4710000.0
 610628,Justin Haak,2025-12-29,40058,1061,0.0
@@ -2147,6 +2236,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 619657,Tobias Gulliksen,2025-09-02,1044,170,3800000.0
 620313,Lucas Gourna-Douath,2026-01-16,409,738,0.0
 620318,Rocco Ascone,2025-08-05,2778,1011,0.0
+620318,Rocco Ascone,2026-01-29,2778,1011,
 620696,Ibrahim Diabate,2026-02-02,7009,1108,0.0
 620832,Ryan Fosso,2026-01-14,385,122,900000.0
 621436,Daniil Khlusevich,2026-02-18,232,3725,0.0
@@ -2251,6 +2341,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 640109,Martín Satriano,2025-09-01,826,1041,0.0
 640109,Martín Satriano,2026-01-16,826,1041,5000000.0
 640109,Martín Satriano,2026-01-17,1041,3709,0.0
+640322,Yusei Egawa,2025-06-04,596,23581,
 640432,Xavier Mbuyamba,2026-01-21,724,413,
 640565,Mohamed Nassoh,2025-07-30,468,132,400000.0
 640852,Jahkeele Marshall-Rutty,2026-02-09,4078,623,0.0
@@ -2295,9 +2386,11 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 648483,Luis Sánchez,2025-07-01,32041,6984,0.0
 648779,Wilfried Singo,2025-08-28,162,141,30770000.0
 649016,El Bilal Touré,2025-08-26,800,114,0.0
+649020,Boubacar Traoré,2025-07-24,543,347,0.0
 649024,Lamine Diack,2025-07-24,995,321,0.0
 649030,Samba Diallo,2026-03-11,338,48726,0.0
 649035,Youssouph Badji,2026-01-30,678,6418,0.0
+649087,Amadou Dante,2025-07-01,122,8024,
 649184,Carlos Terán,2025-08-25,432,679,
 649317,Jhon Durán,2025-07-04,18544,36,0.0
 649317,Jhon Durán,2026-02-09,18544,964,0.0
@@ -2353,6 +2446,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 656344,Homer Martínez,2025-07-23,10093,49283,
 656389,Adonis Preciado,2025-07-03,4961,13353,0.0
 656409,Léo Realpe,2025-07-01,8793,3329,3000000.0
+656441,Jean Onana,2025-09-01,114,252,0.0
 656681,Victor Boniface,2025-09-01,15,86,0.0
 657009,Misael Martínez,2025-07-01,22902,14680,0.0
 657220,Rodrigo Villagra,2026-01-21,2410,6600,0.0
@@ -2447,6 +2541,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 668512,David Romero,2026-01-14,3938,11831,2150000.0
 668547,Máximo Perrone,2025-07-18,281,1047,13000000.0
 668549,Brian Aguirre,2026-01-27,189,288,0.0
+668550,Luis Sequeira,2026-01-27,3938,12179,0.0
 668606,Yuito Suzuki,2025-07-01,206,60,10000000.0
 669166,Marco Boras,2025-07-15,2362,2446,0.0
 669219,Kewin,2025-08-27,979,50532,0.0
@@ -2480,6 +2575,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 673436,Jovan Sljivic,2025-09-18,159,53,0.0
 673450,Jakub Elbel,2025-09-08,2311,1897,0.0
 674809,Josh Mulligan,2025-07-01,511,903,0.0
+675341,Gabriel Florentín,2025-07-06,14589,1030,0.0
 675468,Mauro Méndez,2025-07-17,288,830,0.0
 675844,Adam Carlén,2025-07-01,801,798,
 675857,Indrit Tuci,2025-08-08,197,3205,0.0
@@ -2498,6 +2594,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 681954,Shimon Teranuma,2025-08-01,21975,3734,
 681970,Shin Yamada,2025-07-19,9598,371,1750000.0
 682568,Cedric Hatenboer,2026-01-05,58,1434,0.0
+683327,Makoto Mitsuta,2026-02-01,2697,596,
 683327,Makoto Mitsuta,2026-03-28,596,3958,0.0
 683571,Tolu Arokodare,2025-09-01,1184,543,26000000.0
 683620,Antoni Milambo,2025-07-03,234,1148,20000000.0
@@ -2594,6 +2691,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 704556,Bryan González,2025-07-02,4035,6711,5980000.0
 704773,Amourricho van Axel Dongen,2025-07-15,610,306,0.0
 706063,Rein Van Helden,2026-01-23,475,1096,1500000.0
+706237,Zeljko Samcovic,2026-01-19,6622,4633,0.0
 706554,Nikola Mituljikic,2025-08-14,53,3508,1000000.0
 706560,Andrej Djuric,2025-07-09,159,496,1500000.0
 706562,Damián Fernández,2025-07-06,1029,2402,680000.0
@@ -2622,6 +2720,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 710051,Bedirhan Özyurt,2025-07-03,6890,11282,
 710051,Bedirhan Özyurt,2026-02-06,11282,7160,0.0
 710968,Uros Kabic,2025-07-01,159,53,0.0
+710968,Uros Kabic,2025-09-19,159,53,0.0
 711969,Lorenz Assignon,2025-07-01,273,79,12000000.0
 711976,Andy Diouf,2025-08-22,826,46,20000000.0
 711996,Warmed Omari,2025-08-07,273,41,0.0
@@ -2658,12 +2757,15 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 720716,Franco Pardo,2025-07-24,7097,1444,640000.0
 721511,Maksym Khlan,2025-08-13,4000,428,0.0
 723008,Miliano Jonathans,2026-01-16,200,798,0.0
+723500,Jaroslav Harustak,2025-07-01,377,814,
 723528,Jan Fiala,2025-09-08,2311,13726,0.0
 723561,Drake Callender,2025-08-19,69261,78435,645000.0
 723561,Drake Callender,2025-12-29,78435,56089,380000.0
 723621,Denys Kuzyk,2025-07-01,3592,63007,650000.0
 724023,Ondrej Kukucka,2025-07-01,197,715,0.0
 724025,Matej Sin,2025-08-29,377,1090,4000000.0
+724035,Andreas Ntoi,2025-07-01,683,2425,0.0
+724039,Georgios Koutsias,2026-01-01,432,2790,0.0
 724220,Ulises Sánchez,2026-01-24,2417,14687,0.0
 724413,Daniel Edelman,2026-01-13,623,82686,600000.0
 724443,Brian Gutiérrez,2026-01-01,432,6711,4250000.0
@@ -2694,6 +2796,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 729781,Vladyslav Veleten,2025-08-28,48332,53646,430000.0
 729814,Georges Mikautadze,2025-09-01,1041,1050,31000000.0
 730531,Noel Törnqvist,2025-08-30,2719,1047,2000000.0
+730531,Noel Törnqvist,2025-08-31,1047,2719,0.0
 730581,Loïc Badé,2025-08-21,368,15,25000000.0
 730802,Luciano Herrera,2026-01-14,2402,1286,855000.0
 730861,Milos Kerkez,2025-07-01,989,31,46900000.0
@@ -2735,6 +2838,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 743390,Brahim Ghalidi,2025-07-08,3057,132,0.0
 743515,Robin Risser,2025-07-04,667,826,3000000.0
 743593,Rodriguinho,2026-01-27,585,8793,2500000.0
+743594,Matheus Nascimento,2026-01-26,537,1061,0.0
 743597,Matheus França,2025-08-26,873,978,0.0
 743599,Emersonn,2025-09-01,1467,415,3200000.0
 743951,Thiago Borbas,2026-01-02,8793,2497,0.0
@@ -2778,6 +2882,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 750200,Geon-joo Choi,2026-01-22,6499,38898,
 751363,Danylo Kravchuk,2025-07-01,84122,63007,0.0
 751474,Syver Skeide,2025-08-07,501,21101,0.0
+751474,Syver Skeide,2026-02-19,501,21101,0.0
 752691,Bogdan Veklyak,2025-07-30,85465,87883,0.0
 752778,Mads Enggård,2025-08-19,687,443,0.0
 752862,Tymur Puzankov,2025-07-24,660,48332,0.0
@@ -2809,6 +2914,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 783257,Kenta Matsuyama,2025-07-08,21975,828,0.0
 783257,Kenta Matsuyama,2026-02-01,21975,9597,
 783396,Ramón Terrats,2025-07-01,1050,714,0.0
+783526,Jermein Peña,2026-01-01,14680,11854,
 784335,Jun-soo Byeon,2026-01-16,30925,6502,
 784335,Jun-soo Byeon,2026-01-19,6502,6505,0.0
 785353,Pablo Ibáñez,2025-07-01,331,1108,0.0
@@ -2846,6 +2952,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 797945,Ruben Alte,2025-07-18,21101,239,800000.0
 797945,Ruben Alte,2026-03-31,239,6399,0.0
 798507,Ángel Zapata,2026-01-01,4961,13353,
+799707,Mauricio Isaís,2025-07-03,4941,1804,
 799899,Theo Sander,2025-07-17,190,173,0.0
 800732,Diego Hernández,2025-07-22,537,10997,0.0
 800948,Jan-Carlo Simić,2025-09-10,58,8023,0.0
@@ -2857,6 +2964,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 802512,Julius Beck,2026-02-05,122,1101,0.0
 802515,Noah Nartey,2026-01-19,206,1041,7500000.0
 802836,Dominik Hollý,2025-07-01,1322,197,1500000.0
+802836,Dominik Hollý,2026-01-16,197,1322,0.0
 802857,Diego Campillo,2025-07-04,49283,6711,1900000.0
 803045,Furkan Dursun,2026-02-10,170,938,400000.0
 803933,Luca Pazourek,2026-01-06,14,4467,0.0
@@ -2887,6 +2995,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 811779,Alejandro Garnacho,2025-08-30,985,631,46200000.0
 812981,Dimitrije Stevanovic,2025-07-14,53,8819,0.0
 813044,Elias Manoel,2025-07-26,537,2423,0.0
+813108,Vinicius Balieiro,2026-01-01,221,17776,0.0
 813121,Mateus,2025-07-17,1023,2521,0.0
 813152,Makan Aïko,2026-01-09,385,7179,
 813437,Isaac Babadi,2025-09-01,383,1096,0.0
@@ -2910,6 +3019,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 818495,Otávio,2025-07-23,720,10004,17000000.0
 819215,Julien Duranville,2026-01-22,16,26,0.0
 819590,José Salinas,2025-07-01,1531,714,0.0
+819874,Fernando Tapia,2025-07-01,4961,7055,
 819874,Fernando Tapia,2026-01-07,7055,3631,
 821382,Saad Balobaid,2025-09-10,18487,9840,0.0
 822074,Mitja Ilenic,2026-01-26,40058,9644,0.0
@@ -2938,11 +3048,13 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 830890,Marvin Senaya,2025-07-01,667,290,1500000.0
 831162,Gino Infantino,2026-01-14,430,1030,0.0
 831492,Matías González,2026-01-05,830,60949,0.0
+832088,Pedro Ramírez,2025-12-31,19775,2402,0.0
 832088,Pedro Ramírez,2026-01-15,2402,19775,430000.0
 832162,Carlos Lucumí,2025-07-01,9961,22902,0.0
 832340,Robert Morales,2026-01-08,1804,7633,0.0
 833130,Ignacio Russo,2026-01-14,1418,11831,595000.0
 833268,Alonso Aceves,2026-01-01,4035,2407,
+833783,Facundo Mansilla,2026-01-14,1286,31284,0.0
 834397,Mike Penders,2025-07-28,631,667,0.0
 834487,Hugo Rincón,2025-07-29,621,12321,0.0
 834742,Mateo Joseph,2025-08-09,399,237,0.0
@@ -2960,6 +3072,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 840149,Matija Frigan,2025-08-15,968,130,9000000.0
 840538,Christ Afalna,2026-01-07,29700,58049,0.0
 840687,Luís Semedo,2025-08-27,289,979,0.0
+841184,Diego Chávez,2026-01-13,6495,10090,0.0
 841263,Pedro Rangel,2025-07-24,2462,776,232000.0
 842141,Rodrigo Herrera,2026-01-22,2402,1286,1300000.0
 842357,Nelson Palacio,2025-07-10,6643,260,0.0
@@ -2973,6 +3086,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 844516,Luis Vázquez,2026-01-21,58,3709,0.0
 844791,Ezequiel Cannavo,2026-02-03,2402,1444,0.0
 844946,Moreno Zivkovic,2026-01-12,419,456,0.0
+844946,Moreno Zivkovic,2026-02-05,419,456,0.0
 845566,Mihajlo Ilić,2025-09-08,1025,58,0.0
 846254,Petar Ratkov,2026-01-08,409,398,13000000.0
 846545,Lukas Kacavenda,2025-07-02,419,413,0.0
@@ -3018,6 +3132,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 863745,Emmanuel Essiam,2026-02-16,26,242,0.0
 863911,Kevin-Prince Milla,2025-07-01,316,450,100000.0
 863911,Kevin-Prince Milla,2025-08-01,450,197,1100000.0
+863911,Kevin-Prince Milla,2026-01-16,197,450,0.0
 864306,Rafik Belghali,2025-08-19,354,276,2000000.0
 865028,Lenny Lobato,2025-07-09,1029,2402,0.0
 865028,Lenny Lobato,2026-01-30,1029,6418,93000.0
@@ -3045,6 +3160,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 872184,Tadeo Allende,2026-01-26,940,69261,5000000.0
 873981,Diego González,2026-01-04,398,8590,1200000.0
 874307,Thalisson,2026-01-12,776,10997,0.0
+875252,Enes Sali,2026-01-22,8816,31008,0.0
 875328,Biel,2025-07-25,336,330,0.0
 875328,Biel,2026-01-29,336,28844,0.0
 875332,Arthur Chaves,2026-01-22,533,167,0.0
@@ -3056,6 +3172,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 876440,João Pedro,2025-07-05,78435,7154,0.0
 876631,Habib Diarra,2025-07-01,667,289,31500000.0
 876739,Matheus Cunha,2026-01-01,614,609,0.0
+876889,Yuber Quiñones,2025-07-01,2350,9811,
 877124,Rosen Bozhinov,2026-01-14,1096,4172,5000000.0
 877139,Alberto Costa,2025-07-24,506,720,15000000.0
 877417,Jules-Anthony Vilsaint,2025-08-13,4078,11141,0.0
@@ -3066,6 +3183,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 878219,Ramiro Di Luciano,2025-08-19,830,2410,1150000.0
 878247,Ismahila Ouédraogo,2025-08-26,3060,173,750000.0
 880330,Moïse Sahi Dion,2025-07-29,667,9010,0.0
+880517,Alexander Lyng,2025-07-01,61,5817,
 880840,Andrei Gheorghiță,2025-08-14,301,6429,0.0
 881064,Alexandru Musi,2025-07-01,301,312,0.0
 881297,Adam Daghim,2025-09-01,409,82,0.0
@@ -3093,13 +3211,17 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 890290,Dean Huijsen,2025-06-01,989,418,62500000.0
 890719,Ethan Nwaneri,2026-01-23,11,244,0.0
 891353,Cuiabano,2025-09-01,537,703,6000000.0
+891353,Cuiabano,2025-09-02,703,537,0.0
 891353,Cuiabano,2026-02-05,703,978,0.0
 891681,Tiago Cravero,2026-01-14,2417,31284,0.0
 891757,William Hofvander,2025-07-17,272,1118,0.0
+891757,William Hofvander,2026-01-29,272,1118,
+891804,Manuel Duarte,2026-01-14,2402,25184,0.0
 891971,João Marques,2026-01-28,1075,3268,0.0
 892049,Marko Sapuga,2026-01-13,48726,85465,200000.0
 892053,Denys Nagnoynyi,2025-07-31,55686,87883,0.0
 892087,Kazper Karlsson,2025-08-29,272,3641,0.0
+892087,Kazper Karlsson,2026-01-29,272,3641,0.0
 892105,Lindon Emërllahu,2026-01-01,7769,53646,1500000.0
 892160,Luka Vuskovic,2025-07-01,447,148,11000000.0
 892160,Luka Vuskovic,2025-08-29,148,41,0.0
@@ -3115,6 +3237,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 895484,Zoran Alilovic,2025-09-17,669,4633,0.0
 895578,Yudai Kimura,2025-08-04,3734,1066,
 895581,Dusan Jovanovic,2026-01-19,669,59358,0.0
+895615,Haruka Motoyama,2026-06-30,22171,3958,0.0
 895679,Santiago Homenchenko,2025-08-09,4035,4961,0.0
 895884,Noah Cobb,2025-07-25,51663,1247,0.0
 895884,Noah Cobb,2026-01-01,51663,1247,450000.0
@@ -3127,6 +3250,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 897481,Eric da Silva Moreira,2025-09-01,703,2425,0.0
 897505,Lazar Jovanovic,2025-07-08,159,79,5000000.0
 897510,Mihajlo Cvetkovic,2025-07-01,6621,58,3200000.0
+897511,Uros Sremcevic,2025-07-01,159,6622,0.0
 897511,Uros Sremcevic,2026-01-19,159,788,0.0
 898119,Artem Shumanskiy,2026-01-29,2410,2696,0.0
 898352,Sebastián Boselli,2026-01-16,209,3709,0.0
@@ -3162,6 +3286,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 906696,Leandro Angulo,2025-07-19,11648,7136,0.0
 906748,Vicente Taborda,2025-09-02,189,265,4300000.0
 906774,Du Queiroz,2025-08-19,964,14589,0.0
+906775,Kevin Palacios,2025-07-01,32041,2350,
 906775,Kevin Palacios,2025-07-10,2350,1403,850000.0
 906791,Ronaldo Pájaro,2026-01-02,32041,9961,
 906961,Manuel Mónaco,2025-07-01,12454,17425,0.0
@@ -3171,6 +3296,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 908383,Howell Mena,2025-07-20,11854,38628,0.0
 908728,Si-woo Jin,2026-01-16,6502,311,
 908936,Zé Carlos,2025-07-23,2420,2424,0.0
+909254,Macaulay Tait,2025-07-01,43,1241,0.0
 909314,Ezequiel Naya,2026-01-14,288,31284,0.0
 909663,Heine Gikling Bruseth,2025-07-11,114977,10217,0.0
 909663,Heine Gikling Bruseth,2026-01-30,114977,21101,0.0
@@ -3180,6 +3306,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 910311,Kotaro Uchino,2026-03-05,206,3958,0.0
 910331,Luis Marquinez,2026-01-25,8172,10503,0.0
 910905,Mamadou Sarr,2025-06-09,667,631,14000000.0
+910905,Mamadou Sarr,2025-08-01,631,667,0.0
 911328,Mohamed Kaba,2026-01-29,1005,995,0.0
 911337,Fernando Álvarez,2026-01-06,4078,9961,0.0
 911400,Egas Cacintura,2025-07-01,75231,3725,1200000.0
@@ -3197,6 +3324,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 913495,Emran Soglo,2025-09-08,122,3508,0.0
 914934,Henrik Meister,2025-08-10,273,4172,4000000.0
 916129,Jonathan Karlsson,2025-08-26,1059,5202,0.0
+916129,Jonathan Karlsson,2026-03-25,1059,5202,0.0
 916461,Rhys Bozinovski,2026-02-03,970,1304,
 916623,Keisuke Goto,2025-08-07,58,475,0.0
 916920,Shavy Babicka,2025-08-02,415,159,4000000.0
@@ -3219,6 +3347,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 922459,Mohammed Al-Aqel,2026-02-02,28844,32328,0.0
 922497,Abdullah Al-Hawsawi,2025-08-04,91427,32328,0.0
 922788,Axel Kayombo,2025-07-01,26,122,2000000.0
+923129,Antzelo Sina,2025-07-01,683,2425,0.0
 923512,Sergiy Sten,2025-07-08,55686,26459,0.0
 923527,Gustav Nyheim,2026-01-01,687,353,0.0
 923667,Joeri Heerkens,2025-07-28,197,610,2000000.0
@@ -3234,6 +3363,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 926978,Lucas Høgsberg,2025-08-09,2778,667,15000000.0
 926993,Victor Froholdt,2025-07-23,190,720,20000000.0
 927644,Afonso Rodrigues,2025-07-01,3329,7179,0.0
+928038,Tom Sloncik,2025-08-20,941,1897,0.0
 928323,Ibrahim Salah,2025-09-01,273,26,2000000.0
 928648,Anderson Duarte,2026-01-01,1804,40188,0.0
 929438,Franco Fagúndez,2026-01-06,1403,11648,0.0
@@ -3279,10 +3409,10 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 943237,Cleiton,2026-01-01,614,82,0.0
 943473,Milos Jovic,2025-08-29,1005,32113,0.0
 943473,Milos Jovic,2025-08-29,32113,1005,1000000.0
-943473,Milos Jovic,2026-06-30,32113,1005,0.0
 943795,Jovan Milosevic,2026-01-11,79,86,0.0
 944582,Matija Marsenic,2025-09-05,428,6621,0.0
 945134,Alberto Herrera,2025-07-03,5662,82696,0.0
+945348,Kristijan Cabrajic,2025-07-23,11194,456,0.0
 945556,Matous Krulich,2025-07-18,1322,5546,
 945935,Ettson Ayón,2026-01-04,4941,49283,0.0
 946045,Jovan Milosavljevic,2026-01-29,59358,496,2200000.0
@@ -3306,6 +3436,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 951579,Saël Kumbedi,2025-08-28,1041,82,0.0
 951579,Saël Kumbedi,2026-01-01,1041,82,6000000.0
 951682,Mohammed Al-Qahtani,2026-01-11,1114,28844,0.0
+951690,Yuriy Potimkov,2025-07-22,55686,87883,0.0
 952768,Vuk Draskic,2025-08-01,159,53,0.0
 952768,Vuk Draskic,2026-01-27,159,59358,0.0
 952776,Andrej Bacanin,2025-07-31,6621,26,2300000.0
@@ -3360,6 +3491,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 973703,Brenner,2025-07-01,2521,2423,0.0
 973805,Andrés Ferrari,2025-07-01,1050,475,2500000.0
 974365,Filip Rózga,2025-07-01,5689,122,2000000.0
+974652,Johan Rojas,2025-07-03,2407,1146,0.0
 974652,Johan Rojas,2026-01-04,2407,978,0.0
 974722,Cristian Mihai,2025-07-01,952,312,350000.0
 975151,Joider Micolta,2025-07-01,2352,17425,0.0
@@ -3422,6 +3554,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 990731,Hakim Sahabo,2026-02-02,3057,2441,1500000.0
 991054,Terry Yegbe,2025-08-30,1101,347,2600000.0
 991773,Abiel Osorio,2026-01-10,2402,1531,0.0
+991773,Abiel Osorio,2026-06-30,2402,1531,0.0
 991800,Luís Guilherme,2026-01-04,379,336,14000000.0
 992528,Franco Saavedra,2026-01-14,3938,14687,425000.0
 992686,Martial Godo,2025-09-01,931,667,7000000.0
@@ -3571,6 +3704,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 1064191,Tomás Avilés,2026-01-23,69261,4078,0.0
 1064285,Francisco Méndez,2026-01-07,6711,1146,0.0
 1064471,Fer López,2025-07-01,940,543,23000000.0
+1064471,Fer López,2026-01-26,543,940,0.0
 1064871,Joaquín Panichelli,2025-07-27,1108,667,17000000.0
 1065383,Ariel Gamarra,2025-07-11,1030,5662,0.0
 1065823,Majed Qasheesh,2025-08-27,18544,27221,0.0
@@ -3639,6 +3773,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 1101703,Abdulaziz Al-Awairdhi,2025-08-20,31008,9840,0.0
 1103405,Manuel Tasso,2025-07-29,1234,14680,0.0
 1103930,Manuel Brondo,2026-01-14,1030,14554,0.0
+1103941,Alan Sosa,2026-01-14,1106,12301,0.0
 1106216,Damián Puebla,2026-01-14,1829,14589,860000.0
 1108153,Santiago Salle,2026-01-14,1234,12454,0.0
 1108321,Adetunji Rasaq Adeshina,2025-07-29,4633,413,410000.0
@@ -3694,10 +3829,12 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 1143410,Hayato Inamura,2026-02-01,371,6631,0.0
 1144158,Benjamin Arthur,2026-02-02,1148,371,0.0
 1144235,Osama Al-Bawardi,2025-07-03,32328,31008,
+1144488,Franco Lino,2025-07-03,239,7006,0.0
 1144627,Kento Shiogai,2026-01-20,467,82,9500000.0
 1144700,Matías Moreno,2025-07-11,430,3368,0.0
 1145037,Fahad Aqeel Al-Zubaidi,2025-08-27,18544,27221,
 1145311,Farhah Al-Shamrani,2025-09-10,8023,31008,0.0
+1145312,Talal Haji,2025-09-10,8023,31008,0.0
 1145504,Aarón Anselmino,2025-08-27,631,16,0.0
 1145504,Aarón Anselmino,2026-02-02,631,667,0.0
 1146988,Keita Kosugi,2026-01-01,1044,24,6500000.0
@@ -3726,6 +3863,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 1168837,Abdalellah Hawsawi,2025-08-11,8023,28844,0.0
 1168993,Fahad Al-Abdulrazzaq,2025-08-04,28844,32328,0.0
 1169016,Abdulelah Al-Khaibri,2025-07-22,31008,18487,2960000.0
+1169016,Abdulelah Al-Khaibri,2026-01-20,18487,31008,0.0
 1169025,Nawaf Al-Hawsawi,2025-08-29,31008,32328,0.0
 1169184,Mohammed Mahzari,2025-07-03,7732,28844,1260000.0
 1169185,Mohammed Abdulrahman,2025-07-31,7732,18487,5760000.0
@@ -3787,6 +3925,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 1234622,Majed Dawran,2026-01-31,7732,32328,0.0
 1234665,Kieran Sargeant,2025-12-18,9168,114977,
 1235479,Sultan Al-Essa,2025-07-02,9131,31008,0.0
+1235479,Sultan Al-Essa,2026-02-01,9131,31008,0.0
 1235479,Sultan Al-Essa,2026-02-02,31008,32328,0.0
 1236047,Elias Pihlström,2025-07-25,3641,2790,750000.0
 1236679,Santiago Dalmasso,2026-01-19,189,928,0.0
@@ -3817,6 +3956,7 @@ player_id,pemain,tanggal,dari_club_id,ke_club_id,biaya_eur
 1309324,Uchenna Ogundu,2026-02-02,11282,167,4500000.0
 1309585,Ezekiel Alladoh,2026-01-26,1092,25467,3900000.0
 1314671,Bernard Nguene,2026-01-19,417,3057,0.0
+1314671,Bernard Nguene,2026-02-02,417,3057,0.0
 1322217,Manuel Fernández,2025-07-24,1029,11831,0.0
 1332184,Jerry Afriyie,2025-08-24,26069,3901,0.0
 1363814,Precious Benjamin,2026-01-20,533,3551,0.0

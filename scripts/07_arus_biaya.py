@@ -1,9 +1,10 @@
 """
-Langkah 6c – Analisis tambahan: arus biaya transfer (melengkapi P3, K-42).
+Langkah 7 – Analisis tambahan: arus biaya transfer antarliga.
 
-Saldo pemain (langkah 5) hanya menghitung JUMLAH pemain. Di sini dihitung
-saldo UANG dari transfer berbayar (biaya > 0, K-05). Pemain mengalir dari
-penjual ke pembeli; uang mengalir sebaliknya.
+Saldo pemain (langkah 5) hanya menghitung JUMLAH pemain, sehingga bisa
+menyesatkan soal siapa pembeli dan penjual. Di sini dihitung saldo UANG dari
+transfer berbayar (biaya > 0). Pemain mengalir dari penjual ke pembeli; uang
+mengalir sebaliknya.
 
     saldo_pemain = pemain masuk − pemain keluar   (antarliga)
     saldo_uang   = uang masuk (penjualan) − uang keluar (pembelian)   (antarliga)
@@ -16,10 +17,13 @@ Output:
 Jalankan dari folder proyek:
     python scripts/07_arus_biaya.py
 """
+import sys
 from pathlib import Path
 
 import pandas as pd
 import plotly.graph_objects as go
+
+sys.stdout.reconfigure(encoding="utf-8")  # nama klub tidak muat di cp1252 Windows
 
 ROOT = Path(__file__).resolve().parent.parent
 OLAHAN = ROOT / "data_olahan"
@@ -27,8 +31,6 @@ TABEL = ROOT / "output" / "tabel"
 OUT = ROOT / "output" / "jaringan"
 
 WARNA = {"Eropa": "#2a78d6", "Amerika": "#eb6834", "Asia": "#1baf7a"}
-SUMBER = ("Sumber: Transfermarkt via Kaggle (davidcariboo/player-scores). Transfer antarliga "
-          "musim 2025/26 tanpa kepulangan pinjaman; uang = 913 transfer berbayar (€7,39 M).")
 
 transfer = pd.read_csv(OLAHAN / "transfer.csv")
 klub = pd.read_csv(TABEL / "jaringan_ukuran_klub.csv").set_index("club_id")
@@ -40,6 +42,10 @@ bayar["ke_liga"] = bayar["ke_club_id"].map(klub["liga"])
 
 # --- 1. Saldo uang per liga (antarliga) -----------------------------------
 antar = bayar[bayar["dari_liga"] != bayar["ke_liga"]]
+SUMBER = ("Sumber: Transfermarkt via Kaggle (davidcariboo/player-scores). Transfer antarliga "
+          "musim 2025/26 tanpa kepulangan pinjaman; uang = "
+          + f"{len(antar):,}".replace(",", ".") + " transfer berbayar (€"
+          + f"{antar['biaya_eur'].sum() / 1e9:.2f}".replace(".", ",") + " M).")
 liga = pd.DataFrame({
     "pendapatan_juta": antar.groupby("dari_liga")["biaya_eur"].sum() / 1e6,  # menjual
     "belanja_juta": antar.groupby("ke_liga")["biaya_eur"].sum() / 1e6,       # membeli
@@ -110,8 +116,8 @@ fig.update_layout(
 
 # --- 4. Simpan ------------------------------------------------------------
 TABEL.mkdir(parents=True, exist_ok=True)
-liga.to_csv(TABEL / "biaya_liga.csv")
-per_klub.to_csv(TABEL / "biaya_klub.csv")
+liga.to_csv(TABEL / "biaya_liga.csv", lineterminator="\n")
+per_klub.to_csv(TABEL / "biaya_klub.csv", lineterminator="\n")
 fig.write_html(OUT / "08_kuadran_pemain_uang.html", include_plotlyjs="cdn")
 fig.write_image(OUT / "08_kuadran_pemain_uang.png", width=1600, height=900, scale=2)
 

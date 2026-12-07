@@ -2,7 +2,7 @@
 Langkah 5 – Analisis jaringan (≥ 3 ukuran).
 
 Membaca jaringan transfer 25/26 dari data_olahan/ dan menghitung ukuran
-jaringan pada jaringan PENUH (547 klub, K-17), lalu pada tingkat liga.
+jaringan pada jaringan PENUH (semua klub), lalu pada tingkat liga.
 
 Output (output/tabel/):
     jaringan_ukuran_klub.csv   ukuran per klub + komunitas + nilai pasar
@@ -13,11 +13,14 @@ Output (output/tabel/):
 Jalankan dari folder proyek:
     python scripts/04_ukuran_jaringan.py
 """
+import sys
 from pathlib import Path
 
 import networkx as nx
 import pandas as pd
 from scipy.stats import spearmanr
+
+sys.stdout.reconfigure(encoding="utf-8")  # nama klub tidak muat di cp1252 Windows
 
 ROOT = Path(__file__).resolve().parent.parent
 OLAHAN = ROOT / "data_olahan"
@@ -28,13 +31,13 @@ nodes = pd.read_csv(OLAHAN / "nodes_klub.csv")
 edges = pd.read_csv(OLAHAN / "edges_klub.csv")
 edges_liga = pd.read_csv(OLAHAN / "edges_liga.csv")
 
-# --- 1. Jaringan klub (berarah, bobot = jumlah transfer, K-05) -------------
+# --- 1. Jaringan klub (berarah, bobot = jumlah transfer) -------------------
 G = nx.DiGraph()
 G.add_nodes_from(nodes["club_id"])
 G.add_weighted_edges_from(
     edges[["dari_club_id", "ke_club_id", "jumlah_transfer"]].itertuples(index=False))
 
-# K-35: definisi ukuran.
+# Definisi ukuran.
 ukuran = pd.DataFrame({
     "masuk": dict(G.in_degree(weight="weight")),     # pembeli
     "keluar": dict(G.out_degree(weight="weight")),   # penjual
@@ -59,7 +62,7 @@ modularity = nx.community.modularity(U, komunitas, weight="weight")
 klub = (nodes.set_index("club_id").join(ukuran)
         .reset_index().sort_values("betweenness", ascending=False))
 
-# --- 2. Ringkasan komunitas (P5) ------------------------------------------
+# --- 2. Ringkasan komunitas -----------------------------------------------
 # Kemurnian = porsi klub komunitas yang berasal dari liga dominannya.
 # Jika tinggi, komunitas mengikuti batas liga; jika rendah, lintas liga.
 def ringkas_komunitas(g):
@@ -112,10 +115,10 @@ ringkasan = pd.Series({
 
 # --- 5. Simpan ------------------------------------------------------------
 TABEL.mkdir(parents=True, exist_ok=True)
-klub.to_csv(TABEL / "jaringan_ukuran_klub.csv", index=False)
-liga.to_csv(TABEL / "jaringan_ukuran_liga.csv", index=False)
-kom.to_csv(TABEL / "jaringan_komunitas.csv")
-ringkasan.to_csv(TABEL / "jaringan_ringkasan.csv", header=True)
+klub.to_csv(TABEL / "jaringan_ukuran_klub.csv", index=False, lineterminator="\n")
+liga.to_csv(TABEL / "jaringan_ukuran_liga.csv", index=False, lineterminator="\n")
+kom.to_csv(TABEL / "jaringan_komunitas.csv", lineterminator="\n")
+ringkasan.to_csv(TABEL / "jaringan_ringkasan.csv", header=True, lineterminator="\n")
 
 # --- 6. Ringkasan untuk dicek ---------------------------------------------
 pd.set_option("display.width", 200, "display.max_colwidth", 60)
@@ -127,7 +130,7 @@ print("10 penjual (keluar):\n" + klub.nlargest(10, "keluar")[kolom].round(4).to_
 print("10 PageRank:\n" + klub.nlargest(10, "pagerank")[kolom].round(4).to_string(index=False), "\n")
 print("Liga (saldo antarliga):\n" + liga.round(3).to_string(index=False), "\n")
 print("Komunitas:\n" + kom.to_string(), "\n")
-# P4: apakah perantara = klub bernilai pasar tinggi?
+# Apakah klub perantara sama dengan klub bernilai pasar tinggi?
 for u in ["betweenness", "masuk", "keluar", "pagerank"]:
     r, p = spearmanr(klub[u], klub["nilai_pasar_eur"])
     print(f"Spearman {u:11s} vs nilai pasar: rho = {r:.2f} (p = {p:.1e})")
