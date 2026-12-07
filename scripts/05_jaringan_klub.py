@@ -14,6 +14,7 @@ dihitung pada jaringan PENUH, bukan pada subset yang digambar.
 Jalankan dari folder proyek:
     python scripts/05_jaringan_klub.py
 """
+import re
 import sys
 from pathlib import Path
 
@@ -188,11 +189,13 @@ arti_warna = " &nbsp; ".join(
     for k, w in WARNA_KOMUNITAS.items())
 keterangan = (
     "<div style='font-family:Segoe UI,sans-serif;padding:8px 12px'>"
-    f"<h3 style='margin:0'>5 liga top + Portugal + Belanda ({G7.number_of_nodes()} klub)</h3>"
+    f"<h1 style='margin:0;font-size:20px'>5 liga top + Portugal + Belanda ({G7.number_of_nodes()} klub)</h1>"
     f"<p style='margin:4px 0'>Ukuran = betweenness, warna = komunitas Louvain. {arti_warna} "
     f"&nbsp; <span style='color:{ABU}'>●</span> Komunitas lain</p>"
     f"<p style='margin:0;color:#52514e'>{SUMBER}</p></div>")
-html = net.generate_html(notebook=False).replace("<body>", "<body>" + keterangan, 1)
+# Template pyvis memuat dua h1 kosong; dibuang agar hanya ada satu judul.
+html = re.sub(r"<center>\s*<h1></h1>\s*</center>", "", net.generate_html(notebook=False))
+html = html.replace("<body>", "<body>" + keterangan, 1)
 assert keterangan in html, "Keterangan tidak tersisip di HTML pyvis"
 (OUT / "03_nodelink_7liga.html").write_text(html, encoding="utf-8")
 
