@@ -1,5 +1,5 @@
 """
-Langkah 3 – Menyiapkan file analisis.
+Menyiapkan file analisis.
 
 Membaca tabel bersih dari data_olahan/ (hasil 01_bersihkan_data.py) dan
 menulis empat file analisis ke data_olahan/:

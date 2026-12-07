@@ -1,7 +1,7 @@
 """
-Langkah 7 – Analisis tambahan: arus biaya transfer antarliga.
+Analisis tambahan: arus biaya transfer antarliga.
 
-Saldo pemain (langkah 5) hanya menghitung JUMLAH pemain, sehingga bisa
+Saldo pemain hanya menghitung JUMLAH pemain, sehingga bisa
 menyesatkan soal siapa pembeli dan penjual. Di sini dihitung saldo UANG dari
 transfer berbayar (biaya > 0). Pemain mengalir dari penjual ke pembeli; uang
 mengalir sebaliknya.
@@ -23,6 +23,8 @@ from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 
+import tema
+
 sys.stdout.reconfigure(encoding="utf-8")  # nama klub tidak muat di cp1252 Windows
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,7 +32,7 @@ OLAHAN = ROOT / "data_olahan"
 TABEL = ROOT / "output" / "tabel"
 OUT = ROOT / "output" / "jaringan"
 
-WARNA = {"Eropa": "#2a78d6", "Amerika": "#eb6834", "Asia": "#1baf7a"}
+WARNA = tema.KONFEDERASI
 
 transfer = pd.read_csv(OLAHAN / "transfer.csv")
 klub = pd.read_csv(TABEL / "jaringan_ukuran_klub.csv").set_index("club_id")
@@ -76,7 +78,8 @@ for konf, g in liga.groupby("konfederasi"):
         x=g["saldo_pemain"], y=g["saldo_uang_juta"], mode="markers+text", name=konf,
         text=g["label_grafik"], hovertext=g["label"], textposition="top center",
         textfont=dict(size=11),
-        marker=dict(size=11, color=WARNA[konf], line=dict(color="#fcfcfb", width=2)),
+        marker=dict(size=11, color=WARNA[konf], symbol=tema.BENTUK_KONFEDERASI[konf],
+                    line=dict(color=tema.LATAR, width=2)),
         customdata=g[["pendapatan_juta", "belanja_juta"]],
         hovertemplate=("<b>%{hovertext}</b><br>saldo pemain: %{x}<br>saldo uang: €%{y:,.0f} jt"
                        "<br>pendapatan €%{customdata[0]:,.0f} jt · belanja €%{customdata[1]:,.0f} jt"
@@ -90,26 +93,28 @@ for x, y, teks, anchor in [
 ]:
     fig.add_annotation(x=x, y=y, xref="paper", yref="paper", text=teks, showarrow=False,
                        xanchor=anchor[0], yanchor=anchor[1], align=anchor[0],
-                       font=dict(size=11, color="#898781"))
+                       font=dict(size=11, color=tema.TINTA_3))
 inggris = liga.loc["Premier League (Inggris)"]
+# Kalimat anotasi hanya benar bila kedua saldo negatif.
+assert inggris["saldo_pemain"] < 0 and inggris["saldo_uang_juta"] < 0, "Perbarui anotasi Inggris"
 fig.add_annotation(
     x=inggris["saldo_pemain"], y=inggris["saldo_uang_juta"], ax=120, ay=-40,
     text=(f"Inggris melepas {-inggris['saldo_pemain']:.0f} pemain lebih banyak,<br>"
           "tetapi membayar €"
           + f"{-inggris['saldo_uang_juta']:,.0f}".replace(",", ".")  # format Indonesia
           + " jt lebih banyak"),
-    showarrow=True, arrowcolor="#898781", font=dict(size=11), align="left", xanchor="left")
-fig.add_hline(y=0, line=dict(color="#c3c2b7", width=1))
-fig.add_vline(x=0, line=dict(color="#c3c2b7", width=1))
+    showarrow=True, arrowcolor=tema.TINTA_3, font=dict(size=11), align="left", xanchor="left")
+fig.add_hline(y=0, line=dict(color=tema.ABU, width=1))
+fig.add_vline(x=0, line=dict(color=tema.ABU, width=1))
 fig.update_layout(
     title=dict(text="Peran liga di pasar transfer: arus pemain vs arus uang"
                     f"<br><sup>{SUMBER}</sup>", x=0.01),
     xaxis=dict(title="Saldo pemain antarliga (masuk − keluar)", zeroline=False,
-               gridcolor="#e1e0d9"),
+               gridcolor=tema.GARIS),
     yaxis=dict(title="Saldo uang antarliga (penjualan − pembelian), juta €",
-               zeroline=False, gridcolor="#e1e0d9"),
-    separators=",.", paper_bgcolor="#fcfcfb", plot_bgcolor="#fcfcfb",
-    font=dict(family="Segoe UI, sans-serif", color="#0b0b0b"),
+               zeroline=False, gridcolor=tema.GARIS),
+    separators=",.", paper_bgcolor=tema.LATAR, plot_bgcolor=tema.LATAR,
+    font=dict(family="Segoe UI, sans-serif", color=tema.TINTA),
     legend=dict(title="Konfederasi", orientation="h", x=1, xanchor="right", y=1.08),
     margin=dict(t=100, l=80, r=30, b=60),
 )
@@ -119,6 +124,7 @@ TABEL.mkdir(parents=True, exist_ok=True)
 liga.to_csv(TABEL / "biaya_liga.csv", lineterminator="\n")
 per_klub.to_csv(TABEL / "biaya_klub.csv", lineterminator="\n")
 fig.write_html(OUT / "08_kuadran_pemain_uang.html", include_plotlyjs="cdn")
+tema.rapikan_html(OUT / "08_kuadran_pemain_uang.html", "Peran liga: arus pemain dan arus uang")
 fig.write_image(OUT / "08_kuadran_pemain_uang.png", width=1600, height=900, scale=2)
 
 # --- 5. Ringkasan untuk dicek ---------------------------------------------

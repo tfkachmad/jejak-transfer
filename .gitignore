@@ -18,3 +18,6 @@ Thumbs.db
 .env
 .env.*
 .claude/settings.local.json
+
+# Pratinjau sementara, bukan luaran
+output/pratinjau/
