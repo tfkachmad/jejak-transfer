@@ -1,4 +1,5 @@
 // Alat bersama grafik liga dan perantara: keterangan melayang, penempatan nama, ukur ulang, alamat.
+import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
 import { HURUF } from '#lib/jaringan/gambar.ts';
 
 let kotak: HTMLDivElement | null = null;
@@ -104,7 +105,19 @@ export function keAlamat(bagian: HTMLElement) {
 	if (sudahDigulir.has(bagian.id)) return;
 	sudahDigulir.add(bagian.id);
 	if (location.hash !== `#${bagian.id}`) return;
-	requestAnimationFrame(() => requestAnimationFrame(() => bagian.scrollIntoView()));
+	requestAnimationFrame(() => requestAnimationFrame(() => gulirTanpaCerita(bagian)));
+}
+
+/** Memanggil `ubah` bila ukuran layar berubah cukup banyak; bilah alamat ponsel diabaikan. */
+export function ikutiLayar(ubah: () => void) {
+	let [w, h] = [innerWidth, innerHeight];
+	const periksa = () => {
+		if (innerWidth === w && Math.abs(innerHeight - h) < 110) return;
+		[w, h] = [innerWidth, innerHeight];
+		ubah();
+	};
+	addEventListener('resize', periksa);
+	return () => removeEventListener('resize', periksa);
 }
 
 export const lamaGerak = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);

@@ -2,6 +2,7 @@
 	// Komposisi posisi: heatmap ubin, satu baris per konfederasi, liga, atau klub.
 	import { onMount, tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
 	import { persen, ringkas, tanggal, uang } from '#lib/format.ts';
 	import { cariKlub, type Pohon } from '#lib/hierarki/data.ts';
 	import {
@@ -86,7 +87,7 @@
 		ukuran = cocok[2] as Ukuran;
 		// Tunggu grafik di atasnya selesai mengatur tinggi, baru menggulir.
 		await tick();
-		requestAnimationFrame(() => requestAnimationFrame(() => bagian.scrollIntoView()));
+		requestAnimationFrame(() => requestAnimationFrame(() => gulirTanpaCerita(bagian)));
 	}
 
 	onMount(bacaAlamat);

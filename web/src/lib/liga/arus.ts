@@ -10,6 +10,8 @@ type Isi = {
 	/** Liga yang muncul di data, menurut urutan komunitas. */
 	urut: number[];
 	pilih: (i: number) => void;
+	/** Tinggi layar yang tersedia di dalam cerita. */
+	tinggi?: number;
 };
 export type Penyorot = (liga: number | null) => void;
 type Tanda = { f: Arus };
@@ -50,10 +52,10 @@ function bidang(wadah: HTMLElement, w: number, h: number) {
 }
 
 export function chord(wadah: HTMLElement, isi: Isi): Penyorot {
-	const { liga, data, urut, pilih } = isi;
+	const { liga, data, urut, pilih, tinggi: maksTinggi = Infinity } = isi;
 	const w = wadah.clientWidth;
-	const sisi = Math.min(w, 720);
-	const sempit = sisi < 600;
+	const sempit = Math.min(w, 720) < 600;
+	const sisi = Math.min(w, 720, maksTinggi);
 	const luar = sisi / 2 - (sempit ? 62 : 100);
 	const dalam = luar - 11;
 	const pos = new Map(urut.map((i, k) => [i, k]));
@@ -109,7 +111,7 @@ export function sankey(wadah: HTMLElement, isi: Isi): Penyorot {
 	const kiri = urut.filter((i) => data.some((f) => f[0] === i));
 	const kanan = urut.filter((i) => data.some((f) => f[1] === i));
 	const banyak = Math.max(kiri.length, kanan.length);
-	const tinggi = Math.max(460, Math.min(700, banyak * 22 + 120));
+	const tinggi = Math.max(420, Math.min(700, banyak * 22 + 120, isi.tinggi ?? Infinity));
 	const jarak = banyak > 24 ? 5 : 8;
 	const total = d3.sum(data, (f) => f[2]);
 	const skala = (tinggi - 26 - jarak * (banyak - 1)) / total;
@@ -204,10 +206,13 @@ export function arc(wadah: HTMLElement, isi: Isi): Penyorot {
 	const tegak = w < 760;
 	const pos = new Map(urut.map((i, k) => [i, k]));
 	const pita = 112;
-	const panjang = tegak ? Math.max(360, urut.length * 21) : w;
+	const maksTinggi = isi.tinggi ?? Infinity;
+	const panjang = tegak
+		? Math.max(360, Math.min(urut.length * 21, Math.max(urut.length * 14, maksTinggi)))
+		: w;
 	const letak = d3.scalePoint<number>(urut, [14, panjang - 14]);
 	const rMaks = (panjang - 28) / 2;
-	const ruang = tegak ? (w - pita) / 2 - 6 : 230;
+	const ruang = tegak ? (w - pita) / 2 - 6 : Math.max(90, Math.min(230, (maksTinggi - pita - 20) / 2));
 	const pipih = Math.min(1, ruang / rMaks);
 	const maju = (a: number, b: number) => pos.get(b)! > pos.get(a)!;
 	const jari = (a: number, b: number) => Math.abs(letak(b)! - letak(a)!) / 2;

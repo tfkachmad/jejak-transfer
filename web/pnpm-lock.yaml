@@ -17,6 +17,9 @@ importers:
       d3-transition:
         specifier: ^3.0.2
         version: 3.0.2(d3-selection@3.0.1)
+      scrollama:
+        specifier: ^3.2.0
+        version: 3.2.0
     devDependencies:
       '@sveltejs/adapter-static':
         specifier: ^4.0.1
@@ -650,6 +653,9 @@ packages:
 
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
+
+  scrollama@3.2.0:
+    resolution: {integrity: sha512-PIPwB1kYBnbw/ezvPBJa5dCN5qEwokfpAkI3BmpZWAwcVID4nDf1qH6WV16A2fQaJmsKx0un5S/zhxN+PQeKDQ==}
 
   sirv@3.0.2:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
@@ -1294,6 +1300,8 @@ snapshots:
       mri: 1.2.0
 
   safer-buffer@2.1.2: {}
+
+  scrollama@3.2.0: {}
 
   sirv@3.0.2:
     dependencies:

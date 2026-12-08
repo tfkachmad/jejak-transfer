@@ -3,6 +3,9 @@
 	import * as d3 from 'd3';
 	import { onMount, tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
+	import Cerita from '#lib/cerita/Cerita.svelte';
+	import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
+	import { ikutiLayar } from '#lib/liga/alat.ts';
 	import { cacah, tanggal, uang } from '#lib/format.ts';
 	import { cariNama, namaKlub, polos } from '#lib/hierarki/data.ts';
 	import {
@@ -127,6 +130,64 @@
 	);
 	const kolom = $derived(ukuran === 'seragam' ? 'betweenness' : ukuran);
 	const teratas = $derived([...anggota].sort((a, b) => b[kolom] - a[kolom]).slice(0, 10));
+
+	// --- Cerita bergulir -------------------------------------------------------
+	type Langkah = {
+		nama: string;
+		isi: string;
+		tampilan: Tampilan;
+		minimal?: number;
+		/** Nama pendek klub yang disorot. */
+		klub?: string;
+	};
+	const kuat = untrack(() => hubungan.filter(([, , n]) => n >= 3).length);
+	const LANGKAH: Langkah[] = [
+		{
+			tampilan: 'semua',
+			nama: 'Semua klub sekaligus',
+			isi: `Setiap lingkaran satu klub, setiap garis sepasang klub yang bertransfer pada musim 2025/26. Dengan ${untrack(() => cacah(hubungan.length))} garis, tidak ada yang bisa dikenali.`
+		},
+		{
+			tampilan: 'semua',
+			minimal: 3,
+			nama: 'Buang hubungan lemah',
+			isi: `Kalau yang ditampilkan hanya pasangan dengan tiga transfer atau lebih, tinggal ${kuat} garis. Gumpalannya menipis, tetapi klubnya masih terlalu banyak untuk dikenali.`
+		},
+		{
+			tampilan: 'lima',
+			nama: 'Batasi ke lima liga top',
+			isi: 'Besar lingkaran kini menunjukkan peran perantara dan warnanya saldo pemain: merah lebih banyak melepas, biru lebih banyak merekrut. Perantara terbesar adalah Lens dan Lille, bukan klub terkaya.'
+		},
+		{
+			tampilan: 'tujuh',
+			nama: 'Warnai menurut kelompok pasar',
+			isi: 'Portugal dan Belanda ditambahkan, dan klub yang sering bertukar pemain diberi warna sama. Sporting, Benfica, PSV, dan Ajax ikut pasar lima liga top, sedangkan Porto dan Braga sekelompok dengan Brasil.'
+		},
+		{
+			tampilan: 'lima',
+			klub: 'Lens',
+			nama: 'Sorot satu klub',
+			isi: 'Hanya Lens dan mitranya yang tetap terang. Sekarang giliran Anda: ganti ukuran atau warna, cari klub lain, atau pilih satu lingkaran.'
+		}
+	];
+
+	function terapkan(i: number) {
+		const l = LANGKAH[i];
+		const [u, w] = BAWAAN[l.tampilan];
+		const gerak = l.tampilan !== tampilan || u !== ukuran;
+		tampilan = l.tampilan;
+		ukuran = u;
+		warna = w;
+		minimal = l.minimal ?? 1;
+		tunjuk = null;
+		cari = '';
+		takAda = false;
+		const nomor = klub.findIndex((k) => k.pendek === l.klub);
+		pilih = nomor < 0 ? null : nomor;
+		if (gerak) susunUlang(true);
+		else gambar();
+		tempatkanKartu();
+	}
 
 	// --- Kanvas ---------------------------------------------------------------
 	let bagian: HTMLElement;
@@ -331,7 +392,7 @@
 
 	function dariTabel(i: number) {
 		pilihKlub(i);
-		bidang.scrollIntoView({
+		gulirTanpaCerita(bidang, {
 			behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
 			block: 'nearest'
 		});
@@ -351,12 +412,17 @@
 		susunUlang();
 		// Tunggu grafik di atasnya selesai mengatur tinggi, baru menggulir.
 		await tick();
-		requestAnimationFrame(() => requestAnimationFrame(() => bagian.scrollIntoView()));
+		requestAnimationFrame(() => requestAnimationFrame(() => gulirTanpaCerita(bagian)));
 	}
 
 	function ukurBidang() {
 		lebar = bidang.clientWidth;
-		tinggi = lebar < 600 ? 520 : Math.max(480, Math.min(680, innerHeight - 190));
+		// Judul, tombol, dan keterangan ikut menempel, jadi bidang mengisi sisa tinggi layar.
+		tinggi =
+			innerWidth < 900
+				? Math.max(340, Math.min(500, innerHeight * 0.54))
+				: // Di bawah 1100 piksel tombolnya melipat menjadi lebih banyak baris.
+					Math.max(280, Math.min(660, innerHeight - (innerWidth < 1100 ? 420 : 365)));
 		const rasio = devicePixelRatio || 1;
 		kanvas.width = lebar * rasio;
 		kanvas.height = tinggi * rasio;
@@ -378,7 +444,12 @@
 			susunUlang();
 		});
 		pengamat.observe(bidang);
+		const lepas = ikutiLayar(() => {
+			ukurBidang();
+			susunUlang();
+		});
 		return () => {
+			lepas();
 			pengamat.disconnect();
 			jam?.stop();
 		};
@@ -395,140 +466,148 @@
 />
 
 <section bind:this={bagian} aria-labelledby="judul-jaringan">
-	<h2 id="judul-jaringan">{judul}</h2>
+	<Cerita langkah={LANGKAH} onganti={terapkan}>
+		<h2 id="judul-jaringan">{judul}</h2>
 
-	<div class="alat">
-		<div class="grup">
-			<span>Klub yang digambar</span>
-			<div class="pil" role="group" aria-label="Klub yang digambar">
-				{#each TAMPILAN as [kunci, nama] (kunci)}
-					<button type="button" aria-pressed={tampilan === kunci} onclick={() => pilihTampilan(kunci)}>
-						{nama}
-					</button>
-				{/each}
+		<div class="alat">
+			<div class="grup">
+				<span>Klub yang digambar</span>
+				<div class="pil" role="group" aria-label="Klub yang digambar">
+					{#each TAMPILAN as [kunci, nama] (kunci)}
+						<button type="button" aria-pressed={tampilan === kunci} onclick={() => pilihTampilan(kunci)}>
+							{nama}
+						</button>
+					{/each}
+				</div>
+			</div>
+			<div class="grup">
+				<span>Besar lingkaran</span>
+				<div class="pil" role="group" aria-label="Besar lingkaran">
+					{#each UKURAN as [kunci, nama] (kunci)}
+						<button type="button" aria-pressed={ukuran === kunci} onclick={() => pilihUkuran(kunci)}>
+							{nama}
+						</button>
+					{/each}
+				</div>
+			</div>
+			<div class="grup">
+				<span>Warna</span>
+				<div class="pil" role="group" aria-label="Warna">
+					{#each WARNA as [kunci, nama] (kunci)}
+						<button type="button" aria-pressed={warna === kunci} onclick={() => pilihWarna(kunci)}>
+							{nama}
+						</button>
+					{/each}
+				</div>
 			</div>
 		</div>
-		<div class="grup">
-			<span>Besar lingkaran</span>
-			<div class="pil" role="group" aria-label="Besar lingkaran">
-				{#each UKURAN as [kunci, nama] (kunci)}
-					<button type="button" aria-pressed={ukuran === kunci} onclick={() => pilihUkuran(kunci)}>
-						{nama}
-					</button>
-				{/each}
-			</div>
-		</div>
-		<div class="grup">
-			<span>Warna</span>
-			<div class="pil" role="group" aria-label="Warna">
-				{#each WARNA as [kunci, nama] (kunci)}
-					<button type="button" aria-pressed={warna === kunci} onclick={() => pilihWarna(kunci)}>
-						{nama}
-					</button>
-				{/each}
-			</div>
-		</div>
-	</div>
 
-	<div class="alat">
-		<input
-			class="kotak-cari"
-			type="search"
-			list="daftar-jaringan"
-			placeholder="Cari klub, misalnya Atlético"
-			aria-label="Cari klub di jaringan"
-			aria-describedby="hasil-jaringan"
-			bind:value={cari}
-			oninput={ketik}
-		/>
-		<datalist id="daftar-jaringan">
-			{#each anggota as k (k.id)}<option value={k.nama}></option>{/each}
-		</datalist>
-		{#if tampilan === 'semua'}
-			<label class="saring">
-				Sembunyikan hubungan lemah: minimal <b>{minimal}</b> transfer
-				<input
-					type="range"
-					min="1"
-					max="4"
-					step="1"
-					value={minimal}
-					oninput={(e) => {
-						minimal = +e.currentTarget.value;
-						gambar();
-						tempatkanKartu();
-					}}
-				/>
-			</label>
-		{/if}
-		<span id="hasil-jaringan" class="pesan" aria-live="polite">
-			{#if takAda}
-				Klub tidak ada di tampilan ini.
-			{:else if pilih !== null}
-				{@const k = klub[pilih]}
-				<span class="pembaca">
-					{k.nama}: {k.masuk} masuk, {k.keluar} keluar, {k.mitra} mitra.
-				</span>
+		<div class="alat">
+			<input
+				class="kotak-cari"
+				type="search"
+				list="daftar-jaringan"
+				placeholder="Cari klub, misalnya Atlético"
+				aria-label="Cari klub di jaringan"
+				aria-describedby="hasil-jaringan"
+				bind:value={cari}
+				oninput={ketik}
+			/>
+			<datalist id="daftar-jaringan">
+				{#each anggota as k (k.id)}<option value={k.nama}></option>{/each}
+			</datalist>
+			{#if tampilan === 'semua'}
+				<label class="saring">
+					Sembunyikan hubungan lemah: minimal <b>{minimal}</b> transfer
+					<input
+						type="range"
+						min="1"
+						max="4"
+						step="1"
+						value={minimal}
+						oninput={(e) => {
+							minimal = +e.currentTarget.value;
+							gambar();
+							tempatkanKartu();
+						}}
+					/>
+				</label>
 			{/if}
-		</span>
-	</div>
-
-	<div class="bidang" bind:this={bidang}>
-		<!-- Memilih klub dengan keyboard lewat kotak pencarian atau tabel di bawah. -->
-		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_interactive_element_to_noninteractive_role -->
-		<canvas
-			bind:this={kanvas}
-			tabindex="-1"
-			role="img"
-			aria-label="{judul}. Angka tiap klub ada di tabel di bawah dan lewat kotak pencarian."
-			onpointermove={gerakKursor}
-			onpointerleave={keluarKursor}
-			onclick={(e) => pilihKlub(terdekat(e))}
-		></canvas>
-		{#if fokus !== null}
-			{@const k = klub[fokus]}
-			<div class="kartu" bind:this={kartu} style:left="{tempat.x}px" style:top="{tempat.y}px">
-				<strong>{k.nama}</strong>
-				<span>{k.negara}, nilai skuad {uang(k.nilai)}</span>
-				<dl>
-					<dt>Masuk / keluar</dt>
-					<dd>{k.masuk} / {k.keluar}</dd>
-					<dt>Mitra</dt>
-					<dd>{k.mitra}</dd>
-					<dt>Betweenness</dt>
-					<dd>{desimal(k.betweenness, 3)}</dd>
-					<dt>PageRank</dt>
-					<dd>{desimal(k.pagerank, 4)}</dd>
-				</dl>
-			</div>
-		{/if}
-	</div>
-
-	<div class="legenda">
-		{#if warna === 'saldo'}
-			<p class="baris">
-				<span>
-					<i style:background={PITA_SALDO} aria-hidden="true"></i>Merah: lebih banyak melepas. Biru:
-					lebih banyak merekrut.
-				</span>
-			</p>
-		{:else if warna === 'komunitas'}
-			<p class="baris">
-				{#each legendaKomunitas as k (k.nama)}
-					<span>
-						<svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true">
-							<path d={d3.symbol(k.bentuk, 90)()} fill={k.warna} />
-						</svg>{k.nama}
+			<span id="hasil-jaringan" class="pesan" aria-live="polite">
+				{#if takAda}
+					Klub tidak ada di tampilan ini.
+				{:else if pilih !== null}
+					{@const k = klub[pilih]}
+					<span class="pembaca">
+						{k.nama}: {k.masuk} masuk, {k.keluar} keluar, {k.mitra} mitra.
 					</span>
-				{/each}
+				{/if}
+			</span>
+		</div>
+
+		<div class="bidang" bind:this={bidang}>
+			<!-- Memilih klub dengan keyboard lewat kotak pencarian atau tabel di bawah. -->
+			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_interactive_element_to_noninteractive_role -->
+			<canvas
+				bind:this={kanvas}
+				tabindex="-1"
+				role="img"
+				aria-label="{judul}. Angka tiap klub ada di tabel di bawah dan lewat kotak pencarian."
+				onpointermove={gerakKursor}
+				onpointerleave={keluarKursor}
+				onclick={(e) => pilihKlub(terdekat(e))}
+			></canvas>
+			{#if fokus !== null}
+				{@const k = klub[fokus]}
+				<div class="kartu" bind:this={kartu} style:left="{tempat.x}px" style:top="{tempat.y}px">
+					<strong>{k.nama}</strong>
+					<span>{k.negara}, nilai skuad {uang(k.nilai)}</span>
+					<dl>
+						<dt>Masuk / keluar</dt>
+						<dd>{k.masuk} / {k.keluar}</dd>
+						<dt>Mitra</dt>
+						<dd>{k.mitra}</dd>
+						<dt>Betweenness</dt>
+						<dd>{desimal(k.betweenness, 3)}</dd>
+						<dt>PageRank</dt>
+						<dd>{desimal(k.pagerank, 4)}</dd>
+					</dl>
+				</div>
+			{/if}
+		</div>
+
+		<div class="legenda">
+			{#if warna === 'saldo'}
+				<p class="baris">
+					<span>
+						<i style:background={PITA_SALDO} aria-hidden="true"></i>Merah: lebih banyak melepas. Biru:
+						lebih banyak merekrut.
+					</span>
+				</p>
+			{:else if warna === 'komunitas'}
+				<p class="baris">
+					{#each legendaKomunitas as k (k.nama)}
+						<span>
+							<svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true">
+								<path d={d3.symbol(k.bentuk, 90)()} fill={k.warna} />
+							</svg>{k.nama}
+						</span>
+					{/each}
+				</p>
+			{/if}
+			<p>
+				{ARTI[ukuran]}
+				Garis menghubungkan dua klub yang bertransfer; makin tebal, makin banyak pemain. Masuk, keluar,
+				mitra, dan ukuran jaringan dihitung pada jaringan penuh {cacah(klub.length)} klub.
 			</p>
-		{/if}
-		<p>
-			{ARTI[ukuran]}
-			Garis menghubungkan dua klub yang bertransfer; makin tebal, makin banyak pemain. Masuk, keluar,
-			mitra, dan ukuran jaringan dihitung pada jaringan penuh {cacah(klub.length)} klub.
-		</p>
-	</div>
+		</div>
+
+		<footer>
+			Sumber: <a href={meta.tautan} rel="external">{meta.sumber}</a>, {meta.lisensi}, data sampai {tanggal(
+				meta.data_sampai
+			)}. Transfer musim 2025/26 antarklub divisi utama di 32 liga, tanpa kepulangan pinjaman.
+		</footer>
+	</Cerita>
 
 	<table>
 		<caption>
@@ -574,12 +653,6 @@
 		bertukar pemain berkumpul dan kelompok pasar bisa terlihat. Jarak dan arah di layar tidak punya
 		satuan: yang bisa dibaca hanyalah siapa berkumpul dengan siapa.
 	</p>
-
-	<footer>
-		Sumber: <a href={meta.tautan} rel="external">{meta.sumber}</a>, {meta.lisensi}, data sampai {tanggal(
-			meta.data_sampai
-		)}. Transfer musim 2025/26 antarklub divisi utama di 32 liga, tanpa kepulangan pinjaman.
-	</footer>
 </section>
 
 <style>
@@ -660,7 +733,7 @@
 
 	.bidang {
 		position: relative;
-		min-height: 480px;
+		min-height: 280px;
 		margin-top: 8px;
 	}
 
@@ -776,16 +849,27 @@
 		background: var(--hover);
 	}
 
-	.teks,
 	.legenda p:not(.baris) {
+		max-width: 80ch;
+		font-size: 13px;
+	}
+
+	.teks {
 		max-width: 64ch;
 		text-wrap: pretty;
 	}
 
 	footer {
-		margin-top: 24px;
+		margin-top: 8px;
 		color: var(--tinta2);
 		font-size: 13px;
+	}
+
+	@media (max-width: 899px) {
+		/* Hanya selama cerita; setelah "Atur grafik sendiri" penjelasannya muncul lagi. */
+		:global(.cerita:not(.bebas)) .legenda p:not(.baris) {
+			display: none;
+		}
 	}
 
 	@media (max-width: 600px) {

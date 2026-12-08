@@ -66,4 +66,4 @@ pnpm run dev
 
 `pnpm run build` menghasilkan situs statis di `web/build/`.
 
-Website masih dikerjakan. Saat ini isinya grafik hierarki, komposisi posisi pemain, jaringan transfer antarklub, arus antarliga dalam matriks, chord, Sankey, dan arc, saldo pemain lawan saldo uang tiap liga, serta klub perantara lawan nilai skuad.
+Halaman website disusun sebagai lima pertanyaan: di mana nilai pemain menumpuk, ke mana pemain berpindah antarliga, siapa penjual dan pembeli, bagaimana klub-klubnya terhubung, dan klub mana yang menjadi perantara. Grafiknya berubah mengikuti gulir, dan halaman ditutup dengan jawaban singkat serta batas data. Grafik masih akan dirapikan.

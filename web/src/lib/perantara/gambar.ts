@@ -14,11 +14,12 @@ export function buatPencar(
 	wadah: HTMLElement,
 	klub: Klub[],
 	{ urutB, urutV, teratas, termahal }: IsiPerantara,
-	rincian: (i: number) => string[]
+	rincian: (i: number) => string[],
+	maksTinggi = Infinity
 ) {
 	const w = wadah.clientWidth;
 	const sempit = w < 560;
-	const h = sempit ? 480 : 600;
+	const h = Math.max(340, Math.min(sempit ? 480 : 600, maksTinggi));
 	const m = { k: 60, n: 14, a: 10, b: 44 };
 	// Batas dilonggarkan bila data melewatinya.
 	const x = d3.scaleLog(
@@ -92,6 +93,11 @@ export function buatPencar(
 			return d3.symbol(bentuk, Math.PI * (r * (sempit ? 0.8 : 1)) ** 2)();
 		})
 		.attr('fill', (i) => rupa(i)[0]);
+	const penunjuk = svg
+		.append('path')
+		.attr('fill', 'none')
+		.attr('stroke', '#848e85')
+		.attr('pointer-events', 'none');
 	const nama = svg.append('g').attr('class', 'label-titik').attr('pointer-events', 'none');
 	const cincin = svg
 		.append('circle')
@@ -114,20 +120,44 @@ export function buatPencar(
 
 	return {
 		/** Menyorot satu liga (nama negara) dan melingkari satu klub. */
-		sorot(negara: string | null, dipilih: number | null) {
+		sorot(
+			negara: string | null,
+			dipilih: number | null,
+			kelompok: 'perantara' | 'termahal' | null = null
+		) {
+			const anggota = kelompok === 'perantara' ? teratas : kelompok === 'termahal' ? termahal : null;
 			titik.attr('opacity', (i) => {
 				if (i === dipilih) return 1;
 				if (negara !== null) return klub[i].negara === negara ? 0.95 : 0.08;
+				if (anggota) return anggota.has(i) ? 1 : 0.14;
 				return penting(i) ? 1 : 0.45;
 			});
 			const calon =
 				negara !== null
 					? urutB.filter((i) => klub[i].negara === negara).slice(0, 8)
-					: [...urutB.slice(0, 10), ...urutV.slice(0, 6)];
+					: kelompok === 'perantara'
+						? urutB.slice(0, 10)
+						: kelompok === 'termahal'
+							? urutV.slice(0, 10)
+							: [...urutB.slice(0, 10), ...urutV.slice(0, 6)];
 			const bahan = (i: number) => ({ i, teks: klub[i].pendek, x: cx(i), y: cy(i), r: 7 });
 			// Klub yang dicari diberi nama lebih dulu tanpa menghindari titik lain, agar selalu tertulis.
 			const utama = dipilih === null ? [] : beriNama([bahan(dipilih)], [], w, h - m.b);
-			const label = [
+			// Klub termahal berdesakan di tepi kanan, jadi namanya diderek di kirinya dengan garis penunjuk.
+			const dideret = kelompok === 'termahal' && negara === null && dipilih === null;
+			const kanan = x(5.4e8);
+			const atas = Math.min(y(0.0125), h - m.b - 8 - 15 * 10);
+			const deretan = dideret
+				? urutV
+						.slice(0, 10)
+						.sort((a, b) => cy(a) - cy(b))
+						.map((i, k) => ({ i, teks: klub[i].pendek, tx: kanan, ty: atas + 15 * k + 11 }))
+				: [];
+			penunjuk.attr(
+				'd',
+				deretan.map((l) => `M${kanan + 4},${l.ty - 4}L${cx(l.i) - 7},${cy(l.i)}`).join('')
+			);
+			const label = dideret ? deretan : [
 				...utama,
 				...beriNama(
 					[...new Set(calon)].filter((i) => i !== dipilih).map(bahan),
@@ -145,6 +175,7 @@ export function buatPencar(
 				.join('text')
 				.attr('x', (d) => d.tx)
 				.attr('y', (d) => d.ty)
+				.attr('text-anchor', dideret ? 'end' : 'start')
 				.text((d) => d.teks);
 			cincin.attr('display', dipilih === null ? 'none' : null);
 			if (dipilih !== null) cincin.attr('cx', cx(dipilih)).attr('cy', cy(dipilih));

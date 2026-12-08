@@ -1,0 +1,179 @@
+<script lang="ts">
+	// Jawaban pertanyaan pembuka, satu per bab, dengan angka yang dihitung dari data yang sama.
+	import * as d3 from 'd3';
+	import { untrack } from 'svelte';
+	import { cacah, persen, tanggal } from '#lib/format.ts';
+	import { susun, type Pohon } from '#lib/hierarki/data.ts';
+	import { LIMA, susunKlub, type DataJaringan } from '#lib/jaringan/data.ts';
+	import { juta, susunLiga, type DataBiaya, type DataLiga } from '#lib/liga/data.ts';
+	import type { Meta } from '#lib/liga/Sumber.svelte';
+	import { susunPerantara } from '#lib/perantara/data.ts';
+
+	let {
+		pohon,
+		jaringan,
+		antarliga,
+		biaya,
+		meta
+	}: {
+		pohon: Pohon;
+		jaringan: DataJaringan;
+		antarliga: DataLiga;
+		biaya: DataBiaya;
+		meta: Meta;
+	} = $props();
+
+	const jawaban = untrack(() => {
+		const { akar, simpul, klub: skuad } = susun(pohon);
+		const eropa = simpul.find((s) => s.depth === 1 && s.data.nama === 'Eropa')!;
+		const premier = simpul.find((s) => s.data.nama === 'Premier League (Inggris)')!;
+		const sepuluh = d3.sum(
+			d3.sort(skuad, (s) => -s.nilai).slice(0, 10),
+			(s) => s.nilai
+		);
+		const bagi = (v: number) => persen(v / akar.nilai);
+
+		const isi = susunLiga(antarliga, biaya);
+		const [a] = isi.besar;
+		const inggris = isi.liga.find((l) => l.id === 'GB1')!;
+		const penerima = d3.greatest(isi.liga, (l) => l.uang)!;
+
+		const lima = jaringan.node.filter((k) => LIMA.includes(k.liga));
+		const terbanyak = d3.max(d3.rollup(lima, (v) => v.length, (k) => k.komunitas).values())!;
+
+		const klub = susunKlub(jaringan, antarliga.liga);
+		const perantara = susunPerantara(klub);
+		const [satu, dua, tiga] = perantara.urutB.slice(0, 3).map((i) => klub[i].pendek);
+		const mahal = perantara.urutV[0];
+
+		return [
+			[
+				'Nilai pemain menumpuk di sedikit tempat.',
+				`Eropa memegang ${bagi(eropa.nilai)}, Premier League sendiri ${bagi(premier.nilai)}, dan sepuluh klub teratas ${bagi(sepuluh)} dari nilai seluruh ${skuad.length} klub.`
+			],
+			[
+				'Arus antarliga tersebar, dengan beberapa jalur tebal.',
+				`Jalur terbesar ${isi.liga[a[0]].negara} ke ${isi.liga[a[1]].negara} (${a[2]} pemain). Untuk membaca semua arus sekaligus, hanya matriks yang sanggup.`
+			],
+			[
+				'Menghitung orang dan menghitung uang memberi jawaban berbeda.',
+				`Inggris melepas ${-inggris.saldo} pemain lebih banyak daripada yang direkrut, tetapi membayar ${juta(-inggris.uang)} lebih banyak daripada yang diterima. ${penerima.negara} menerima uang bersih terbanyak, ${juta(penerima.uang)}.`
+			],
+			[
+				'Pasar klub terbentuk lintas negara.',
+				`${terbanyak} dari ${lima.length} klub lima liga top berada dalam satu kelompok pasar, sementara kelompok lain mengikuti kawasan.`
+			],
+			[
+				'Perantara bukan klub termahal.',
+				`${satu}, ${dua}, dan ${tiga} paling sering berada di tengah jalur. ${klub[mahal].pendek}, skuad termahal, hanya urutan ke-${perantara.urutB.indexOf(mahal) + 1}.`
+			]
+		];
+	});
+
+	const tanpaBiaya = untrack(() => {
+		const arus = susunLiga(antarliga, biaya).arus;
+		return Math.round((1 - d3.sum(arus, (f) => f[3]) / d3.sum(arus, (f) => f[2])) * 100);
+	});
+</script>
+
+<section aria-labelledby="judul-jawaban" id="bab-jawaban">
+	<h2 id="judul-jawaban">Jadi, ke mana uang dan pemain mengalir?</h2>
+	<ol>
+		{#each jawaban as [kepala, rincian] (kepala)}
+			<li>
+				<h3>{kepala}</h3>
+				<p>{rincian}</p>
+			</li>
+		{/each}
+	</ol>
+
+	<h3 class="batas">Batas data</h3>
+	<ul>
+		<li>Hanya satu musim (2025/26) dan 32 liga divisi utama yang ada di data.</li>
+		<li>
+			Pinjaman tidak ditandai di data. Kepulangan pinjaman dikenali dari polanya, lalu dibuang.
+		</li>
+		<li>
+			{cacah(tanpaBiaya)}% transfer antarliga tidak berbayar atau biayanya tidak diketahui, jadi angka
+			uang hanya dari sisanya.
+		</li>
+		<li>Nilai pasar adalah taksiran Transfermarkt, bukan harga jual.</li>
+		<li>
+			Klub tiap pemain diambil dari data pemain, yang pada sebagian pemain belum mengikuti transfer
+			terakhirnya.
+		</li>
+	</ul>
+	<footer>
+		Sumber: <a href={meta.tautan} rel="external">{meta.sumber}</a>, {meta.lisensi}, data sampai {tanggal(
+			meta.data_sampai
+		)}.
+	</footer>
+</section>
+
+<style>
+	section {
+		margin-top: 14vh;
+		padding: 28px 0 12vh;
+		border-top: 2px solid var(--tinta);
+		font-variant-numeric: tabular-nums;
+	}
+
+	h2 {
+		margin: 0;
+		max-width: 24ch;
+		font-size: clamp(1.6rem, 3.6vw, 2.7rem);
+		font-weight: 850;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+
+	ol {
+		margin: 24px 0 0;
+		padding-left: 1.4em;
+		max-width: 68ch;
+	}
+
+	ol li {
+		margin-top: 18px;
+	}
+
+	ol li::marker {
+		font-weight: 850;
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 1.15rem;
+		font-weight: 800;
+		line-height: 1.3;
+		text-wrap: balance;
+	}
+
+	p {
+		margin: 4px 0 0;
+		text-wrap: pretty;
+	}
+
+	.batas {
+		margin-top: 40px;
+	}
+
+	ul {
+		margin: 8px 0 0;
+		padding-left: 1.2em;
+		max-width: 68ch;
+		color: var(--tinta2);
+	}
+
+	ul li {
+		margin-top: 4px;
+		text-wrap: pretty;
+	}
+
+	footer {
+		margin-top: 24px;
+		color: var(--tinta2);
+		font-size: 13px;
+	}
+</style>
