@@ -12,7 +12,20 @@
 	import { adalahTampilan, TAMPILAN, type Tampilan } from './tampilan.ts';
 	import { pewarna } from './warna.ts';
 
-	let { pohon, view = $bindable() }: { pohon: Pohon; view: Tampilan } = $props();
+	let {
+		pohon,
+		view = $bindable(),
+		cari = $bindable(''),
+		sisa = 300,
+		paling = 440
+	}: {
+		pohon: Pohon;
+		view: Tampilan;
+		cari?: string;
+		/** Tinggi layar yang dipakai judul dan tombol, dan tinggi grafik terkecil. */
+		sisa?: number;
+		paling?: number;
+	} = $props();
 
 	const { akar, simpul, klub } = susun(untrack(() => pohon));
 	const warnaSimpul = pewarna(d3.max(klub, (k) => k.nilai)!);
@@ -25,13 +38,12 @@
 
 	let W = $state(0);
 	let tinggiJendela = $state(0);
-	const H = $derived(W ? Math.max(440, Math.min(720, tinggiJendela - 300, W * 1.1)) : 440);
+	const H = $derived(W ? Math.max(paling, Math.min(720, tinggiJendela - sisa, W * 1.1)) : paling);
 	let siap = $state(false); // huruf sudah termuat, lebar label bisa diukur
 	let versi = $state(0); // naik setiap selesai menggambar ulang
 	let berubah = $state(false); // selama animasi, sorotan disembunyikan
 	let viewTergambar: Tampilan | null = null;
 
-	let cari = $state('');
 	const terpilih = $derived(cariKlub(klub, cari));
 	let tunjuk = $state<{ s: Simpul; x: number; y: number } | null>(null);
 
@@ -259,6 +271,7 @@
 
 	.bidang {
 		position: relative;
+		flex: none;
 	}
 
 	svg {

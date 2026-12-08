@@ -1,10 +1,11 @@
 <script lang="ts">
 	// Apakah klub perantara sama dengan klub kaya? Diagram pencar dan tabel sepuluh teratas.
 	import { onMount, untrack } from 'svelte';
+	import Cerita from '#lib/cerita/Cerita.svelte';
 	import { uang } from '#lib/format.ts';
 	import { cariNama, namaKlub, polos } from '#lib/hierarki/data.ts';
 	import { susunKlub, type DataJaringan } from '#lib/jaringan/data.ts';
-	import { ikutiLebar, keAlamat, tutupKeterangan } from '#lib/liga/alat.ts';
+	import { ikutiLayar, ikutiLebar, keAlamat, tutupKeterangan } from '#lib/liga/alat.ts';
 	import Sumber, { type Meta } from '#lib/liga/Sumber.svelte';
 	import '#lib/liga/grafik.css';
 	import { susunPerantara } from './data.ts';
@@ -33,6 +34,39 @@
 	let bagian: HTMLElement;
 	let wadah: HTMLDivElement;
 	let grafik = $state.raw<ReturnType<typeof buatPencar>>();
+	let kelompok = $state<'perantara' | 'termahal' | null>(null);
+
+	const urutan = (i: number) => isi.urutB.indexOf(i) + 1;
+	const nilaiKe = isi.urutB.slice(0, 10).map((i) => isi.urutV.indexOf(i) + 1);
+	const LANGKAH = untrack(() => [
+		{
+			nama: 'Siapa yang di tengah jalur?',
+			isi: `Tiap titik satu klub. Makin ke atas, makin sering klub itu berada di jalur terpendek antara dua klub lain. Makin ke kanan, makin mahal skuadnya. Hubungan keduanya hanya sedang (korelasi peringkat ${des(isi.korelasi, 2)}).`
+		},
+		{
+			nama: 'Sepuluh perantara teratas',
+			isi: `${isi.urutB
+				.slice(0, 4)
+				.map((i) => klub[i].pendek)
+				.join(', ')} memimpin. Urutan nilai skuad sepuluh perantara ini antara ke-${Math.min(...nilaiKe)} dan ke-${Math.max(...nilaiKe)} dari ${klub.length} klub.`
+		},
+		{
+			nama: 'Sepuluh klub termahal',
+			isi: `Klub termahal jarang berada di tengah jalur: ${isi.urutV
+				.slice(0, 3)
+				.map((i) => `${klub[i].pendek} urutan ke-${urutan(i)}`)
+				.join(', ')}. Sekarang giliran Anda: cari klub atau sorot satu liga.`
+		}
+	]);
+
+	function ganti(i: number) {
+		// Pencarian dan filter lama akan menutupi sorotan yang diceritakan.
+		cari = '';
+		dipilih = null;
+		saring = null;
+		tutupKeterangan();
+		kelompok = i === 1 ? 'perantara' : i === 2 ? 'termahal' : null;
+	}
 
 	const takAda = $derived(dipilih === null && polos(cari).length >= 4);
 
@@ -46,17 +80,27 @@
 		dipilih = hasil?.i ?? null;
 	}
 
-	onMount(() =>
-		ikutiLebar(
+	function gambar() {
+		const sisa = innerWidth < 900 ? innerHeight * 0.55 : innerHeight - 250;
+		grafik = buatPencar(wadah, klub, isi, rincian, sisa);
+	}
+
+	onMount(() => {
+		const berhenti = ikutiLebar(
 			wadah,
 			() => {
-				grafik = buatPencar(wadah, klub, isi, rincian);
+				gambar();
 				keAlamat(bagian);
 			},
 			klub.map((k) => k.pendek).join('')
-		)
-	);
-	$effect(() => grafik?.sorot(saring, dipilih));
+		);
+		const lepas = ikutiLayar(gambar);
+		return () => {
+			berhenti();
+			lepas();
+		};
+	});
+	$effect(() => grafik?.sorot(saring, dipilih, kelompok));
 </script>
 
 <svelte:window
@@ -70,64 +114,66 @@
 />
 
 <section class="bagian" id="perantara" bind:this={bagian} aria-labelledby="judul-perantara">
-	<h2 id="judul-perantara">{isi.judul}</h2>
-	<p class="sub">
-		Perantara adalah klub yang sering berada di jalur terpendek antara dua klub lain. Hubungannya
-		dengan nilai skuad hanya sedang (korelasi peringkat Spearman {des(isi.korelasi, 2)}).
-	</p>
-	<div class="alat">
-		<label class="grup">
-			<span>Cari klub</span>
-			<input
-				class="kotak-cari"
-				type="search"
-				list="daftar-perantara"
-				placeholder="Misalnya Lens"
-				bind:value={cari}
-				oninput={ketik}
-			/>
-		</label>
-		<datalist id="daftar-perantara">
-			{#each klub as k (k.id)}<option value={k.nama}></option>{/each}
-		</datalist>
-		<label class="grup">
-			<span>Sorot satu liga</span>
-			<select bind:value={saring}>
-				<option value={null}>Semua liga</option>
-				{#each negara as n (n)}<option value={n}>{n}</option>{/each}
-			</select>
-		</label>
-		<span class="kecil" aria-live="polite">
-			{#if dipilih !== null}
-				{rincian(dipilih).join('. ')}
-			{:else if takAda}
-				Klub tidak ditemukan.
-			{/if}
-		</span>
-	</div>
-	<div
-		class="gambar"
-		bind:this={wadah}
-		role="img"
-		aria-label="Diagram pencar {klub.length} klub: nilai skuad dan betweenness. Angka sepuluh teratas ada di tabel di bawah."
-	></div>
-	<p class="legenda">
-		<span>
-			<svg width="12" height="12" aria-hidden="true"
-				><circle cx="6" cy="6" r="5.5" fill="#1f4e9c" /></svg
-			>10 perantara teratas
-		</span>
-		<span>
-			<svg width="12" height="12" aria-hidden="true"
-				><rect x="1" y="1" width="10" height="10" fill="#e0568a" /></svg
-			>10 klub termahal
-		</span>
-		<span>
-			<svg width="12" height="12" aria-hidden="true"
-				><circle cx="6" cy="6" r="3.5" fill="#8c928a" /></svg
-			>klub lain
-		</span>
-	</p>
+	<Cerita langkah={LANGKAH} onganti={ganti}>
+		<h2 id="judul-perantara">{isi.judul}</h2>
+		<div class="alat">
+			<label class="grup">
+				<span>Cari klub</span>
+				<input
+					class="kotak-cari"
+					type="search"
+					list="daftar-perantara"
+					placeholder="Misalnya Lens"
+					bind:value={cari}
+					oninput={ketik}
+				/>
+			</label>
+			<datalist id="daftar-perantara">
+				{#each klub as k (k.id)}<option value={k.nama}></option>{/each}
+			</datalist>
+			<label class="grup">
+				<span>Sorot satu liga</span>
+				<select bind:value={saring}>
+					<option value={null}>Semua liga</option>
+					{#each negara as n (n)}<option value={n}>{n}</option>{/each}
+				</select>
+			</label>
+			<span class="kecil" aria-live="polite">
+				{#if dipilih !== null}
+					{rincian(dipilih).join('. ')}
+				{:else if takAda}
+					Klub tidak ditemukan.
+				{/if}
+			</span>
+		</div>
+		<div
+			class="gambar"
+			bind:this={wadah}
+			role="img"
+			aria-label="Diagram pencar {klub.length} klub: nilai skuad dan betweenness. Angka sepuluh teratas ada di tabel di bawah."
+		></div>
+		<p class="legenda">
+			<span>
+				<svg width="12" height="12" aria-hidden="true"
+					><circle cx="6" cy="6" r="5.5" fill="#1f4e9c" /></svg
+				>10 perantara teratas
+			</span>
+			<span>
+				<svg width="12" height="12" aria-hidden="true"
+					><rect x="1" y="1" width="10" height="10" fill="#e0568a" /></svg
+				>10 klub termahal
+			</span>
+			<span>
+				<svg width="12" height="12" aria-hidden="true"
+					><circle cx="6" cy="6" r="3.5" fill="#8c928a" /></svg
+				>klub lain
+			</span>
+		</p>
+		<Sumber {meta}>
+			Betweenness dihitung pada jaringan transfer {klub.length} klub musim 2025/26.
+		</Sumber>
+	</Cerita>
+
 	<div class="gulir">
 		<table>
 			<caption>Sepuluh perantara teratas</caption>
@@ -153,9 +199,6 @@
 			</tbody>
 		</table>
 	</div>
-	<Sumber {meta}>
-		Betweenness dihitung pada jaringan transfer {klub.length} klub musim 2025/26.
-	</Sumber>
 </section>
 
 <style>
@@ -164,7 +207,7 @@
 	}
 
 	.gambar {
-		min-height: 480px;
+		min-height: 340px;
 	}
 
 	@media (max-width: 600px) {

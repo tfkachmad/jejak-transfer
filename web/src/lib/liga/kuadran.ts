@@ -10,10 +10,15 @@ const SUDUT = [
 	'Menambah pemain, membayar'
 ];
 
-export function buatKuadran(wadah: HTMLElement, liga: Liga[], pilih: (i: number) => void) {
+export function buatKuadran(
+	wadah: HTMLElement,
+	liga: Liga[],
+	pilih: (i: number) => void,
+	maksTinggi = Infinity
+) {
 	const w = wadah.clientWidth;
 	const sempit = w < 560;
-	const h = sempit ? 500 : 600;
+	const h = Math.max(340, Math.min(sempit ? 500 : 600, maksTinggi));
 	const m = { k: sempit ? 52 : 74, n: 12, a: 10, b: 44 };
 	// Batas dilonggarkan bila data melewatinya; ruang kosong di tepi dipakai nama sudut.
 	const x = d3.scaleLinear(

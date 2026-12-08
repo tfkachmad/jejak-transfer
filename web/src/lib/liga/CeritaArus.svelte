@@ -1,0 +1,385 @@
+<script lang="ts">
+	// Satu cerita untuk empat cara menggambar arus antarliga: matriks, chord, Sankey, dan arc.
+	import * as d3 from 'd3';
+	import { onMount, untrack } from 'svelte';
+	import Cerita from '#lib/cerita/Cerita.svelte';
+	import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
+	import { cacah } from '#lib/format.ts';
+	import { ikutiLayar, ikutiLebar, tutupKeterangan } from './alat.ts';
+	import { arc, chord, sankey, type Penyorot } from './arus.ts';
+	import {
+		judulArus,
+		judulMatriks,
+		pilihanArus,
+		tanda,
+		type Arus,
+		type IsiLiga,
+		type Urutan
+	} from './data.ts';
+	import LegendaKonf from './LegendaKonf.svelte';
+	import { buatMatriks, warnaSel } from './matriks.ts';
+	import PilihSorot from './PilihSorot.svelte';
+	import Sumber, { type Meta } from './Sumber.svelte';
+
+	let {
+		isi,
+		meta,
+		sorot = $bindable()
+	}: { isi: IsiLiga; meta: Meta; sorot: number | null } = $props();
+
+	type Teknik = 'matriks' | 'chord' | 'sankey' | 'arc';
+	const TEKNIK: [Teknik, string][] = [
+		['matriks', 'Matriks'],
+		['chord', 'Chord'],
+		['sankey', 'Sankey'],
+		['arc', 'Arc']
+	];
+	const URUTAN: [Urutan, string][] = [
+		['komunitas', 'Komunitas'],
+		['volume', 'Volume'],
+		['abjad', 'Abjad']
+	];
+	const GAMBAR = { chord, sankey, arc };
+
+	const pilihan = untrack(() => pilihanArus(isi.arus.length));
+	const empatPuluh = pilihan.indexOf(40);
+	const semuanya = pilihan.length - 1;
+
+	let teknik = $state<Teknik>('matriks');
+	let urutan = $state<Urutan>('komunitas');
+	let geser = $state(empatPuluh);
+	let lebar = $state(0);
+	let tinggi = $state(520);
+	let bagian: HTMLElement;
+	let wadah: HTMLDivElement;
+	let matriks = $state.raw<ReturnType<typeof buatMatriks>>();
+	let sorotkan = $state.raw<Penyorot>();
+
+	const n = $derived(pilihan[geser]);
+	const data = $derived(isi.besar.slice(0, n));
+	const urut = $derived(
+		isi.urut.komunitas.filter((i) => data.some((f) => f[0] === i || f[1] === i))
+	);
+	const total = untrack(() => d3.sum(isi.arus, (f) => f[2]));
+	const porsiDari = (k: number) => Math.round((d3.sum(isi.besar.slice(0, k), (f) => f[2]) / total) * 100);
+	const judul = $derived(
+		teknik === 'matriks'
+			? judulMatriks(isi, urutan)
+			: judulArus(isi, data)[teknik === 'chord' ? 0 : teknik === 'sankey' ? 1 : 2]
+	);
+	const tanpaArus = $derived(
+		teknik !== 'matriks' && sorot !== null && !urut.includes(sorot)
+			? `${isi.liga[sorot].negara} tidak punya arus di antara ${n} terbesar. Naikkan jumlah arusnya.`
+			: ''
+	);
+	// Arus berjumlah sama di batas bawah hanya ikut sebagian.
+	const seri = $derived(n < isi.arus.length && isi.besar[n][2] === isi.besar[n - 1][2]);
+	const pita = untrack(
+		() => `linear-gradient(90deg, ${[1, 8, 20, isi.maks].map(warnaSel(isi.maks)).join(', ')})`
+	);
+	const lima = (ujung: 0 | 1) => isi.besar.filter((f: Arus) => f[ujung] === sorot).slice(0, 5);
+	const pilih = (i: number) => (sorot = i === sorot ? null : i);
+
+	const LANGKAH = untrack(() => {
+		const negara = (i: number) => isi.liga[i].negara;
+		const [a, b] = isi.besar;
+		const keTurki = isi.besar
+			.slice(0, 40)
+			.filter((f) => isi.liga[f[1]].id === 'TR1').length;
+		return [
+			{
+				nama: 'Matriks: semua arus muat',
+				isi: `Tiap kotak adalah pemain yang pindah dari liga di baris ke liga di kolom, makin gelap makin banyak. Seluruh ${isi.arus.length} arus terbaca tanpa disaring, dan garis tebal membungkus liga yang satu pasar. Kelemahannya, arus pergi dan pulang berada di dua kotak terpisah.`
+			},
+			{
+				nama: 'Chord dengan semua arus',
+				isi: `Data yang sama digambar sebagai pita. ${isi.arus.length} pita saling menimpa, tidak ada yang bisa diikuti. Gambar bergaris perlu disaring dulu.`
+			},
+			{
+				nama: 'Saring ke 40 arus terbesar',
+				isi: `Tinggal ${porsiDari(40)}% transfer antarliga, tetapi polanya muncul. Chord memperlihatkan seberapa besar bagian tiap liga. Pita yang bersilangan tetap sulit dibandingkan lebarnya.`
+			},
+			{
+				nama: 'Sankey: arahnya jelas',
+				isi: `Kiri melepas, kanan merekrut. ${negara(a[0])} ke ${negara(a[1])} (${a[2]} pemain) dan ${negara(b[0])} ke ${negara(b[1])} (${b[2]}) langsung terlihat. Kelemahannya, satu liga muncul dua kali.`
+			},
+			{
+				nama: 'Arc: siapa muaranya',
+				isi: `Liga berderet menurut urutan matriks. Turki menerima ${keTurki} busur besar, jadi terlihat sebagai muara. Sekarang giliran Anda: ganti teknik, jumlah arus, atau sorot satu liga.`
+			}
+		];
+	});
+
+	// Alamat seperti #sankey membuka teknik itu (dipakai untuk mengambil gambar).
+	function bacaAlamat() {
+		const nama = location.hash.slice(1);
+		const cocok = nama === 'matriks-liga' ? 'matriks' : TEKNIK.find(([t]) => t === nama)?.[0];
+		if (!cocok) return;
+		teknik = cocok;
+		geser = empatPuluh;
+		// Tunggu grafik di atasnya selesai mengatur tinggi, baru menggulir.
+		requestAnimationFrame(() => requestAnimationFrame(() => gulirTanpaCerita(bagian)));
+	}
+
+	function ganti(i: number) {
+		teknik = (['matriks', 'chord', 'chord', 'sankey', 'arc'] as const)[i];
+		geser = i === 1 ? semuanya : empatPuluh;
+		if (i === 0) urutan = 'komunitas';
+		tutupKeterangan();
+	}
+
+	// Gambar ulang bila teknik, jumlah arus, atau ukurannya berubah.
+	$effect(() => {
+		if (!lebar) return;
+		if (teknik === 'matriks') {
+			const m = buatMatriks(wadah, isi, pilih, tinggi);
+			matriks = m;
+			sorotkan = m.sorot;
+		} else {
+			matriks = undefined;
+			// Sankey memberi ruang tambahan untuk nama simpul kecil di bagian bawah.
+			sorotkan = GAMBAR[teknik](wadah, { liga: isi.liga, data, urut, pilih, tinggi: tinggi - 22 });
+		}
+	});
+	$effect(() => matriks?.susun(isi.urut[urutan], urutan === 'komunitas'));
+	$effect(() => sorotkan?.(sorot));
+
+	onMount(() => {
+		// Tinggi bidang tetap, agar berganti teknik tidak menggeser teks cerita.
+		const ukur = () => {
+			const sisa =
+				innerWidth < 900 ? innerHeight * 0.57 : innerHeight - (innerWidth < 1100 ? 300 : 245);
+			tinggi = Math.round(Math.max(420, Math.min(700, sisa)));
+		};
+		ukur();
+		bacaAlamat();
+		const lepas = ikutiLayar(ukur);
+		const berhenti = ikutiLebar(wadah, (l) => (lebar = l));
+		return () => {
+			lepas();
+			berhenti();
+		};
+	});
+</script>
+
+<svelte:window onhashchange={bacaAlamat} />
+
+{#snippet rincian()}
+	{#if sorot === null}
+		<p>Tiap baris melepas, tiap kolom merekrut. Klik nama liga untuk melihat angkanya.</p>
+		<div class="skala">
+			<span>1</span><i style:background={pita} aria-hidden="true"></i><span>{isi.maks} transfer</span>
+		</div>
+	{:else}
+		{@const l = isi.liga[sorot]}
+		<h3 class="utama">{l.negara}</h3>
+		<p>{cacah(l.volume)} transfer antarliga, saldo {tanda(l.saldo)} pemain.</p>
+		<h3>Paling banyak melepas ke</h3>
+		<ol>
+			{#each lima(0) as f (f[1])}
+				<li><span>{isi.liga[f[1]].negara}</span><b>{f[2]}</b></li>
+			{/each}
+		</ol>
+		<h3>Paling banyak merekrut dari</h3>
+		<ol>
+			{#each lima(1) as f (f[0])}
+				<li><span>{isi.liga[f[0]].negara}</span><b>{f[2]}</b></li>
+			{/each}
+		</ol>
+	{/if}
+{/snippet}
+
+<section class="bagian" id="arus-liga" bind:this={bagian} aria-labelledby="judul-arus">
+	<Cerita langkah={LANGKAH} onganti={ganti}>
+		<h2 id="judul-arus">{judul}</h2>
+		<div class="alat">
+			<div class="grup">
+				<span>Teknik</span>
+				<div class="pil" role="group" aria-label="Teknik">
+					{#each TEKNIK as [kunci, nama] (kunci)}
+						<button type="button" aria-pressed={teknik === kunci} onclick={() => (teknik = kunci)}>
+							{nama}
+						</button>
+					{/each}
+				</div>
+			</div>
+			{#if teknik === 'matriks'}
+				<div class="grup">
+					<span>Urutan liga</span>
+					<div class="pil" role="group" aria-label="Urutan liga">
+						{#each URUTAN as [kunci, nama] (kunci)}
+							<button type="button" aria-pressed={urutan === kunci} onclick={() => (urutan = kunci)}>
+								{nama}
+							</button>
+						{/each}
+					</div>
+				</div>
+			{:else}
+				<label class="grup geser">
+					<span>Arus terbesar yang digambar: <b>{n}</b></span>
+					<input
+						type="range"
+						min="0"
+						max={semuanya}
+						step="1"
+						aria-valuetext="{n} arus"
+						bind:value={geser}
+					/>
+				</label>
+			{/if}
+			<PilihSorot {isi} bind:sorot />
+		</div>
+		<p class="kecil status" aria-live="polite">
+			{#if tanpaArus}
+				{tanpaArus}
+			{:else if teknik === 'matriks' && sorot !== null}
+				<!-- Ringkasan di dekat grafik, karena rincian lengkapnya bisa berada di luar layar. -->
+				{isi.liga[sorot].negara}: saldo {tanda(isi.liga[sorot].saldo)} pemain. Terbanyak melepas ke {isi
+					.liga[lima(0)[0]?.[1]]?.negara ?? 'tidak ada'}, merekrut dari {isi.liga[lima(1)[0]?.[0]]
+					?.negara ?? 'tidak ada'}.
+			{:else if teknik === 'matriks'}
+				Semua {isi.arus.length} arus, {cacah(total)} transfer antarliga.
+			{:else if teknik === 'arc'}
+				{n} arus. Busur atas (layar sempit: kanan) ke liga sesudahnya, bawah (kiri) ke sebelumnya.
+			{:else}
+				{n === isi.arus.length ? 'Semua ' : ''}{n} arus, {porsiDari(n)}% dari {cacah(total)} transfer antarliga.
+			{/if}
+		</p>
+		<div class="baris" style:height="{tinggi}px">
+			<div
+				class="gambar"
+				class:matriks={teknik === 'matriks'}
+				bind:this={wadah}
+				role="img"
+				aria-labelledby="judul-arus"
+			></div>
+			{#if teknik === 'matriks'}
+				<div class="panel">{@render rincian()}</div>
+			{/if}
+		</div>
+		<LegendaKonf label={teknik === 'matriks' ? 'Tanda di samping nama' : 'Warna menurut liga asal'} />
+		<Sumber {meta}>
+			Transfer antarliga musim 2025/26, tanpa kepulangan pinjaman. Liga disebut dengan nama
+			negaranya.
+		</Sumber>
+	</Cerita>
+
+	{#if teknik === 'matriks'}
+		<div class="bawah">{@render rincian()}</div>
+	{/if}
+
+	<details>
+		<summary>Tampilkan angka {n} arus terbesar</summary>
+		{#if seri}
+			<p class="kecil">
+				Di batas bawah ada beberapa arus berisi {isi.besar[n][2]} transfer; hanya sebagian yang ikut.
+			</p>
+		{/if}
+		<div class="daftar">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">Dari</th>
+						<th scope="col">Ke</th>
+						<th scope="col">Transfer</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each data as f (`${f[0]},${f[1]}`)}
+						<tr>
+							<td>{isi.liga[f[0]].negara}</td>
+							<td>{isi.liga[f[1]].negara}</td>
+							<td>{f[2]}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+	</details>
+</section>
+
+<style>
+	.baris {
+		display: flex;
+		align-items: flex-start;
+		gap: 24px;
+		margin-top: 4px;
+	}
+
+	.gambar {
+		flex: 1 1 0;
+		min-width: 0;
+		max-height: 100%;
+		overflow: auto;
+	}
+
+	.matriks {
+		display: flex;
+	}
+
+	.gambar > :global(svg) {
+		flex: none;
+	}
+
+	.gambar > :global(.gulirm) {
+		min-width: 0;
+		overflow-x: auto;
+		overflow-y: hidden;
+	}
+
+	.panel {
+		flex: 0 0 230px;
+		max-height: 100%;
+		overflow: auto;
+		color: var(--tinta2);
+		font-size: 14px;
+	}
+
+	.bawah {
+		display: none;
+		margin-top: 10px;
+		color: var(--tinta2);
+		font-size: 14px;
+	}
+
+	.skala {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 12px;
+	}
+
+	.skala i {
+		width: 120px;
+		height: 10px;
+		border-radius: 5px;
+	}
+
+	.daftar {
+		max-width: 560px;
+		max-height: 360px;
+		overflow: auto;
+	}
+
+	/* Tinggi judul dan keterangan tetap di layar sempit, agar teks cerita tidak bergeser. */
+	@media (max-width: 899px) {
+		h2 {
+			min-height: 3.45em;
+		}
+
+		.status {
+			min-height: 3em;
+		}
+	}
+
+	/* Rincian pindah ke bawah cerita bila tidak muat di samping matriks. */
+	@media (max-width: 1099px) {
+		.panel {
+			display: none;
+		}
+
+		.bawah {
+			display: block;
+		}
+	}
+</style>

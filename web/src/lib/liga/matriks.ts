@@ -12,16 +12,20 @@ export const warnaSel = (maks: number) =>
 export function buatMatriks(
 	wadah: HTMLElement,
 	{ liga, arus, maks }: IsiLiga,
-	pilih: (i: number) => void
+	pilih: (i: number) => void,
+	maksTinggi = Infinity
 ) {
 	wadah.textContent = '';
 	const sempit = wadah.clientWidth < 600;
 	const kiri = sempit ? 96 : 118;
-	const atas = 104;
 	// Nama kolom yang miring menjorok sejauh ini melewati kolom terakhir.
 	const menjorok = 40;
 	const ruang = wadah.clientWidth - kiri - menjorok;
-	const s = Math.max(16, Math.min(22, Math.floor(ruang / liga.length)));
+	const lebarSel = Math.max(16, Math.min(22, Math.floor(ruang / liga.length)));
+	// Di dalam cerita seluruh tabel harus muat di layar, jadi selnya boleh mengecil.
+	const s = Math.max(10, Math.min(lebarSel, Math.floor((maksTinggi - 96) / liga.length)));
+	// Nama kolom yang mengecil tidak butuh ruang setinggi itu.
+	const atas = s < 16 ? 92 : 104;
 	const N = s * liga.length;
 	const semua = d3.range(liga.length);
 	const warna = warnaSel(maks);
@@ -60,7 +64,8 @@ export function buatMatriks(
 		.attr('height', s - 1)
 		.attr('fill', (d) => warna(d[2]));
 	kotak
-		.filter((d) => d[2] >= 10)
+		// Di bawah 13 piksel angkanya tidak terbaca; keterangan saat menunjuk tetap ada.
+		.filter((d) => d[2] >= 10 && s >= 13)
 		.append('text')
 		.attr('x', (s - 1) / 2)
 		.attr('y', (s - 1) / 2)
@@ -96,6 +101,7 @@ export function buatMatriks(
 		.attr('y', s / 2)
 		.attr('dy', '.35em')
 		.attr('text-anchor', 'end')
+		.style('font-size', `${Math.min(12, s)}px`)
 		.text((i) => (sempit ? pendekNegara(liga[i].negara) : liga[i].negara));
 	baris
 		.append('text')
@@ -111,6 +117,7 @@ export function buatMatriks(
 		.join('text')
 		.attr('class', 'nama')
 		.on('click', (_, i) => pilih(i))
+		.style('font-size', `${Math.min(12, s)}px`)
 		.text((i) => liga[i].negara);
 
 	const sel = new Map<string, Arus>(arus.map((f) => [`${f[0]},${f[1]}`, f]));
