@@ -42,7 +42,7 @@ function teks(
 	isi: string,
 	ukuran: number,
 	tebal: number,
-	warna = '#0b0b0b',
+	warna = '#10231a',
 	jangkar = 'start'
 ) {
 	return g
@@ -119,7 +119,7 @@ function sunburst(k: Kanvas) {
 	// Di lingkaran kecil keterangan jumlah pemain tidak muat di lubang tengah.
 	const jumlah = `${cacah(k.pemain)} pemain`;
 	if (lebar(jumlah, 12.5, 500) <= 2 * 0.26 * R - 14)
-		teks(k.g, cx, cy + 18, jumlah, 12.5, 500, '#52514e', 'middle');
+		teks(k.g, cx, cy + 18, jumlah, 12.5, 500, '#4f5d54', 'middle');
 
 	// Nama konfederasi dan liga mengikuti lengkungan irisannya.
 	for (const s of k.simpul) {
@@ -189,14 +189,14 @@ function sunburst(k: Kanvas) {
 			k.g
 				.append('path')
 				.attr('fill', 'none')
-				.attr('stroke', '#8d8c85')
+				.attr('stroke', '#848e85')
 				.attr('d', `M${l.x},${l.y}L${siku}L${x},${l.ty}h${8 * arah}`);
 			const t = teks(k.g, x + 13 * arah, l.ty, '', 13.5, 700, undefined, kanan ? 'start' : 'end');
 			t.attr('dy', '.35em');
 			t.append('tspan').text(namaKlub(l.s.data.nama));
 			t.append('tspan')
 				.attr('font-weight', 400)
-				.attr('fill', '#52514e')
+				.attr('fill', '#4f5d54')
 				.text(`  ${ringkas(l.s.nilai)}`);
 		}
 	}
@@ -236,7 +236,7 @@ function pack(k: Kanvas) {
 		const x = Math.max(tepi, Math.min(k.W - tepi, b.x));
 		teks(k.g, x, y, t, u, tebal, undefined, 'middle')
 			.attr('paint-order', 'stroke')
-			.attr('stroke', '#fcfcfb')
+			.attr('stroke', '#f7f6ee')
 			.attr('stroke-width', 4);
 	}
 }

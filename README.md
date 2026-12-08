@@ -2,6 +2,8 @@
 
 Visualisasi data hierarkis dan jaringan tentang nilai pasar pemain sepak bola dan perpindahan mereka antarklub pada musim 2025/26.
 
+Situs interaktif: <https://jejak-transfer.vercel.app/>
+
 Tugas akhir semester mata kuliah Analisis Data dan Visualisasi Lanjutan, Magister Sains Data, Universitas Hasanuddin. Kelompok 5, Komponen C.
 
 ## Data

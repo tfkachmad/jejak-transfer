@@ -264,7 +264,7 @@
 	}
 
 	button:not([aria-pressed='true']):hover {
-		background: #ecebe4;
+		background: #e9e8dc;
 	}
 
 	.cari {

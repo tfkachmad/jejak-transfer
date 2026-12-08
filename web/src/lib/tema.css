@@ -1,12 +1,12 @@
 /* Warna dan huruf dasar seluruh halaman. */
 :root {
 	color-scheme: light;
-	--latar: #fcfcfb;
-	--tinta: #0b0b0b;
-	--tinta2: #52514e;
-	--garis: #8d8c85;
-	--aksen: #005a8c;
-	--fokus: #0072b2;
+	--latar: #f7f6ee;
+	--tinta: #10231a;
+	--tinta2: #4f5d54;
+	--garis: #848e85;
+	--aksen: #11693d;
+	--fokus: #11693d;
 	--huruf: 'Archivo Variable', system-ui, sans-serif;
 }
 
@@ -22,7 +22,7 @@ body {
 }
 
 ::selection {
-	background: #cde2fb;
+	background: #d8e9dd;
 }
 
 :focus-visible {
