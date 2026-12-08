@@ -157,11 +157,14 @@
 <svelte:window
 	bind:innerHeight={tinggiJendela}
 	onhashchange={bacaAlamat}
-	onkeydown={(e) => e.key === 'Escape' && tutup()}
+	onkeydown={(e) => {
+		// Escape dari bagian lain di halaman tidak menghapus pencarian di sini.
+		if (e.key === 'Escape' && !(e.target as Element).closest('section')) tutup();
+	}}
 />
 
 <div class="alat">
-	<div class="bentuk" role="group" aria-label="Bentuk grafik">
+	<div class="pil bentuk" role="group" aria-label="Bentuk grafik">
 		{#each Object.entries(TAMPILAN) as [kunci, t] (kunci)}
 			<button type="button" aria-pressed={view === kunci} onclick={() => ganti(kunci as Tampilan)}>
 				{t.tombol}
@@ -170,6 +173,7 @@
 	</div>
 	<div class="cari">
 		<input
+			class="kotak-cari"
 			type="search"
 			list="daftar-klub"
 			placeholder="Cari klub, misalnya Atlético"
@@ -240,33 +244,6 @@
 		margin: 14px 0 12px;
 	}
 
-	.bentuk {
-		display: flex;
-		flex-wrap: wrap;
-		padding: 3px;
-		border: 1px solid var(--tinta);
-		border-radius: 22px;
-	}
-
-	button {
-		padding: 7px 16px;
-		border: 0;
-		border-radius: 999px;
-		background: none;
-		color: var(--tinta);
-		font: 600 14px var(--huruf);
-		cursor: pointer;
-	}
-
-	button[aria-pressed='true'] {
-		background: var(--tinta);
-		color: var(--latar);
-	}
-
-	button:not([aria-pressed='true']):hover {
-		background: #e9e8dc;
-	}
-
 	.cari {
 		display: flex;
 		flex-wrap: wrap;
@@ -278,18 +255,6 @@
 
 	input {
 		width: 280px;
-		max-width: 100%;
-		padding: 8px 14px;
-		border: 1px solid var(--garis);
-		border-radius: 999px;
-		background: #fff;
-		color: var(--tinta);
-		font: 16px var(--huruf); /* di bawah 16px ponsel memperbesar halaman saat mengetik */
-		caret-color: var(--aksen);
-	}
-
-	input::placeholder {
-		color: var(--tinta2);
 	}
 
 	.bidang {

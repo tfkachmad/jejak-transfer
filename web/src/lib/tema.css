@@ -7,6 +7,7 @@
 	--garis: #848e85;
 	--aksen: #11693d;
 	--fokus: #11693d;
+	--hover: #e9e8dc;
 	--huruf: 'Archivo Variable', system-ui, sans-serif;
 }
 
@@ -28,6 +29,49 @@ body {
 :focus-visible {
 	outline: 3px solid var(--fokus);
 	outline-offset: 2px;
+}
+
+/* Tombol berbentuk pil dan kotak pencarian, dipakai semua grafik. */
+.pil {
+	display: flex;
+	flex-wrap: wrap;
+	padding: 3px;
+	border: 1px solid var(--tinta);
+	border-radius: 22px;
+}
+
+.pil button {
+	padding: 7px 16px;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	color: var(--tinta);
+	font: 600 14px var(--huruf);
+	cursor: pointer;
+}
+
+.pil button[aria-pressed=true] {
+	background: var(--tinta);
+	color: var(--latar);
+}
+
+.pil button:not([aria-pressed=true]):hover {
+	background: var(--hover);
+}
+
+.kotak-cari {
+	max-width: 100%;
+	padding: 8px 14px;
+	border: 1px solid var(--garis);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--tinta);
+	font: 16px var(--huruf); /* di bawah 16px ponsel memperbesar halaman saat mengetik */
+	caret-color: var(--aksen);
+}
+
+.kotak-cari::placeholder {
+	color: var(--tinta2);
 }
 
 a {

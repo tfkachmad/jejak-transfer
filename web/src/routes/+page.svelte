@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Hierarki from '#lib/hierarki/Hierarki.svelte';
+	import Posisi from '#lib/posisi/Posisi.svelte';
+	import Jaringan from '#lib/jaringan/Jaringan.svelte';
 	import { TAMPILAN, type Tampilan } from '#lib/hierarki/tampilan.ts';
 	import { tanggal } from '#lib/format.ts';
 	import type { PageProps } from './$types';
@@ -12,7 +14,7 @@
 	<title>Jejak Transfer: Perjalanan Pemain dari Klub ke Klub</title>
 	<meta
 		name="description"
-		content="Nilai pasar pemain sepak bola menurut konfederasi, liga, dan klub, dalam empat bentuk grafik hierarki."
+		content="Nilai pasar pemain sepak bola menurut konfederasi, liga, klub, dan posisi, serta jaringan transfer antarklub, dalam grafik interaktif."
 	/>
 </svelte:head>
 
@@ -29,6 +31,9 @@
 			sampai {tanggal(data.meta.data_sampai)}.
 		</span>
 	</footer>
+
+	<Posisi pohon={data.pohon} meta={data.meta} />
+	<Jaringan jaringan={data.jaringan} liga={data.liga} tata={data.tata} meta={data.meta} />
 </main>
 
 <style>
