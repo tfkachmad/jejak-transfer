@@ -2,6 +2,8 @@
 	import Hierarki from '#lib/hierarki/Hierarki.svelte';
 	import Posisi from '#lib/posisi/Posisi.svelte';
 	import Jaringan from '#lib/jaringan/Jaringan.svelte';
+	import Antarliga from '#lib/liga/Antarliga.svelte';
+	import Perantara from '#lib/perantara/Perantara.svelte';
 	import { TAMPILAN, type Tampilan } from '#lib/hierarki/tampilan.ts';
 	import { tanggal } from '#lib/format.ts';
 	import type { PageProps } from './$types';
@@ -14,7 +16,7 @@
 	<title>Jejak Transfer: Perjalanan Pemain dari Klub ke Klub</title>
 	<meta
 		name="description"
-		content="Nilai pasar pemain sepak bola menurut konfederasi, liga, klub, dan posisi, serta jaringan transfer antarklub, dalam grafik interaktif."
+		content="Nilai pasar pemain sepak bola menurut konfederasi, liga, klub, dan posisi, serta jaringan transfer antarklub dan antarliga, dalam grafik interaktif."
 	/>
 </svelte:head>
 
@@ -33,7 +35,14 @@
 	</footer>
 
 	<Posisi pohon={data.pohon} meta={data.meta} />
-	<Jaringan jaringan={data.jaringan} liga={data.liga} tata={data.tata} meta={data.meta} />
+	<Jaringan jaringan={data.jaringan} liga={data.antarliga.liga} tata={data.tata} meta={data.meta} />
+	<Antarliga
+		data={data.antarliga}
+		biaya={data.biaya}
+		klub={data.jaringan.node.length}
+		meta={data.meta}
+	/>
+	<Perantara jaringan={data.jaringan} liga={data.antarliga.liga} meta={data.meta} />
 </main>
 
 <style>

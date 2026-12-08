@@ -1,0 +1,244 @@
+/* Gaya bersama bagian grafik liga dan perantara. Elemen buatan D3 tidak terjangkau gaya komponen. */
+.bagian {
+	margin-top: 72px;
+	padding-top: 8px;
+	font-variant-numeric: tabular-nums;
+}
+
+.bagian h2 {
+	margin: 0;
+	max-width: 48ch;
+	font-size: clamp(1.35rem, 2.6vw, 2rem);
+	font-weight: 800;
+	line-height: 1.15;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+
+.bagian h3 {
+	margin: 16px 0 4px;
+	color: var(--tinta);
+	font-size: 14px;
+	font-weight: 800;
+}
+
+.bagian h3.utama {
+	margin-top: 0;
+	font-size: 1.25rem;
+}
+
+.bagian p {
+	margin: 0;
+}
+
+.bagian .sub,
+.bagian .banding {
+	margin-top: 8px;
+	max-width: 68ch;
+	text-wrap: pretty;
+}
+
+.bagian .sub {
+	color: var(--tinta2);
+}
+
+.bagian .banding {
+	font-size: 14px;
+}
+
+.bagian .alat {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 10px 18px;
+	margin: 14px 0 8px;
+}
+
+.bagian .grup {
+	max-width: 100%;
+}
+
+.bagian .grup > span {
+	display: block;
+	margin: 0 0 3px 4px;
+	color: var(--tinta2);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.bagian select {
+	max-width: 100%;
+	padding: 8px 14px;
+	border: 1px solid var(--garis);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--tinta);
+	font: 16px var(--huruf);
+}
+
+.bagian input[type='range'] {
+	width: 240px;
+	max-width: 100%;
+	height: 24px;
+	accent-color: var(--aksen);
+	vertical-align: middle;
+}
+
+.bagian .kecil {
+	color: var(--tinta2);
+	font-size: 13px;
+}
+
+.bagian svg {
+	display: block;
+}
+
+.bagian svg text {
+	fill: var(--tinta);
+	font-family: var(--huruf);
+	font-size: 12px;
+}
+
+.bagian svg text.sumbu,
+.bagian svg text.pojok,
+.bagian .poros text {
+	fill: var(--tinta2);
+}
+
+.bagian svg text.sumbu,
+.bagian svg text.pojok {
+	font-weight: 600;
+}
+
+.bagian .poros .tick line {
+	stroke: #e0dfd2;
+}
+
+.bagian .poros path {
+	stroke: var(--garis);
+}
+
+.bagian .nama,
+.bagian .nama text {
+	cursor: pointer;
+}
+
+.bagian .nama.disorot,
+.bagian .nama.disorot text {
+	font-weight: 800;
+	text-decoration: underline;
+}
+
+.bagian .label-titik text {
+	font-weight: 700;
+	paint-order: stroke;
+	stroke: var(--latar);
+	stroke-width: 3px;
+	stroke-linejoin: round;
+}
+
+.bagian .legenda {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 16px;
+	margin-top: 6px;
+	color: var(--tinta2);
+	font-size: 14px;
+}
+
+.bagian .legenda span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.bagian .legenda svg {
+	display: inline;
+}
+
+.bagian ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bagian li {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 3px 0;
+	border-bottom: 1px solid #e0dfd2;
+	color: var(--tinta);
+}
+
+.bagian .gulir {
+	overflow-x: auto;
+}
+
+.bagian table {
+	width: 100%;
+	margin-top: 6px;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.bagian caption {
+	margin: 20px 0 4px;
+	text-align: left;
+	font-size: 1.05rem;
+	font-weight: 800;
+}
+
+.bagian th,
+.bagian td {
+	padding: 6px 10px 6px 0;
+	border-bottom: 1px solid var(--garis);
+	text-align: left;
+	vertical-align: top;
+}
+
+.bagian thead th {
+	border-bottom-color: var(--tinta);
+	font-size: 13px;
+}
+
+.bagian details {
+	margin-top: 14px;
+}
+
+.bagian summary {
+	padding: 4px 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.bagian footer {
+	margin-top: 12px;
+	color: var(--tinta2);
+	font-size: 13px;
+}
+
+.keterangan {
+	position: fixed;
+	z-index: 5;
+	max-width: 260px;
+	padding: 8px 11px;
+	border: 1px solid var(--tinta);
+	border-radius: 8px;
+	background: #fff;
+	font-size: 13px;
+	line-height: 1.4;
+	pointer-events: none;
+}
+
+@media (max-width: 600px) {
+	.bagian .pil button {
+		padding: 7px 11px;
+		font-size: 13px;
+	}
+
+	.bagian table {
+		font-size: 13px;
+	}
+}

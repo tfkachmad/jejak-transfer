@@ -66,4 +66,4 @@ pnpm run dev
 
 `pnpm run build` menghasilkan situs statis di `web/build/`.
 
-Website masih dikerjakan. Saat ini isinya grafik hierarki, komposisi posisi pemain, dan jaringan transfer antarklub.
+Website masih dikerjakan. Saat ini isinya grafik hierarki, komposisi posisi pemain, jaringan transfer antarklub, arus antarliga dalam matriks, chord, Sankey, dan arc, saldo pemain lawan saldo uang tiap liga, serta klub perantara lawan nilai skuad.
