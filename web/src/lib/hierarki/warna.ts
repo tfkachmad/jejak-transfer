@@ -1,15 +1,15 @@
-// Satu warna per konfederasi (Okabe-Ito); klub makin pekat bila makin mahal.
+// Satu warna per konfederasi (palet Lapangan); klub makin pekat bila makin mahal.
 import * as d3 from 'd3';
 import type { Konfederasi, Simpul } from './data.ts';
 import type { Tampilan } from './tampilan.ts';
 
-const LATAR = '#fcfcfb';
-const TINTA = '#0b0b0b';
+const LATAR = '#f7f6ee';
+const TINTA = '#10231a';
 
 const ROMBONGAN: Record<Konfederasi, [muda: string, penuh: string, tua: string]> = {
-	Eropa: ['#d6e7f5', '#0072B2', '#00466e'],
-	Amerika: ['#f9e2d1', '#D55E00', '#8a3d00'],
-	Asia: ['#d3eee3', '#009E73', '#006247']
+	Eropa: ['#d8e9dd', '#11693d', '#06381f'],
+	Amerika: ['#fbe6c2', '#e08600', '#8a5000'],
+	Asia: ['#eeddf1', '#8e3f9e', '#4f1c5a']
 };
 
 export function pewarna(klubTermahal: number) {
@@ -43,8 +43,11 @@ function luminans(warna: string) {
 	return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
 }
 
-/** Teks putih atau hitam, mana yang kontrasnya lebih tinggi di atas warna itu. */
+/** Teks putih atau tinta, mana yang lebih kontras; hitam bila keduanya di bawah 4,5:1. */
 export function tintaDi(warna: string) {
 	const l = luminans(warna);
-	return 1.05 / (l + 0.05) >= (l + 0.05) / (luminans(TINTA) + 0.05) ? '#fff' : TINTA;
+	const putih = 1.05 / (l + 0.05);
+	const tinta = (l + 0.05) / (luminans(TINTA) + 0.05);
+	if (Math.max(putih, tinta) < 4.5) return '#000';
+	return putih >= tinta ? '#fff' : TINTA;
 }
