@@ -1,0 +1,820 @@
+<script lang="ts">
+	// Node-link transfer antarklub: semua klub, lima liga top, atau tujuh liga.
+	import * as d3 from 'd3';
+	import { onMount, tick, untrack } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { cacah, tanggal, uang } from '#lib/format.ts';
+	import { cariNama, namaKlub, polos } from '#lib/hierarki/data.ts';
+	import {
+		BAWAAN,
+		ikut,
+		judulJaringan,
+		komunitasUtama,
+		LIGA,
+		susunHubungan,
+		susunKlub,
+		type DataJaringan,
+		type Klub,
+		type Tampilan,
+		type TataLetak,
+		type Ukuran,
+		type Warna
+	} from './data.ts';
+	import {
+		HURUF,
+		LAIN,
+		lukis,
+		PITA_SALDO,
+		RUPA_KOMUNITAS,
+		rupaKlub,
+		type Titik
+	} from './gambar.ts';
+
+	type Meta = { sumber: string; tautan: string; lisensi: string; data_sampai: string };
+	let {
+		jaringan,
+		liga,
+		tata,
+		meta
+	}: {
+		jaringan: DataJaringan;
+		liga: { id: string; negara: string }[];
+		tata: TataLetak;
+		meta: Meta;
+	} = $props();
+
+	const klub = untrack(() => susunKlub(jaringan, liga));
+	const hubungan = untrack(() => susunHubungan(jaringan));
+	// Build gagal bila tata letak tertinggal dari data, agar tidak ada klub yang hilang diam-diam.
+	untrack(() => {
+		const tampilanAda = Object.keys(LIGA) as Tampilan[];
+		if (klub.some((k) => tampilanAda.some((t) => ikut(k.liga, t) && !tata[t][k.id])))
+			throw new Error('tata_jaringan.json tertinggal dari jaringan_klub.json: jalankan pnpm run tata');
+	});
+	const utama = untrack(() => komunitasUtama(klub, jaringan.komunitas));
+	const rupaUtama = new Map(utama.map((k, i) => [k.nomor, RUPA_KOMUNITAS[i]]));
+	const legendaKomunitas = [
+		...utama.map((k, i) => ({ ...RUPA_KOMUNITAS[i], nama: k.nama })),
+		{ ...LAIN, nama: 'Komunitas lain' }
+	];
+
+	const TAMPILAN: [Tampilan, string][] = [
+		['semua', 'Semua 547'],
+		['lima', 'Lima liga top'],
+		['tujuh', 'Tujuh liga']
+	];
+	const UKURAN: [Ukuran, string][] = [
+		['seragam', 'Seragam'],
+		['betweenness', 'Perantara'],
+		['pagerank', 'PageRank'],
+		['mitra', 'Mitra']
+	];
+	const WARNA: [Warna, string][] = [
+		['seragam', 'Seragam'],
+		['saldo', 'Saldo'],
+		['komunitas', 'Komunitas']
+	];
+	const ARTI: Record<Ukuran, string> = {
+		seragam: 'Semua lingkaran sama besar.',
+		betweenness:
+			'Makin besar, makin sering klub berada di jalur terpendek antara dua klub lain (betweenness).',
+		pagerank:
+			'Makin besar, makin banyak klub menerima pemain dari klub yang juga banyak menerima (PageRank). Di jaringan transfer ini ukuran tersebut menandai muara pemain, bukan gengsi.',
+		mitra: 'Makin besar, makin banyak klub lain yang bertransfer dengannya (degree).'
+	};
+	const desimal = (v: number, d: number) =>
+		v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+	const angkaUkuran = (k: Klub, u: Exclude<Ukuran, 'seragam'>) =>
+		u === 'mitra' ? cacah(k.mitra) : desimal(k[u], u === 'betweenness' ? 3 : 4);
+
+	let tampilan = $state<Tampilan>('semua');
+	let ukuran = $state<Ukuran>('seragam');
+	let warna = $state<Warna>('seragam');
+	let minimal = $state(1);
+	let cari = $state('');
+	let takAda = $state(false);
+	let pilih = $state<number | null>(null);
+	let tunjuk = $state<number | null>(null);
+	let lebar = $state(0);
+	let tempat = $state({ x: 0, y: 0 });
+
+	const fokus = $derived(tunjuk ?? pilih);
+	const anggota = $derived(klub.filter((k) => ikut(k.liga, tampilan)));
+	const tampak = $derived.by(() => {
+		const ada = new Set(anggota.map((k) => k.i));
+		return hubungan.filter(([a, b, jumlah]) => ada.has(a) && ada.has(b) && jumlah >= minimal);
+	});
+	const tetangga = $derived.by(() => {
+		const peta = new Map<number, Set<number>>();
+		for (const [a, b] of tampak) {
+			if (!peta.has(a)) peta.set(a, new Set());
+			if (!peta.has(b)) peta.set(b, new Set());
+			peta.get(a)!.add(b);
+			peta.get(b)!.add(a);
+		}
+		return peta;
+	});
+	const judul = $derived(
+		judulJaringan({
+			tampilan,
+			warna,
+			minimal,
+			anggota,
+			tampak: tampak.length,
+			semua: hubungan.length,
+			pasarUtama: utama[0].nomor
+		})
+	);
+	const kolom = $derived(ukuran === 'seragam' ? 'betweenness' : ukuran);
+	const teratas = $derived([...anggota].sort((a, b) => b[kolom] - a[kolom]).slice(0, 10));
+
+	// --- Kanvas ---------------------------------------------------------------
+	let bagian: HTMLElement;
+	let bidang: HTMLDivElement;
+	let kanvas: HTMLCanvasElement;
+	let kartu = $state<HTMLDivElement>();
+	let ctx: CanvasRenderingContext2D | null = null;
+	let tinggi = 0;
+	let posisi: (Titik | null)[] = [];
+	let jari: number[] = [];
+	let hadir: number[] = [];
+	let jam: d3.Timer | null = null;
+
+	/** Koordinat layar. Di layar tegak, susunan diputar agar memenuhi bidang. */
+	function tujuan(k: Klub): Titik | null {
+		const p = tata[tampilan][k.id];
+		if (!p) return null;
+		const [a, b] = tinggi > lebar ? [p[1], p[0]] : p;
+		const tepi = lebar < 600 ? 14 : 28;
+		return [tepi + a * (lebar - 2 * tepi), tepi + b * (tinggi - 2 * tepi)];
+	}
+
+	function hitungJari() {
+		const kecil = lebar < 600 ? 0.65 : 1;
+		const penuh = tampilan === 'semua';
+		if (ukuran === 'seragam') {
+			jari = klub.map(() => (penuh ? 3 : 5.5) * kecil);
+			return;
+		}
+		const u = ukuran;
+		const r = d3.scaleSqrt([0, d3.max(anggota, (k) => k[u])!], [2, penuh ? 14 : 22]);
+		jari = klub.map((k) => r(k[u]) * kecil);
+	}
+
+	function gambar() {
+		if (!ctx) return;
+		const polosan = tampilan === 'semua' && ukuran === 'seragam';
+		// Yang diberi nama: klub teratas menurut ukuran yang sedang dipakai.
+		const urut = ukuran === 'seragam' ? 'mitra' : ukuran;
+		lukis(ctx, {
+			lebar,
+			tinggi,
+			klub,
+			hubungan: tampak,
+			posisi,
+			jari,
+			hadir,
+			rupa: (k) => rupaKlub(k, warna, rupaUtama),
+			fokus,
+			tetangga,
+			label: polosan
+				? []
+				: [...anggota]
+						.sort((a, b) => b[urut] - a[urut])
+						.slice(0, lebar < 600 ? 8 : 18)
+						.map((k) => k.i),
+			padat: tampilan === 'semua' && minimal === 1
+		});
+	}
+
+	/** Kartu rincian di samping klub; di layar sempit menempel di sisi yang berseberangan. */
+	async function tempatkanKartu() {
+		await tick();
+		const i = fokus;
+		if (!ctx || !kartu || i === null || !posisi[i]) return;
+		const [x, y] = posisi[i];
+		const w = kartu.offsetWidth;
+		const h = kartu.offsetHeight;
+		if (lebar < 600) {
+			tempat = { x: 0, y: y > tinggi / 2 ? 0 : tinggi - h };
+			return;
+		}
+		ctx.font = `800 13px ${HURUF}`;
+		const jarak = Math.max(jari[i], ctx.measureText(klub[i].pendek).width / 2) + 10;
+		tempat = {
+			x: Math.max(4, x + jarak + w > lebar ? x - jarak - w : x + jarak),
+			y: Math.max(4, Math.min(tinggi - h - 4, y - h / 2))
+		};
+	}
+
+	/** Menggambar ulang; dengan gerak, klub yang bertahan pindah ke tempat barunya. */
+	function susunUlang(gerak = false) {
+		if (!ctx) return;
+		hitungJari();
+		const asal = posisi;
+		const akhir = klub.map(tujuan);
+		jam?.stop();
+		if (!gerak || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			posisi = akhir;
+			hadir = [];
+			gambar();
+			tempatkanKartu();
+			return;
+		}
+		const ruas = akhir.map((p, i) => p && d3.interpolateArray(asal[i] ?? p, p));
+		const baru = akhir.map((p, i) => !!p && !asal[i]);
+		jam = d3.timer((lewat) => {
+			const t = d3.easeCubicInOut(Math.min(1, lewat / 800));
+			posisi = ruas.map((f) => (f ? ([...f(t)] as Titik) : null));
+			hadir = baru.map((b) => (b ? t : 1));
+			gambar();
+			if (lewat >= 800) {
+				jam?.stop();
+				tempatkanKartu();
+			}
+		});
+	}
+
+	function sorot(i: number | null) {
+		pilih = i;
+		gambar();
+		tempatkanKartu();
+	}
+
+	// --- Kontrol --------------------------------------------------------------
+	// Alamat ikut berubah agar tautan dan muat ulang membuka tampilan yang sedang dilihat.
+	function tulisAlamat() {
+		goto(`#jaringan-${tampilan}-${ukuran}-${warna}`, { shallow: true, replace: true, state: {} });
+	}
+
+	function pilihTampilan(t: Tampilan) {
+		if (t === tampilan) return;
+		tampilan = t;
+		[ukuran, warna] = BAWAAN[t];
+		minimal = 1;
+		tunjuk = null;
+		if (takAda || (pilih !== null && !ikut(klub[pilih].liga, t))) {
+			pilih = null;
+			cari = '';
+			takAda = false;
+		}
+		susunUlang(true);
+		tulisAlamat();
+	}
+
+	function pilihUkuran(u: Ukuran) {
+		ukuran = u;
+		susunUlang(true);
+		tulisAlamat();
+	}
+
+	function pilihWarna(w: Warna) {
+		warna = w;
+		gambar();
+		tulisAlamat();
+	}
+
+	function ketik() {
+		const hasil = cariNama(
+			anggota,
+			cari,
+			(k) => [k.nama, namaKlub(k.nama), k.pendek],
+			(k) => k.nilai
+		);
+		takAda = polos(cari).length >= 4 && !hasil;
+		sorot(hasil?.i ?? null);
+	}
+
+	/** Memilih tanpa lewat pencarian, jadi isi kotak cari tidak berlaku lagi. */
+	function pilihKlub(i: number | null) {
+		cari = '';
+		takAda = false;
+		sorot(i);
+	}
+
+	function tutup() {
+		tunjuk = null;
+		pilihKlub(null);
+	}
+
+	function terdekat(e: MouseEvent) {
+		const kotak = kanvas.getBoundingClientRect();
+		const x = e.clientX - kotak.left;
+		const y = e.clientY - kotak.top;
+		const longgar = (e as PointerEvent).pointerType === 'touch' ? 14 : 5;
+		let hasil: number | null = null;
+		let jarak = Infinity;
+		posisi.forEach((p, i) => {
+			if (!p) return;
+			const d = Math.hypot(p[0] - x, p[1] - y);
+			if (d < jarak && d <= jari[i] + longgar) [hasil, jarak] = [i, d];
+		});
+		return hasil as number | null;
+	}
+
+	function gerakKursor(e: PointerEvent) {
+		if (e.pointerType === 'touch') return;
+		const i = terdekat(e);
+		kanvas.style.cursor = i === null ? 'default' : 'pointer';
+		if (i === tunjuk) return;
+		tunjuk = i;
+		gambar();
+		tempatkanKartu();
+	}
+
+	function keluarKursor() {
+		if (tunjuk === null) return;
+		tunjuk = null;
+		gambar();
+		tempatkanKartu();
+	}
+
+	function dariTabel(i: number) {
+		pilihKlub(i);
+		bidang.scrollIntoView({
+			behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+			block: 'nearest'
+		});
+	}
+
+	// Alamat seperti #jaringan-lima-pagerank-saldo membuka keadaan itu (dipakai untuk mengambil gambar).
+	async function bacaAlamat() {
+		const cocok = location.hash.match(
+			/^#jaringan-(semua|lima|tujuh)(?:-(seragam|betweenness|pagerank|mitra))?(?:-(seragam|saldo|komunitas))?$/
+		);
+		if (!cocok) return;
+		tampilan = cocok[1] as Tampilan;
+		ukuran = (cocok[2] as Ukuran) ?? BAWAAN[tampilan][0];
+		warna = (cocok[3] as Warna) ?? BAWAAN[tampilan][1];
+		minimal = 1;
+		tutup();
+		susunUlang();
+		// Tunggu grafik di atasnya selesai mengatur tinggi, baru menggulir.
+		await tick();
+		requestAnimationFrame(() => requestAnimationFrame(() => bagian.scrollIntoView()));
+	}
+
+	function ukurBidang() {
+		lebar = bidang.clientWidth;
+		tinggi = lebar < 600 ? 520 : Math.max(480, Math.min(680, innerHeight - 190));
+		const rasio = devicePixelRatio || 1;
+		kanvas.width = lebar * rasio;
+		kanvas.height = tinggi * rasio;
+		kanvas.style.height = `${tinggi}px`;
+		ctx?.setTransform(rasio, 0, 0, rasio, 0, 0);
+	}
+
+	onMount(() => {
+		ctx = kanvas.getContext('2d');
+		ukurBidang();
+		bacaAlamat();
+		// Semua nama diikutkan agar bagian huruf untuk ş, ğ, atau ł ikut dimuat.
+		document.fonts
+			.load(`700 13px ${HURUF}`, klub.map((k) => k.pendek).join(''))
+			.finally(() => susunUlang());
+		const pengamat = new ResizeObserver(() => {
+			if (bidang.clientWidth === lebar) return;
+			ukurBidang();
+			susunUlang();
+		});
+		pengamat.observe(bidang);
+		return () => {
+			pengamat.disconnect();
+			jam?.stop();
+		};
+	});
+</script>
+
+<svelte:window
+	onhashchange={bacaAlamat}
+	onkeydown={(e) => {
+		// Setelah mengklik kanvas, fokus ada di body.
+		const dari = e.target as Node;
+		if (e.key === 'Escape' && (dari === document.body || bagian.contains(dari))) tutup();
+	}}
+/>
+
+<section bind:this={bagian} aria-labelledby="judul-jaringan">
+	<h2 id="judul-jaringan">{judul}</h2>
+
+	<div class="alat">
+		<div class="grup">
+			<span>Klub yang digambar</span>
+			<div class="pil" role="group" aria-label="Klub yang digambar">
+				{#each TAMPILAN as [kunci, nama] (kunci)}
+					<button type="button" aria-pressed={tampilan === kunci} onclick={() => pilihTampilan(kunci)}>
+						{nama}
+					</button>
+				{/each}
+			</div>
+		</div>
+		<div class="grup">
+			<span>Besar lingkaran</span>
+			<div class="pil" role="group" aria-label="Besar lingkaran">
+				{#each UKURAN as [kunci, nama] (kunci)}
+					<button type="button" aria-pressed={ukuran === kunci} onclick={() => pilihUkuran(kunci)}>
+						{nama}
+					</button>
+				{/each}
+			</div>
+		</div>
+		<div class="grup">
+			<span>Warna</span>
+			<div class="pil" role="group" aria-label="Warna">
+				{#each WARNA as [kunci, nama] (kunci)}
+					<button type="button" aria-pressed={warna === kunci} onclick={() => pilihWarna(kunci)}>
+						{nama}
+					</button>
+				{/each}
+			</div>
+		</div>
+	</div>
+
+	<div class="alat">
+		<input
+			class="kotak-cari"
+			type="search"
+			list="daftar-jaringan"
+			placeholder="Cari klub, misalnya Atlético"
+			aria-label="Cari klub di jaringan"
+			aria-describedby="hasil-jaringan"
+			bind:value={cari}
+			oninput={ketik}
+		/>
+		<datalist id="daftar-jaringan">
+			{#each anggota as k (k.id)}<option value={k.nama}></option>{/each}
+		</datalist>
+		{#if tampilan === 'semua'}
+			<label class="saring">
+				Sembunyikan hubungan lemah: minimal <b>{minimal}</b> transfer
+				<input
+					type="range"
+					min="1"
+					max="4"
+					step="1"
+					value={minimal}
+					oninput={(e) => {
+						minimal = +e.currentTarget.value;
+						gambar();
+						tempatkanKartu();
+					}}
+				/>
+			</label>
+		{/if}
+		<span id="hasil-jaringan" class="pesan" aria-live="polite">
+			{#if takAda}
+				Klub tidak ada di tampilan ini.
+			{:else if pilih !== null}
+				{@const k = klub[pilih]}
+				<span class="pembaca">
+					{k.nama}: {k.masuk} masuk, {k.keluar} keluar, {k.mitra} mitra.
+				</span>
+			{/if}
+		</span>
+	</div>
+
+	<div class="bidang" bind:this={bidang}>
+		<!-- Memilih klub dengan keyboard lewat kotak pencarian atau tabel di bawah. -->
+		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_interactive_element_to_noninteractive_role -->
+		<canvas
+			bind:this={kanvas}
+			tabindex="-1"
+			role="img"
+			aria-label="{judul}. Angka tiap klub ada di tabel di bawah dan lewat kotak pencarian."
+			onpointermove={gerakKursor}
+			onpointerleave={keluarKursor}
+			onclick={(e) => pilihKlub(terdekat(e))}
+		></canvas>
+		{#if fokus !== null}
+			{@const k = klub[fokus]}
+			<div class="kartu" bind:this={kartu} style:left="{tempat.x}px" style:top="{tempat.y}px">
+				<strong>{k.nama}</strong>
+				<span>{k.negara}, nilai skuad {uang(k.nilai)}</span>
+				<dl>
+					<dt>Masuk / keluar</dt>
+					<dd>{k.masuk} / {k.keluar}</dd>
+					<dt>Mitra</dt>
+					<dd>{k.mitra}</dd>
+					<dt>Betweenness</dt>
+					<dd>{desimal(k.betweenness, 3)}</dd>
+					<dt>PageRank</dt>
+					<dd>{desimal(k.pagerank, 4)}</dd>
+				</dl>
+			</div>
+		{/if}
+	</div>
+
+	<div class="legenda">
+		{#if warna === 'saldo'}
+			<p class="baris">
+				<span>
+					<i style:background={PITA_SALDO} aria-hidden="true"></i>Merah: lebih banyak melepas. Biru:
+					lebih banyak merekrut.
+				</span>
+			</p>
+		{:else if warna === 'komunitas'}
+			<p class="baris">
+				{#each legendaKomunitas as k (k.nama)}
+					<span>
+						<svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true">
+							<path d={d3.symbol(k.bentuk, 90)()} fill={k.warna} />
+						</svg>{k.nama}
+					</span>
+				{/each}
+			</p>
+		{/if}
+		<p>
+			{ARTI[ukuran]}
+			Garis menghubungkan dua klub yang bertransfer; makin tebal, makin banyak pemain. Masuk, keluar,
+			mitra, dan ukuran jaringan dihitung pada jaringan penuh {cacah(klub.length)} klub.
+		</p>
+	</div>
+
+	<table>
+		<caption>
+			Sepuluh klub teratas menurut {kolom === 'betweenness'
+				? 'betweenness (perantara)'
+				: kolom === 'mitra'
+					? 'jumlah mitra'
+					: 'PageRank'}
+		</caption>
+		<thead>
+			<tr>
+				<th scope="col">Klub</th>
+				<th scope="col" class="tambahan">Negara</th>
+				<th scope="col">{UKURAN.find(([u]) => u === kolom)![1]}</th>
+				<th scope="col">Masuk</th>
+				<th scope="col">Keluar</th>
+				<th scope="col" class="tambahan">Nilai skuad</th>
+			</tr>
+		</thead>
+		<tbody>
+			{#each teratas as k (k.id)}
+				<tr class:dipilih={k.i === pilih}>
+					<th scope="row"><button type="button" onclick={() => dariTabel(k.i)}>{k.pendek}</button></th>
+					<td class="tambahan">{k.negara}</td>
+					<td>{angkaUkuran(k, kolom)}</td>
+					<td>{k.masuk}</td>
+					<td>{k.keluar}</td>
+					<td class="tambahan">{uang(k.nilai)}</td>
+				</tr>
+			{/each}
+		</tbody>
+	</table>
+
+	<h3>Cara gumpalan diurai</h3>
+	<p class="teks">
+		Dengan semua klub, hampir tidak ada yang bisa dikenali. Ada empat cara yang dipakai: menyaring
+		ke liga tertentu, menyembunyikan hubungan yang hanya berisi sedikit transfer, memetakan ukuran
+		jaringan ke besar dan warna lingkaran, dan menyorot satu klub beserta mitranya.
+	</p>
+	<h3>Mengapa tata letaknya gaya tarik dan tolak</h3>
+	<p class="teks">
+		Klub yang bertransfer saling menarik dan semua klub saling menolak, sehingga klub yang sering
+		bertukar pemain berkumpul dan kelompok pasar bisa terlihat. Jarak dan arah di layar tidak punya
+		satuan: yang bisa dibaca hanyalah siapa berkumpul dengan siapa.
+	</p>
+
+	<footer>
+		Sumber: <a href={meta.tautan} rel="external">{meta.sumber}</a>, {meta.lisensi}, data sampai {tanggal(
+			meta.data_sampai
+		)}. Transfer musim 2025/26 antarklub divisi utama di 32 liga, tanpa kepulangan pinjaman.
+	</footer>
+</section>
+
+<style>
+	section {
+		margin-top: 72px;
+		padding-top: 8px;
+	}
+
+	h2 {
+		margin: 0;
+		max-width: 48ch;
+		font-size: clamp(1.35rem, 2.6vw, 2rem);
+		font-weight: 800;
+		line-height: 1.15;
+		letter-spacing: -0.015em;
+		text-wrap: balance;
+	}
+
+	h3 {
+		margin: 34px 0 6px;
+		font-size: 1.05rem;
+		font-weight: 800;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	.alat {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 10px 18px;
+		margin-top: 14px;
+	}
+
+	.grup {
+		max-width: 100%;
+	}
+
+	.grup > span {
+		display: block;
+		margin: 0 0 3px 4px;
+		color: var(--tinta2);
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	.kotak-cari {
+		width: 280px;
+	}
+
+	.saring {
+		color: var(--tinta2);
+		font-size: 14px;
+	}
+
+	.saring input {
+		width: 180px;
+		height: 24px;
+		accent-color: var(--aksen);
+		vertical-align: middle;
+	}
+
+	.pesan {
+		color: var(--tinta2);
+		font-size: 13px;
+	}
+
+	.pembaca {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.bidang {
+		position: relative;
+		min-height: 480px;
+		margin-top: 8px;
+	}
+
+	canvas {
+		display: block;
+		width: 100%;
+	}
+
+	.kartu {
+		position: absolute;
+		width: 230px;
+		padding: 10px 12px;
+		border: 1px solid var(--tinta);
+		border-radius: 10px;
+		background: #fff;
+		font-size: 13px;
+		line-height: 1.4;
+		pointer-events: none;
+	}
+
+	.kartu strong {
+		display: block;
+		font-size: 14px;
+		line-height: 1.25;
+	}
+
+	.kartu span {
+		display: block;
+		color: var(--tinta2);
+	}
+
+	.kartu dl {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 1px 10px;
+		margin: 6px 0 0;
+	}
+
+	.kartu dt {
+		color: var(--tinta2);
+	}
+
+	.kartu dd {
+		margin: 0;
+		font-weight: 700;
+		text-align: right;
+	}
+
+	.legenda {
+		color: var(--tinta2);
+		font-size: 14px;
+	}
+
+	.baris {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 18px;
+		margin-bottom: 4px;
+	}
+
+	.baris span {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.baris i {
+		flex: none;
+		width: 120px;
+		height: 10px;
+		border-radius: 5px;
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 14px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	caption {
+		margin-top: 30px;
+		text-align: left;
+		font-size: 1.05rem;
+		font-weight: 800;
+	}
+
+	th,
+	td {
+		padding: 6px 10px 6px 0;
+		border-bottom: 1px solid var(--garis);
+		text-align: left;
+	}
+
+	thead th {
+		border-bottom-color: var(--tinta);
+		font-size: 13px;
+	}
+
+	th button {
+		padding: 5px 0;
+		border: 0;
+		background: none;
+		color: var(--tinta);
+		font: 600 14px var(--huruf);
+		text-align: left;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		cursor: pointer;
+	}
+
+	tr.dipilih {
+		background: var(--hover);
+	}
+
+	.teks,
+	.legenda p:not(.baris) {
+		max-width: 64ch;
+		text-wrap: pretty;
+	}
+
+	footer {
+		margin-top: 24px;
+		color: var(--tinta2);
+		font-size: 13px;
+	}
+
+	@media (max-width: 600px) {
+		.kotak-cari {
+			width: 100%;
+		}
+
+		.grup :global(.pil button) {
+			padding: 7px 11px;
+			font-size: 13px;
+		}
+
+		.kartu {
+			width: 100%;
+		}
+
+		.kartu dl {
+			grid-template-columns: 1fr auto 1fr auto;
+		}
+
+		.tambahan {
+			display: none;
+		}
+	}
+
+	@media (max-width: 360px) {
+		/* Empat pilihan ukuran tetap sebaris. */
+		.grup :global(.pil button) {
+			padding: 7px 7px;
+		}
+	}
+</style>

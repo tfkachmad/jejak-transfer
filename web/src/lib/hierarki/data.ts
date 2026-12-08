@@ -84,7 +84,8 @@ export function susun(pohon: Pohon) {
 // Huruf yang tidak terurai oleh NFD, diganti dengan yang ada di keyboard biasa.
 const PADANAN: Record<string, string> = { ø: 'o', ł: 'l', ß: 'ss', '’': "'" };
 
-const polos = (s: string) =>
+/** Huruf kecil tanpa aksen, untuk membandingkan nama. */
+export const polos = (s: string) =>
 	s
 		.normalize('NFD')
 		.replace(/\p{M}/gu, '')
@@ -92,19 +93,34 @@ const polos = (s: string) =>
 		.replace(/[øłß’]/g, (h) => PADANAN[h])
 		.trim();
 
-/** Klub yang paling cocok dengan ketikan; tanpa memedulikan aksen dan huruf besar. */
-export function cariKlub(klub: Simpul[], ketikan: string): Simpul | null {
+/**
+ * Klub yang paling cocok dengan ketikan, tanpa memedulikan aksen dan huruf besar.
+ * Nama yang sama persis menang atas awalan, awalan atas bagian tengah; lalu yang nilainya tertinggi.
+ */
+export function cariNama<T>(
+	daftar: T[],
+	ketikan: string,
+	namanya: (k: T) => string[],
+	nilai: (k: T) => number
+): T | null {
 	const q = polos(ketikan);
 	if (q.length < 2) return null;
-	const nama = (k: Simpul) => [polos(k.data.nama), polos(namaKlub(k.data.nama))];
 	const aturan = [
 		(n: string) => n === q,
 		(n: string) => q.length >= 3 && n.startsWith(q),
 		(n: string) => q.length >= 4 && n.includes(q)
 	];
 	for (const cocok of aturan) {
-		const hasil = klub.filter((k) => nama(k).some(cocok));
-		if (hasil.length) return d3.greatest(hasil, (k) => k.nilai)!;
+		const hasil = daftar.filter((k) => namanya(k).some((n) => cocok(polos(n))));
+		if (hasil.length) return d3.greatest(hasil, nilai)!;
 	}
 	return null;
 }
+
+export const cariKlub = (klub: Simpul[], ketikan: string) =>
+	cariNama(
+		klub,
+		ketikan,
+		(k) => [k.data.nama, namaKlub(k.data.nama)],
+		(k) => k.nilai
+	);

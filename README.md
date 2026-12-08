@@ -45,7 +45,10 @@ python scripts/05_jaringan_klub.py
 python scripts/06_jaringan_liga.py
 python scripts/07_arus_biaya.py
 python scripts/08_ekspor_web.py
+cd web && pnpm install && pnpm run tata
 ```
+
+Baris terakhir menghitung tata letak jaringan untuk website (`web/static/data/tata_jaringan.json`) dan memerlukan Node.js 24.
 
 Skrip 03, 06, dan 07 menyimpan PNG lewat Kaleido, yang memerlukan Google Chrome. Kalau Chrome belum terpasang, jalankan `plotly_get_chrome`.
 
@@ -63,4 +66,4 @@ pnpm run dev
 
 `pnpm run build` menghasilkan situs statis di `web/build/`.
 
-Website masih dikerjakan. Saat ini isinya grafik hierarki.
+Website masih dikerjakan. Saat ini isinya grafik hierarki, komposisi posisi pemain, dan jaringan transfer antarklub.
