@@ -1,6 +1,7 @@
 // Saldo pemain lawan saldo uang tiap liga; tampilan "pemain saja" menaruh semua liga di satu garis.
 import * as d3 from 'd3';
 import { beriNama, lamaGerak, tinggalkan, tunjukKeterangan, type Kotak } from './alat.ts';
+import { catatSVG, kotakCatatan, tataCatatan } from '#lib/anotasi.ts';
 import { KONF, peran, tanda, tandaJuta, type Liga, type Mode } from './data.ts';
 
 const SUDUT = [
@@ -14,11 +15,13 @@ export function buatKuadran(
 	wadah: HTMLElement,
 	liga: Liga[],
 	pilih: (i: number) => void,
-	maksTinggi = Infinity
+	maksTinggi = Infinity,
+	/** Urutan liga di grafik arc, untuk tampilan "lajur". */
+	lajur: number[] = []
 ) {
 	const w = wadah.clientWidth;
 	const sempit = w < 560;
-	const h = Math.max(340, Math.min(sempit ? 500 : 600, maksTinggi));
+	const h = Math.max(sempit ? 240 : 340, Math.min(sempit ? 500 : 600, maksTinggi));
 	const m = { k: sempit ? 52 : 74, n: 12, a: 10, b: 44 };
 	// Batas dilonggarkan bila data melewatinya; ruang kosong di tepi dipakai nama sudut.
 	const x = d3.scaleLinear(
@@ -54,7 +57,7 @@ export function buatKuadran(
 	sumbuY.select('.domain').remove();
 	svg
 		.append('g')
-		.attr('class', 'poros')
+		.attr('class', 'poros bukan-lajur')
 		.attr('transform', `translate(0,${h - m.b})`)
 		.call(
 			d3
@@ -65,6 +68,7 @@ export function buatKuadran(
 		);
 	svg
 		.append('line')
+		.attr('class', 'bukan-lajur')
 		.attr('x1', x(0))
 		.attr('x2', x(0))
 		.attr('y1', m.a)
@@ -80,7 +84,7 @@ export function buatKuadran(
 		.attr('stroke', '#10231a');
 	svg
 		.append('text')
-		.attr('class', 'sumbu')
+		.attr('class', 'sumbu bukan-lajur')
 		.attr('x', w - m.n)
 		.attr('y', h - 6)
 		.attr('text-anchor', 'end')
@@ -150,16 +154,28 @@ export function buatKuadran(
 		.on('pointerleave', tinggalkan)
 		.on('click', (_, i) => pilih(i));
 	const nama = svg.append('g').attr('class', 'label-titik');
+	const lapisCatatan = svg.append('g');
 
 	let tersusun = false;
 	return {
-		susun(mode: Mode) {
+		/** catatan: anotasi langsung untuk liga tertentu, dari langkah cerita yang aktif. */
+		susun(mode: Mode, catatan: { i: number; teks: string[] }[] = []) {
 			const lama = tersusun ? lamaGerak() : 0;
 			tersusun = true;
 			const dua = mode === 'uang';
+			const deret = d3.scalePoint<number>(lajur, [m.k + 10, w - m.n - 10]);
 			const posisi: [number, number][] = liga.map((l, i) =>
-				dua ? [x(l.saldo), y(l.uang)] : [lebah[i].x, lebah[i].y]
+				mode === 'lajur'
+					? [deret(i) ?? x(l.saldo), h / 2]
+					: dua
+						? [x(l.saldo), y(l.uang)]
+						: [lebah[i].x, lebah[i].y]
 			);
+			svg
+				.selectAll('.bukan-lajur')
+				.transition()
+				.duration(lama)
+				.attr('opacity', mode === 'lajur' ? 0 : 1);
 			titik
 				.transition()
 				.duration(lama)
@@ -172,8 +188,23 @@ export function buatKuadran(
 			// Yang paling jauh dari nol diberi nama lebih dulu.
 			const jauh = (l: Liga) =>
 				dua ? Math.abs(l.uang) / 400 + Math.abs(l.saldo) / 60 : Math.abs(l.saldo);
-			const urut = [...semua].sort((a, b) => jauh(liga[b]) - jauh(liga[a]));
-			const halangan: Kotak[] = posisi.map(([px, py]) => [px - r, py - r, 2 * r, 2 * r]);
+			const dicatat = new Set(catatan.map((c) => c.i));
+			const urut = [...semua].filter((i) => !dicatat.has(i)).sort((a, b) => jauh(liga[b]) - jauh(liga[a]));
+			const sudut: Kotak[] = dua
+				? tempat.map(([, tx, ty, rata]): Kotak => [rata === 'end' ? tx - 200 : tx, ty - 14, 200, sempit ? 31 : 22])
+				: [];
+			const letak = tataCatatan(
+				catatan.map((c) => ({ x: posisi[c.i][0], y: posisi[c.i][1], r, teks: c.teks })),
+				w,
+				h - m.b,
+				[...sudut, ...posisi.map(([px, py]): Kotak => [px - r, py - r, 2 * r, 2 * r])],
+				m.k + 4
+			);
+			catatSVG(lapisCatatan, letak, w, lama);
+			const halangan: Kotak[] = [
+				...posisi.map(([px, py]): Kotak => [px - r, py - r, 2 * r, 2 * r]),
+				...kotakCatatan(letak)
+			];
 			if (dua)
 				for (const [, tx, ty, rata] of tempat)
 					halangan.push([rata === 'end' ? tx - 220 : tx, ty - 14, 220, sempit ? 31 : 22]);

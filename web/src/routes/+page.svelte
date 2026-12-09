@@ -11,9 +11,10 @@
 	import Jaringan from '#lib/jaringan/Jaringan.svelte';
 	import Antarliga from '#lib/liga/Antarliga.svelte';
 	import Perantara from '#lib/perantara/Perantara.svelte';
-	import { cariKlub, susun } from '#lib/hierarki/data.ts';
+	import { susun } from '#lib/hierarki/data.ts';
 	import { adalahTampilan, TAMPILAN, type Tampilan } from '#lib/hierarki/tampilan.ts';
-	import { cacah, tanggal, uang } from '#lib/format.ts';
+	import { cacah, persen, tanggal } from '#lib/format.ts';
+	import { susunLiga } from '#lib/liga/data.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -21,7 +22,6 @@
 	const { akar, klub } = untrack(() => susun(data.pohon));
 	const transfer = untrack(() => d3.sum(data.jaringan.edge, (e) => e[2]));
 	const banyakKlub = untrack(() => data.jaringan.node.length);
-	const atletico = cariKlub(klub, 'Atlético de Madrid')!;
 
 	const BAB = [
 		['bab-nilai', 'Di mana nilai pemain menumpuk?'],
@@ -31,36 +31,70 @@
 		['bab-perantara', 'Klub mana yang menjadi perantara?']
 	];
 
-	// Langkah cerita hierarki: bentuk yang ditampilkan dan klub yang dicari.
-	const LANGKAH: { nama: string; isi: string; bentuk: Tampilan; cari?: string }[] = [
+	// Angka untuk judul langkah dan pembuka, dihitung dari data yang sama dengan grafiknya.
+	const fakta = untrack(() => {
+		const { simpul } = susun(data.pohon);
+		const porsi = (s: { nilai: number }) => s.nilai / akar.nilai;
+		const konf = (n: string) => simpul.find((s) => s.depth === 1 && s.data.nama === n)!;
+		const liga = simpul.filter((s) => s.depth === 2).sort((a, b) => b.nilai - a.nilai);
+		const amerika = konf('Amerika');
+		const diAmerika = liga.filter((s) => s.konf === 'Amerika');
+		const lima = d3.sum(liga.slice(0, 5), (s) => s.nilai);
+		const laliga = liga.find((s) => s.data.nama.startsWith('LaLiga'))!;
+		const tigaLaliga = d3.sum((laliga.children ?? []).slice(0, 3), (s) => (s as typeof laliga).nilai);
+		// Nama negara diambil dari kurung di nama liga, misalnya "Série A (Brasil)".
+		const negara = (s: (typeof liga)[number]) => s.data.nama.slice(s.data.nama.lastIndexOf('(') + 1, -1);
+		const ing = susunLiga(data.antarliga, data.biaya).liga.find((l) => l.id === 'GB1')!;
+		return {
+			eropa: persen(porsi(konf('Eropa'))),
+			premier: persen(porsi(liga[0])),
+			amerika: persen(porsi(amerika)),
+			brasil: persen(diAmerika[0].nilai / amerika.nilai),
+			lima: persen(lima / akar.nilai),
+			keenam: persen(porsi(liga[5])),
+			negaraKeenam: negara(liga[5]),
+			negaraAmerika: negara(diAmerika[0]),
+			laliga: persen(tigaLaliga / laliga.nilai),
+			ingPemain: -ing.saldo,
+			ingUang: (-ing.uang / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 })
+		};
+	});
+
+	// Langkah cerita hierarki: judulnya temuan, teknik ditulis kecil di atasnya.
+	// Judul grafik memuat angkanya; judul langkah menyebut pokoknya. Keduanya membahas hal yang sama.
+	const JUDUL_GRAFIK: Record<Tampilan, string> = {
+		treemap: `Eropa memegang ${fakta.eropa} nilai pasar pemain; Premier League sendiri ${fakta.premier}`,
+		sunburst: `Amerika memegang ${fakta.amerika} nilai pasar, dan ${fakta.brasil} di antaranya ada di ${fakta.negaraAmerika}`,
+		icicle: `Lima liga top memegang ${fakta.lima} nilai pasar; liga keenam, ${fakta.negaraKeenam}, hanya ${fakta.keenam}`,
+		pack: `Tiga klub teratas LaLiga memegang ${fakta.laliga} nilai liganya`
+	};
+
+	const LANGKAH: { nama: string; isi: string; teknik?: string; bentuk: Tampilan; cari?: string }[] = [
 		{
 			bentuk: 'treemap',
-			nama: 'Treemap',
-			isi: 'Luas kotak sebanding dengan nilai pasar. Cara ini paling hemat ruang, sehingga besarnya Premier League langsung tampak. Luas antarliga sulit dibandingkan dengan tepat.'
+			teknik: 'Treemap',
+			nama: 'Nilai pemain menumpuk di Eropa, terutama di Inggris',
+			isi: 'Luas kotak sebanding dengan nilai pasar, jadi besarnya Premier League langsung tampak. Treemap paling hemat ruang, tetapi luas antarliga sulit dibandingkan dengan tepat.'
 		},
 		{
 			bentuk: 'sunburst',
-			nama: 'Sunburst',
-			isi: 'Data yang sama menjadi cincin: konfederasi di dalam, liga di tengah, klub di luar. Jenjangnya paling jelas, tetapi klub kecil tinggal irisan tipis.'
+			teknik: 'Sunburst',
+			nama: `Di luar Eropa, ${fakta.negaraAmerika} memimpin`,
+			isi: 'Data yang sama menjadi cincin: konfederasi di dalam, liga di tengah, klub di luar. Jenjangnya paling jelas, sehingga liga di luar Eropa mudah dicari, tetapi klub kecil tinggal irisan tipis.'
 		},
 		{
 			bentuk: 'icicle',
-			nama: 'Icicle',
-			isi: 'Cincinnya diluruskan. Tinggi balok sejajar, sehingga liga mudah diurutkan dan dibandingkan. Klub kecil tinggal garis.'
+			teknik: 'Icicle',
+			nama: 'Ada jurang sesudah lima liga top',
+			isi: `Cincinnya diluruskan. Tinggi balok sejajar, sehingga liga mudah diurutkan. Sesudah lima liga top ada jurang: ${fakta.negaraKeenam} di urutan keenam.`
 		},
 		{
 			bentuk: 'pack',
-			nama: 'Lingkaran bersarang',
-			isi: 'Klub berada di dalam liganya, liga di dalam konfederasinya. Hubungan itu mudah ditangkap, tetapi ruang paling banyak terbuang dan luas lingkaran paling sulit dibandingkan.'
-		},
-		{
-			bentuk: 'treemap',
-			cari: 'Atlético de Madrid',
-			nama: 'Siapa klub termahal ketiga di LaLiga?',
-			isi: `Atlético de Madrid, ${uang(atletico.nilai)}, di bawah Real Madrid dan Barcelona. Di treemap jawabannya terbaca langsung. Sekarang giliran Anda: cari klub lain atau ganti bentuknya.`
+			teknik: 'Lingkaran bersarang',
+			nama: 'Di dalam satu liga pun nilainya timpang',
+			isi: 'Klub berada di dalam liganya, liga di dalam konfederasinya, jadi ketimpangan di dalam satu liga terlihat. Ruang paling banyak terbuang dan luas lingkaran paling sulit dibandingkan. Sekarang giliran Anda: ganti bentuknya atau cari klub.'
 		}
 	];
-
 	let view = $state<Tampilan>('treemap');
 	let cari = $state('');
 	let hierarki: HTMLDivElement;
@@ -89,9 +123,15 @@
 	<header>
 		<h1>Ke mana uang dan pemain sepak bola mengalir?</h1>
 		<p>
-			Nilai pasar {cacah(akar.pemain)} pemain di {klub.length} klub dari 32 liga, dan {cacah(transfer)}
-			transfer pada musim 2025/26. Jawabannya disusun dalam lima pertanyaan, dari gambaran dunia sampai
-			ke satu klub. Gulir pelan-pelan: grafiknya ikut berubah.
+			Musim 2025/26, Inggris melepas {fakta.ingPemain} pemain lebih banyak daripada yang direkrut,
+			tetapi tetap membayar €{fakta.ingUang} miliar lebih banyak daripada yang diterima. Untuk memahaminya,
+			halaman ini berjalan dari yang paling umum ke yang paling rinci: di mana nilai pemain menumpuk, ke mana
+			pemain berpindah, siapa yang untung, bagaimana klub terhubung, dan klub mana yang menjadi perantara.
+		</p>
+		<p class="kecil">
+			Data: nilai pasar {cacah(akar.pemain)} pemain di {klub.length} klub dari 32 liga, dan {cacah(transfer)}
+			transfer musim 2025/26. Grafik berubah mengikuti cerita: di layar lebar saat digulir, di ponsel lewat
+			tombol di bawah grafik.
 		</p>
 		<nav aria-label="Isi halaman">
 			<ol>
@@ -103,13 +143,13 @@
 	</header>
 
 	<Bab id="bab-nilai" judul="Di mana nilai pemain menumpuk?">
-		Mulai dari harga. Data yang sama, dari konfederasi sampai klub, digambar dengan empat bentuk agar
-		kelebihan dan kelemahan tiap bentuk terlihat.
+		Mulai dari harga, dari yang paling umum. Nilai pasar pemain dijumlahkan dari klub ke liga ke
+		konfederasi, digambar dengan empat bentuk hierarki, lalu dipecah menurut posisi.
 	</Bab>
 
 	<div class="hierarki" bind:this={hierarki}>
-		<Cerita langkah={LANGKAH} onganti={ganti}>
-			<h2>{TAMPILAN[view].judul}</h2>
+		<Cerita kunci="nilai" langkah={LANGKAH} onganti={ganti}>
+			<h2>{JUDUL_GRAFIK[view]}</h2>
 			<p class="sub">{TAMPILAN[view].sub}</p>
 			<Hierarki pohon={data.pohon} bind:view bind:cari sisa={260} paling={340} />
 			<footer>
@@ -139,7 +179,7 @@
 		Di jaringan tadi, Lens tampak berada di antara banyak klub. Apakah peran seperti itu dipegang klub
 		kaya?
 	</Bab>
-	<Perantara jaringan={data.jaringan} liga={data.antarliga.liga} meta={data.meta} />
+	<Perantara tata={data.tata} jaringan={data.jaringan} liga={data.antarliga.liga} meta={data.meta} />
 
 	<Penutup
 		pohon={data.pohon}
@@ -176,6 +216,12 @@
 		max-width: 62ch;
 		font-size: 1.1rem;
 		text-wrap: pretty;
+	}
+
+	header p.kecil {
+		margin-top: 10px;
+		color: var(--tinta2);
+		font-size: 0.95rem;
 	}
 
 	nav ol {
@@ -239,7 +285,7 @@
 		}
 
 		.sub {
-			display: none;
+			font-size: 12.5px;
 		}
 	}
 </style>

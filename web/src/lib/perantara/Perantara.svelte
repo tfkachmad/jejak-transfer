@@ -1,10 +1,11 @@
 <script lang="ts">
 	// Apakah klub perantara sama dengan klub kaya? Diagram pencar dan tabel sepuluh teratas.
 	import { onMount, untrack } from 'svelte';
+	import { PORSI_SEMPIT, sempit } from '#lib/cerita/layar.ts';
 	import Cerita from '#lib/cerita/Cerita.svelte';
 	import { uang } from '#lib/format.ts';
 	import { cariNama, namaKlub, polos } from '#lib/hierarki/data.ts';
-	import { susunKlub, type DataJaringan } from '#lib/jaringan/data.ts';
+	import { susunHubungan, susunKlub, type DataJaringan, type TataLetak } from '#lib/jaringan/data.ts';
 	import { ikutiLayar, ikutiLebar, keAlamat, tutupKeterangan } from '#lib/liga/alat.ts';
 	import Sumber, { type Meta } from '#lib/liga/Sumber.svelte';
 	import '#lib/liga/grafik.css';
@@ -14,8 +15,18 @@
 	let {
 		jaringan,
 		liga,
-		meta
-	}: { jaringan: DataJaringan; liga: { id: string; negara: string }[]; meta: Meta } = $props();
+		meta,
+		tata
+	}: {
+		jaringan: DataJaringan;
+		liga: { id: string; negara: string }[];
+		meta: Meta;
+		/** Letak klub di grafik jaringan, untuk langkah pertama yang menjembatani dua bab. */
+		tata?: TataLetak;
+	} = $props();
+	const jembatan = untrack(() => (tata ? { tata: tata.lima, hubungan: susunHubungan(jaringan) } : undefined));
+	// Langkah pertama: klub masih di letak jaringannya.
+	let bentuk = $state<'jaringan' | 'pencar'>(untrack(() => (tata ? 'jaringan' : 'pencar')));
 
 	const klub = untrack(() => susunKlub(jaringan, liga));
 	const isi = susunPerantara(klub);
@@ -38,34 +49,64 @@
 
 	const urutan = (i: number) => isi.urutB.indexOf(i) + 1;
 	const nilaiKe = isi.urutB.slice(0, 10).map((i) => isi.urutV.indexOf(i) + 1);
+	const jumlahLima = untrack(() => klub.filter((k) => tata?.lima[k.id]).length);
 	const LANGKAH = untrack(() => [
 		{
-			nama: 'Siapa yang di tengah jalur?',
-			isi: `Tiap titik satu klub. Makin ke atas, makin sering klub itu berada di jalur terpendek antara dua klub lain. Makin ke kanan, makin mahal skuadnya. Hubungan keduanya hanya sedang (korelasi peringkat ${des(isi.korelasi, 2)}).`
+			teknik: 'Dari node-link ke diagram pencar',
+			nama: 'Klub yang sama dengan jaringan tadi',
+			isi: `Ini ${jumlahLima} klub lima liga top dari jaringan tadi, di tempat yang sama. Pada langkah berikutnya klub dari liga lain ikut muncul, dan setiap klub pindah: makin ke atas, makin sering berada di jalur terpendek antara dua klub lain; makin ke kanan, makin mahal skuadnya.`
 		},
 		{
-			nama: 'Sepuluh perantara teratas',
+			teknik: 'Diagram pencar: betweenness lawan nilai skuad',
+			nama: 'Peran perantara hanya sedang berkaitan dengan harga skuad',
+			isi: `Tiap titik satu klub. Korelasi peringkat keduanya ${des(isi.korelasi, 2)}: klub mahal cenderung sedikit lebih sering di tengah jalur, tetapi banyak pengecualian.`
+		},
+		{
+			teknik: 'Sorotan: sepuluh perantara teratas',
+			nama: `${klub[isi.urutB[0]].pendek} perantara terbesar, bukan klub mahal`,
 			isi: `${isi.urutB
 				.slice(0, 4)
 				.map((i) => klub[i].pendek)
 				.join(', ')} memimpin. Urutan nilai skuad sepuluh perantara ini antara ke-${Math.min(...nilaiKe)} dan ke-${Math.max(...nilaiKe)} dari ${klub.length} klub.`
 		},
 		{
-			nama: 'Sepuluh klub termahal',
-			isi: `Klub termahal jarang berada di tengah jalur: ${isi.urutV
+			teknik: 'Sorotan: sepuluh klub termahal',
+			nama: 'Klub termahal jarang berada di tengah jalur',
+			isi: `Urutan perantara mereka: ${isi.urutV
 				.slice(0, 3)
 				.map((i) => `${klub[i].pendek} urutan ke-${urutan(i)}`)
 				.join(', ')}. Sekarang giliran Anda: cari klub atau sorot satu liga.`
 		}
 	]);
 
+	// Anotasi mengikuti langkah yang sedang diceritakan; -1 bila pembaca sudah mengatur sendiri.
+	let catat = $state(0);
+	const nilaiUrut = (i: number) => isi.urutV.indexOf(i) + 1;
+	const CATATAN = untrack(() => {
+		const puncak = isi.urutB[0];
+		const mahal = isi.urutV[0];
+		const murah = isi.urutB.slice(0, 10).reduce((a, i) => (nilaiUrut(i) > nilaiUrut(a) ? i : a));
+		return [
+			[],
+			[
+				{ i: puncak, teks: [klub[puncak].pendek, 'perantara terbesar;', `nilai skuad urutan ke-${nilaiUrut(puncak)}`] },
+				{ i: mahal, teks: [klub[mahal].pendek, 'skuad termahal;', `perantara urutan ke-${urutan(mahal)}`] }
+			],
+			[{ i: murah, teks: [klub[murah].pendek, `perantara urutan ke-${urutan(murah)},`, `nilai skuad hanya urutan ke-${nilaiUrut(murah)}`] }],
+			[]
+		];
+	});
+	const catatan = $derived(catat >= 0 && saring === null && dipilih === null ? CATATAN[catat] : []);
+
 	function ganti(i: number) {
+		catat = i;
 		// Pencarian dan filter lama akan menutupi sorotan yang diceritakan.
 		cari = '';
 		dipilih = null;
 		saring = null;
 		tutupKeterangan();
-		kelompok = i === 1 ? 'perantara' : i === 2 ? 'termahal' : null;
+		kelompok = i === 2 ? 'perantara' : i === 3 ? 'termahal' : null;
+		bentuk = i === 0 && tata ? 'jaringan' : 'pencar';
 	}
 
 	const takAda = $derived(dipilih === null && polos(cari).length >= 4);
@@ -81,8 +122,9 @@
 	}
 
 	function gambar() {
-		const sisa = innerWidth < 900 ? innerHeight * 0.55 : innerHeight - 250;
-		grafik = buatPencar(wadah, klub, isi, rincian, sisa);
+		const sisa = sempit() ? innerHeight * PORSI_SEMPIT : innerHeight - 250;
+		grafik = buatPencar(wadah, klub, isi, rincian, sisa, jembatan);
+		grafik.bentuk(bentuk, false);
 	}
 
 	onMount(() => {
@@ -100,7 +142,12 @@
 			lepas();
 		};
 	});
-	$effect(() => grafik?.sorot(saring, dipilih, kelompok));
+	$effect(() => grafik?.sorot(saring, dipilih, kelompok, catatan));
+	$effect(() => grafik?.bentuk(bentuk, true));
+	// Mencari klub atau menyorot liga hanya bermakna di diagram pencar.
+	$effect(() => {
+		if (saring !== null || dipilih !== null) bentuk = 'pencar';
+	});
 </script>
 
 <svelte:window
@@ -114,7 +161,7 @@
 />
 
 <section class="bagian" id="perantara" bind:this={bagian} aria-labelledby="judul-perantara">
-	<Cerita langkah={LANGKAH} onganti={ganti}>
+	<Cerita kunci="perantara" langkah={LANGKAH} onganti={ganti}>
 		<h2 id="judul-perantara">{isi.judul}</h2>
 		<div class="alat">
 			<label class="grup">

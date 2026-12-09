@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Grafik hierarki: satu data, empat bentuk yang saling berubah.
 	import * as d3 from 'd3';
+	import { PORSI_SEMPIT, sempit, TINGGI_MIN_SEMPIT } from '#lib/cerita/layar.ts';
 	// Wajib diimpor langsung: tanpa ini build membuang .transition() dan .interrupt().
 	import 'd3-transition';
 	import { onMount, untrack } from 'svelte';
@@ -38,7 +39,14 @@
 
 	let W = $state(0);
 	let tinggiJendela = $state(0);
-	const H = $derived(W ? Math.max(paling, Math.min(720, tinggiJendela - sisa, W * 1.1)) : paling);
+	// Di layar sempit grafik mengambil separuh layar, sisanya untuk tombol dan teks langkah.
+	const H = $derived(
+		W
+			? sempit()
+				? Math.max(TINGGI_MIN_SEMPIT, Math.min(720, W * 1.1, tinggiJendela * PORSI_SEMPIT))
+				: Math.max(paling, Math.min(720, tinggiJendela - sisa, W * 1.1))
+			: paling
+	);
 	let siap = $state(false); // huruf sudah termuat, lebar label bisa diukur
 	let versi = $state(0); // naik setiap selesai menggambar ulang
 	let berubah = $state(false); // selama animasi, sorotan disembunyikan

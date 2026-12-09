@@ -2,6 +2,7 @@
 	// Saldo pemain lawan saldo uang tiap liga, dengan rincian aliran uang liga yang dipilih.
 	import * as d3 from 'd3';
 	import { onMount, untrack } from 'svelte';
+	import { PORSI_SEMPIT, sempit } from '#lib/cerita/layar.ts';
 	import Cerita from '#lib/cerita/Cerita.svelte';
 	import { cacah } from '#lib/format.ts';
 	import { ikutiLayar, ikutiLebar, keAlamat } from './alat.ts';
@@ -22,7 +23,7 @@
 		['pemain', 'Pemain saja']
 	];
 
-	let mode = $state<Mode>('pemain');
+	let mode = $state<Mode>('lajur');
 	let bagian: HTMLElement;
 	let wadah: HTMLDivElement;
 	let grafik = $state.raw<ReturnType<typeof buatKuadran>>();
@@ -32,10 +33,14 @@
 	// tingginya berubah dan teks yang sedang dibaca terdorong. `undefined` berarti ikut pilihan pembaca.
 	let cerita = $state<number | null>();
 	const disorot = $derived(cerita === undefined ? sorot : cerita);
-	// Pilihan liga dari grafik mana pun mengambil alih dari cerita.
+	// Pilihan liga dari grafik mana pun mengambil alih dari cerita, termasuk anotasinya.
+	// Jalan pertama dilewati: saat itu belum ada pilihan pembaca, dan langkah dari ?langkah= bisa sudah aktif.
+	let awal = true;
 	$effect(() => {
 		void sorot;
 		cerita = undefined;
+		if (awal) awal = false;
+		else catat = -1;
 	});
 
 	const judul = $derived(judulKuadran(isi, mode));
@@ -52,6 +57,7 @@
 			.map((f) => ({ liga: isi.liga[f[ujung]].negara, biaya: juta(f[4] / 1e6) }));
 	function setel(i: number | null) {
 		cerita = undefined;
+		catat = -1;
 		sorot = i;
 	}
 	const pilih = (i: number) => setel(i === disorot ? null : i);
@@ -65,27 +71,54 @@
 	);
 	const LANGKAH = untrack(() => [
 		{
-			nama: 'Dihitung per pemain',
-			isi: 'Setiap tanda satu liga. Di kiri nol, liga yang lebih banyak melepas daripada merekrut. Inggris paling jauh di kiri, jadi sekilas tampak sebagai penjual terbesar.'
+			teknik: 'Dari arc ke diagram lebah',
+			nama: 'Dari arah ke untung rugi',
+			isi: 'Tanda-tanda ini liga yang sama dengan arus tadi, berderet seperti di arc. Pada langkah berikutnya setiap liga bergeser menurut saldo pemainnya: direkrut dikurangi dilepas.'
 		},
 		{
-			nama: 'Tambahkan uangnya',
+			teknik: 'Diagram lebah: saldo pemain',
+			nama: 'Inggris paling banyak melepas pemain',
+			isi: 'Di kiri nol, liga yang lebih banyak melepas daripada merekrut. Inggris paling jauh di kiri, jadi sekilas tampak sebagai penjual terbesar.'
+		},
+		{
+			teknik: 'Diagram pencar: saldo pemain dan saldo uang',
+			nama: 'Tetapi Inggris membayar paling banyak',
 			isi: 'Sumbu tegak menunjukkan uang diterima dikurangi dibayar. Inggris jatuh jauh ke bawah: pemain yang pergi banyak, tetapi yang datang jauh lebih mahal. Prancis paling banyak menerima.'
 		},
 		{
+			teknik: 'Sorotan satu liga',
 			nama: 'Ke mana uang Inggris pergi',
 			isi: `Inggris membayar ${juta(isi.liga[inggris].belanja)} ke liga lain, paling banyak ke ${tujuanUang.join(', ')}. Sekarang giliran Anda: pilih liga lain.`
 		}
 	]);
 
+	// Anotasi mengikuti langkah yang sedang diceritakan; -1 bila pembaca sudah mengatur sendiri.
+	let catat = $state(0);
+	const penerima = untrack(() => isi.liga.reduce((a, l, i) => (l.uang > isi.liga[a].uang ? i : a), 0));
+	const CATATAN = untrack(() => {
+		const ing = isi.liga[inggris];
+		const pen = isi.liga[penerima];
+		return [
+			[],
+			[{ i: inggris, teks: ['Inggris', `melepas ${-ing.saldo} pemain lebih banyak`, 'daripada yang direkrut'] }],
+			[
+				{ i: inggris, teks: ['Inggris', `membayar bersih ${juta(-ing.uang)}`, 'meski melepas paling banyak'] },
+				{ i: penerima, teks: [pen.negara, `menerima bersih ${juta(pen.uang)}`] }
+			],
+			[]
+		];
+	});
+	const catatan = $derived(catat >= 0 ? CATATAN[catat] : []);
+
 	function ganti(i: number) {
-		mode = i === 0 ? 'pemain' : 'uang';
-		cerita = i === 2 ? inggris : null;
+		catat = i;
+		mode = i === 0 ? 'lajur' : i === 1 ? 'pemain' : 'uang';
+		cerita = i === 3 ? inggris : null;
 	}
 
 	function gambar() {
-		const sisa = innerWidth < 900 ? innerHeight * 0.5 : innerHeight - 340;
-		grafik = buatKuadran(wadah, isi.liga, pilih, sisa);
+		const sisa = sempit() ? innerHeight * PORSI_SEMPIT : innerHeight - 340;
+		grafik = buatKuadran(wadah, isi.liga, pilih, sisa, isi.urut.komunitas);
 	}
 
 	onMount(() => {
@@ -101,21 +134,27 @@
 			lepas();
 		};
 	});
-	$effect(() => grafik?.susun(mode));
+	$effect(() => grafik?.susun(mode, catatan));
 	$effect(() => grafik?.sorot(disorot));
 </script>
 
-<svelte:window onkeydown={(e) => e.key === 'Escape' && (cerita = undefined)} />
+<svelte:window
+	onkeydown={(e) => {
+		if (e.key !== 'Escape') return;
+		cerita = undefined;
+		catat = -1;
+	}}
+/>
 
 <section class="bagian" id="pemain-uang" bind:this={bagian} aria-labelledby="judul-kuadran">
-	<Cerita langkah={LANGKAH} onganti={ganti}>
+	<Cerita kunci="uang" langkah={LANGKAH} onganti={ganti}>
 		<h2 id="judul-kuadran">{judul}</h2>
 		<div class="alat">
 			<div class="grup">
 				<span>Yang dihitung</span>
 				<div class="pil" role="group" aria-label="Yang dihitung">
 					{#each MODE as [kunci, nama] (kunci)}
-						<button type="button" aria-pressed={mode === kunci} onclick={() => (mode = kunci)}>
+						<button type="button" aria-pressed={(mode === 'lajur' ? 'pemain' : mode) === kunci} onclick={() => ((mode = kunci), (catat = -1))}>
 							{nama}
 						</button>
 					{/each}

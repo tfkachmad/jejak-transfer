@@ -2,6 +2,8 @@
 	// Komposisi posisi: heatmap ubin, satu baris per konfederasi, liga, atau klub.
 	import { onMount, tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { fade } from 'svelte/transition';
+	import Cerita from '#lib/cerita/Cerita.svelte';
 	import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
 	import { persen, ringkas, tanggal, uang } from '#lib/format.ts';
 	import { cariKlub, type Pohon } from '#lib/hierarki/data.ts';
@@ -47,7 +49,7 @@
 	const isi = $derived.by(() => {
 		if (tingkat === 'konfederasi') return data.konfederasi;
 		if (tingkat === 'liga')
-			return semuaLiga ? data.liga : data.liga.filter((b, i) => i < 10 || b.saudi);
+			return semuaLiga ? data.liga : data.liga.filter((b, i) => i < 8 || b.saudi);
 		return tambahan ? [...teratas, tambahan] : teratas;
 	});
 
@@ -61,6 +63,44 @@
 	}
 
 	const peringkatSaudi = data.liga.findIndex((b) => b.saudi) + 1;
+
+	// --- Cerita: dari liga ke klub ---------------------------------------------
+	const saudi = data.liga.find((b) => b.saudi)!;
+	// Juara kolom dihitung di antara sepuluh klub yang tampil, bukan dari peringkat semua klub.
+	const sepuluh = data.klub.slice(0, 10);
+	const juaraKolom = POSISI.map((_, i) => sepuluh.reduce((a, b) => (b.v[i] > a.v[i] ? b : a)).nama);
+	const juaraBeda = new Set(juaraKolom).size === juaraKolom.length;
+	const LANGKAH = [
+		{
+			teknik: 'Heatmap ubin: nilai per posisi',
+			nama: 'Premier League tidak bergantung pada satu posisi',
+			isi: 'Tiap baris satu liga, tiap kolom satu posisi. Makin hijau tua, makin dekat ke nilai tertinggi di kolomnya. Premier League teratas di keempat kolom, jadi keunggulannya tidak bertumpu pada satu posisi.'
+		},
+		{
+			teknik: 'Heatmap ubin: porsi per posisi',
+			nama: 'Arab Saudi bertumpu pada pemain depan',
+			isi: `Kini warna menunjukkan porsi tiap posisi di dalam satu liga. Premier League dekat rata-rata. Arab Saudi menaruh ${persen(saudi.v[3] / saudi.total)} nilainya di pemain depan, jauh di atas rata-rata ${persen(data.rata[3])}.`
+		},
+		{
+			teknik: 'Heatmap ubin: sepuluh klub termahal',
+			nama: juaraBeda ? 'Setiap klub besar kuat di posisi yang berbeda' : 'Tidak ada klub yang teratas di semua posisi',
+			isi: `Turun ke tingkat sepuluh klub termahal, juara tiap kolom${juaraBeda ? ' berbeda' : ''}: ${KEPALA.map((p, i) => `${p.toLowerCase()} ${juaraKolom[i]}`).join(', ')}. Sekarang giliran Anda: tambahkan klub lain, misalnya Atlético.`
+		}
+	];
+
+	// Hanya pergantian dari cerita yang menunggu warna; tombol pembaca langsung menampilkan angka.
+	let gerak = $state(false);
+
+	function ganti(i: number) {
+		gerak = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+		setTimeout(() => (gerak = false), 800);
+		tingkat = i === 2 ? 'klub' : 'liga';
+		ukuran = i === 1 ? 'porsi' : 'nilai';
+		semuaLiga = false;
+		cari = '';
+		// Alamat lama dari tombol pembaca disesuaikan, agar muat ulang tidak membuka keadaan lain.
+		if (location.hash.startsWith('#posisi-')) tulisAlamat();
+	}
 
 	// Alamat ikut berubah agar tautan dan muat ulang membuka tampilan yang sedang dilihat.
 	function tulisAlamat() {
@@ -96,6 +136,7 @@
 <svelte:window onhashchange={bacaAlamat} />
 
 <section bind:this={bagian} aria-labelledby="judul-posisi">
+	<Cerita kunci="posisi" langkah={LANGKAH} onganti={ganti}>
 	<h2 id="judul-posisi">{JUDUL[`${tingkat}-${ukuran}`]}</h2>
 	<div class="alat">
 		<div class="pil" role="group" aria-label="Tingkat hierarki">
@@ -162,8 +203,8 @@
 			</tr>
 		</thead>
 		<tbody>
-			{#each isi as b (b.kunci)}
-				<tr>
+			{#each isi as b, k (b.kunci)}
+				<tr in:fade={{ duration: 300, delay: k * 35 }}>
 					<th scope="row">
 						{b.nama}
 						{#if b.ket}<span class="ket">{b.ket}</span>{/if}
@@ -173,16 +214,21 @@
 						{@const latar = warna(b, i)}
 						<td
 							class:sorot={disorot(b, i, tingkat, ukuran)}
-							style:background={latar}
+							style:background-color={latar}
 							style:color={teksDi(latar)}
 							title="{b.nama}, {p}: {uang(b.v[i])}, {persen(b.v[i] / b.total)} dari nilai barisnya"
 						>
-							<span class="angka">
-								{ukuran === 'porsi' ? persen(b.v[i] / b.total) : ringkas(b.v[i])}
-							</span>
-							{#if ukuran === 'nilai' && tingkat !== 'konfederasi'}
-								<small>ke-{b.peringkat[i]}</small>
-							{/if}
+							<!-- Angka baru muncul setelah warna ubin selesai berganti, agar tidak sempat kurang kontras. -->
+							{#key ukuran}
+								<span class="isi" in:fade={{ duration: 200, delay: gerak ? 550 : 0 }}>
+									<span class="angka">
+										{ukuran === 'porsi' ? persen(b.v[i] / b.total) : ringkas(b.v[i])}
+									</span>
+									{#if ukuran === 'nilai' && tingkat !== 'konfederasi'}
+										<small>ke-{b.peringkat[i]}</small>
+									{/if}
+								</span>
+							{/key}
 						</td>
 					{/each}
 				</tr>
@@ -192,7 +238,7 @@
 
 	<p class="cakupan">
 		{#if tingkat === 'liga' && !semuaLiga}
-			Ditampilkan: 10 liga termahal dan Arab Saudi (peringkat ke-{peringkatSaudi}).
+			Ditampilkan: 8 liga termahal dan Arab Saudi (peringkat ke-{peringkatSaudi}).
 		{:else if tingkat === 'klub'}
 			Ditampilkan: 10 klub termahal. Klub lain bisa ditambahkan lewat kotak pencarian.
 		{/if}
@@ -203,6 +249,7 @@
 			meta.data_sampai
 		)}. Pemain tanpa data posisi tidak ditampilkan.
 	</footer>
+	</Cerita>
 </section>
 
 <style>
@@ -320,6 +367,86 @@
 		border-radius: 10px;
 		text-align: center;
 		line-height: 1.15;
+		/* Warna ubin berganti perlahan saat langkah cerita berpindah dari nilai ke porsi. */
+		transition: background-color 0.5s;
+	}
+
+	/* Di dalam cerita bergulir, heatmap dirapatkan agar muat di samping teks. */
+	:global(.tempel) table {
+		border-spacing: 4px;
+	}
+
+	:global(.tempel) tbody td {
+		height: 42px;
+		border-radius: 8px;
+	}
+
+	:global(.tempel) .angka {
+		font-size: 18px;
+	}
+
+	:global(.tempel) small {
+		font-size: 11.5px;
+	}
+
+	:global(.tempel) thead th {
+		padding: 4px 0 2px;
+		font-size: 15px;
+	}
+
+	:global(.tempel) tbody th {
+		font-size: 15px;
+	}
+
+	:global(.tempel) .ket {
+		font-size: 12px;
+	}
+
+	:global(.tempel) .skala {
+		margin: 8px 0 2px;
+		font-size: 13px;
+	}
+
+	:global(.tempel) .cakupan {
+		min-height: 0;
+	}
+
+	/* Ponsel dengan tombol langkah: ubin lebih pendek agar teks langkah tetap di dalam layar. */
+	@media (max-width: 600px) {
+		:global(.tombol) tbody td {
+			height: 34px;
+		}
+
+		:global(.tombol) .angka {
+			font-size: 15px;
+		}
+
+		:global(.tombol) small {
+			font-size: 10.5px;
+		}
+
+		:global(.tombol) tbody th {
+			font-size: 12px;
+			line-height: 1.1;
+		}
+
+		:global(.tombol) .ket {
+			display: none;
+		}
+
+		:global(.tombol) thead th {
+			font-size: 12px;
+		}
+
+		:global(.tombol) .skala {
+			font-size: 12px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		tbody td {
+			transition: none;
+		}
 	}
 
 	td.sorot {

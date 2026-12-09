@@ -1,6 +1,7 @@
 // Melukis node-link ke kanvas. Semua warna jaringan diatur di file ini.
 import * as d3 from 'd3';
 import type { Hubungan, Klub, Warna } from './data.ts';
+import { catatKanvas, tataCatatan, type Kotak, type Letak } from '#lib/anotasi.ts';
 
 const TINTA = '#10231a';
 const LATAR = '#f7f6ee';
@@ -50,6 +51,8 @@ export type Adegan = {
 	label: number[];
 	/** Garis dibuat lebih pudar saat jaringan penuh digambar tanpa penyaringan. */
 	padat: boolean;
+	/** Anotasi langsung untuk klub tertentu, dari langkah cerita yang sedang aktif. */
+	catatan?: { i: number; teks: string[] }[];
 };
 
 export function lukis(ctx: CanvasRenderingContext2D, a: Adegan) {
@@ -88,23 +91,56 @@ export function lukis(ctx: CanvasRenderingContext2D, a: Adegan) {
 		ctx.restore();
 	}
 	ctx.globalAlpha = 1;
-	tulisNama(ctx, a, dekat);
+	const ada = (a.catatan ?? []).filter((c) => posisi[c.i]);
+	// Lingkaran klub lain menjadi halangan, agar teks anotasi sebisa mungkin jatuh di ruang kosong.
+	const halangan = a.klub
+		.filter((k) => posisi[k.i] && jari[k.i] >= 3)
+		.map((k): Kotak => {
+			const [x, y] = posisi[k.i]!;
+			return [x - jari[k.i], y - jari[k.i], 2 * jari[k.i], 2 * jari[k.i]];
+		});
+	const letak = tataCatatan(
+		ada.map((c) => ({ x: posisi[c.i]![0], y: posisi[c.i]![1], r: jari[c.i], teks: c.teks })),
+		a.lebar,
+		a.tinggi,
+		halangan
+	);
+	// Klub yang ditunjuk anotasi diberi cincin agar mudah ditemukan di antara klub lain.
+	for (const c of ada) {
+		const [x, y] = posisi[c.i]!;
+		ctx.beginPath();
+		ctx.arc(x, y, jari[c.i] + 3, 0, 2 * Math.PI);
+		ctx.lineWidth = 2;
+		ctx.strokeStyle = TINTA;
+		ctx.stroke();
+	}
+	tulisNama(ctx, a, dekat, letak);
+	catatKanvas(ctx, letak, a.lebar);
 }
 
 // Nama ditulis hanya bila tidak menimpa nama lain; yang disorot didahulukan.
-function tulisNama(ctx: CanvasRenderingContext2D, a: Adegan, dekat: Set<number> | null) {
+function tulisNama(
+	ctx: CanvasRenderingContext2D,
+	a: Adegan,
+	dekat: Set<number> | null,
+	letak: Letak[]
+) {
 	const { posisi, jari, fokus, klub } = a;
 	const calon = dekat
 		? [...dekat].sort(
 				(x, y) => Number(y === fokus) - Number(x === fokus) || klub[y].mitra - klub[x].mitra
 			)
 		: a.label;
-	const kotak: { x: number; y: number; lebar: number }[] = [];
+	// Baris-baris anotasi ikut dihindari, dan klub yang beranotasi tidak diberi nama lagi.
+	const kotak: { x: number; y: number; lebar: number }[] = letak.flatMap((l) =>
+		l.teks.map((_, k) => ({ x: l.kx + l.lebar / 2, y: l.ky + 15 * k + 11.5, lebar: l.lebar }))
+	);
+	const dicatat = new Set((a.catatan ?? []).map((c) => c.i));
 	ctx.textAlign = 'center';
 	ctx.lineJoin = 'round';
 	for (const i of calon) {
 		const p = posisi[i];
-		if (!p) continue;
+		if (!p || dicatat.has(i)) continue;
 		ctx.font = `${i === fokus ? 800 : 700} ${a.lebar < 600 ? 11 : 13}px ${HURUF}`;
 		const lebar = ctx.measureText(klub[i].pendek).width;
 		const x = Math.max(lebar / 2 + 2, Math.min(a.lebar - lebar / 2 - 2, p[0]));

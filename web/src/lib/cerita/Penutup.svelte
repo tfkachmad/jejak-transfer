@@ -8,6 +8,7 @@
 	import { juta, susunLiga, type DataBiaya, type DataLiga } from '#lib/liga/data.ts';
 	import type { Meta } from '#lib/liga/Sumber.svelte';
 	import { susunPerantara } from '#lib/perantara/data.ts';
+	import { susunPosisi } from '#lib/posisi/data.ts';
 
 	let {
 		pohon,
@@ -22,6 +23,8 @@
 		biaya: DataBiaya;
 		meta: Meta;
 	} = $props();
+
+	let saran = $state<[string, string][]>([]);
 
 	const jawaban = untrack(() => {
 		const { akar, simpul, klub: skuad } = susun(pohon);
@@ -45,11 +48,40 @@
 		const perantara = susunPerantara(klub);
 		const [satu, dua, tiga] = perantara.urutB.slice(0, 3).map((i) => klub[i].pendek);
 		const mahal = perantara.urutV[0];
+		// Dua perantara terbesar lima liga top di luar tiga teratas, agar tidak ada klub yang disebut dua kali.
+		const [lens, lille] = klub
+			.filter((k) => LIMA.includes(k.liga) && ![satu, dua, tiga].includes(k.pendek))
+			.sort((p, q) => q.betweenness - p.betweenness)
+			.slice(0, 2)
+			.map((k) => k.pendek);
+		const keTurki = isi.besar.slice(0, 40).filter((f) => isi.liga[f[1]].id === 'TR1').length;
+		const posisi = susunPosisi(pohon);
+		const saudi = posisi.liga.find((b) => b.saudi)!;
+		const depanSaudi = persen(saudi.v[3] / saudi.total);
+
+		saran = [
+			[
+				'Ukur liga dengan uangnya, bukan hanya jumlah pemainnya.',
+				`Dihitung per pemain, Inggris tampak sebagai penjual terbesar. Padahal Inggris membayar ${juta(-inggris.uang)} lebih banyak daripada yang diterima. Saat membaca kabar sebuah liga "banyak menjual", tanyakan juga berapa uang yang masuk.`
+			],
+			[
+				'Untuk membaca arus pemain antarliga, ikuti klub perantara, bukan klub termahal.',
+				`${satu}, ${dua}, dan ${tiga}, serta ${lens} dan ${lille} di lima liga top, berada di jalur antara banyak klub. Transfer mereka menyentuh banyak pasar sekaligus. Klub termahal jarang berada di posisi itu.`
+			],
+			[
+				'Portugal dan Belanda layak dibaca sebagai pintu.',
+				'Sporting, Benfica, PSV, dan Ajax satu pasar dengan lima liga top, sedangkan Porto dan Braga sekelompok dengan klub Brasil. Untuk mengikuti jalur pemain Brasil ke Eropa, mulailah dari Porto dan Braga.'
+			],
+			[
+				'Turki dan Arab Saudi menjadi tujuan dengan pola berbeda.',
+				`Turki menerima ${keTurki} dari 40 arus antarliga terbesar, jadi menyerap pemain dari banyak liga. Arab Saudi memusatkan nilainya pada pemain depan: ${depanSaudi} nilai liganya ada di posisi itu.`
+			]
+		];
 
 		return [
 			[
 				'Nilai pemain menumpuk di sedikit tempat.',
-				`Eropa memegang ${bagi(eropa.nilai)}, Premier League sendiri ${bagi(premier.nilai)}, dan sepuluh klub teratas ${bagi(sepuluh)} dari nilai seluruh ${skuad.length} klub.`
+				`Eropa memegang ${bagi(eropa.nilai)}, Premier League sendiri ${bagi(premier.nilai)}, dan sepuluh klub teratas ${bagi(sepuluh)} dari nilai seluruh ${skuad.length} klub. Premier League unggul di keempat posisi, sedangkan Arab Saudi menaruh ${depanSaudi} nilainya di pemain depan.`
 			],
 			[
 				'Arus antarliga tersebar, dengan beberapa jalur tebal.',
@@ -80,6 +112,17 @@
 	<h2 id="judul-jawaban">Jadi, ke mana uang dan pemain mengalir?</h2>
 	<ol>
 		{#each jawaban as [kepala, rincian] (kepala)}
+			<li>
+				<h3>{kepala}</h3>
+				<p>{rincian}</p>
+			</li>
+		{/each}
+	</ol>
+
+
+	<h2 class="saran">Apa artinya bagi pengamat dan penggemar?</h2>
+	<ol class="saran">
+		{#each saran as [kepala, rincian] (kepala)}
 			<li>
 				<h3>{kepala}</h3>
 				<p>{rincian}</p>
@@ -157,6 +200,11 @@
 
 	.batas {
 		margin-top: 40px;
+	}
+
+	h2.saran {
+		margin-top: 56px;
+		font-size: clamp(1.3rem, 2.6vw, 1.9rem);
 	}
 
 	ul {

@@ -1,5 +1,6 @@
 // Chord, Sankey, dan arc untuk arus terbesar. Tiap fungsi menggambar lalu mengembalikan penyorot.
 import * as d3 from 'd3';
+import { sempit as layarSempit } from '#lib/cerita/layar.ts';
 import { tinggalkan, tunjukKeterangan } from './alat.ts';
 import { KONF, pendekNegara, type Arus, type Liga } from './data.ts';
 
@@ -111,7 +112,7 @@ export function sankey(wadah: HTMLElement, isi: Isi): Penyorot {
 	const kiri = urut.filter((i) => data.some((f) => f[0] === i));
 	const kanan = urut.filter((i) => data.some((f) => f[1] === i));
 	const banyak = Math.max(kiri.length, kanan.length);
-	const tinggi = Math.max(420, Math.min(700, banyak * 22 + 120, isi.tinggi ?? Infinity));
+	const tinggi = Math.max(layarSempit() ? 300 : 420, Math.min(700, banyak * 22 + 120, isi.tinggi ?? Infinity));
 	const jarak = banyak > 24 ? 5 : 8;
 	const total = d3.sum(data, (f) => f[2]);
 	const skala = (tinggi - 26 - jarak * (banyak - 1)) / total;
