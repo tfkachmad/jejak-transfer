@@ -11,7 +11,7 @@
 	import Jaringan from '#lib/jaringan/Jaringan.svelte';
 	import Antarliga from '#lib/liga/Antarliga.svelte';
 	import Perantara from '#lib/perantara/Perantara.svelte';
-	import { susun } from '#lib/hierarki/data.ts';
+	import { klubSeparuh, susun } from '#lib/hierarki/data.ts';
 	import { adalahTampilan, TAMPILAN, type Tampilan } from '#lib/hierarki/tampilan.ts';
 	import { cacah, persen, tanggal, uang } from '#lib/format.ts';
 	import { susunLiga } from '#lib/liga/data.ts';
@@ -33,7 +33,8 @@
 
 	// Angka untuk judul langkah dan pembuka, dihitung dari data yang sama dengan grafiknya.
 	const fakta = untrack(() => {
-		const { simpul } = susun(data.pohon);
+		const { simpul, klub: skuad } = susun(data.pohon);
+		const separuh = klubSeparuh(skuad);
 		const porsi = (s: { nilai: number }) => s.nilai / akar.nilai;
 		const konf = (n: string) => simpul.find((s) => s.depth === 1 && s.data.nama === n)!;
 		const liga = simpul.filter((s) => s.depth === 2).sort((a, b) => b.nilai - a.nilai);
@@ -61,7 +62,10 @@
 			negaraAmerika: negara(diAmerika[0]),
 			laliga: persen(tigaLaliga / laliga.nilai),
 			ingPemain: -ing.saldo,
-			ingUang: uang(-ing.uang * 1e6)
+			ingUang: uang(-ing.uang * 1e6),
+			separuh: separuh.length,
+			klubSemua: skuad.length,
+			separuhInggris: separuh.filter((s) => s.parent!.data.nama === 'Premier League (Inggris)').length
 		};
 	});
 
@@ -79,7 +83,7 @@
 			bentuk: 'treemap',
 			teknik: 'Treemap',
 			nama: 'Nilai pemain menumpuk di Eropa, terutama di Inggris',
-			isi: 'Luas kotak sebanding dengan nilai pasar, jadi besarnya Premier League langsung tampak. Treemap paling hemat ruang, tetapi luas antarliga sulit dibandingkan dengan tepat.'
+			isi: `Luas kotak sebanding dengan nilai pasar. Separuh nilai ${fakta.klubSemua} klub dipegang hanya oleh ${fakta.separuh} klub, ${fakta.separuhInggris} di antaranya dari Inggris. Treemap paling hemat ruang, tetapi luas antarliga sulit dibandingkan dengan tepat.`
 		},
 		{
 			bentuk: 'sunburst',
@@ -138,7 +142,7 @@
 			transfer musim 2025/26. Grafik berubah mengikuti cerita: di layar lebar saat digulir, di ponsel lewat
 			tombol di bawah grafik.
 		</p>
-		<nav aria-label="Isi halaman">
+		<nav aria-label="Isi halaman" id="isi-halaman">
 			<ol>
 				{#each BAB as [id, nama] (id)}
 					<li><a href="#{id}">{nama}</a></li>

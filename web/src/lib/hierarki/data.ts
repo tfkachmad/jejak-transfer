@@ -56,6 +56,20 @@ export function susun(pohon: Pohon) {
 	return { akar, simpul, klub: simpul.filter((s) => s.depth === 3) };
 }
 
+/** Klub termahal yang bersama-sama memegang separuh nilai pasar, diurutkan dari yang termahal. */
+export function klubSeparuh<T extends { nilai: number }>(klub: T[]): T[] {
+	const urut = [...klub].sort((a, b) => b.nilai - a.nilai);
+	const separuh = urut.reduce((s, k) => s + k.nilai, 0) / 2;
+	let jumlah = 0;
+	const hasil: T[] = [];
+	for (const k of urut) {
+		hasil.push(k);
+		jumlah += k.nilai;
+		if (jumlah >= separuh) break;
+	}
+	return hasil;
+}
+
 // Huruf yang tidak terurai oleh NFD, diganti dengan yang ada di keyboard biasa.
 const PADANAN: Record<string, string> = { ø: 'o', ł: 'l', ß: 'ss', '’': "'" };
 
