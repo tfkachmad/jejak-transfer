@@ -134,7 +134,10 @@
 			anggota,
 			tampak: tampak.length,
 			semua: hubungan.length,
-			pasarUtama: utama[0].nomor
+			pasarUtama: utama[0].nomor,
+			ukuran,
+			terpilih: pilih === null ? null : klub[pilih],
+			mitraTampak: pilih === null ? 0 : tampak.filter(([a, b]) => a === pilih || b === pilih).length
 		})
 	);
 	const kolom = $derived(ukuran === 'seragam' ? 'betweenness' : ukuran);
@@ -144,7 +147,6 @@
 	type Langkah = {
 		nama: string;
 		isi: string;
-		teknik?: string;
 		tampilan: Tampilan;
 		minimal?: number;
 		/** Nama pendek klub yang disorot. */
@@ -178,40 +180,52 @@
 			}))
 	);
 	const kuat = untrack(() => hubungan.filter(([, , n]) => n >= 3).length);
+	// Untuk teks langkah Lens: dari berapa liga mitranya, dan urutan skuadnya di liganya sendiri.
+	const lens = untrack(() => {
+		const i = klub.findIndex((k) => k.pendek === 'Lens');
+		if (i < 0) return null;
+		const k = klub[i];
+		const liga = new Set<string>();
+		for (const [a, b] of hubungan) if (a === i || b === i) liga.add(klub[a === i ? b : a].liga);
+		const urutSkuad = klub.filter((m) => m.liga === k.liga && m.nilai > k.nilai).length + 1;
+		return { mitra: k.mitra, liga: liga.size, urutSkuad, negara: k.negara };
+	});
+	const perantaraSatuNegara = untrack(() => {
+		const dua = klub.filter((k) => ikut(k.liga, 'lima')).sort((a, b) => b.betweenness - a.betweenness).slice(0, 2);
+		return dua[0].liga === dua[1].liga ? dua[0].negara : null;
+	});
+	const namaPerantara = perantaraLima.map((c) => c.klub).join(' dan ');
 	const LANGKAH: Langkah[] = [
 		{
 			tampilan: 'semua',
-			teknik: 'Node-link, semua klub',
-			nama: 'Semua klub sekaligus menjadi gumpalan',
-			isi: `Setiap lingkaran satu klub, setiap garis sepasang klub yang bertransfer pada musim 2025/26. Dengan ${untrack(() => cacah(hubungan.length))} garis, tidak ada yang bisa dikenali.`
+			nama: `${untrack(() => cacah(klub.length))} klub sekaligus menjadi gumpalan`,
+			isi: `Setiap lingkaran satu klub, setiap garis sepasang klub yang bertransfer pada musim 2025/26. Dengan ${untrack(() => cacah(hubungan.length))} garis, klub Inggris dan Prancis pun tidak bisa dikenali.`
 		},
 		{
 			tampilan: 'semua',
 			minimal: 3,
-			teknik: 'Saring: tiga transfer atau lebih',
-			nama: 'Tanpa hubungan lemah, gumpalannya menipis',
-			isi: `Kalau yang ditampilkan hanya pasangan dengan tiga transfer atau lebih, tinggal ${kuat} garis. Gumpalannya menipis, tetapi klubnya masih terlalu banyak untuk dikenali.`
+			nama: `Hanya ${kuat} hubungan berisi tiga transfer atau lebih`,
+			isi: 'Kebanyakan pasangan klub hanya bertransfer sekali atau dua kali. Tanpa hubungan lemah, gumpalannya menipis, tetapi klubnya masih terlalu banyak untuk dikenali.'
 		},
 		{
 			tampilan: 'lima',
 			catatan: perantaraLima,
-			teknik: 'Lima liga top; besar = perantara, warna = saldo',
-			nama: `Di lima liga top, perantara terbesar ${perantaraLima.map((c) => c.klub).join(' dan ')}`,
-			isi: `Besar lingkaran kini menunjukkan peran perantara dan warnanya saldo pemain: merah lebih banyak melepas, biru lebih banyak merekrut. Perantara terbesar adalah ${perantaraLima.map((c) => c.klub).join(' dan ')}, bukan klub terkaya.`
+			nama: perantaraSatuNegara
+				? `Di lima liga top, dua perantara terbesar sama-sama dari ${perantaraSatuNegara}: ${namaPerantara}`
+				: `Di lima liga top, perantara terbesar ${namaPerantara}`,
+			isi: `Besar lingkaran kini menunjukkan peran perantara: seberapa sering klub berada di jalur antara dua klub lain. Warnanya saldo pemain: merah lebih banyak melepas, biru lebih banyak merekrut. ${namaPerantara} bukan klub terkaya.`
 		},
 		{
 			tampilan: 'tujuh',
 			catatan: [{ klub: 'Porto', teks: ['Porto dan Braga', 'sekelompok dengan klub Brasil'] }],
-			teknik: 'Tujuh liga; warna = komunitas Louvain',
 			nama: 'Porto dan Braga sekelompok dengan klub Brasil',
 			isi: 'Portugal dan Belanda ditambahkan, dan klub yang sering bertukar pemain diberi warna sama. Sporting, Benfica, PSV, dan Ajax ikut pasar lima liga top, sedangkan Porto dan Braga sekelompok dengan Brasil.'
 		},
 		{
 			tampilan: 'lima',
 			klub: 'Lens',
-			teknik: 'Sorotan satu klub',
-			nama: `Lens bertransfer dengan ${untrack(() => klub.find((k) => k.pendek === 'Lens')?.mitra)} klub`,
-			isi: 'Hanya Lens dan mitranya yang tetap terang. Sekarang giliran Anda: ganti ukuran atau warna, cari klub lain, atau pilih satu lingkaran.'
+			nama: lens ? `Lens bertransfer dengan ${lens.mitra} klub dari ${lens.liga} liga` : 'Lens dan mitranya',
+			isi: `Hanya Lens dan mitranya di lima liga top yang tetap terang.${lens ? ` Seluruhnya ${lens.mitra} klub dari ${lens.liga} liga, padahal skuad Lens hanya urutan ke-${lens.urutSkuad} di ${lens.negara}.` : ''} Sekarang giliran Anda: ganti ukuran atau warna, cari klub lain, atau pilih satu lingkaran.`
 		}
 	];
 

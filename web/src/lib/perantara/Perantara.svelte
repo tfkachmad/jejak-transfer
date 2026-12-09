@@ -4,7 +4,7 @@
 	import { onMount, untrack } from 'svelte';
 	import { PORSI_SEMPIT, sempit } from '#lib/cerita/layar.ts';
 	import Cerita from '#lib/cerita/Cerita.svelte';
-	import { ringkas, uang } from '#lib/format.ts';
+	import { deret, ringkas, uang } from '#lib/format.ts';
 	import { cariNama, namaKlub, polos } from '#lib/hierarki/data.ts';
 	import { susunHubungan, susunKlub, type DataJaringan, type TataLetak } from '#lib/jaringan/data.ts';
 	import { ikutiLayar, ikutiLebar, keAlamat, tutupKeterangan } from '#lib/liga/alat.ts';
@@ -53,30 +53,20 @@
 	const jumlahLima = untrack(() => klub.filter((k) => tata?.lima[k.id]).length);
 	const LANGKAH = untrack(() => [
 		{
-			teknik: 'Dari node-link ke diagram pencar',
 			nama: 'Klub yang sama dengan jaringan tadi',
 			isi: `Ini ${jumlahLima} klub lima liga top dari jaringan tadi, di tempat yang sama. Pada langkah berikutnya klub dari liga lain ikut muncul, dan setiap klub pindah: makin ke atas, makin sering berada di jalur terpendek antara dua klub lain; makin ke kanan, makin mahal skuadnya.`
 		},
 		{
-			teknik: 'Diagram pencar: betweenness lawan nilai skuad',
-			nama: 'Peran perantara hanya sedang berkaitan dengan harga skuad',
-			isi: `Tiap titik satu klub. Korelasi peringkat keduanya ${des(isi.korelasi, 2)}: klub mahal cenderung sedikit lebih sering di tengah jalur, tetapi banyak pengecualian.`
+			nama: 'Klub mahal hanya sedikit lebih sering menjadi perantara',
+			isi: `Tiap titik satu klub. Klub mahal cenderung sedikit lebih sering berada di tengah jalur (korelasi peringkat ${des(isi.korelasi, 2)}), tetapi banyak pengecualian.`
 		},
 		{
-			teknik: 'Sorotan: sepuluh perantara teratas',
 			nama: `${klub[isi.urutB[0]].pendek} perantara terbesar, bukan klub mahal`,
-			isi: `${isi.urutB
-				.slice(0, 4)
-				.map((i) => klub[i].pendek)
-				.join(', ')} memimpin. Urutan nilai skuad sepuluh perantara ini antara ke-${Math.min(...nilaiKe)} dan ke-${Math.max(...nilaiKe)} dari ${klub.length} klub.`
+			isi: `${deret(isi.urutB.slice(0, 4).map((i) => klub[i].pendek))} memimpin. Urutan nilai skuad sepuluh perantara ini antara ke-${Math.min(...nilaiKe)} dan ke-${Math.max(...nilaiKe)} dari ${klub.length} klub.`
 		},
 		{
-			teknik: 'Sorotan: sepuluh klub termahal',
 			nama: 'Klub termahal jarang berada di tengah jalur',
-			isi: `Urutan perantara mereka: ${isi.urutV
-				.slice(0, 3)
-				.map((i) => `${klub[i].pendek} urutan ke-${urutan(i)}`)
-				.join(', ')}. Sekarang giliran Anda: cari klub atau sorot satu liga.`
+			isi: `Urutan perantara mereka: ${deret(isi.urutV.slice(0, 3).map((i) => `${klub[i].pendek} urutan ke-${urutan(i)}`))}. Sekarang giliran Anda: cari klub atau sorot satu liga.`
 		}
 	]);
 

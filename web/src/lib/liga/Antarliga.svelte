@@ -3,10 +3,11 @@
 	import * as d3 from 'd3';
 	import { untrack } from 'svelte';
 	import Bab from '#lib/cerita/Bab.svelte';
+	import Sambung from '#lib/cerita/Sambung.svelte';
 	import { cacah } from '#lib/format.ts';
 	import { tutupKeterangan } from './alat.ts';
 	import CeritaArus from './CeritaArus.svelte';
-	import { susunLiga, type DataBiaya, type DataLiga } from './data.ts';
+	import { juta, susunLiga, type DataBiaya, type DataLiga } from './data.ts';
 	import Kuadran from './Kuadran.svelte';
 	import type { Meta } from './Sumber.svelte';
 	import './grafik.css';
@@ -20,6 +21,21 @@
 
 	const isi = untrack(() => susunLiga(data, biaya));
 	const lintas = d3.sum(isi.arus, (f) => f[2]);
+	// Penutup tiap bab dihitung dari data yang sama dengan grafiknya.
+	const tutup = untrack(() => {
+		const inggris = isi.liga.find((l) => l.id === 'GB1')!;
+		const [asal, tujuan, n] = isi.besar[0];
+		const pen = isi.liga.reduce((a, l) => (l.uang > a.uang ? l : a));
+		const lepas = d3.rollup(isi.arus, (v) => d3.sum(v, (f) => f[2]), (f) => f[0]);
+		const pelepas = d3.greatest(lepas, ([, n]) => n)![0];
+		return {
+			arus:
+				isi.liga[asal].id === 'GB1' && isi.liga[pelepas].id === 'GB1'
+					? `Inggris melepas pemain paling banyak, dan jalur terbesarnya ke ${isi.liga[tujuan].negara}: ${n} pemain.`
+					: `Jalur terbesar musim ini: ${isi.liga[asal].negara} ke ${isi.liga[tujuan].negara}, ${n} pemain.`,
+			uang: `Inggris membayar bersih ${juta(-inggris.uang)}, sedangkan ${pen.negara} menerima bersih ${juta(pen.uang)} dari penjualan pemainnya.`
+		};
+	});
 	let sorot = $state<number | null>(null);
 	let wadah: HTMLDivElement;
 </script>
@@ -36,13 +52,17 @@
 
 <div bind:this={wadah}>
 	<Bab id="bab-arus" judul="Ke mana pemain berpindah?">
-		Nilai menumpuk di Eropa, terutama di Inggris. Sekarang pergerakannya: dari {cacah(transfer)} transfer
-		musim 2025/26, {cacah(lintas)} melintasi liga. Arus yang sama bisa digambar dengan empat cara.
+		Dari {cacah(transfer)} transfer musim 2025/26, {cacah(lintas)} melintasi liga. Ikuti yang keluar dari
+		Inggris.
 	</Bab>
 	<CeritaArus {isi} {meta} bind:sorot />
+	<Sambung tahu={tutup.arus} tanya="Kalau Inggris melepas sebanyak itu, mengapa uangnya tetap keluar?" />
 	<Bab id="bab-uang" judul="Siapa penjual, siapa pembeli?">
-		Arus tadi menunjukkan arah, belum untung ruginya. Hitung dulu orangnya, lalu uangnya. Jawabannya
-		berbalik.
+		Arus tadi menunjukkan arah, belum untung ruginya. Hitung dulu orangnya, lalu uangnya.
 	</Bab>
 	<Kuadran {isi} {meta} bind:sorot />
+	<Sambung
+		tahu={tutup.uang}
+		tanya="Liga hanyalah ringkasan. Klub mana yang sebenarnya menghubungkan pasar-pasar ini?"
+	/>
 </div>

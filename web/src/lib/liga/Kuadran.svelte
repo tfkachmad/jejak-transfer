@@ -5,7 +5,7 @@
 	import { onMount, untrack } from 'svelte';
 	import { PORSI_SEMPIT, sempit } from '#lib/cerita/layar.ts';
 	import Cerita from '#lib/cerita/Cerita.svelte';
-	import { cacah } from '#lib/format.ts';
+	import { cacah, deret } from '#lib/format.ts';
 	import { ikutiLayar, ikutiLebar, keAlamat } from './alat.ts';
 	import { judulKuadran, juta, jutaRingkas, tanda, tandaJuta, type IsiLiga, type Mode } from './data.ts';
 	import { buatKuadran } from './kuadran.ts';
@@ -70,28 +70,33 @@
 			.slice(0, 3)
 			.map((f) => `${isi.liga[f[0]].negara} (${juta(f[4] / 1e6)})`)
 	);
-	const LANGKAH = untrack(() => [
-		{
-			teknik: 'Dari arc ke diagram lebah',
-			nama: 'Dari arah ke untung rugi',
-			isi: 'Tanda-tanda ini liga yang sama dengan arus tadi, berderet seperti di arc. Pada langkah berikutnya setiap liga bergeser menurut saldo pemainnya: direkrut dikurangi dilepas.'
-		},
-		{
-			teknik: 'Diagram lebah: saldo pemain',
-			nama: 'Inggris paling banyak melepas pemain',
-			isi: 'Di kiri nol, liga yang lebih banyak melepas daripada merekrut. Inggris paling jauh di kiri, jadi sekilas tampak sebagai penjual terbesar.'
-		},
-		{
-			teknik: 'Diagram pencar: saldo pemain dan saldo uang',
-			nama: 'Tetapi Inggris membayar paling banyak',
-			isi: 'Sumbu tegak menunjukkan uang diterima dikurangi dibayar. Inggris jatuh jauh ke bawah: pemain yang pergi banyak, tetapi yang datang jauh lebih mahal. Prancis paling banyak menerima.'
-		},
-		{
-			teknik: 'Sorotan satu liga',
-			nama: 'Ke mana uang Inggris pergi',
-			isi: `Inggris membayar ${juta(isi.liga[inggris].belanja)} ke liga lain, paling banyak ke ${tujuanUang.join(', ')}. Sekarang giliran Anda: pilih liga lain.`
-		}
-	]);
+	const LANGKAH = untrack(() => {
+		const urut = [...isi.liga].sort((a, b) => a.saldo - b.saldo);
+		const pen = isi.liga.reduce((a, l) => (l.uang > a.uang ? l : a));
+		// "Justru" hanya bila liga yang paling banyak melepas pemain juga paling banyak membayar.
+		const beli = isi.liga.reduce((a, l) => (l.uang < a.uang ? l : a));
+		return [
+			{
+				nama: 'Liga yang sama, kini dihitung untung ruginya',
+				isi: 'Setiap tanda adalah satu liga, berderet sama seperti di grafik arus tadi. Pada langkah berikutnya setiap liga bergeser menurut saldo pemainnya: direkrut dikurangi dilepas.'
+			},
+			{
+				nama: `Dihitung per pemain, ${urut[0].negara} penjual terbesar`,
+				isi: `Di kiri nol, liga yang lebih banyak melepas daripada merekrut. ${urut[0].negara} paling jauh di kiri, disusul ${urut[1].negara}.`
+			},
+			{
+				nama:
+					beli.id === urut[0].id
+						? `Dihitung dengan uang, ${beli.negara} justru pembeli terbesar`
+						: `Dihitung dengan uang, ${beli.negara} pembeli terbesar`,
+				isi: `Sumbu tegak menunjukkan uang diterima dikurangi dibayar. Inggris jatuh jauh ke bawah: pemain yang pergi banyak, tetapi yang datang jauh lebih mahal.${pen.saldo < 0 ? ` ${pen.negara} sebaliknya: melepas ${-pen.saldo} pemain lebih banyak daripada yang direkrut dan menerima bersih ${juta(pen.uang)}, terbanyak dari ${isi.liga.length} liga.` : ''}`
+			},
+			{
+				nama: 'Ke mana uang Inggris pergi',
+				isi: `Inggris membayar ${juta(isi.liga[inggris].belanja)} ke liga lain, paling banyak ke ${deret(tujuanUang)}. Sekarang giliran Anda: pilih liga lain.`
+			}
+		];
+	});
 
 	// Anotasi mengikuti langkah yang sedang diceritakan; -1 bila pembaca sudah mengatur sendiri.
 	let catat = $state(0);

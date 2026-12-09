@@ -115,31 +115,37 @@
 		const negara = (i: number) => isi.liga[i].negara;
 		const [a, b] = isi.besar;
 		const keTurki = keTurkiArus.length;
+		const inggris = isi.liga.findIndex((l) => l.id === 'GB1');
+		// Liga yang melepas paling banyak, dan ke berapa liga pemain Inggris pergi.
+		const lepas = d3.rollup(isi.arus, (v) => d3.sum(v, (f) => f[2]), (f) => f[0]);
+		const pelepas = d3.greatest(lepas, ([, v]) => v)![0];
+		const tujuanInggris = isi.arus.filter((f) => f[0] === inggris).length;
+		// Busur terpanjang di chord 40 arus: liga yang paling banyak ikut di arus besar.
+		const busur = new Map<number, number>();
+		for (const f of isi.besar.slice(0, 40))
+			for (const u of [f[0], f[1]]) busur.set(u, (busur.get(u) ?? 0) + f[2]);
+		const terpanjang = d3.greatest(busur, ([, v]) => v)![0];
+		const dariInggris = keTurkiArus.some((f) => f[0] === inggris);
 		return [
 			{
-				teknik: 'Matriks',
-				nama: 'Liga sekawasan umumnya satu pasar',
-				isi: `Tiap kotak adalah pemain yang pindah dari liga di baris ke liga di kolom, makin gelap makin banyak. Garis tebal membungkus liga yang sering bertukar pemain: kebanyakan sekawasan, tetapi Portugal masuk kelompok Brasil. Matriks memuat seluruh ${isi.arus.length} arus tanpa disaring.`
+				nama: judulMatriks(isi, 'komunitas'),
+				isi: `Tiap kotak adalah pemain yang pindah dari liga di baris ke liga di kolom, makin gelap makin banyak. Garis tebal membungkus liga yang sering bertukar pemain.${pelepas === inggris ? ` Baris Inggris melepas paling banyak, ke ${tujuanInggris} liga lain.` : ''}`
 			},
 			{
-				teknik: 'Chord, semua arus',
-				nama: 'Semua arus sekaligus tidak bisa diikuti',
-				isi: `Data yang sama sebagai pita. ${isi.arus.length} pita saling menimpa, jadi arusnya perlu disaring dulu.`
+				nama: 'Terlalu banyak jalur untuk diikuti sekaligus',
+				isi: `${cacah(isi.arus.length)} arus antarliga digambar sekaligus sebagai pita, dan pitanya saling menimpa. Untuk mengikuti pemain Inggris, ambil jalur terbesar saja.`
 			},
 			{
-				teknik: 'Chord, 40 arus terbesar',
-				nama: `Empat puluh jalur memuat ${porsiDari(40)}% perpindahan antarliga`,
-				isi: 'Polanya muncul: bagian tiap liga terlihat dari panjang busurnya. Pita yang bersilangan tetap sulit dibandingkan lebarnya.'
+				nama: judulArus(isi, isi.besar.slice(0, 40))[0],
+				isi: `Empat puluh jalur terbesar memuat ${porsiDari(40)}% perpindahan antarliga. Busur ${negara(terpanjang)} paling panjang: liga inilah yang paling sering muncul di jalur besar.`
 			},
 			{
-				teknik: 'Sankey',
 				nama: `Jalur terbesar: ${negara(a[0])} ke ${negara(a[1])}, ${a[2]} pemain`,
-				isi: `Kiri melepas, kanan merekrut, jadi arahnya terbaca. Sesudahnya ${negara(b[0])} ke ${negara(b[1])} (${b[2]} pemain). Kelemahannya, satu liga muncul dua kali.`
+				isi: `Kiri melepas, kanan merekrut. Sesudahnya ${negara(b[0])} ke ${negara(b[1])} (${b[2]} pemain).${isi.liga[a[1]].saldo < 0 ? ` ${negara(a[1])} menerima pemain ${negara(a[0])} paling banyak, padahal ${negara(a[1])} sendiri lebih banyak melepas daripada merekrut.` : ''}`
 			},
 			{
-				teknik: 'Arc',
 				nama: 'Turki menjadi muara',
-				isi: `Liga berderet menurut urutan matriks. Turki menerima ${keTurki} dari 40 busur terbesar. Sekarang giliran Anda: ganti teknik, jumlah arus, atau sorot satu liga.`
+				isi: `Turki menerima ${keTurki} dari 40 jalur terbesar${dariInggris ? ', termasuk dari Inggris' : ''}. Sekarang giliran Anda: ganti teknik, jumlah arus, atau sorot satu liga.`
 			}
 		];
 	});

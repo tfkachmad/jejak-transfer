@@ -4,8 +4,6 @@
 		nama: string;
 		/** Penjelasan langkah. */
 		isi: string;
-		/** Nama teknik grafik, ditulis kecil di atas judul. */
-		teknik?: string;
 	};
 </script>
 
@@ -113,7 +111,6 @@
 					</button>
 				</div>
 				<div class="teks" aria-live="polite">
-					{#if langkah[aktif].teknik}<p class="teknik">{langkah[aktif].teknik}</p>{/if}
 					<h3>
 						<span class="nomor">Langkah {aktif + 1} dari {langkah.length}.</span>
 						{langkah[aktif].nama}
@@ -127,7 +124,6 @@
 		{#each langkah as l, i (l.nama)}
 			<li class:aktif={i === aktif} aria-current={i === aktif ? 'step' : undefined}>
 				<div>
-					{#if l.teknik}<p class="teknik">{l.teknik}</p>{/if}
 					<h3>{l.nama}</h3>
 					<p>{l.isi}</p>
 				</div>
@@ -222,15 +218,6 @@
 	p {
 		margin: 0;
 		text-wrap: pretty;
-	}
-
-	/* Nama teknik di atas judul temuan: kecil dan pudar, karena yang dibaca dulu adalah temuannya. */
-	p.teknik {
-		margin-bottom: 3px;
-		color: var(--tinta2);
-		font-size: 12.5px;
-		font-weight: 700;
-		letter-spacing: 0.02em;
 	}
 
 	/* --- Tombol langkah (layar sempit atau pendek) --------------------------------- */

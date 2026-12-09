@@ -38,3 +38,7 @@ export const cacah = (v: number) => id.format(',d')(v);
 /** "2026-07-06" menjadi "6 Juli 2026". */
 export const tanggal = (iso: string) =>
 	new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
+
+/** Daftar bahasa Indonesia: "A", "A dan B", "A, B, dan C". */
+export const deret = (nama: string[]) =>
+	nama.length < 3 ? nama.join(' dan ') : `${nama.slice(0, -1).join(', ')}, dan ${nama.at(-1)}`;
