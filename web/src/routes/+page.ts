@@ -5,7 +5,13 @@ import type { DataJaringan, TataLetak } from '#lib/jaringan/data.ts';
 import type { DataBiaya, DataLiga } from '#lib/liga/data.ts';
 import type { PageLoad } from './$types';
 
-type Meta = { sumber: string; tautan: string; lisensi: string; data_sampai: string };
+type Meta = {
+	sumber: string;
+	tautan: string;
+	lisensi: string;
+	data_sampai: string;
+	saudi_depan_tanpa_lima: number;
+};
 
 export const load: PageLoad = async ({ fetch }) => {
 	async function ambil<T>(nama: Parameters<typeof asset>[0]): Promise<T> {

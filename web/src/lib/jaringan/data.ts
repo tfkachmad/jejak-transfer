@@ -1,5 +1,7 @@
 // Jaringan transfer antarklub: klub, hubungan tak berarah, nama pendek, komunitas, dan judul.
-// File ini juga dibaca scripts/tata_jaringan.mjs lewat Node, jadi hanya boleh mengimpor tipe.
+// File ini juga dibaca scripts/tata_jaringan.mjs lewat Node, jadi hanya boleh mengimpor tipe
+// dan modul tanpa ketergantungan seperti nama.ts.
+import { namaKlub } from '../nama.ts';
 
 export const LIMA = ['GB1', 'ES1', 'IT1', 'L1', 'FR1'];
 
@@ -62,43 +64,13 @@ export function susunHubungan(data: Pick<DataJaringan, 'node' | 'edge'>): Hubung
 	return [...pasang.values()];
 }
 
-const ringkas = (nama: string) =>
-	nama
-		.replace(/,? (Football Club|Futebol Clube|Club de Fútbol|S\.p\.A\.|S\.A\.D\.|a\.s\.).*$/i, '')
-		.replace(/^(Futebol Clube|Football Club|Sport Lisboa e|Association Sportive|Olympique de) /i, '')
-		.replace(/ (Jimnastik Kulübü|Athlitikos Omilos|Calcio|Sport Club|Foot Ball Club)$/i, '')
-		.replace(/ (FC|CF|SC|AFC)$/, '')
-		.replace(/^(FC|AC|SC|SL|AS|RC|US|ACF|SSC|LOSC) /, '')
-		.trim();
-
-// Nama yang lazim dipakai untuk klub yang sering muncul sebagai label.
-const LAZIM: Record<string, string> = {
-	'Olympique Marseille': 'Marseille',
-	'Olympique Lyon': 'Lyon',
-	'Wolverhampton Wanderers': 'Wolves',
-	'AFC Bournemouth': 'Bournemouth',
-	'Parma Calcio 1913': 'Parma',
-	'Como 1907': 'Como',
-	'Ajax Amsterdam': 'Ajax',
-	'Feyenoord Rotterdam': 'Feyenoord',
-	'BSC Young Boys': 'Young Boys',
-	'CF Estrela Amadora': 'Estrela Amadora',
-	'Fortuna Sittardia Combinatie': 'Fortuna Sittard',
-	'Twente Enschede': 'Twente',
-	'Pisa Sporting Club': 'Pisa',
-	'GD Estoril Praia': 'Estoril',
-	'RCD Mallorca': 'Mallorca',
-	'1. Fußballclub Heidenheim 1846': 'Heidenheim',
-	'1.FSV Mainz 05': 'Mainz 05'
-};
-
 export function susunKlub(data: DataJaringan, liga: { id: string; negara: string }[]): Klub[] {
 	const negara = new Map(liga.map((l) => [l.id, l.negara]));
 	return data.node.map((n, i) => ({
 		...n,
 		i,
 		negara: negara.get(n.liga) ?? n.liga,
-		pendek: LAZIM[ringkas(n.nama)] ?? ringkas(n.nama)
+		pendek: namaKlub(n.nama)
 	}));
 }
 

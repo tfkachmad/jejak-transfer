@@ -1,12 +1,13 @@
 <script lang="ts">
 	// Saldo pemain lawan saldo uang tiap liga, dengan rincian aliran uang liga yang dipilih.
+	import { teksAlt } from '#lib/alt.ts';
 	import * as d3 from 'd3';
 	import { onMount, untrack } from 'svelte';
 	import { PORSI_SEMPIT, sempit } from '#lib/cerita/layar.ts';
 	import Cerita from '#lib/cerita/Cerita.svelte';
 	import { cacah } from '#lib/format.ts';
 	import { ikutiLayar, ikutiLebar, keAlamat } from './alat.ts';
-	import { judulKuadran, juta, tanda, tandaJuta, type IsiLiga, type Mode } from './data.ts';
+	import { judulKuadran, juta, jutaRingkas, tanda, tandaJuta, type IsiLiga, type Mode } from './data.ts';
 	import { buatKuadran } from './kuadran.ts';
 	import LegendaKonf from './LegendaKonf.svelte';
 	import PilihSorot from './PilihSorot.svelte';
@@ -54,7 +55,7 @@
 			.filter((f) => f[ujung === 0 ? 1 : 0] === disorot && f[4] > 0)
 			.sort((a, b) => b[4] - a[4])
 			.slice(0, 3)
-			.map((f) => ({ liga: isi.liga[f[ujung]].negara, biaya: juta(f[4] / 1e6) }));
+			.map((f) => ({ liga: isi.liga[f[ujung]].negara, biaya: jutaRingkas(f[4] / 1e6) }));
 	function setel(i: number | null) {
 		cerita = undefined;
 		catat = -1;
@@ -102,8 +103,8 @@
 			[],
 			[{ i: inggris, teks: ['Inggris', `melepas ${-ing.saldo} pemain lebih banyak`, 'daripada yang direkrut'] }],
 			[
-				{ i: inggris, teks: ['Inggris', `membayar bersih ${juta(-ing.uang)}`, 'meski melepas paling banyak'] },
-				{ i: penerima, teks: [pen.negara, `menerima bersih ${juta(pen.uang)}`] }
+				{ i: inggris, teks: ['Inggris', `membayar bersih ${jutaRingkas(-ing.uang)}`, 'meski melepas paling banyak'] },
+				{ i: penerima, teks: [pen.negara, `menerima bersih ${jutaRingkas(pen.uang)}`] }
 			],
 			[]
 		];
@@ -162,7 +163,18 @@
 			</div>
 			<PilihSorot {isi} bind:sorot={() => disorot, setel} />
 		</div>
-		<div class="gambar" bind:this={wadah} role="img" aria-labelledby="judul-kuadran"></div>
+		<div
+			class="gambar"
+			bind:this={wadah}
+			role="img"
+			aria-label={teksAlt(
+				mode === 'uang'
+					? 'Diagram pencar 32 liga musim 2025/26: sumbu datar selisih pemain yang direkrut dan dilepas, sumbu tegak selisih uang yang diterima dan dibayar'
+					: 'Diagram lebah 32 liga musim 2025/26: tiap titik satu liga, letaknya menurut selisih pemain yang direkrut dan dilepas',
+				judul,
+				'Angkanya ada di tabel di bawah grafik.'
+			)}
+		></div>
 		<div class="rincian" aria-live="polite">
 			{#if disorot === null}
 				<p>Klik atau ketuk satu liga untuk melihat ke mana uangnya mengalir.</p>
@@ -202,8 +214,8 @@
 						<tr>
 							<th scope="row">{l.negara}</th>
 							<td>{tanda(l.saldo)}</td>
-							<td>{juta(l.belanja)}</td>
-							<td>{juta(l.pendapatan)}</td>
+							<td>{jutaRingkas(l.belanja)}</td>
+							<td>{jutaRingkas(l.pendapatan)}</td>
 							<td>{tandaJuta(l.uang)}</td>
 						</tr>
 					{/each}

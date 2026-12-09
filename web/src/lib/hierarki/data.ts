@@ -1,5 +1,6 @@
-// Menyusun pohon konfederasi → liga → klub dari hierarki.json, beserta nama pendek.
+// Menyusun pohon konfederasi → liga → klub dari hierarki.json.
 import * as d3 from 'd3';
+import { namaKlub } from '#lib/nama.ts';
 
 export type Pohon = { nama: string; anak?: Pohon[]; nilai?: number; pemain?: number };
 export type Konfederasi = 'Eropa' | 'Amerika' | 'Asia';
@@ -12,34 +13,8 @@ export type Simpul = d3.HierarchyNode<Pohon> & {
 	pemain: number;
 };
 
-const NAMA_PENDEK: Record<string, string> = {
-	'Manchester City': 'Man City',
-	'Manchester United': 'Man United',
-	'Paris Saint-Germain': 'PSG',
-	'FC Barcelona': 'Barça',
-	'Atlético de Madrid': 'Atlético',
-	'Tottenham Hotspur': 'Tottenham',
-	'Newcastle United': 'Newcastle',
-	'Brighton & Hove Albion': 'Brighton',
-	'Wolverhampton Wanderers': 'Wolves',
-	'Bayer 04 Leverkusen': 'Leverkusen',
-	'Borussia Dortmund': 'Dortmund',
-	'Bayern Munich': 'Bayern',
-	'Inter Milan': 'Inter',
-	'Associazione Sportiva Roma': 'Roma',
-	'RC Strasbourg Alsace': 'Strasbourg',
-	'Olympique Marseille': 'Marseille',
-	'Eintracht Frankfurt': 'Frankfurt',
-	'Nottingham Forest': 'Nottingham',
-	'West Ham United': 'West Ham',
-	'AFC Bournemouth': 'Bournemouth',
-	'Olympique Lyon': 'Lyon',
-	'Sporting CP': 'Sporting',
-	'Paris FC': 'Paris FC'
-};
-
-export const namaKlub = (n: string) =>
-	NAMA_PENDEK[n] ?? n.replace(/ (FC|CF|AFC|KV|BC)$/, '').replace(/^(FC|SC|SL|AFC|RC) /, '');
+/** Nama pendek klub, sama di semua bab. */
+export { namaKlub } from '#lib/nama.ts';
 
 const LIMA_BESAR = [
 	'Premier League (Inggris)',

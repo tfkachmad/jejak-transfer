@@ -6,7 +6,8 @@
 	import 'd3-transition';
 	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { persen, uang } from '#lib/format.ts';
+	import { teksAlt } from '#lib/alt.ts';
+	import { cacah, persen, uang } from '#lib/format.ts';
 	import { cariKlub, susun, type Pohon, type Simpul } from './data.ts';
 	import { jalur, tataLetak, titik, type Titik } from './geometri.ts';
 	import { gambarLabel } from './label.ts';
@@ -18,10 +19,13 @@
 		view = $bindable(),
 		cari = $bindable(''),
 		sisa = 300,
-		paling = 440
+		paling = 440,
+		judul = ''
 	}: {
 		pohon: Pohon;
 		view: Tampilan;
+		/** Judul temuan yang tampil di atas grafik, untuk teks alternatif. */
+		judul?: string;
 		cari?: string;
 		/** Tinggi layar yang dipakai judul dan tombol, dan tinggi grafik terkecil. */
 		sisa?: number;
@@ -219,7 +223,11 @@
 		viewBox="0 0 {W || 1} {H}"
 		height={H}
 		role="img"
-		aria-label="{TAMPILAN[view].judul}. {TAMPILAN[view].sub}"
+		aria-label={teksAlt(
+			`${TAMPILAN[view].tombol}: nilai pasar ${cacah(akar.pemain)} pemain di ${klub.length} klub`,
+			judul,
+			TAMPILAN[view].sub
+		)}
 		onclick={(e) => e.target === svg && tutup()}
 	>
 		<defs bind:this={defs}></defs>

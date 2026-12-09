@@ -56,7 +56,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 33829,José Fonte,3268,Defender,100000.0
 34130,Tom Heaton,985,Goalkeeper,100000.0
 34296,Athanasios Papageorgiou,4603,Defender,25000.0
-34400,Vladimir Stojkovic,4645,Goalkeeper,25000.0
+34400,Vladimir Stojkovic,6621,Goalkeeper,25000.0
 34577,Tomislav Bozic,2362,Defender,50000.0
 35047,Axel Witsel,12321,Midfield,1200000.0
 35207,Marco Reus,1061,Midfield,1500000.0
@@ -146,10 +146,10 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 51274,Rizvan Utsiev,3725,Defender,50000.0
 51349,Mikkel Rygaard,1109,Midfield,350000.0
 51471,Mateo Kovacic,281,Midfield,10000000.0
-51546,Kevin Escamilla,4961,Midfield,650000.0
+51546,Kevin Escamilla,13353,Midfield,650000.0
 51604,Marin Leovac,11194,Defender,50000.0
 51733,Andrew Shinnie,1241,Midfield,50000.0
-51894,Mert Günok,114,Goalkeeper,500000.0
+51894,Mert Günok,36,Goalkeeper,500000.0
 51975,Andrew Redmayne,6954,Goalkeeper,150000.0
 51977,Pavao Pervan,82,Goalkeeper,300000.0
 52059,Zanka,190,Defender,200000.0
@@ -165,7 +165,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 53180,Julio César Domínguez,40188,Defender,250000.0
 53418,Kevin Kampl,23826,Midfield,3500000.0
 53536,Tolgay Arslan,2697,Midfield,450000.0
-53622,İlkay Gündoğan,281,Midfield,2000000.0
+53622,İlkay Gündoğan,141,Midfield,2000000.0
 53696,Lars Unnerstall,317,Goalkeeper,1000000.0
 54217,Raúl Fernández,1108,Goalkeeper,100000.0
 54265,Ryan McGowan,1241,Defender,25000.0
@@ -182,7 +182,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 55089,Oliver Baumann,533,Goalkeeper,2500000.0
 55099,Nicolas Höfler,60,Midfield,500000.0
 55150,Jorge Broun,1418,Goalkeeper,100000.0
-55291,Scott Arfield,1191,Midfield,25000.0
+55291,Scott Arfield,1241,Midfield,25000.0
 55494,Johnny Russell,1519,Attack,150000.0
 55508,Lewis Holtby,132,Midfield,300000.0
 55666,Darwin Quintero,2350,Midfield,50000.0
@@ -274,17 +274,17 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 67886,Paulo Victor,11282,Goalkeeper,50000.0
 67920,Ganso,2462,Midfield,300000.0
 68030,Vaso Vasic,434,Goalkeeper,100000.0
-68033,Steven Zuber,260,Attack,500000.0
+68033,Steven Zuber,3060,Attack,500000.0
 68097,Rafael,585,Goalkeeper,400000.0
 68290,Neymar,221,Midfield,8000000.0
 68327,Jay O'Shea,7831,Midfield,200000.0
 68390,Séamus Coleman,29,Defender,200000.0
 68410,Stefanos Kapino,242,Goalkeeper,350000.0
 68499,Matthew Jurman,71085,Defender,100000.0
-68626,Abdullah Al-Hamdan,1114,Attack,350000.0
+68626,Abdullah Al-Hamdan,18544,Attack,350000.0
 68747,Diego Churín,12454,Attack,75000.0
 68863,Mauro Icardi,141,Attack,4000000.0
-68978,Milan Rodic,260,Defender,150000.0
+68978,Milan Rodic,53,Defender,150000.0
 69015,Andriy Yarmolenko,338,Attack,1000000.0
 69374,Adem Ljajic,4633,Midfield,400000.0
 69400,Weverton,210,Goalkeeper,700000.0
@@ -430,7 +430,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 82442,Olivier Giroud,1082,Attack,900000.0
 82477,Stanislav Dostal,5545,Goalkeeper,175000.0
 82657,Christopher Braun,7769,Defender,150000.0
-82873,Pascal Groß,16,Midfield,2500000.0
+82873,Pascal Groß,1237,Midfield,2500000.0
 83002,Hiroki Sakai,118373,Defender,400000.0
 83119,Reinhold Ranftl,14,Defender,300000.0
 83616,Benedikt Zech,3551,Defender,125000.0
@@ -474,7 +474,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 87856,Roderick Miranda,7006,Defender,500000.0
 87859,Nahuel Guzmán,7055,Goalkeeper,200000.0
 88049,Ramón Ábila,14602,Attack,25000.0
-88103,James Rodríguez,4941,Midfield,1500000.0
+88103,James Rodríguez,56089,Midfield,1500000.0
 88348,Alexandros Paschalakis,683,Goalkeeper,300000.0
 88374,Veysel Sarı,589,Defender,100000.0
 88404,Steve Rouiller,61,Defender,150000.0
@@ -607,7 +607,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 104918,Christian Sørensen,443,Defender,200000.0
 104990,Jakub Vojtus,29831,Attack,125000.0
 105470,Alisson,31,Goalkeeper,15000000.0
-105521,Ciro Immobile,1025,Attack,1800000.0
+105521,Ciro Immobile,10004,Attack,1800000.0
 105845,Emmanuel Olivera,11648,Defender,200000.0
 105892,Lucas Castro,12301,Midfield,125000.0
 106032,Everson,330,Goalkeeper,900000.0
@@ -995,7 +995,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 143424,Alex Oxlade-Chamberlain,371,Midfield,1000000.0
 143558,Srdjan Mijailovic,6621,Midfield,600000.0
 143798,Pavel Kaderabek,197,Midfield,1000000.0
-143812,Matías Vecino,398,Midfield,1000000.0
+143812,Matías Vecino,940,Midfield,1000000.0
 143852,Nikolaos Marinakis,653,Defender,150000.0
 143855,Thomazella,3876,Goalkeeper,200000.0
 143891,Maximilian Philipp,60,Attack,500000.0
@@ -1008,7 +1008,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 144583,Denis Terentjev,964,Defender,300000.0
 144695,Nemanja Mijušković,2118,Defender,100000.0
 144721,Arkadiusz Woźniak,168,Attack,25000.0
-145115,Valon Berisha,413,Midfield,250000.0
+145115,Valon Berisha,260,Midfield,250000.0
 145339,Radomir Milosavljevic,7567,Midfield,200000.0
 145400,Walter Kannemann,210,Defender,350000.0
 145466,Tim Ream,78435,Defender,150000.0
@@ -1028,7 +1028,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 146396,Borko Duronjic,33328,Attack,450000.0
 146468,Nikolay Kalinskiy,49702,Midfield,400000.0
 146710,Martin Frydek,605,Defender,200000.0
-146712,Jakub Jugas,5689,Defender,100000.0
+146712,Jakub Jugas,5545,Defender,100000.0
 146714,Tomas Koubek,697,Goalkeeper,300000.0
 146790,Simen Rafn,3837,Defender,150000.0
 146795,Ryan Fraser,36100,Attack,1500000.0
@@ -1066,7 +1066,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 148789,Sebastián Moyano,12301,Goalkeeper,75000.0
 148916,Evan Bush,813,Goalkeeper,50000.0
 148928,Saúl Ñíguez,614,Midfield,1000000.0
-149498,Gabriel Paulista,114,Defender,500000.0
+149498,Gabriel Paulista,199,Defender,500000.0
 149525,Antonio Caracciolo,4172,Defender,800000.0
 149579,Elbasan Rashani,25580,Attack,400000.0
 149716,Ivan Cavaleiro,7179,Attack,350000.0
@@ -1154,7 +1154,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 159372,Felipe Anderson,1023,Attack,1500000.0
 159382,Louis Bostyn,3508,Goalkeeper,150000.0
 159471,Serge Gnabry,27,Attack,18000000.0
-159522,Patrick Pflücke,354,Midfield,1800000.0
+159522,Patrick Pflücke,172,Midfield,1800000.0
 159668,Sam Larsson,6646,Midfield,600000.0
 159838,Yoann Barbet,31008,Defender,800000.0
 160241,Kevin Akpoguma,533,Defender,1500000.0
@@ -1162,7 +1162,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 160506,Josip Radosevic,999,Midfield,800000.0
 160614,Josh Risdon,970,Defender,250000.0
 160668,Antonio Colak,255,Attack,300000.0
-160700,Ángel Sepúlveda,3711,Attack,500000.0
+160700,Ángel Sepúlveda,6711,Attack,500000.0
 160736,Noë Dussenne,2727,Defender,300000.0
 160740,Ben Halloran,7831,Attack,150000.0
 160929,Marvin Schwäbe,3,Goalkeeper,3000000.0
@@ -1212,7 +1212,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 164904,Mory Diaw,738,Goalkeeper,900000.0
 164913,Soualiho Meïté,1091,Midfield,1600000.0
 164915,Lionel Mpasi-Nzau,738,Goalkeeper,400000.0
-165007,Denis Suárez,1050,Midfield,1000000.0
+165007,Denis Suárez,1108,Midfield,1000000.0
 165334,Stuart Findlay,43,Defender,700000.0
 165345,Craig Sibbald,1519,Midfield,250000.0
 165361,Yimmi Chará,11854,Attack,300000.0
@@ -1282,7 +1282,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 170472,Dimitri Foulquier,1049,Defender,900000.0
 170481,Jean-Daniel Akpa Akpro,276,Midfield,500000.0
 170506,Julien Lopez,10004,Attack,150000.0
-170527,Timo Werner,23826,Attack,3500000.0
+170527,Timo Werner,218,Attack,3500000.0
 170620,Vyacheslav Karavaev,964,Defender,2000000.0
 170625,Aleksandr Lomakin,14589,Midfield,600000.0
 170646,Ludwig Augustinsson,58,Defender,1500000.0
@@ -1394,17 +1394,17 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 181118,Tomasz Kędziora,1091,Defender,2000000.0
 181136,Piotr Zielinski,46,Midfield,10000000.0
 181337,Lawrence Thomas,36100,Goalkeeper,300000.0
-181375,Sébastien Haller,2697,Attack,1000000.0
+181375,Sébastien Haller,200,Attack,1000000.0
 181380,Arthur Masuaku,289,Defender,2000000.0
 181382,Abdoulaye Touré,738,Midfield,2500000.0
 181410,Jure Balkovec,6646,Defender,1200000.0
 181547,Gonçalo Paciência,2423,Attack,700000.0
 181579,James Ward-Prowse,379,Midfield,5000000.0
-181611,Dominik Holec,377,Goalkeeper,400000.0
+181611,Dominik Holec,6112,Goalkeeper,400000.0
 181612,Tomas Huk,2311,Defender,325000.0
 181614,Ondrej Karafiat,5546,Defender,400000.0
 181690,Shota Arai,3958,Goalkeeper,50000.0
-181706,Lorenzo Faravelli,3711,Midfield,1200000.0
+181706,Lorenzo Faravelli,1146,Midfield,1200000.0
 181767,Marquinhos,583,Defender,28000000.0
 181768,Hernani,130,Midfield,1500000.0
 181773,Charles,2420,Goalkeeper,300000.0
@@ -1428,18 +1428,18 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 182712,João Cancelo,1114,Defender,8000000.0
 182722,Bruno Varela,9131,Goalkeeper,1800000.0
 182870,Fidan Aliti,11282,Defender,900000.0
-182877,Anthony Martial,2441,Attack,3500000.0
+182877,Anthony Martial,2407,Attack,3500000.0
 182893,Seko Fofana,273,Midfield,8000000.0
 182894,Jean-Philippe Gbamin,347,Defender,2000000.0
 182904,Clément Lenglet,13,Defender,4000000.0
 182906,Mike Maignan,5,Goalkeeper,20000000.0
 182907,Paul Marie,218,Defender,400000.0
 182910,Hervin Ongenda,8818,Midfield,450000.0
-182913,Adrien Rabiot,244,Midfield,18000000.0
+182913,Adrien Rabiot,5,Midfield,18000000.0
 182916,Wesley Saïd,826,Attack,5000000.0
 182923,Stefano Denswil,3205,Defender,700000.0
 182932,Davy Klaassen,610,Midfield,2000000.0
-183120,Nikola Storm,354,Attack,1200000.0
+183120,Nikola Storm,589,Attack,1200000.0
 183288,Luke Shaw,985,Defender,8000000.0
 183292,Svend Brodersen,9598,Goalkeeper,850000.0
 183293,Joe Rothwell,124,Midfield,2500000.0
@@ -1455,7 +1455,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 183718,Øystein Øvretveit,3837,Goalkeeper,100000.0
 183841,Petar Stojanović,255,Midfield,350000.0
 184398,Stephen Kingsley,43,Defender,500000.0
-184440,Tayfur Bingöl,114,Midfield,400000.0
+184440,Tayfur Bingöl,120,Midfield,400000.0
 184526,Darijan Bojanic,3535,Midfield,750000.0
 184528,Emil Krafth,762,Defender,750000.0
 184573,Victor Lindelöf,405,Defender,5000000.0
@@ -1463,7 +1463,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 184745,Alexander Lundin,2719,Goalkeeper,100000.0
 184816,Ahmed Hassan,7732,Attack,600000.0
 184892,Florian Thauvin,826,Attack,5000000.0
-185012,Arturo González,2407,Attack,2000000.0
+185012,Arturo González,8590,Attack,2000000.0
 185024,Georgiy Dzhikiya,589,Defender,1000000.0
 185077,Vincenzo Grifo,60,Attack,4000000.0
 185114,Brian Kaltak,970,Defender,350000.0
@@ -1472,7 +1472,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 185342,Joe Newell,903,Midfield,200000.0
 185636,Jakob Glesnes,1061,Defender,2000000.0
 185691,Konstantinos Triantafyllopoulos,6676,Defender,175000.0
-185817,Jizz Hornkamp,1304,Attack,2500000.0
+185817,Jizz Hornkamp,1090,Attack,2500000.0
 185966,Rodinei,683,Defender,800000.0
 186233,Giorgi Kvilitaia,347,Attack,900000.0
 186239,Fabricio Pedrozo,2672,Attack,150000.0
@@ -1508,7 +1508,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 187587,Ante Rebić,447,Attack,700000.0
 187624,Fabian Bredlow,79,Goalkeeper,700000.0
 187718,Clinton Mata,1041,Defender,2500000.0
-187798,Sokratis Dioudis,2832,Goalkeeper,200000.0
+187798,Sokratis Dioudis,605,Goalkeeper,200000.0
 187809,Mats Seuntjens,202,Midfield,275000.0
 187847,Yassine Benzia,50531,Midfield,900000.0
 187860,André Sousa,982,Midfield,50000.0
@@ -1535,8 +1535,8 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 189053,Mick van Buren,1897,Attack,175000.0
 189073,Marcel Hartel,82686,Midfield,4000000.0
 189390,Jefferson Mena,14649,Defender,50000.0
-189393,Andrés Correa,6984,Defender,300000.0
-189410,Rodrigo Aguirre,3631,Attack,2300000.0
+189393,Andrés Correa,9961,Defender,300000.0
+189410,Rodrigo Aguirre,7055,Attack,2300000.0
 189418,Martín Benítez,14554,Midfield,400000.0
 189425,Guillermo de Amores,2350,Goalkeeper,150000.0
 189441,Lucas Ocampos,2407,Attack,4000000.0
@@ -1628,7 +1628,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 195736,Florian Grillitsch,1075,Midfield,2500000.0
 195741,Daniel Maderner,316,Attack,300000.0
 195745,Martin Rasner,266,Midfield,250000.0
-195778,Alexander Nübel,79,Goalkeeper,12000000.0
+195778,Alexander Nübel,27,Goalkeeper,12000000.0
 195810,Bastos,537,Defender,600000.0
 195906,Albian Ajeti,26,Attack,700000.0
 195911,João Oliveira,6107,Midfield,150000.0
@@ -1645,7 +1645,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 196782,Jonathan Scherzer,266,Defender,150000.0
 196791,Lukas Watkowiak,257,Goalkeeper,300000.0
 196792,Julian Weigl,26069,Midfield,4500000.0
-196813,Michael Zetterer,86,Goalkeeper,4000000.0
+196813,Michael Zetterer,24,Goalkeeper,4000000.0
 196829,Timon Wellenreuther,234,Goalkeeper,5000000.0
 196946,Stefan Bukorac,788,Defender,100000.0
 196948,Andreas Christensen,131,Defender,8000000.0
@@ -1782,8 +1782,8 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 205586,Tokmac Chol Nguen,71665,Attack,800000.0
 205657,Rúnar Alex Rúnarsson,190,Goalkeeper,350000.0
 205700,Fredrik Andersson,801,Goalkeeper,100000.0
-205757,Dejan Iliev,952,Goalkeeper,350000.0
-205760,Alexander Jeremejeff,265,Attack,800000.0
+205757,Dejan Iliev,455,Goalkeeper,350000.0
+205760,Alexander Jeremejeff,1091,Attack,800000.0
 205809,Marcus Rohdén,1101,Midfield,750000.0
 205901,Jakov Biljan,456,Midfield,50000.0
 205902,Luka Capan,3137,Defender,100000.0
@@ -1801,7 +1801,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 206906,Dominik Baumgartner,4441,Defender,600000.0
 206939,Mario Marina,599,Midfield,100000.0
 206947,Kévin Rodrigues,2832,Defender,800000.0
-207006,Joshua Brenet,1241,Defender,1000000.0
+207006,Joshua Brenet,3205,Defender,1000000.0
 207014,Will Hughes,873,Midfield,5000000.0
 207015,Vincent Janssen,1096,Attack,4000000.0
 207025,Ante Majstorovic,144,Defender,450000.0
@@ -1833,7 +1833,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 209063,Marius Briceag,41278,Defender,150000.0
 209212,Solly March,1237,Attack,1000000.0
 209499,Ahmed Asiri,6070,Defender,75000.0
-209513,Igor Lichnovsky,3631,Defender,800000.0
+209513,Igor Lichnovsky,6646,Defender,800000.0
 209515,Majed Kanabah,6070,Midfield,125000.0
 209686,Ahmet Arslan,8054,Midfield,300000.0
 209808,Haruya Ide,3958,Midfield,250000.0
@@ -1929,11 +1929,11 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 216278,Tomas Holes,62,Defender,1000000.0
 216443,Riechedly Bazoer,2293,Defender,1500000.0
 216569,Jérémie Boga,506,Attack,8000000.0
-216579,Pavlo Polegenko,85465,Defender,400000.0
+216579,Pavlo Polegenko,39097,Defender,400000.0
 216603,İrfan Can Kahveci,10484,Attack,3000000.0
 216660,Alexandru Buzbuchi,29831,Goalkeeper,350000.0
 216661,Alexandru Crețu,40812,Midfield,350000.0
-216662,Deniz Türüç,6890,Attack,500000.0
+216662,Deniz Türüç,2293,Attack,500000.0
 216683,Fafà Picault,51663,Attack,200000.0
 216701,Jung-hyun Kim,38898,Midfield,250000.0
 216730,Jonatan Galván,1829,Defender,325000.0
@@ -1951,7 +1951,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 217709,Boris Sekulic,15276,Defender,75000.0
 217751,Jakov Puljic,456,Attack,250000.0
 217863,Guilherme,2293,Defender,200000.0
-217879,Patrik Hrosovsky,1184,Midfield,1300000.0
+217879,Patrik Hrosovsky,941,Midfield,1300000.0
 217886,Óscar Romero,2063,Midfield,700000.0
 218085,André Rømer,5724,Midfield,250000.0
 218118,Lucas Silva,609,Midfield,450000.0
@@ -1972,7 +1972,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 220816,Ovidiu Bic,6429,Midfield,800000.0
 220878,Issiaga Sylla,6676,Defender,700000.0
 220969,Radosław Murawski,238,Midfield,350000.0
-221025,André Gomes,1082,Midfield,3000000.0
+221025,André Gomes,813,Midfield,3000000.0
 221074,Marcus Haglind-Sangré,2118,Defender,350000.0
 221150,Dakonam Djené,3709,Defender,1400000.0
 221285,Furkan Soyalp,3205,Midfield,400000.0
@@ -1985,12 +1985,12 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 221624,Zack Steffen,1247,Goalkeeper,1500000.0
 221639,Stefan Milosevic,8819,Defender,200000.0
 221713,James Donachie,6954,Defender,200000.0
-221805,Ignacio Rivero,3711,Midfield,1200000.0
+221805,Ignacio Rivero,13353,Midfield,1200000.0
 221873,Mikkel Desler,72309,Defender,1200000.0
 221907,Romell Quioto,32328,Attack,500000.0
 221916,Andreas Oggesen,5817,Defender,200000.0
 221958,Roman Yaremchuk,683,Attack,3500000.0
-221968,Kosuke Kinoshita,1062,Attack,550000.0
+221968,Kosuke Kinoshita,2697,Attack,550000.0
 221969,Yusuke Kobayashi,672,Midfield,150000.0
 221992,Anton Shvets,3725,Midfield,600000.0
 222010,Jesús Rodríguez,5662,Goalkeeper,350000.0
@@ -2016,7 +2016,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 223720,José Aurelio Suárez,672,Goalkeeper,450000.0
 223861,Piotr Johansson,1044,Defender,700000.0
 223881,Anton Andreasson,1118,Midfield,250000.0
-223888,Javier Burrai,2350,Goalkeeper,175000.0
+223888,Javier Burrai,12454,Goalkeeper,175000.0
 223896,Jesper Gustavsson,2719,Midfield,600000.0
 223912,Joel Nilsson,1011,Attack,275000.0
 223920,Adam Ståhl,1044,Defender,1200000.0
@@ -2066,13 +2066,13 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 225744,Lawrence Shankland,43,Attack,3000000.0
 225823,Kristoffer Haugen,239,Defender,650000.0
 225873,Karol Linetty,120,Midfield,1200000.0
-225963,Lautaro Giannetti,1286,Defender,1200000.0
+225963,Lautaro Giannetti,589,Defender,1200000.0
 225984,Matheus Pereira,609,Midfield,14000000.0
 226005,Franco Fragapane,7097,Attack,450000.0
 226012,David Soria,3709,Goalkeeper,2800000.0
 226025,Luca Mazzitelli,1390,Midfield,1200000.0
 226049,Freddie Woodman,31,Goalkeeper,3000000.0
-226065,Marko Dabro,599,Attack,400000.0
+226065,Marko Dabro,2362,Attack,400000.0
 226070,Ivan Fiolic,24575,Midfield,150000.0
 226073,Ivo Grbic,6646,Goalkeeper,1000000.0
 226074,Alen Halilovic,385,Midfield,400000.0
@@ -2161,7 +2161,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 232433,Antun Markovic,2362,Goalkeeper,100000.0
 232454,Nadiem Amiri,39,Midfield,17000000.0
 233129,Mirko Ivanic,159,Midfield,3000000.0
-233235,Jan Fortelny,1322,Midfield,200000.0
+233235,Jan Fortelny,814,Midfield,200000.0
 233656,Marek Havlík,5544,Midfield,375000.0
 234029,Grischa Prömel,533,Midfield,3500000.0
 234153,Lukas Masopust,697,Midfield,225000.0
@@ -2172,7 +2172,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 234509,André Onana,449,Goalkeeper,10000000.0
 234523,Antonio Sanabria,2239,Attack,1800000.0
 234538,Victor Luís,3876,Defender,300000.0
-234733,Panagiotis Deligiannidis,4603,Defender,450000.0
+234733,Panagiotis Deligiannidis,6676,Defender,450000.0
 234781,Maxwel Cornet,252,Attack,2000000.0
 234787,Lucas João,982,Attack,200000.0
 234803,Andrew Robertson,31,Defender,7000000.0
@@ -2232,9 +2232,9 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 237986,Chris Kablan,260,Defender,200000.0
 238029,Liam Gordon,987,Defender,250000.0
 238030,Sung-yun Gu,6500,Goalkeeper,500000.0
-238055,Rafa Silva,114,Attack,4000000.0
+238055,Rafa Silva,294,Attack,4000000.0
 238084,Ramon Pascal Lundqvist,801,Midfield,1000000.0
-238223,Ederson,281,Goalkeeper,10000000.0
+238223,Ederson,36,Goalkeeper,10000000.0
 238266,Duje Caleta-Car,681,Defender,2800000.0
 238367,Cassiano,3268,Attack,150000.0
 238407,Alexander Sørloth,13,Attack,18000000.0
@@ -2253,7 +2253,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 238947,Elio Capradossi,6429,Defender,450000.0
 238993,Simone Scuffet,4172,Goalkeeper,900000.0
 239044,Ulrik Yttergård Jenssen,353,Defender,450000.0
-239046,Ivan Näsberg,1063,Defender,650000.0
+239046,Ivan Näsberg,76,Defender,650000.0
 239215,Marcin Cebula,6110,Midfield,150000.0
 239294,Jair,978,Midfield,800000.0
 239647,Aiyegun Tosin,1158,Attack,1800000.0
@@ -2271,13 +2271,13 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 240414,Alex Meret,6195,Goalkeeper,8000000.0
 240457,Maksymilian Stryjek,2553,Goalkeeper,300000.0
 240458,Grzegorz Tomasiewicz,6112,Midfield,400000.0
-240536,Ales Mandous,5546,Goalkeeper,250000.0
+240536,Ales Mandous,1496,Goalkeeper,250000.0
 240675,Simone Perilli,276,Goalkeeper,400000.0
 240692,Reinildo Mandava,289,Defender,4000000.0
 240756,Alan Czerwiński,6456,Defender,200000.0
 240778,Marko Kvasina,5544,Attack,350000.0
 240897,Arturo Calabresi,4172,Defender,800000.0
-240900,Matías Kranevitter,1444,Midfield,600000.0
+240900,Matías Kranevitter,6646,Midfield,600000.0
 240913,Lucas Villalba,609,Defender,1700000.0
 241207,Konstantinos Plegas,2672,Midfield,275000.0
 241221,Enriko Papa,8818,Midfield,350000.0
@@ -2295,7 +2295,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 241641,Bernardo Silva,281,Midfield,22000000.0
 241923,Lorenzo Montipò,276,Goalkeeper,1200000.0
 242063,Vaclav Cerny,114,Attack,7000000.0
-242084,Lukas Sadilek,197,Midfield,1500000.0
+242084,Lukas Sadilek,428,Midfield,1500000.0
 242086,Patrik Schick,15,Attack,18000000.0
 242089,Jindrich Stanek,62,Goalkeeper,2000000.0
 242114,Florinel Ibrian,29700,Defender,100000.0
@@ -2325,7 +2325,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 243298,Ismael Díaz,4941,Attack,1800000.0
 243580,José Abella,1403,Defender,800000.0
 243606,Anastasios Donis,605,Attack,500000.0
-243633,Aaron Tshibola,2672,Midfield,150000.0
+243633,Aaron Tshibola,2553,Midfield,150000.0
 243714,Kingsley Coman,18544,Attack,20000000.0
 243725,Olivier Kemen,6890,Midfield,2500000.0
 243879,Charles Pickel,714,Midfield,2500000.0
@@ -2383,7 +2383,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 248355,Vaclav Jurecka,377,Attack,700000.0
 248358,Luka Kukic,8818,Goalkeeper,300000.0
 248393,Peter Olayinka,159,Attack,5000000.0
-248395,Pawel Bochniewicz,306,Defender,700000.0
+248395,Pawel Bochniewicz,428,Defender,700000.0
 248410,Giorgian de Arrascaeta,614,Midfield,14000000.0
 248454,Nikola Vasilj,35,Goalkeeper,4500000.0
 248483,Chris Ikonomidis,71085,Attack,200000.0
@@ -2393,7 +2393,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 248931,Oleksandr Kapliyenko,63007,Defender,200000.0
 248932,Vladyslav Kochergin,9644,Midfield,1500000.0
 248934,Valeriy Luchkevych,84122,Defender,250000.0
-248938,Maksym Tretyakov,48332,Attack,250000.0
+248938,Maksym Tretyakov,39097,Attack,250000.0
 248999,Lucas Höler,60,Attack,3000000.0
 249030,Dániel Gazdag,813,Midfield,3000000.0
 249080,Eduard Pap,37255,Goalkeeper,400000.0
@@ -2505,7 +2505,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 255942,Nicolò Barella,46,Midfield,50000000.0
 255944,Guillermo Celis,11854,Midfield,400000.0
 256000,Marko Jevtovic,2293,Midfield,400000.0
-256003,Yanis Karabelyov,669,Midfield,800000.0
+256003,Yanis Karabelyov,496,Midfield,800000.0
 256018,Juan Antonio Ros,6500,Defender,900000.0
 256019,Alex Rufer,8445,Midfield,600000.0
 256085,Roman Macek,5546,Midfield,500000.0
@@ -2593,7 +2593,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 260189,Kyung-won Kwon,38898,Defender,350000.0
 260197,Ji-su Park,6502,Defender,450000.0
 260207,Pyeong-guk Yun,311,Goalkeeper,175000.0
-260377,Felipe Aguilar,31284,Defender,200000.0
+260377,Felipe Aguilar,9961,Defender,200000.0
 260381,Dairon Asprilla,8172,Attack,200000.0
 260385,Rafael Carrascal,2352,Midfield,350000.0
 260391,Juan Pablo Nieto,10503,Midfield,300000.0
@@ -2622,7 +2622,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 261394,Sang-woo Kang,3535,Defender,600000.0
 261401,Chang-min Lee,19684,Midfield,375000.0
 261407,Sang-min Sim,3535,Defender,300000.0
-261503,Álvaro Fidalgo,3631,Midfield,6000000.0
+261503,Álvaro Fidalgo,150,Midfield,6000000.0
 261504,Aleix García,15,Midfield,20000000.0
 261550,Nemanja Andjusic,10690,Midfield,750000.0
 261780,Artem Shulyanskyi,18303,Attack,200000.0
@@ -2665,7 +2665,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 263804,Pep Biel,78435,Midfield,5500000.0
 263843,Matías Nahuel,2300,Attack,700000.0
 263860,Jason Remeseiro,50531,Attack,2000000.0
-263905,Dmitriy Barinov,932,Midfield,7500000.0
+263905,Dmitriy Barinov,2410,Midfield,7500000.0
 263918,Aleksandr Golovin,162,Midfield,18000000.0
 263962,Anton Zinkovskiy,41231,Attack,2000000.0
 264014,Sergio Rochet,6600,Goalkeeper,1800000.0
@@ -2701,7 +2701,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 265254,Vasilije Janjicic,938,Midfield,250000.0
 265282,Sergey Bozhin,2696,Defender,800000.0
 265324,Victor Edvardsen,1435,Attack,800000.0
-265542,Semih Güler,2832,Defender,800000.0
+265542,Semih Güler,3205,Defender,800000.0
 265545,Mikkel Maigaard,5689,Midfield,600000.0
 265569,Youssef Aït Bennasser,3205,Midfield,800000.0
 265589,Fahd Moufi,14589,Defender,900000.0
@@ -2721,7 +2721,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 266906,Rodrigo Contreras,2350,Attack,1200000.0
 266941,Milos Satara,3137,Defender,400000.0
 267152,Sebastian Musiolik,30120,Attack,175000.0
-267160,Adam Buksa,865,Attack,3500000.0
+267160,Adam Buksa,410,Attack,3500000.0
 267330,Joel Abu Hanna,2672,Defender,350000.0
 267383,Rifat Zhemaletdinov,3725,Midfield,1200000.0
 267387,Roberto Bochi,12301,Midfield,25000.0
@@ -2740,7 +2740,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 268178,Arkadiusz Reca,255,Midfield,350000.0
 268302,Keegan Rosenberry,1247,Defender,600000.0
 268325,John Olav Norheim,267,Defender,300000.0
-268327,Mathias Rasmussen,3948,Midfield,2000000.0
+268327,Mathias Rasmussen,35,Midfield,2000000.0
 268335,Felix Wimmer,266,Goalkeeper,150000.0
 268426,Arnel Jakupovic,327,Attack,800000.0
 268427,Maksim Kuzmin,71985,Midfield,800000.0
@@ -2784,7 +2784,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 271198,Daniel Lovitz,63966,Defender,300000.0
 271223,Jürgen Heil,4467,Midfield,800000.0
 271256,Jhonder Cádiz,4035,Attack,2500000.0
-271282,Andrei Ivan,40812,Attack,800000.0
+271282,Andrei Ivan,3385,Attack,800000.0
 271284,Cristian Manea,455,Defender,1300000.0
 271289,Laurențiu Popescu,40812,Goalkeeper,1200000.0
 271294,Árpád Tordai,952,Goalkeeper,150000.0
@@ -2954,10 +2954,10 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 283166,Marcos Felipe,7160,Goalkeeper,1500000.0
 283170,Iñaki Peña,131,Goalkeeper,4000000.0
 283185,Tesfaldet Tekie,1059,Midfield,2000000.0
-283196,Kasper Dolberg,58,Attack,7000000.0
+283196,Kasper Dolberg,610,Attack,7000000.0
 283214,Mathias Kristensen,5619,Midfield,200000.0
 283223,Emre Mor,36,Attack,500000.0
-283225,Alexander Munksgaard,377,Defender,300000.0
+283225,Alexander Munksgaard,21101,Defender,300000.0
 283227,Rasmus Nicolaisen,415,Defender,5000000.0
 283233,Jacob Rasmussen,409,Defender,1800000.0
 283287,Antoni Ivanov,58049,Midfield,600000.0
@@ -3046,7 +3046,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 288253,Jeremiah St. Juste,234,Defender,3000000.0
 288255,Donny van de Beek,12321,Midfield,1800000.0
 288259,Michael Verrips,9010,Goalkeeper,450000.0
-288340,Phillip Tietz,167,Attack,4000000.0
+288340,Phillip Tietz,39,Attack,4000000.0
 288348,Dominik Franke,938,Defender,200000.0
 288390,Mohammed Qassim,26069,Defender,125000.0
 288415,Léo Jardim,978,Goalkeeper,7000000.0
@@ -3065,7 +3065,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 289075,Oleksandr Zubkov,449,Attack,6000000.0
 289117,Federico Álvarez,11831,Defender,500000.0
 289149,Nicolás Orsini,189,Attack,250000.0
-289165,Patryk Dziczek,6112,Midfield,700000.0
+289165,Patryk Dziczek,324,Midfield,700000.0
 289167,Kamil Jóźwiak,2300,Attack,400000.0
 289168,Sebastian Kowalczyk,168,Midfield,500000.0
 289186,Iustin Popescu,4959,Goalkeeper,400000.0
@@ -3116,7 +3116,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 291177,Nicky Cadden,903,Midfield,600000.0
 291200,Moussa Niakhaté,1041,Defender,15000000.0
 291222,Jean-Luc Dompé,41,Attack,2500000.0
-291231,Juraj Chvatal,2311,Defender,200000.0
+291231,Juraj Chvatal,1897,Defender,200000.0
 291254,Viljar Myhra,173,Goalkeeper,800000.0
 291262,Eduardo Pérez,4961,Attack,75000.0
 291359,Tom Lang,1191,Defender,50000.0
@@ -3130,14 +3130,14 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 292130,Milosz Trojak,3535,Defender,325000.0
 292152,Rafael Thyere,17776,Defender,250000.0
 292174,Gastón Campi,25184,Defender,125000.0
-292199,Uğurcan Çakır,449,Goalkeeper,15000000.0
+292199,Uğurcan Çakır,141,Goalkeeper,15000000.0
 292246,Hee-chan Hwang,543,Attack,6000000.0
 292264,Tae-heui Lee,2996,Goalkeeper,225000.0
 292265,Seung-kyum Im,30925,Defender,50000.0
 292356,Lazaros Lamprou,60949,Attack,800000.0
 292357,Georgios Manthatis,2672,Defender,350000.0
 292488,Ely Fernandes,37624,Attack,50000.0
-292520,Petr Kodes,1897,Midfield,225000.0
+292520,Petr Kodes,814,Midfield,225000.0
 292534,Eric Smith,35,Defender,5000000.0
 292666,Petar Bockaj,599,Defender,350000.0
 292731,Danielzinho,585,Midfield,1000000.0
@@ -3164,10 +3164,10 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 293281,Jacob Bruun Larsen,1132,Attack,4000000.0
 293316,Agon Mucolli,5776,Attack,400000.0
 293326,Nicklas Røjkjær,2778,Midfield,2000000.0
-293355,Michal Hlavaty,697,Midfield,700000.0
+293355,Michal Hlavaty,1496,Midfield,700000.0
 293357,Martin Jedlicka,377,Goalkeeper,2000000.0
-293359,Daniel Marecek,5546,Midfield,350000.0
-293360,Jakub Martinec,1322,Defender,850000.0
+293359,Daniel Marecek,814,Midfield,350000.0
+293360,Jakub Martinec,197,Defender,850000.0
 293385,Dani Olmo,131,Midfield,60000000.0
 293388,Oriol Rey,3368,Midfield,1800000.0
 293569,Josh Brownhill,9840,Midfield,8000000.0
@@ -3207,7 +3207,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 295414,Adrián Marín,45604,Defender,1500000.0
 295424,Ulises Rivas,7633,Midfield,1500000.0
 295426,Osvaldo Rodríguez,7055,Defender,1500000.0
-295495,Mateusz Wdowiak,168,Midfield,350000.0
+295495,Mateusz Wdowiak,6456,Midfield,350000.0
 295509,Moussa Njie,23184,Attack,200000.0
 295572,Stefano Vecchia,496,Attack,1000000.0
 295630,Dimitrios Giannoulis,167,Defender,3000000.0
@@ -3278,7 +3278,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 303157,Jacob Pryts,267,Goalkeeper,400000.0
 303219,Jeff Chabot,79,Defender,15000000.0
 303254,Fikayo Tomori,5,Defender,17000000.0
-303259,Dodi Lukébakio,368,Attack,15000000.0
+303259,Dodi Lukébakio,294,Attack,15000000.0
 303359,Paul Iacob,4959,Defender,800000.0
 303410,Christopher Ibayi,938,Attack,800000.0
 303420,Anthony Kalik,447,Midfield,500000.0
@@ -3308,7 +3308,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 307664,Marko Raguz,14,Attack,200000.0
 307667,Dominik Reiter,2157,Midfield,300000.0
 307800,Lion Lauberbach,354,Attack,1700000.0
-307807,Dario Maresic,999,Defender,1800000.0
+307807,Dario Maresic,447,Defender,1800000.0
 307817,Valentino Müller,2446,Midfield,900000.0
 307870,Shogo Taniguchi,475,Defender,750000.0
 307890,Nick Hagglund,51772,Defender,300000.0
@@ -3341,7 +3341,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 309472,Matthew Guillaumier,3385,Midfield,450000.0
 309473,Rikuto Hirose,3958,Defender,450000.0
 309505,Eduard Bello,8172,Attack,650000.0
-309841,Andre Green,3385,Attack,300000.0
+309841,Andre Green,110302,Attack,300000.0
 309847,Martin Remacle,6110,Midfield,800000.0
 309977,Samuel Ballet,589,Attack,2000000.0
 310131,Mathieu Maertens,2727,Midfield,600000.0
@@ -3370,7 +3370,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 312562,Iván Villalba,12179,Defender,800000.0
 312568,Jesús Angulo,7055,Defender,4000000.0
 312575,Daniel Londoño,10093,Defender,400000.0
-312576,Óscar Manzanárez,4961,Defender,600000.0
+312576,Óscar Manzanárez,13353,Defender,600000.0
 312666,Matheus Savio,828,Midfield,1300000.0
 312678,Léo Duarte,330,Defender,2500000.0
 312731,Diego Moreno,10093,Midfield,450000.0
@@ -3382,7 +3382,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 313241,Ivan Jukic,38898,Attack,200000.0
 313286,Michael Barrios,6984,Attack,250000.0
 313504,Marvin Martins,242,Defender,250000.0
-313888,Davíd Kristján Ólafsson,5689,Defender,450000.0
+313888,Davíd Kristján Ólafsson,4603,Defender,450000.0
 313944,Aslak Witry,195,Defender,700000.0
 314129,Dean David,3828,Attack,1200000.0
 314197,Facundo Boné,17425,Attack,500000.0
@@ -3399,13 +3399,13 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 314875,Jarrod Bowen,379,Attack,30000000.0
 314915,Siebe Horemans,200,Defender,3000000.0
 314942,Bruno Lourenço,110302,Midfield,700000.0
-314944,Ricardo Mangas,232,Defender,2000000.0
+314944,Ricardo Mangas,336,Defender,2000000.0
 314963,Bruno Paz,4959,Midfield,300000.0
 314965,Pedro Pereira,820,Defender,1200000.0
 315050,Mansour Hamzi,6070,Attack,100000.0
 315063,Nahitan Nández,26069,Midfield,4500000.0
 315110,Karl Toko Ekambi,27221,Attack,5000000.0
-315121,Justin Bijlow,234,Goalkeeper,4000000.0
+315121,Justin Bijlow,252,Goalkeeper,4000000.0
 315138,Mats Knoester,370,Defender,600000.0
 315169,Luciano Acosta,2462,Midfield,5000000.0
 315208,Atakan Çankaya,6646,Defender,800000.0
@@ -3418,7 +3418,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 315254,Mees de Wit,1090,Defender,6000000.0
 315283,Kaj Sierhuis,385,Attack,1800000.0
 315289,Myrto Uzuni,72309,Attack,4000000.0
-315442,Cătălin Căbuz,58049,Goalkeeper,850000.0
+315442,Cătălin Căbuz,41278,Goalkeeper,850000.0
 315471,Szilard Veres,37255,Midfield,450000.0
 315511,Arkadiusz Kasperkiewicz,15906,Defender,150000.0
 315604,Diadié Samassékou,9168,Midfield,1000000.0
@@ -3448,7 +3448,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 316934,Nikola Moro,1025,Midfield,7000000.0
 317035,Marin Karamarko,2118,Defender,300000.0
 317057,Adrian Semper,4172,Goalkeeper,1800000.0
-317442,Mark Grosse,266,Midfield,400000.0
+317442,Mark Grosse,316,Midfield,400000.0
 317454,Diego Rossi,813,Attack,7500000.0
 317482,Marko Rog,1390,Midfield,250000.0
 317764,Eldar Civic,2741,Defender,750000.0
@@ -3492,7 +3492,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 320265,Mikkel Duelund,443,Attack,400000.0
 320271,Toni Lato,237,Defender,1400000.0
 320272,Frederik Lauenborg,5724,Midfield,200000.0
-320411,Philip Billing,989,Midfield,6000000.0
+320411,Philip Billing,865,Midfield,6000000.0
 320421,Kolbeinn Finnsson,76,Defender,700000.0
 320440,Gustaf Nilsson,2282,Attack,1800000.0
 320637,Florin Ștefan,40812,Defender,700000.0
@@ -3582,7 +3582,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 324811,Arnaud Nordin,273,Attack,4000000.0
 325097,Luis Vásquez,6495,Goalkeeper,100000.0
 325124,Mario Jurcevic,669,Defender,350000.0
-325179,Oscar Hedvall,1063,Goalkeeper,700000.0
+325179,Oscar Hedvall,76,Goalkeeper,700000.0
 325200,Jason Lokilo,6112,Attack,400000.0
 325222,Zan Zuzek,820,Defender,700000.0
 325223,Mama Baldé,3911,Attack,3000000.0
@@ -3659,7 +3659,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 331511,Riqui Puig,1061,Midfield,10000000.0
 331560,Takehiro Tomiyasu,610,Defender,5000000.0
 331575,Birk Risa,687,Defender,1500000.0
-331726,Tammy Abraham,114,Attack,18000000.0
+331726,Tammy Abraham,405,Attack,18000000.0
 331739,Jón Dagur Thorsteinsson,1100,Attack,800000.0
 331779,Kristian Pedersen,5776,Defender,300000.0
 331963,Filip Panák,197,Defender,1000000.0
@@ -3675,7 +3675,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 332342,Callum Slattery,987,Midfield,700000.0
 332530,Alfons Sampsted,1435,Defender,1500000.0
 332558,Nicolás Giraldo,2350,Defender,50000.0
-332560,Deiver Machado,826,Defender,1800000.0
+332560,Deiver Machado,995,Defender,1800000.0
 332612,Emmanuel Boateng,2832,Attack,1200000.0
 332697,Weston McKennie,506,Midfield,30000000.0
 332705,Tyler Adams,989,Midfield,25000000.0
@@ -3724,7 +3724,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 334803,Tomas Ladra,941,Midfield,1300000.0
 334810,Ludvig Fritzson,3641,Midfield,150000.0
 334816,Brad Lyons,2553,Midfield,350000.0
-334822,David Lischka,377,Defender,400000.0
+334822,David Lischka,715,Defender,400000.0
 334828,Mateus Castro,1066,Attack,1000000.0
 334835,Toma Bašić,398,Midfield,3000000.0
 335003,Jean Manuel Mbom,1063,Midfield,1200000.0
@@ -3767,12 +3767,12 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 337537,Ricardinho,9465,Defender,450000.0
 337600,Ezequiel Unsain,1146,Goalkeeper,2000000.0
 337715,Umar Sadiq,1049,Attack,4000000.0
-337725,Christian Kouamé,430,Attack,1800000.0
+337725,Christian Kouamé,605,Attack,1800000.0
 337775,Walmer Pacheco,9811,Defender,350000.0
 337787,Connor Ronan,1247,Midfield,1200000.0
 337798,Abdu Conté,3268,Defender,700000.0
 337799,Pedro Ferreira,2423,Midfield,3000000.0
-337800,Gedson Fernandes,114,Midfield,16000000.0
+337800,Gedson Fernandes,232,Midfield,16000000.0
 337807,Jordan Morris,9636,Attack,3000000.0
 337816,Sinan Karweina,434,Midfield,300000.0
 337921,Francisco Fydriszewski,10093,Attack,450000.0
@@ -3807,7 +3807,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 339510,Tihomir Kostadinov,2311,Midfield,325000.0
 339556,Rico Henry,1148,Defender,13000000.0
 339584,Robert Mudrazija,419,Midfield,500000.0
-339693,Erik Jirka,6112,Midfield,700000.0
+339693,Erik Jirka,6456,Midfield,700000.0
 339699,Giovanni González,209,Defender,2000000.0
 339727,Jakov Filipovic,24575,Defender,200000.0
 339758,Kevin Balanta,1403,Defender,1500000.0
@@ -3818,7 +3818,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 340065,Yoan Severin,61,Defender,600000.0
 340073,Gabriel Debeljuh,4959,Attack,350000.0
 340162,Kobe Cools,9010,Defender,600000.0
-340166,Alessio Castro-Montes,3948,Midfield,2500000.0
+340166,Alessio Castro-Montes,3,Midfield,2500000.0
 340172,Lindon Selahi,88,Midfield,1000000.0
 340177,Thibault De Smet,10004,Defender,1800000.0
 340205,Gorka Guruzeta,621,Attack,5000000.0
@@ -3867,7 +3867,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 341263,Adrián Dela,3368,Defender,4000000.0
 341264,Fran García,418,Defender,10000000.0
 341272,Álex Pozo,2300,Attack,1500000.0
-341277,Sergio Lozano,3368,Midfield,1500000.0
+341277,Sergio Lozano,2300,Midfield,1500000.0
 341278,Iván Martín,12321,Midfield,5000000.0
 341300,Stjepan Loncar,999,Midfield,1200000.0
 341317,Oliver Burke,89,Attack,3000000.0
@@ -3899,7 +3899,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 342218,Yhoan Andzouana,2293,Defender,800000.0
 342227,Brighton Labeau,938,Attack,500000.0
 342229,Kylian Mbappé,418,Attack,180000000.0
-342385,Guido Rodríguez,379,Midfield,4000000.0
+342385,Guido Rodríguez,1049,Midfield,4000000.0
 342389,Anders Dreyer,114977,Attack,15000000.0
 342393,Gustav Marcussen,5776,Attack,750000.0
 342405,Mattias Svanberg,82,Midfield,8000000.0
@@ -4097,7 +4097,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 352659,Batuhan Şen,141,Goalkeeper,200000.0
 353032,Omar Alderete,289,Defender,13000000.0
 353035,Saúl Salcedo,1286,Defender,1000000.0
-353037,Jesús Medina,50532,Attack,2000000.0
+353037,Jesús Medina,40188,Attack,2000000.0
 353108,Bruno Henrique,614,Attack,750000.0
 353271,Konstantinos Apostolakis,4603,Defender,125000.0
 353365,Marcus Coco,7769,Defender,850000.0
@@ -4125,7 +4125,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 353948,Lucas Tousart,3911,Midfield,2000000.0
 353969,Kota Watanabe,3958,Midfield,900000.0
 353970,Bahadır Öztürk,589,Defender,200000.0
-354022,Dominik Fitz,14,Midfield,1500000.0
+354022,Dominik Fitz,56089,Midfield,1500000.0
 354106,Kei Chinen,3828,Midfield,800000.0
 354145,Jorge Carrascal,614,Midfield,13000000.0
 354173,Adil Demirbağ,2293,Defender,3000000.0
@@ -4137,7 +4137,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 354352,Frédéric Guilbert,995,Defender,800000.0
 354361,Frank Anguissa,6195,Midfield,15000000.0
 354362,Rodrigo Bentancur,148,Midfield,20000000.0
-354482,Amir Murillo,244,Defender,7000000.0
+354482,Amir Murillo,114,Defender,7000000.0
 354587,Levi García,232,Attack,7000000.0
 354613,Matt Polster,626,Midfield,500000.0
 354666,Shamar Nicholson,13353,Attack,3200000.0
@@ -4170,9 +4170,9 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 355861,Arnaut Danjuma,1049,Attack,3000000.0
 355900,Tomás Guidara,333,Defender,1200000.0
 355915,Cristian Romero,148,Defender,45000000.0
-355998,Uriel Antuna,7055,Attack,2800000.0
+355998,Uriel Antuna,7633,Attack,2800000.0
 356042,Carlos Acevedo,1403,Goalkeeper,2800000.0
-356044,Jorge Sánchez,3711,Defender,2000000.0
+356044,Jorge Sánchez,1091,Defender,2000000.0
 356081,Bryan Heynen,1184,Midfield,8000000.0
 356089,David Barbona,2402,Attack,450000.0
 356098,Edwin Velasco,9961,Defender,100000.0
@@ -4324,7 +4324,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 364406,João Gamboa,6502,Midfield,400000.0
 364409,Gabriel Osho,290,Defender,3000000.0
 364445,Hamad Al-Jayzani,6070,Defender,125000.0
-364450,Fawaz Al-Sqoor,9840,Defender,450000.0
+364450,Fawaz Al-Sqoor,8023,Defender,450000.0
 364467,Khaled Al-Muqaitib,32328,Goalkeeper,50000.0
 364586,Danilo Arboleda,830,Defender,800000.0
 364602,Alexis Castro,288,Midfield,1200000.0
@@ -4390,7 +4390,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 368482,Riccardo Orsolini,1025,Attack,15000000.0
 368565,Gustav Henriksson,5689,Defender,700000.0
 368611,Mykola Shaparenko,338,Midfield,8000000.0
-368624,Mamadou Thiam,6429,Attack,650000.0
+368624,Mamadou Thiam,301,Attack,650000.0
 368693,Francisco Tinaglini,3385,Goalkeeper,400000.0
 368801,Matías Vera,31284,Midfield,350000.0
 368887,Loïs Openda,506,Attack,25000000.0
@@ -4428,14 +4428,14 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 370678,Jhon Fredy Salazar,6495,Attack,350000.0
 370683,Andreas Hanche-Olsen,39,Defender,3500000.0
 370789,Julian Ryerson,16,Defender,25000000.0
-370791,Pablo Rosario,417,Midfield,8000000.0
+370791,Pablo Rosario,720,Midfield,8000000.0
 370833,Doğukan Sinik,589,Attack,1000000.0
 370844,Brady Scott,1061,Goalkeeper,125000.0
 370846,Timothy Weah,244,Midfield,20000000.0
 370861,Iván López,7055,Attack,2000000.0
 370863,Paolo Medina,4941,Defender,500000.0
 370864,Roberto Meraz,40188,Midfield,2000000.0
-370868,Efraín Orona,5662,Defender,1000000.0
+370868,Efraín Orona,1403,Defender,1000000.0
 370869,Daniel Parra,4961,Defender,800000.0
 370875,Érick Sánchez,3631,Midfield,6000000.0
 370879,Simen Hestnes,1109,Midfield,450000.0
@@ -4466,7 +4466,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 371245,Guilherme Schettine,979,Attack,1500000.0
 371247,Gabriel Brazão,221,Goalkeeper,12000000.0
 371250,Edu Ribeiro,2125,Defender,800000.0
-371256,Tetê,265,Attack,9000000.0
+371256,Tetê,210,Attack,9000000.0
 371267,Rafael Navarro,1247,Attack,6000000.0
 371371,Marash Kumbulla,237,Defender,3000000.0
 371430,Lukas Gütlbauer,4441,Goalkeeper,500000.0
@@ -4535,10 +4535,10 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 375300,Adalberto Carrasquilla,7633,Midfield,4000000.0
 375355,Lukas Sulzbacher,2446,Defender,400000.0
 375376,Pedro Álvaro,605,Defender,2000000.0
-375378,Afonso Sousa,238,Midfield,2500000.0
+375378,Afonso Sousa,152,Midfield,2500000.0
 375382,André Almeida,1049,Midfield,6000000.0
 375383,Romário Baró,7154,Midfield,400000.0
-375391,Joel Asoro,347,Attack,900000.0
+375391,Joel Asoro,1044,Attack,900000.0
 375392,Paulo Moreira,2431,Midfield,1500000.0
 375403,Kristoffer Tønnessen,267,Defender,400000.0
 375434,Michael Steinwender,43,Defender,1200000.0
@@ -4580,7 +4580,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 377243,Jakub Piotrowski,410,Midfield,4500000.0
 377387,Sergio Córdova,452,Attack,1200000.0
 377389,Leonardo Flores,6495,Midfield,350000.0
-377393,Pierre Lees-Melou,3911,Midfield,4500000.0
+377393,Pierre Lees-Melou,10004,Midfield,4500000.0
 377465,Tim Rönning,1011,Goalkeeper,350000.0
 377468,Anel Ahmedhodzic,234,Defender,10000000.0
 377480,York Rafael,38898,Midfield,175000.0
@@ -4591,7 +4591,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 378139,Aitor Ruibal,150,Attack,4000000.0
 378189,Lucas Ramon,585,Defender,700000.0
 378260,David Schnegg,78435,Defender,1500000.0
-378293,Yangel Herrera,12321,Midfield,6000000.0
+378293,Yangel Herrera,681,Midfield,6000000.0
 378316,Lance Duijvestijn,468,Midfield,800000.0
 378351,Paul Bellón,4941,Defender,1000000.0
 378478,Henry Wingo,11141,Defender,300000.0
@@ -4605,9 +4605,9 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 379163,Marius Marin,4172,Midfield,2800000.0
 379168,Noah Fadiga,605,Defender,2000000.0
 379181,Kirill Zaika,41231,Defender,300000.0
-379194,Eduard Florescu,29700,Attack,400000.0
+379194,Eduard Florescu,58049,Attack,400000.0
 379209,Deian Sorescu,2832,Defender,1500000.0
-379249,Matheus Reis,336,Defender,2500000.0
+379249,Matheus Reis,2410,Defender,2500000.0
 379315,Edgaras Utkus,91427,Defender,1600000.0
 379409,Young-bin Kim,6502,Defender,350000.0
 379411,Hyun-woo Ju,38898,Defender,150000.0
@@ -4808,7 +4808,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 392516,Antonino Gallo,1005,Defender,3500000.0
 392538,Tommaso Pobega,1025,Midfield,8000000.0
 392569,Gabriele Zappa,1390,Defender,3000000.0
-392576,Jani Atanasov,5689,Midfield,600000.0
+392576,Jani Atanasov,4603,Midfield,600000.0
 392655,Bogdan Milovanov,7945,Defender,350000.0
 392710,Lennard Maloney,39,Midfield,2500000.0
 392717,Lennart Moser,22171,Goalkeeper,600000.0
@@ -4836,7 +4836,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 393371,Abdullah Yiğiter,589,Goalkeeper,250000.0
 393436,Aly Abeid,7769,Defender,800000.0
 393512,Felix Agu,86,Defender,4500000.0
-393565,Michal Skoras,2282,Attack,4000000.0
+393565,Michal Skoras,157,Attack,4000000.0
 393621,Douglas Augusto,16704,Midfield,7000000.0
 393686,Tobias Lawal,1184,Goalkeeper,2000000.0
 393696,Kelvin Osorio,38628,Midfield,250000.0
@@ -4845,7 +4845,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 393766,Jonas Auer,170,Defender,400000.0
 393806,Raul Opruț,312,Defender,1700000.0
 393825,Silvio Gorican,999,Attack,500000.0
-393858,Aleksandr Soldatenkov,2696,Defender,2000000.0
+393858,Aleksandr Soldatenkov,41231,Defender,2000000.0
 393864,Vladislav Sarveli,932,Attack,700000.0
 393964,Stiven Vega,2350,Midfield,550000.0
 393999,Florian Wiegele,941,Goalkeeper,2200000.0
@@ -4856,7 +4856,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 394127,Mouhamed Belkheir,3901,Attack,500000.0
 394134,Felix Bacher,1465,Defender,6000000.0
 394152,Emanuel Aiwu,122,Defender,800000.0
-394236,Filip Ugrinic,452,Midfield,6000000.0
+394236,Filip Ugrinic,1049,Midfield,6000000.0
 394285,Víctor Campuzano,8054,Attack,700000.0
 394300,Davide Frattesi,46,Midfield,22000000.0
 394327,Boubacar Kamara,405,Midfield,40000000.0
@@ -4867,11 +4867,11 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 394481,Costinel Tofan,41278,Defender,250000.0
 394688,Håkon Evjen,501,Midfield,5000000.0
 394733,Ole Kristian Lauvli,1293,Goalkeeper,200000.0
-394872,Rayyan Baniya,449,Defender,1000000.0
+394872,Rayyan Baniya,2293,Defender,1000000.0
 394903,Maxence Prévot,2727,Goalkeeper,300000.0
 395069,Volodymyr Odaryuk,81401,Attack,200000.0
 395107,Joss Didiba,5545,Midfield,350000.0
-395122,Santiago Colombatto,2497,Midfield,2500000.0
+395122,Santiago Colombatto,4941,Midfield,2500000.0
 395216,Bruno Pittón,7097,Defender,250000.0
 395230,Hakim Guenouche,14,Defender,250000.0
 395234,Batista Mendy,368,Midfield,7500000.0
@@ -4906,7 +4906,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 396324,Carlos Isaac,88,Defender,600000.0
 396328,Luis Perea,6107,Midfield,250000.0
 396340,Óscar Clemente,504,Midfield,300000.0
-396342,Toni Borevković,2420,Defender,2000000.0
+396342,Toni Borevković,152,Defender,2000000.0
 396394,Valeriy Bondar,660,Defender,8000000.0
 396400,Ilya Putrya,63007,Defender,500000.0
 396401,Maksym Chekh,39097,Midfield,400000.0
@@ -5014,7 +5014,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 401534,Arthur Gomes,121,Attack,3000000.0
 401535,Gabriel Batista,2423,Goalkeeper,4000000.0
 401571,Tomás Conechny,1444,Attack,2500000.0
-401572,Germán Berterame,2407,Attack,12000000.0
+401572,Germán Berterame,69261,Attack,12000000.0
 401576,David Martínez,2402,Defender,900000.0
 401578,Exequiel Palacios,15,Midfield,25000000.0
 401580,Pablo Ruiz,6643,Midfield,1000000.0
@@ -5031,7 +5031,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 401923,Victor Osimhen,141,Attack,75000000.0
 401932,Christian Ebere,3711,Attack,1000000.0
 402004,Mamadou Fofana,626,Defender,2000000.0
-402008,Amadou Haidara,23826,Midfield,5000000.0
+402008,Amadou Haidara,826,Midfield,5000000.0
 402010,Sékou Koïta,820,Attack,2500000.0
 402079,Ignacio Ramírez,1286,Attack,1500000.0
 402082,Wiston Fernández,22902,Midfield,400000.0
@@ -5043,7 +5043,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 402163,Jong-gyu Yoon,3535,Defender,400000.0
 402164,Jun-seo Lee,6499,Goalkeeper,150000.0
 402166,Seung-mo Lee,6500,Midfield,450000.0
-402167,Se-hun Oh,1062,Attack,1000000.0
+402167,Se-hun Oh,23568,Attack,1000000.0
 402168,Ju-hyeon Lee,6502,Goalkeeper,175000.0
 402581,Thomas Rodríguez,830,Attack,100000.0
 402625,Aleksey Mironov,1083,Midfield,1800000.0
@@ -5056,7 +5056,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 403151,Robert Sánchez,631,Goalkeeper,22000000.0
 403177,Emir Sahiti,41,Attack,1700000.0
 403184,Maximilian Entrup,413,Attack,500000.0
-403187,Dani Fernández,6676,Defender,700000.0
+403187,Dani Fernández,2696,Defender,700000.0
 403290,Dario Špikić,2425,Attack,1000000.0
 403296,Léo,679,Defender,1200000.0
 403564,Jon McCracken,511,Goalkeeper,500000.0
@@ -5104,7 +5104,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 405399,Denis Drăguș,2832,Attack,2000000.0
 405501,Filip Blazek,455,Defender,250000.0
 405564,Giorgi Kochorashvili,336,Midfield,4000000.0
-405568,Maurice Malone,14,Attack,1000000.0
+405568,Maurice Malone,122,Attack,1000000.0
 405670,Yannik Engelhardt,18,Midfield,7000000.0
 405686,Reda Khadra,738,Midfield,1200000.0
 405687,Tom Krauß,3,Midfield,4500000.0
@@ -5118,7 +5118,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 405885,Giacomo Raspadori,800,Attack,22000000.0
 405892,Alec Van Hoorenbeeck,1304,Defender,700000.0
 406008,Yan Valery,452,Defender,1500000.0
-406040,Ademola Lookman,800,Attack,40000000.0
+406040,Ademola Lookman,13,Attack,40000000.0
 406042,Dennis Johnsen,2239,Attack,1200000.0
 406091,Boyd Lucassen,132,Defender,350000.0
 406151,Zé Pedro,1390,Defender,3000000.0
@@ -5295,16 +5295,16 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 418560,Erling Haaland,281,Attack,200000000.0
 418561,Kristoffer Klaesson,5619,Goalkeeper,700000.0
 418563,Kevin Krygård,353,Midfield,400000.0
-418567,Markus Solbakken,197,Midfield,2200000.0
+418567,Markus Solbakken,678,Midfield,2200000.0
 418571,Hamza Rafia,1005,Midfield,1700000.0
 418615,Lucas França,982,Goalkeeper,600000.0
 418651,Yahia Fofana,126,Goalkeeper,5000000.0
 418652,Leroy Abanda,60949,Defender,450000.0
 418659,Amine Gouiri,244,Attack,28000000.0
-418660,Lenny Pintor,413,Attack,200000.0
+418660,Lenny Pintor,7160,Attack,200000.0
 418661,Abdoulaye Sissako,475,Midfield,2000000.0
 418751,Simen Bolkan Nordli,195,Attack,2300000.0
-418859,Rodrigo Bogarín,4961,Midfield,350000.0
+418859,Rodrigo Bogarín,25184,Midfield,350000.0
 419061,Vladyslav Supryaga,84122,Attack,400000.0
 419067,Giorgi Tsitaishvili,347,Attack,3000000.0
 419118,Oleksandr Klymets,84122,Defender,400000.0
@@ -5381,7 +5381,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 422936,Patrick Egelund,5776,Attack,150000.0
 422941,Emil Frederiksen,999,Attack,800000.0
 422947,Anders Bærtelsen,239,Defender,700000.0
-422950,Mads Emil Madsen,678,Midfield,2500000.0
+422950,Mads Emil Madsen,190,Midfield,2500000.0
 422951,Victor Nelsson,276,Defender,6000000.0
 422986,Halid Sabanovic,456,Defender,100000.0
 422990,Faber Gil,6495,Attack,200000.0
@@ -5406,7 +5406,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 424045,Rodrigo Aliendro,1029,Midfield,325000.0
 424072,Mathias Pereira Lage,35,Attack,2500000.0
 424204,Alphonso Davies,27,Defender,40000000.0
-424237,Tomas Zlatohlavek,377,Attack,275000.0
+424237,Tomas Zlatohlavek,814,Attack,275000.0
 424302,Andrei Vlad,6107,Goalkeeper,300000.0
 424676,Juninho,7633,Attack,4000000.0
 424689,Alexis Vega,1804,Attack,8000000.0
@@ -5422,7 +5422,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 425733,Nikola Stevanovic,40812,Defender,850000.0
 425739,Aleks Ławniczak,168,Defender,450000.0
 425780,Jurica Prsir,24575,Midfield,1500000.0
-425826,Bojan Kovacevic,4603,Defender,300000.0
+425826,Bojan Kovacevic,4645,Defender,300000.0
 425902,Ryan Yates,703,Midfield,7000000.0
 425918,Jakub Kiwior,11,Defender,35000000.0
 426124,Han-do Lee,6500,Defender,250000.0
@@ -5458,7 +5458,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 428563,Lewis Ferguson,1025,Midfield,14000000.0
 428568,Mattias Lamhauge,5776,Goalkeeper,450000.0
 428593,Denis Ciobotariu,455,Defender,900000.0
-428603,Bogdan Kushnirenko,63007,Midfield,500000.0
+428603,Bogdan Kushnirenko,10690,Midfield,500000.0
 428652,Min-ki Lee,30925,Defender,200000.0
 428671,In-jae Hwang,311,Goalkeeper,500000.0
 428745,Ronald Hernández,51663,Defender,450000.0
@@ -5477,7 +5477,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 429309,Jordan Holsgrove,1465,Midfield,5000000.0
 429390,Elvir Durakovic,24575,Defender,150000.0
 429443,Marco Farfán,7055,Defender,2000000.0
-429551,Olimpiu Moruțan,605,Attack,1800000.0
+429551,Olimpiu Moruțan,455,Attack,1800000.0
 429591,Tomás Molina,1030,Attack,2500000.0
 429676,Jung-in Moon,3535,Goalkeeper,225000.0
 429677,Tae-wook Jeong,2996,Defender,250000.0
@@ -5491,14 +5491,14 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 429874,Ansgar Knauff,24,Attack,15000000.0
 429915,Maxim De Cuyper,1237,Defender,22000000.0
 429975,Teenage Hadebe,51772,Defender,900000.0
-429983,Jørgen Strand Larsen,543,Attack,40000000.0
+429983,Jørgen Strand Larsen,873,Attack,40000000.0
 429987,Tiago Dantas,144,Midfield,4000000.0
-430021,Jordi Cortizo,2407,Attack,1500000.0
+430021,Jordi Cortizo,4941,Attack,1500000.0
 430031,Ulrik Mathisen,1100,Attack,700000.0
 430054,Michal Sacek,428,Defender,800000.0
 430190,Yegor Nazaryna,660,Midfield,2500000.0
 430280,Hans Nicolussi Caviglia,430,Midfield,6000000.0
-430310,Andrew Irving,379,Midfield,4500000.0
+430310,Andrew Irving,197,Midfield,4500000.0
 430339,José Luis Rodríguez,978,Defender,1500000.0
 430475,Issam El Maach,317,Goalkeeper,100000.0
 430484,Vladimir Khubulov,2696,Attack,400000.0
@@ -5510,7 +5510,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 431003,Ren Komatsu,3958,Attack,450000.0
 431190,Carlos Protesoni,1108,Midfield,1000000.0
 431422,Nathan Trott,190,Goalkeeper,1000000.0
-431475,Mateusz Bogusz,3711,Midfield,6000000.0
+431475,Mateusz Bogusz,9168,Midfield,6000000.0
 431533,Sebastián Córdova,1804,Midfield,3000000.0
 431561,Roberto Massimo,428,Attack,300000.0
 431698,Bosko Sutalo,5689,Defender,2000000.0
@@ -5552,7 +5552,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 432914,John Victor,703,Goalkeeper,5000000.0
 432953,Raphael Veiga,3631,Midfield,7000000.0
 432982,Andreas Skov Olsen,124,Attack,6000000.0
-433049,Youssef En-Nesyri,36,Attack,17000000.0
+433049,Youssef En-Nesyri,8023,Attack,17000000.0
 433105,Dal Varesanovic,126,Midfield,1200000.0
 433164,Joshua Oluwayemi,8445,Goalkeeper,400000.0
 433177,Bukayo Saka,11,Attack,110000000.0
@@ -5582,7 +5582,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 434224,Maxence Lacroix,873,Defender,50000000.0
 434295,Lazar Nikolic,448,Defender,2000000.0
 434358,Sofiane Alakouch,10004,Defender,150000.0
-434433,Nikola Krstović,1005,Attack,30000000.0
+434433,Nikola Krstović,800,Attack,30000000.0
 434514,Benjamin Van Durmen,952,Midfield,600000.0
 434551,Michele Collocolo,2239,Midfield,2400000.0
 434672,Sami Al-Najei,18544,Midfield,350000.0
@@ -5638,7 +5638,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 439072,Matías Viña,209,Defender,3500000.0
 439088,Yeison Murillo,19775,Defender,25000.0
 439108,Lucas Di Yorio,1403,Attack,2000000.0
-439292,Sydney van Hooijdonk,132,Attack,1000000.0
+439292,Sydney van Hooijdonk,2431,Attack,1000000.0
 439351,Bendegúz Bolla,170,Defender,3000000.0
 439437,Santiago Rodríguez,14687,Attack,800000.0
 439465,Gaizka Larrazabal,3268,Defender,4000000.0
@@ -5689,7 +5689,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 442470,Tomas Totland,82686,Defender,1000000.0
 442474,Sondre Liseth,428,Attack,700000.0
 442531,Edouard Mendy,18487,Goalkeeper,4000000.0
-442552,Houboulang Mendes,385,Defender,700000.0
+442552,Houboulang Mendes,61,Defender,700000.0
 442679,Francisco González Metilli,2417,Midfield,2000000.0
 442703,Ylber Ramadani,1005,Midfield,1800000.0
 442885,Kay Tejan,1434,Attack,250000.0
@@ -5706,7 +5706,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 444380,Youssef El Kachati,467,Attack,650000.0
 444387,Lamin Jawo,1322,Attack,400000.0
 444495,Luciano Sánchez,1030,Defender,50000.0
-444523,Lucas Paquetá,379,Midfield,32000000.0
+444523,Lucas Paquetá,614,Midfield,32000000.0
 444920,Guilherme,9168,Attack,2800000.0
 445096,Iker Pozo,24575,Midfield,1500000.0
 445101,Rodrigues,3876,Defender,700000.0
@@ -5719,7 +5719,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 446106,Juan Manuel Sanabria,6643,Defender,4000000.0
 446248,Shaquille Pinas,91427,Defender,2000000.0
 446491,Daan Heymans,1184,Midfield,6000000.0
-446573,Erik Prekop,377,Attack,700000.0
+446573,Erik Prekop,62,Attack,700000.0
 446712,Lewis Smith,1241,Midfield,500000.0
 446996,Ivan Mamut,599,Attack,600000.0
 447101,Maksim Vityugov,2696,Midfield,1000000.0
@@ -5738,7 +5738,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 448266,Bilal Hussein,3641,Midfield,250000.0
 448284,Daniel Håkans,238,Attack,1500000.0
 448337,Ramy Najjarine,8445,Attack,350000.0
-448414,Alan Medina,4961,Attack,1500000.0
+448414,Alan Medina,7633,Attack,1500000.0
 448466,Jovane Cabral,2431,Attack,1000000.0
 448468,Jefferson Encada,2431,Defender,400000.0
 448470,André Franco,432,Midfield,1200000.0
@@ -5779,7 +5779,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 450406,Sebastián Jurado,49283,Goalkeeper,1800000.0
 450417,Dylan Bronn,61,Defender,600000.0
 450427,Vasilios Xenopoulos,30120,Goalkeeper,300000.0
-450790,Benny,979,Midfield,800000.0
+450790,Benny,30120,Midfield,800000.0
 450936,Tanguy Ndombélé,417,Midfield,2500000.0
 450958,Ross Sykes,3948,Defender,4500000.0
 451040,Jesper Isaksen,21101,Midfield,400000.0
@@ -5807,7 +5807,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 452464,Dardan Shabanhaxhaj,2698,Attack,1500000.0
 452477,Junior Adamu,60,Attack,3000000.0
 452483,David Affengruber,1531,Defender,20000000.0
-452560,Ismajl Beka,434,Defender,200000.0
+452560,Ismajl Beka,504,Defender,200000.0
 452584,Bruny Nsimba,9010,Attack,2500000.0
 452607,Alexander Bah,294,Defender,7000000.0
 452707,Jordan Smith,903,Goalkeeper,50000.0
@@ -5827,7 +5827,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 454386,Adrian Benedyczak,10484,Attack,5000000.0
 454567,Orkun Kökçü,114,Midfield,25000000.0
 454574,Peter Urminsky,465,Goalkeeper,75000.0
-454625,Matías Cóccaro,8590,Attack,2000000.0
+454625,Matías Cóccaro,1286,Attack,2000000.0
 454626,Christian Manrique,6418,Defender,450000.0
 454628,Alex Timossi Andersson,1092,Defender,600000.0
 454863,András Schäfer,89,Midfield,4500000.0
@@ -5938,7 +5938,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 462070,Nicolás Fonseca,2497,Midfield,3000000.0
 462086,Elayis Tavsan,152,Attack,1500000.0
 462087,Arjen van der Heide,7179,Attack,350000.0
-462141,Georgios Kornezos,377,Defender,200000.0
+462141,Georgios Kornezos,2672,Defender,200000.0
 462162,Abdullah Khateeb,7732,Defender,350000.0
 462201,Jeider Riquett,6984,Defender,100000.0
 462250,João Félix,18544,Attack,28000000.0
@@ -5971,7 +5971,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 463845,Oleksandr Demchenko,48332,Midfield,500000.0
 464067,Lucas Lissens,5724,Defender,650000.0
 464190,Lindrit Kamberi,260,Defender,600000.0
-464195,Filip Stojilkovic,5689,Attack,2500000.0
+464195,Filip Stojilkovic,4172,Attack,2500000.0
 464259,Aleksandr Sobolev,964,Attack,7000000.0
 464271,Vojtech Patrak,1496,Attack,800000.0
 464273,Jiri Boula,377,Midfield,900000.0
@@ -5995,7 +5995,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 464535,Zisis Chatzistravos,4603,Midfield,400000.0
 464597,Tobias Anker,7945,Defender,400000.0
 464598,Casper Tengstedt,234,Attack,3500000.0
-464604,Bruno Bogojevic,144,Attack,500000.0
+464604,Bruno Bogojevic,24575,Attack,500000.0
 464741,Manato Shinada,672,Midfield,400000.0
 464816,Daniel Kozma,450,Defender,200000.0
 464906,Sava-Arangel Cestic,1304,Defender,150000.0
@@ -6010,7 +6010,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 465593,Stipe Juric,599,Attack,250000.0
 465604,Daniel Thøgersen,5776,Defender,50000.0
 465606,Halil Dervişoğlu,126,Attack,700000.0
-465647,Miguel Ortega,10503,Goalkeeper,400000.0
+465647,Miguel Ortega,38628,Goalkeeper,400000.0
 465677,Edgar Elizalde,2350,Defender,300000.0
 465682,Mauro Silveira,11854,Goalkeeper,1000000.0
 465715,Élie Youan,903,Attack,1200000.0
@@ -6019,7 +6019,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 465818,Brian Rodríguez,3631,Attack,8000000.0
 465819,Santiago Rodríguez,537,Midfield,6000000.0
 465822,Facundo Torres,72309,Attack,10000000.0
-465830,Mattéo Guendouzi,398,Midfield,27000000.0
+465830,Mattéo Guendouzi,36,Midfield,27000000.0
 465836,Stefan Bajic,667,Goalkeeper,300000.0
 465955,Marcin Bulka,34911,Goalkeeper,12000000.0
 465967,Ander Guevara,1108,Midfield,2500000.0
@@ -6084,7 +6084,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 469781,Marcos Senesi,989,Defender,25000000.0
 469782,Nicolas Hansen,1247,Goalkeeper,300000.0
 469783,Michael Collodi,8816,Goalkeeper,400000.0
-469787,Berkan Kutlu,141,Midfield,2500000.0
+469787,Berkan Kutlu,2293,Midfield,2500000.0
 469822,David Neres,6195,Attack,23000000.0
 469852,Ian Hoffmann,4309,Defender,400000.0
 469855,Leonardo Sepúlveda,6711,Defender,400000.0
@@ -6104,7 +6104,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 470390,Edwuin Cetré,288,Attack,3500000.0
 470394,Kenneth Taylor,398,Midfield,25000000.0
 470606,Leighton Clarkson,370,Midfield,1000000.0
-470607,Brennan Johnson,148,Attack,30000000.0
+470607,Brennan Johnson,873,Attack,30000000.0
 470618,Denis Genreau,7006,Midfield,700000.0
 470789,Zlatan Sehovic,450,Defender,375000.0
 470790,Svetozar Markovic,941,Defender,3500000.0
@@ -6159,7 +6159,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 475949,Benjamin Nygren,371,Midfield,14000000.0
 475959,Josko Gvardiol,281,Defender,70000000.0
 476102,Marcão,3535,Attack,750000.0
-476219,Bojan Miovski,12321,Attack,2500000.0
+476219,Bojan Miovski,124,Attack,2500000.0
 476237,Steven Alzate,51663,Midfield,2500000.0
 476344,Emerson Royal,614,Defender,5000000.0
 476352,Renan Lodi,330,Defender,11000000.0
@@ -6190,7 +6190,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 478601,Lazar Romanić,9598,Attack,900000.0
 478940,Reggie Cannon,1247,Defender,1500000.0
 479037,Keanu Baccus,465,Midfield,700000.0
-479268,Marco Burch,255,Defender,1000000.0
+479268,Marco Burch,61,Defender,1000000.0
 479638,Tiago Gouveia,417,Attack,3500000.0
 479643,Alexandre Penetra,1090,Defender,10000000.0
 479648,Félix Correia,1082,Attack,10000000.0
@@ -6213,7 +6213,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 480705,Cherif Ndiaye,152,Attack,5000000.0
 480762,Lisandro Martínez,985,Defender,40000000.0
 480763,Juan Foyth,1050,Defender,8000000.0
-480764,Franco Moyano,5662,Midfield,700000.0
+480764,Franco Moyano,1829,Midfield,700000.0
 480774,Matías Zaracho,1444,Midfield,3500000.0
 480778,Marcelo Torres,1106,Attack,2800000.0
 480874,Dan Edwards,8445,Defender,150000.0
@@ -6223,8 +6223,8 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 481128,Martin Minchev,5689,Midfield,700000.0
 481171,Nathan Rôdes,9010,Midfield,600000.0
 481173,Mady Camara,1091,Midfield,5000000.0
-481178,Christ Kouadio,37624,Defender,250000.0
-481244,Ester Sokler,370,Attack,1500000.0
+481178,Christ Kouadio,33328,Defender,250000.0
+481244,Ester Sokler,4645,Attack,1500000.0
 481272,Rodrigo Piñeiro,1029,Attack,275000.0
 481367,Miguel Merentiel,189,Attack,4500000.0
 481513,Koffi Kouao,347,Defender,2500000.0
@@ -6296,7 +6296,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 486051,Marco Kana,58,Defender,3000000.0
 486053,Nayel Mehssatou,3057,Midfield,1500000.0
 486054,Simion Michez,2311,Midfield,600000.0
-486057,Giannis-Fivos Botos,62,Midfield,750000.0
+486057,Giannis-Fivos Botos,1496,Midfield,750000.0
 486078,Charles,199,Midfield,900000.0
 486083,Danila Prokhin,1083,Defender,1000000.0
 486132,Júnior Mendieta,6676,Attack,350000.0
@@ -6325,7 +6325,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 487167,Cezary Miszta,2425,Goalkeeper,5000000.0
 487180,Nabil Touaizi,2521,Midfield,800000.0
 487346,Ezequiel Piovi,288,Midfield,800000.0
-487421,Juan Manuel Boselli,49702,Attack,1500000.0
+487421,Juan Manuel Boselli,16704,Attack,1500000.0
 487465,Pedro Neto,631,Attack,60000000.0
 487466,Pedro Ganchas,1177,Defender,1700000.0
 487469,Vitinha,583,Midfield,140000000.0
@@ -6342,7 +6342,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 488063,Nikolas Polster,4441,Goalkeeper,2000000.0
 488280,Erko Tougjas,1011,Defender,350000.0
 488296,Rocco Shein,3837,Midfield,2300000.0
-488298,Maksim Paskotsi,504,Defender,3500000.0
+488298,Maksim Paskotsi,157,Defender,3500000.0
 488362,Conor Gallagher,148,Midfield,32000000.0
 488626,Jesús Areso,621,Defender,5000000.0
 488784,Magnus Kofod Andersen,197,Midfield,1300000.0
@@ -6432,7 +6432,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 492313,Rodrigo Guth,3938,Defender,1200000.0
 492319,Franco Israel,416,Goalkeeper,2500000.0
 492492,Jonas Mortensen,195,Defender,500000.0
-492634,Henok Teklab,3948,Attack,800000.0
+492634,Henok Teklab,2727,Attack,800000.0
 492715,Atsuki Ito,157,Midfield,2500000.0
 492728,Motoki Nagakura,6631,Attack,700000.0
 492730,Takuya Ogiwara,828,Defender,600000.0
@@ -6480,7 +6480,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 495728,Daniel Mera,14680,Defender,150000.0
 495752,Taichi Hara,35,Attack,1000000.0
 495829,Matus Maly,2311,Defender,700000.0
-495839,Andrias Edmundsson,2118,Defender,3000000.0
+495839,Andrias Edmundsson,276,Defender,3000000.0
 495918,Dmytro Semenov,39097,Defender,400000.0
 495920,Oleksandr Nazarenko,53646,Attack,2500000.0
 495923,Oleg Ilyin,39097,Midfield,300000.0
@@ -6540,7 +6540,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 499759,Ola Brynhildsen,501,Attack,2500000.0
 499859,Kristoffer Velde,4291,Attack,5000000.0
 499990,Babacar Fati,1241,Defender,300000.0
-500053,Pavel Sulc,941,Midfield,20000000.0
+500053,Pavel Sulc,1041,Midfield,20000000.0
 500054,David Jurásek,62,Defender,5000000.0
 500055,Denny Samko,13726,Midfield,750000.0
 500067,Chidera Ejuke,368,Attack,4000000.0
@@ -6588,7 +6588,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 502017,Balsa Popovic,53,Goalkeeper,1200000.0
 502022,Stefan Milic,669,Defender,1000000.0
 502074,Sylvester Jasper,59358,Attack,1800000.0
-502239,Michel-Ange Balikwisha,1096,Attack,3000000.0
+502239,Michel-Ange Balikwisha,371,Attack,3000000.0
 502247,Louis Patris,3948,Defender,2500000.0
 502261,Joachim Imbrechts,58,Goalkeeper,200000.0
 502288,Bryan Limbombe,1304,Attack,400000.0
@@ -6644,7 +6644,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 503866,Albert Grønbaek,41,Midfield,5000000.0
 503871,Morten Frendrup,252,Midfield,15000000.0
 503881,Aster Vranckx,6574,Midfield,5000000.0
-503883,Senne Lammens,1096,Goalkeeper,35000000.0
+503883,Senne Lammens,985,Goalkeeper,35000000.0
 503963,Jiri Slama,2311,Defender,600000.0
 503975,Joe Hodge,7179,Midfield,700000.0
 503981,Tino Livramento,762,Defender,45000000.0
@@ -6668,7 +6668,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 504189,Conrad Wallem,82686,Midfield,2500000.0
 504205,Josh Atencio,1247,Midfield,2000000.0
 504208,Peter Stroud,56089,Midfield,800000.0
-504215,Giovanni Reyna,16,Midfield,4000000.0
+504215,Giovanni Reyna,18,Midfield,4000000.0
 504242,Gabriel Wallentin,1011,Defender,350000.0
 504243,Rasmus Wikström,1101,Defender,1200000.0
 504244,Noah Alexandersson,4309,Attack,150000.0
@@ -6702,7 +6702,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 507115,Lachlan Brook,118373,Attack,650000.0
 507309,Jens Husebø,1293,Defender,250000.0
 507310,Adrian Pereira,195,Defender,1000000.0
-507341,Fabian Rieder,273,Midfield,12000000.0
+507341,Fabian Rieder,167,Midfield,12000000.0
 507344,Becir Omeragic,26,Defender,2500000.0
 507345,Leonidas Stergiou,79,Defender,2500000.0
 507407,Théo Golliard,242,Midfield,500000.0
@@ -6750,7 +6750,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 509898,Ali Al-Asmari,9840,Midfield,325000.0
 509900,Abdullah Hassoun,31008,Defender,100000.0
 509911,Nasser Al-Dawsari,1114,Midfield,900000.0
-509912,Fahad Al-Rashidi,18487,Attack,225000.0
+509912,Fahad Al-Rashidi,28844,Attack,225000.0
 509914,Mohammed Al-Yami,1114,Goalkeeper,350000.0
 509916,Tom Barlow,51772,Attack,300000.0
 510103,Tomas Bobcek,4000,Attack,8000000.0
@@ -6798,7 +6798,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 514623,Mauro Rodrigues,18303,Attack,250000.0
 514674,Conrado,4959,Defender,650000.0
 514887,Aral Şimşir,865,Attack,10000000.0
-514888,Oliver Sørensen,865,Midfield,6500000.0
+514888,Oliver Sørensen,130,Midfield,6500000.0
 514893,Anders Dahl,5776,Defender,500000.0
 514894,Frederik Carstensen,10217,Attack,450000.0
 514895,Alexander Lind,4172,Attack,5000000.0
@@ -6899,7 +6899,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 522993,Dominik Janosek,2311,Midfield,650000.0
 523052,Håkon Helland Hoseth,23184,Midfield,400000.0
 523201,Martin Sjølstad,5724,Defender,250000.0
-523315,Ilya Shkurin,255,Attack,750000.0
+523315,Ilya Shkurin,6456,Attack,750000.0
 523318,Anastasios Douvikas,1047,Attack,25000000.0
 523363,Kaio,537,Defender,1800000.0
 523476,Thomas Santos,3527,Defender,700000.0
@@ -6921,7 +6921,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 524043,Jesse Bosch,6456,Midfield,400000.0
 524081,Nicolai Vallys,206,Attack,4000000.0
 524163,Ionuț Coadă,29700,Midfield,150000.0
-524285,Luca Netz,18,Defender,8000000.0
+524285,Luca Netz,703,Defender,8000000.0
 524290,Fisnik Asllani,533,Attack,35000000.0
 524315,Hidemasa Morita,336,Midfield,8000000.0
 524356,Amine Talal,3725,Midfield,400000.0
@@ -6981,7 +6981,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 527896,Oliver Antman,124,Attack,4000000.0
 527966,Andrei Rațiu,367,Defender,18000000.0
 527968,Pablo Álvarez,85465,Midfield,1200000.0
-527972,Mourad El Ghezouani,1531,Attack,2500000.0
+527972,Mourad El Ghezouani,13353,Attack,2500000.0
 528021,Juljan Shehu,88,Midfield,3500000.0
 528022,Dejan Zukic,4441,Midfield,3000000.0
 528025,Won-cheol Choe,35759,Midfield,125000.0
@@ -7000,7 +7000,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 529223,Dean James,1435,Defender,1700000.0
 529251,Ahmet Sivri,6646,Attack,200000.0
 529425,Ennio van der Gouw,2425,Goalkeeper,400000.0
-529548,Michal Rakoczy,5689,Midfield,300000.0
+529548,Michal Rakoczy,428,Midfield,300000.0
 529712,Min-kwang Jeon,311,Defender,325000.0
 529730,Kiki,3268,Attack,200000.0
 529759,Yeison Tolosa,10090,Midfield,50000.0
@@ -7057,7 +7057,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 532495,Marlon Mustapha,3551,Attack,400000.0
 532557,Juan Espínola,25184,Goalkeeper,700000.0
 532676,Konstantin Tyukavin,121,Attack,17000000.0
-532732,Igor Diveev,2410,Defender,10000000.0
+532732,Igor Diveev,964,Defender,10000000.0
 532775,Melvin Bard,417,Defender,10000000.0
 532776,Amine Adli,989,Attack,20000000.0
 532826,Mason Greenwood,244,Attack,55000000.0
@@ -7113,7 +7113,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 535955,Nuno Tavares,398,Defender,12000000.0
 535958,Ricardo Matos,41278,Attack,1000000.0
 535974,Konstantin Maradishvili,71985,Midfield,600000.0
-536081,Lawrence Ofori,979,Midfield,1500000.0
+536081,Lawrence Ofori,3268,Midfield,1500000.0
 536129,Andrei Dragu,29700,Defender,400000.0
 536130,Răzvan Onea,455,Defender,850000.0
 536475,Moussa Sissako,32113,Defender,350000.0
@@ -7135,12 +7135,12 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 537439,Giannis Satsias,6418,Midfield,500000.0
 537477,João Goulart,3268,Defender,1500000.0
 537538,Yegor Prokopenko,39097,Defender,300000.0
-537566,Mads Kikkenborg,58,Goalkeeper,400000.0
+537566,Mads Kikkenborg,687,Goalkeeper,400000.0
 537598,Fábio Vieira,41,Midfield,18000000.0
 537602,João Mário,506,Defender,8000000.0
 537646,Oleksiy Lytovchenko,87883,Attack,100000.0
 537765,Pablo Rodríguez,238,Midfield,2000000.0
-537841,Yevgeniy Kucherenko,1519,Goalkeeper,400000.0
+537841,Yevgeniy Kucherenko,6418,Goalkeeper,400000.0
 537844,Anatoliy Trubin,294,Goalkeeper,25000000.0
 537852,Dmytro Kryskiv,660,Midfield,4000000.0
 537854,Artem Bondarenko,660,Midfield,8000000.0
@@ -7218,7 +7218,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 540458,Enzo Díaz,585,Defender,3000000.0
 540536,Carlos Vicente,1108,Attack,4000000.0
 540599,Michal Cupak,5545,Midfield,350000.0
-540664,Dilane Bakwa,667,Attack,28000000.0
+540664,Dilane Bakwa,703,Attack,28000000.0
 540725,Dalton Wilkins,5817,Defender,150000.0
 540927,Kaj de Rooij,1269,Attack,1000000.0
 540935,Jon Mersinaj,327,Defender,400000.0
@@ -7261,7 +7261,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 543098,Josip Silic,599,Goalkeeper,150000.0
 543103,Rodrigo Moura,3268,Goalkeeper,150000.0
 543302,Jeppe Erenbjerg,3508,Midfield,4000000.0
-543311,Anosike Ementa,1063,Attack,2500000.0
+543311,Anosike Ementa,3508,Attack,2500000.0
 543379,Abdoulaye Diaby,504,Defender,700000.0
 543380,Ibrahim Kane,48332,Midfield,600000.0
 543387,Cheick Doucouré,873,Midfield,10000000.0
@@ -7313,16 +7313,16 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 547443,Pedro Raul,199,Attack,2500000.0
 547499,Bart van Rooij,317,Defender,10000000.0
 547744,Paul Mbong,6621,Attack,300000.0
-547754,Ianis Stoica,58049,Attack,1500000.0
-547786,Louis Munteanu,7769,Attack,5000000.0
-547812,Andres Dumitrescu,2311,Defender,400000.0
+547754,Ianis Stoica,2431,Attack,1500000.0
+547786,Louis Munteanu,2440,Attack,5000000.0
+547812,Andres Dumitrescu,9465,Defender,400000.0
 547820,Dragoș Albu,58049,Midfield,450000.0
 547822,Alexi Pitu,443,Attack,400000.0
 547827,Andrei Mărginean,312,Midfield,700000.0
 547924,Apostolos Stamatelopoulos,8054,Attack,550000.0
 547985,Fabiano Parisi,430,Defender,6000000.0
-548028,Franjo Ivanović,3948,Attack,15000000.0
-548031,Yusuf Demir,141,Attack,1000000.0
+548028,Franjo Ivanović,294,Attack,15000000.0
+548031,Yusuf Demir,170,Attack,1000000.0
 548037,Tobias Hedl,3508,Attack,400000.0
 548111,Álex Baena,13,Attack,40000000.0
 548188,Germán Valera,1531,Attack,6000000.0
@@ -7409,7 +7409,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 553062,Vítor Carvalho,1075,Midfield,4000000.0
 553229,Miguel Tavares,30120,Attack,200000.0
 553285,Tim Lemperle,533,Attack,17000000.0
-553328,Tochi Chukwuani,122,Midfield,5000000.0
+553328,Tochi Chukwuani,124,Midfield,5000000.0
 553399,Jeff Gal,432,Goalkeeper,75000.0
 553422,Carlos Rotondi,3711,Attack,3000000.0
 553459,Igor Gomes,330,Midfield,2500000.0
@@ -7425,13 +7425,13 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 553875,Pedro Porro,148,Defender,35000000.0
 553905,Kerim Calhanoglu,456,Defender,300000.0
 554251,Yasser Larouci,30120,Defender,1500000.0
-554278,Krzysztof Bąkowski,238,Goalkeeper,350000.0
+554278,Krzysztof Bąkowski,23184,Goalkeeper,350000.0
 554282,Szymon Wlodarczyk,798,Attack,750000.0
 554284,Kacper Kozlowski,2832,Midfield,6000000.0
 554288,Ariel Mosór,9644,Defender,600000.0
 554300,Madson,49283,Attack,2000000.0
 554389,Konstantinos Tzolakis,683,Goalkeeper,18000000.0
-554393,Apostolos Konstantopoulos,9644,Defender,800000.0
+554393,Apostolos Konstantopoulos,2300,Defender,800000.0
 554398,Vasilios Sourlis,4603,Midfield,400000.0
 554403,Christos Belevonis,6418,Midfield,300000.0
 554404,Giannis Niarchos,2118,Attack,350000.0
@@ -7504,7 +7504,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 559998,Gabriel Kobylak,255,Goalkeeper,250000.0
 560312,Jorge Díaz Price,1804,Attack,1500000.0
 560325,Carlos Baltazar,5662,Midfield,1000000.0
-560417,Alemão,4035,Attack,4000000.0
+560417,Alemão,367,Attack,4000000.0
 560452,Sung-wook Jo,311,Defender,75000.0
 560483,Randy Nteka,367,Midfield,1000000.0
 560593,Hicham Boudaoui,417,Midfield,12000000.0
@@ -7619,7 +7619,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 566875,Rafinha,9465,Attack,200000.0
 566911,Yassin Oukili,385,Midfield,700000.0
 566930,Julius Dirksen,1435,Defender,800000.0
-566931,Xavi Simons,23826,Midfield,40000000.0
+566931,Xavi Simons,148,Midfield,40000000.0
 567023,Gamid Agalarov,75231,Attack,1500000.0
 567114,Liam Morrison,370,Defender,1000000.0
 567115,Andy Winter,1241,Attack,125000.0
@@ -7642,7 +7642,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 568005,Jeremy Sarmiento,2239,Attack,5000000.0
 568006,Dennis Cirkin,289,Defender,6000000.0
 568154,Lucas Cañizares,7179,Goalkeeper,400000.0
-568157,Yéremy Pino,1050,Attack,30000000.0
+568157,Yéremy Pino,873,Attack,30000000.0
 568158,Javi López,2497,Defender,5000000.0
 568177,Cole Palmer,631,Midfield,100000000.0
 568179,Dante Sealy,1247,Attack,1500000.0
@@ -7667,7 +7667,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 568661,Sung-yun Kwon,30925,Attack,150000.0
 568663,Joon-hyuck Kang,21459,Defender,400000.0
 568693,Pape Matar Sarr,148,Midfield,30000000.0
-568696,Cheikh Sabaly,347,Attack,3000000.0
+568696,Cheikh Sabaly,6321,Attack,3000000.0
 568698,Issa Soumaré,738,Attack,8000000.0
 568701,Lamine Gueye,10004,Attack,200000.0
 568702,Papa Ndiaga Yade,18303,Attack,400000.0
@@ -7699,14 +7699,14 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 569743,Joyskim Dawa,301,Defender,1800000.0
 569777,Alassane Ndao,2293,Attack,1300000.0
 569805,Marquinhos Cipriano,321,Defender,150000.0
-569845,Charles Vanhoutte,3948,Midfield,7000000.0
+569845,Charles Vanhoutte,417,Midfield,7000000.0
 569939,Tommaso Barbieri,2239,Defender,3800000.0
 569944,Giannis Sourdis,2672,Goalkeeper,50000.0
 570165,Jader Valencia,10503,Attack,250000.0
 570385,Haruya Fujii,1066,Defender,1700000.0
 570420,Agustín Heredia,189,Defender,75000.0
 570423,Danil Glebov,121,Midfield,7000000.0
-570431,Alfonso Alvarado,2407,Attack,1800000.0
+570431,Alfonso Alvarado,4941,Attack,1800000.0
 570466,Mateusz Legowski,7160,Midfield,2000000.0
 570470,Juan Pablo Cozzani,91427,Goalkeeper,3200000.0
 570521,Juan Felipe Aguirre,679,Defender,1500000.0
@@ -7749,7 +7749,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 572240,Matej Valenta,941,Midfield,1500000.0
 572265,Lorenzo Lucca,6195,Attack,20000000.0
 572271,Xeber Alkain,85465,Attack,800000.0
-572326,Christopher Wooh,273,Defender,5000000.0
+572326,Christopher Wooh,232,Defender,5000000.0
 572675,Maxi Araújo,336,Defender,35000000.0
 572705,Kevin Álvarez,3631,Defender,2000000.0
 572792,Jakub Cernin,5545,Defender,325000.0
@@ -7772,7 +7772,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 574656,Dragoljub Savic,3137,Attack,800000.0
 574658,Borisav Burmaz,455,Attack,450000.0
 574659,Martin Novakovic,33328,Midfield,350000.0
-574660,Strahinja Erakovic,964,Defender,7000000.0
+574660,Strahinja Erakovic,159,Defender,7000000.0
 574669,Bogdan Jocic,2698,Midfield,900000.0
 574670,Luka Bijelovic,4633,Attack,250000.0
 574671,Strahinja Pavlović,5,Defender,40000000.0
@@ -7793,14 +7793,14 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 575408,Evgeniy Bolotov,14589,Midfield,800000.0
 575610,Thibault Klidjé,903,Attack,2000000.0
 575716,Vasco Sousa,979,Midfield,2000000.0
-575717,Guilherme Montóia,2431,Defender,750000.0
+575717,Guilherme Montóia,2300,Defender,750000.0
 575998,Leonardo Balerdi,244,Defender,18000000.0
 575999,Aarón Molinas,2402,Midfield,3500000.0
 576024,Julián Alvarez,13,Attack,100000000.0
 576026,Santiago Sosa,1444,Midfield,8000000.0
 576027,Elías Pereyra,2402,Defender,400000.0
 576028,Thiago Almada,13,Attack,15000000.0
-576033,Doğan Alemdar,273,Goalkeeper,1500000.0
+576033,Doğan Alemdar,6890,Goalkeeper,1500000.0
 576096,Yousri Sbai,467,Defender,100000.0
 576121,Josh Wilson-Esbrand,7154,Defender,2500000.0
 576188,Seung-sub Kim,6502,Attack,500000.0
@@ -7854,7 +7854,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 579448,Konrad Gruszkowski,6456,Midfield,150000.0
 579459,Albian Hajdari,533,Defender,25000000.0
 579565,Ísak Jóhannesson,3,Midfield,8000000.0
-579628,Leonard Owusu,669,Midfield,800000.0
+579628,Leonard Owusu,3837,Midfield,800000.0
 579761,Tony Miettinen,2719,Defender,450000.0
 579928,Sebastian Nanasi,667,Attack,15000000.0
 579930,Armand Laurienté,6574,Attack,19000000.0
@@ -7948,7 +7948,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 583919,Keano Vanrafelghem,354,Attack,1500000.0
 583970,Mirza Cihan,2832,Attack,200000.0
 584083,Bruninho,85465,Midfield,1200000.0
-584105,Marko Gjorgjievski,7769,Attack,250000.0
+584105,Marko Gjorgjievski,58049,Attack,250000.0
 584112,Muhamed Sahinovic,24575,Goalkeeper,300000.0
 584228,Fredrik Holmé,3837,Defender,500000.0
 584231,Egor Teslenko,2698,Defender,2800000.0
@@ -8045,7 +8045,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 590773,Hamdi Akujobi,798,Defender,300000.0
 590777,Guus Offerhaus,1434,Defender,800000.0
 590835,Victor Lind,1059,Attack,2000000.0
-590841,Migouel Alfarela,255,Attack,600000.0
+590841,Migouel Alfarela,605,Attack,600000.0
 590914,Bandiougou Fadiga,1158,Midfield,150000.0
 590926,Salem M'Bakata,2832,Defender,400000.0
 591007,Savo Raskovic,33328,Midfield,150000.0
@@ -8257,7 +8257,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 605167,Oisin Smyth,465,Midfield,325000.0
 605184,Jean-Clair Todibo,379,Defender,22000000.0
 605265,Louis Oppie,35,Defender,2500000.0
-605266,Yalçın Kayan,7160,Midfield,1000000.0
+605266,Yalçın Kayan,152,Midfield,1000000.0
 605268,Igor Matanovic,60,Attack,22000000.0
 605395,Casper Widell,798,Defender,1500000.0
 605396,Samuel Dahl,294,Defender,13000000.0
@@ -8272,7 +8272,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 605780,Dawid Kocyla,6107,Midfield,300000.0
 606136,Danilo Boza,828,Defender,1200000.0
 606267,Matías Pellegrini,1029,Attack,1700000.0
-606389,Nikolaj Möller,1519,Attack,700000.0
+606389,Nikolaj Möller,6399,Attack,700000.0
 606526,Nikolay Titkov,2741,Midfield,1200000.0
 606570,Sergio Guerrero,15906,Midfield,300000.0
 606718,Toti,543,Defender,18000000.0
@@ -8330,7 +8330,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 610266,Marcelo Estigarribia,7097,Attack,1000000.0
 610335,Iván Jaime,4078,Midfield,4000000.0
 610336,Antoñín,6110,Attack,400000.0
-610400,William Bøving,122,Attack,3500000.0
+610400,William Bøving,39,Attack,3500000.0
 610405,Maurits Kjærgaard,409,Midfield,8000000.0
 610406,Gustav Grubbe,173,Midfield,350000.0
 610414,Saeed Issah,58049,Defender,150000.0
@@ -8413,9 +8413,9 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 615599,Vuk Bogdanovic,6621,Defender,150000.0
 615602,Ilija Babic,15276,Attack,500000.0
 615618,Santiago Eneme,197,Midfield,2300000.0
-615639,Milos Pantovic,3137,Attack,2500000.0
+615639,Milos Pantovic,265,Attack,2500000.0
 615642,Uros Drezgic,2698,Defender,250000.0
-615650,Valentin Paltsev,75231,Defender,3000000.0
+615650,Valentin Paltsev,16704,Defender,3000000.0
 615653,William Milovanovic,7009,Midfield,800000.0
 615667,Prestige Mboungou,3137,Attack,1000000.0
 615930,Matei Ilie,7769,Defender,2500000.0
@@ -8491,7 +8491,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 620312,Moussa Cissé,26,Defender,500000.0
 620313,Lucas Gourna-Douath,738,Midfield,6000000.0
 620317,Brayann Pereira,467,Defender,1000000.0
-620318,Rocco Ascone,2778,Midfield,400000.0
+620318,Rocco Ascone,1011,Midfield,400000.0
 620322,Malo Gusto,631,Defender,35000000.0
 620368,Ostap Prytula,48726,Midfield,600000.0
 620477,Kaio Jorge,609,Attack,25000000.0
@@ -8571,7 +8571,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 624690,Manu Koné,12,Midfield,50000000.0
 624698,Pim Saathof,1435,Defender,75000.0
 624751,Lyall Cameron,370,Midfield,1200000.0
-624808,Ilir Krasniqi,48332,Defender,1000000.0
+624808,Ilir Krasniqi,53646,Defender,1000000.0
 624898,Hayato Teruyama,23581,Defender,600000.0
 624900,Keita Takahata,23581,Defender,375000.0
 624913,Parfait Guiagon,172,Attack,5000000.0
@@ -8601,7 +8601,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 626693,Andrés Llinás,2350,Defender,1400000.0
 626724,João Pedro,631,Attack,80000000.0
 626764,Livano Comenencia,260,Defender,500000.0
-626771,Luka Stankovski,4645,Midfield,400000.0
+626771,Luka Stankovski,48332,Midfield,400000.0
 626801,Ivan Nikolov,5817,Midfield,400000.0
 626854,Kevin Höög Jansson,2431,Midfield,400000.0
 626899,Baba Alhassan,301,Midfield,750000.0
@@ -8614,9 +8614,9 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 627141,Calvin Harris,4284,Attack,800000.0
 627143,Ronan Wynne,118373,Defender,150000.0
 627183,Benji Michel,3535,Attack,350000.0
-627196,Franck Surdez,157,Attack,900000.0
+627196,Franck Surdez,321,Attack,900000.0
 627200,Tayvon Gray,40058,Defender,3000000.0
-627205,Griffin Yow,968,Attack,2000000.0
+627205,Griffin Yow,626,Attack,2000000.0
 627207,Ricardo Pepi,383,Attack,30000000.0
 627211,David Rodríguez,40188,Midfield,250000.0
 627212,Antino Lopez,9636,Defender,300000.0
@@ -8755,7 +8755,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 634815,Anderson Ceará,37255,Midfield,750000.0
 634844,Benicio Peña,5817,Goalkeeper,50000.0
 634859,Sho Fukuda,206,Attack,1200000.0
-634972,Nikola Stankovic,6621,Defender,1200000.0
+634972,Nikola Stankovic,159,Defender,1200000.0
 635021,Katsuhiro Nakayama,1066,Midfield,700000.0
 635107,Javier Ferreira,14602,Attack,50000.0
 635146,Kristijan Pavicic,456,Defender,200000.0
@@ -8785,7 +8785,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 636800,Ian Murphy,1247,Defender,1000000.0
 637146,DeJuan Jones,218,Defender,2500000.0
 637225,Jack Skahan,218,Midfield,500000.0
-637271,Milan Iloski,2778,Attack,3000000.0
+637271,Milan Iloski,25467,Attack,3000000.0
 637273,Mohammed Kamara,7769,Attack,800000.0
 637359,Josh Bauer,63966,Defender,400000.0
 637446,Alistair Johnston,371,Defender,8000000.0
@@ -8925,7 +8925,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 644798,Sean Nealis,2440,Defender,1200000.0
 645137,Tomer Yosefi,53646,Midfield,400000.0
 645173,Manfred Ugalde,232,Attack,12000000.0
-645588,Tomás Händel,2420,Midfield,6000000.0
+645588,Tomás Händel,159,Midfield,6000000.0
 645589,Elias Achouri,190,Attack,3000000.0
 645602,Lucas Arcanjo,2125,Goalkeeper,2500000.0
 645686,Lamare Bogarde,405,Midfield,18000000.0
@@ -8964,13 +8964,13 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 646782,Mamoudou Karamoko,312,Attack,750000.0
 646824,Manuel Ángel,418,Midfield,5000000.0
 646829,Nathaniel Adjei,1158,Defender,1500000.0
-646894,Sergey Pryakhin,2741,Midfield,1200000.0
+646894,Sergey Pryakhin,3725,Midfield,1200000.0
 646991,Robin Roefs,289,Goalkeeper,28000000.0
 647098,André Paulo,2521,Goalkeeper,100000.0
 647125,Andrézinho,4959,Attack,700000.0
 647172,Alagy Oliveira,84122,Defender,150000.0
-647235,Cade Cowell,6711,Attack,3800000.0
-647280,Kieron Bowie,903,Attack,7000000.0
+647235,Cade Cowell,623,Attack,3800000.0
+647280,Kieron Bowie,276,Attack,7000000.0
 647281,Dylan Tait,1191,Midfield,800000.0
 647384,Thelo Aasgaard,124,Midfield,2800000.0
 647435,Tyrhys Dolan,714,Attack,10000000.0
@@ -9023,7 +9023,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 650824,Jhon Meléndez,11648,Attack,200000.0
 650832,Daniel Rivera,11854,Defender,400000.0
 650833,Daniel Ruiz,2350,Attack,900000.0
-650861,Díber Cambindo,1146,Attack,4500000.0
+650861,Díber Cambindo,4941,Attack,4500000.0
 650863,Brayan Ceballos,626,Defender,1800000.0
 650966,Samuele Vignato,144,Midfield,2000000.0
 650989,Simone Scaglia,506,Goalkeeper,25000.0
@@ -9071,7 +9071,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 652633,Lewis Neilson,1191,Defender,600000.0
 652672,Kai Fotheringham,1519,Attack,350000.0
 652707,Harlen Castillo,8172,Goalkeeper,350000.0
-652758,Silvio Ilinkovic,144,Midfield,150000.0
+652758,Silvio Ilinkovic,599,Midfield,150000.0
 652948,Nicolás Cordero,12301,Attack,300000.0
 652968,Carlos Villalba,12454,Midfield,450000.0
 652996,Said Hamulic,2118,Attack,400000.0
@@ -9135,7 +9135,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 655420,Jordan Kadiri,9010,Attack,250000.0
 655427,Edwin Laszo,38628,Midfield,100000.0
 655456,Saba Sazonov,416,Defender,800000.0
-655470,Manolis Pavlis,4603,Midfield,50000.0
+655470,Manolis Pavlis,3385,Midfield,50000.0
 655488,Gabriel Martinelli,11,Attack,45000000.0
 655525,Yeferson Paz,6574,Defender,500000.0
 655631,Andrés Salazar,20590,Goalkeeper,75000.0
@@ -9198,14 +9198,14 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 658529,Maxwell Woledzi,63966,Defender,3000000.0
 658530,Jonas Jensen-Abbew,678,Defender,750000.0
 658531,Mohamed Diomandé,124,Midfield,7000000.0
-658533,Abu Francis,520,Midfield,2000000.0
+658533,Abu Francis,415,Midfield,2000000.0
 658534,Lasso Coulibaly,290,Attack,800000.0
 658536,Simon Adingra,289,Attack,22000000.0
 658543,Sefer Emini,5817,Midfield,800000.0
 658674,Luan Patrick,2431,Defender,2000000.0
 658678,Christian,609,Midfield,12000000.0
 658713,Tornike Morchiladze,144,Attack,350000.0
-658730,Kajetan Szmyt,168,Attack,600000.0
+658730,Kajetan Szmyt,2300,Attack,600000.0
 658737,Mor Ndiaye,324,Midfield,350000.0
 658776,Seung-wook Park,1062,Defender,750000.0
 658815,Nodar Lominadze,1465,Midfield,700000.0
@@ -9274,7 +9274,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 661171,Willian Pacho,583,Defender,80000000.0
 661205,Daniel Karlsbakk,10217,Attack,4500000.0
 661206,Seedy Jatta,122,Attack,1000000.0
-661207,Oscar Bobb,281,Attack,28000000.0
+661207,Oscar Bobb,931,Attack,28000000.0
 661208,Leo Hjelde,289,Defender,1500000.0
 661212,Mathias Løvik,449,Defender,4000000.0
 661243,Diego Duarte,110302,Attack,250000.0
@@ -9296,7 +9296,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 662335,Cristian,2423,Goalkeeper,75000.0
 662415,Vladislav Morozov,8024,Attack,300000.0
 662446,Juan Castillo,2420,Goalkeeper,500000.0
-662451,José Caicedo,7633,Midfield,3500000.0
+662451,José Caicedo,4291,Midfield,3500000.0
 662453,Dylan Borrero,2352,Attack,1000000.0
 662458,Andrés Arroyo,32041,Midfield,1200000.0
 662493,Ryotaro Tsunoda,3828,Defender,500000.0
@@ -9457,7 +9457,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 670103,Andreas Schjelderup,294,Attack,30000000.0
 670105,Alwande Roaldsøy,468,Midfield,800000.0
 670111,Dennis Gjengaar,623,Attack,1000000.0
-670116,Isak Hansen-Aarøen,86,Midfield,600000.0
+670116,Isak Hansen-Aarøen,467,Midfield,600000.0
 670119,Victor Loturi,4078,Midfield,1200000.0
 670168,Emeka Eneli,6643,Midfield,2000000.0
 670185,Luis Sánchez,2407,Defender,800000.0
@@ -9465,7 +9465,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 670566,Augusto Schott,3938,Defender,1200000.0
 670681,João Neves,583,Midfield,140000000.0
 670683,Hugo Félix,7179,Midfield,800000.0
-670688,Youssef Chermiti,29,Attack,15000000.0
+670688,Youssef Chermiti,124,Attack,15000000.0
 670710,André Gomes,2521,Goalkeeper,3000000.0
 670711,Diogo Pinto,2431,Goalkeeper,300000.0
 670713,Diogo Monteiro,8024,Defender,300000.0
@@ -9500,7 +9500,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 671548,Lukas Ambros,428,Midfield,5000000.0
 671572,Wagner Leonardo,210,Defender,3000000.0
 671590,Daouda Guindo,3911,Defender,4500000.0
-671591,Dorgeles Nene,409,Attack,20000000.0
+671591,Dorgeles Nene,36,Attack,20000000.0
 671593,Mamady Diambou,409,Midfield,1500000.0
 671594,Kamory Doumbia,3911,Midfield,9000000.0
 671657,Ricardinho,49283,Attack,1000000.0
@@ -9525,7 +9525,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 672287,Filip Borowski,6112,Defender,150000.0
 672292,João Lucas,10997,Defender,1500000.0
 672314,Apostolos Apostolopoulos,6418,Defender,450000.0
-672381,Jonathan Rowe,244,Attack,28000000.0
+672381,Jonathan Rowe,1025,Attack,28000000.0
 672382,Mansor Al-Beshe,50531,Midfield,200000.0
 672388,Radhi Al-Otaibi,7732,Defender,350000.0
 672391,Ali Majrashi,18487,Defender,1400000.0
@@ -9533,7 +9533,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 672597,Ibrahim Olawoyin,126,Midfield,2200000.0
 672616,Jan Jurcec,3592,Defender,1500000.0
 672620,Fuchi Honda,593,Midfield,300000.0
-672803,Bertuğ Yıldırım,273,Attack,7000000.0
+672803,Bertuğ Yıldırım,6890,Attack,7000000.0
 672933,Yaw Ackah,3205,Midfield,300000.0
 673067,Elias Olsson,4000,Defender,400000.0
 673069,Isak Bjerkebo,7945,Attack,800000.0
@@ -9635,7 +9635,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 679414,Antonio Satriano,1304,Attack,100000.0
 679423,Tarik Muharemović,6574,Defender,25000000.0
 679597,Casper Terho,468,Attack,1000000.0
-679709,Steve Kapuadi,255,Defender,2500000.0
+679709,Steve Kapuadi,88,Defender,2500000.0
 679865,Dominic Vincze,4467,Defender,800000.0
 679903,Ryoya Morishita,255,Midfield,2000000.0
 679904,Tsuyoshi Ogashiwa,6631,Attack,300000.0
@@ -9676,7 +9676,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 683545,Wojciech Kamiński,6110,Midfield,150000.0
 683549,Yoshiki Torikai,21975,Midfield,650000.0
 683554,Yuki Hayasaka,9598,Goalkeeper,150000.0
-683571,Tolu Arokodare,1184,Attack,20000000.0
+683571,Tolu Arokodare,543,Attack,20000000.0
 683620,Antoni Milambo,1148,Midfield,15000000.0
 683625,Jacen Russell-Rowe,415,Attack,3000000.0
 683804,Asbjørn Bøndergaard,1177,Attack,200000.0
@@ -9753,7 +9753,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 687800,Muhamed Buljubasic,126,Midfield,1500000.0
 687923,Kirill Danilin,71985,Attack,600000.0
 687970,Jiro Nakamura,596,Attack,100000.0
-688019,Lukas Björklund,5817,Midfield,800000.0
+688019,Lukas Björklund,1092,Midfield,800000.0
 688042,Markus Karlsson,1059,Midfield,4500000.0
 688207,Nazareno Colombo,1444,Defender,2800000.0
 688593,Santiago Ramos Mingo,10010,Defender,12000000.0
@@ -9782,7 +9782,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 689837,Luis Gutiérrez,4961,Attack,350000.0
 690024,Aldo López,1403,Midfield,2500000.0
 690124,Daniel Rivas,110302,Defender,500000.0
-690246,Francis Momoh,63007,Attack,200000.0
+690246,Francis Momoh,242,Attack,200000.0
 690273,Bernardo Vital,2300,Defender,3000000.0
 690469,Amaury García,3711,Midfield,1500000.0
 690533,César Araújo,7055,Midfield,4000000.0
@@ -9827,7 +9827,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 692756,Peter Kiedl,266,Attack,300000.0
 692807,Ivan Gutesa,159,Goalkeeper,800000.0
 692997,Oleksiy Sydorov,55686,Attack,100000.0
-693037,Ayumu Ohata,2727,Defender,450000.0
+693037,Ayumu Ohata,1022,Defender,450000.0
 693092,Belmin Beganovic,122,Attack,1000000.0
 693101,Jonas Mayer,266,Midfield,800000.0
 693357,Hugo Vandermersch,257,Defender,1200000.0
@@ -9888,7 +9888,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 697402,Carlos Arce,25184,Midfield,25000.0
 697405,Iván Tapia,25184,Midfield,1200000.0
 697418,Eric Tovo,19775,Defender,50000.0
-697437,Bartłomiej Kłudka,168,Defender,250000.0
+697437,Bartłomiej Kłudka,4000,Defender,250000.0
 697468,Mariusz Fornalczyk,88,Attack,900000.0
 697511,Ante Suto,903,Attack,700000.0
 697520,Santos,7006,Attack,450000.0
@@ -9907,10 +9907,10 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 698164,Freddie Potts,379,Midfield,10000000.0
 698259,Thomas Kristensen,410,Defender,12000000.0
 698323,Oscar Salomón,1286,Defender,1500000.0
-698536,Viktor Radojević,3137,Defender,1500000.0
+698536,Viktor Radojević,432,Defender,1500000.0
 698537,Vukasin Djurdjevic,669,Defender,1000000.0
 698539,Mateja Stjepanović,979,Midfield,3000000.0
-698540,Matija Gluscevic,4645,Attack,650000.0
+698540,Matija Gluscevic,7732,Attack,650000.0
 698542,Mihajlo Petkovic,4633,Midfield,1300000.0
 698544,Marko Velickovic,448,Midfield,800000.0
 698548,Marko Lazetić,370,Attack,1000000.0
@@ -10055,7 +10055,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 706963,Han-beom Lee,865,Defender,3000000.0
 706965,Sung-wook Hong,35759,Defender,300000.0
 706966,Seung-hyun Yu,35759,Defender,50000.0
-707063,Malick Mbaye,347,Attack,400000.0
+707063,Malick Mbaye,3508,Attack,400000.0
 707153,Matías Fernández,12179,Midfield,3000000.0
 707159,Jarne Steuckers,1184,Attack,5000000.0
 707217,Alban Taipi,87883,Attack,200000.0
@@ -10072,11 +10072,11 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 707546,Cristian Makaté,3948,Attack,200000.0
 707548,Bela Dumrath,257,Goalkeeper,100000.0
 707572,Pau Víctor,1075,Attack,15000000.0
-707621,Tuur Rommens,968,Defender,7000000.0
+707621,Tuur Rommens,124,Defender,7000000.0
 707657,Karim Sow,527,Defender,5000000.0
-707731,Jakub Kristan,5544,Midfield,300000.0
+707731,Jakub Kristan,13726,Midfield,300000.0
 707759,Lars Villiger,434,Attack,1200000.0
-707802,Nachon Nsingi,2727,Attack,300000.0
+707802,Nachon Nsingi,3901,Attack,300000.0
 707803,Desmond Acquah,9010,Midfield,250000.0
 707804,Célestin De Schrevel,3901,Goalkeeper,200000.0
 707844,Mandela Keita,130,Midfield,20000000.0
@@ -10152,7 +10152,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 711715,Jung-hoon Kim,21459,Goalkeeper,100000.0
 711866,Viktoras Sakalidis,3385,Goalkeeper,50000.0
 711969,Lorenz Assignon,79,Defender,9000000.0
-711976,Andy Diouf,826,Midfield,20000000.0
+711976,Andy Diouf,46,Midfield,20000000.0
 711980,Guéla Doué,667,Defender,20000000.0
 711996,Warmed Omari,41,Defender,4000000.0
 711999,Lesley Ugochukwu,1132,Midfield,22000000.0
@@ -10195,7 +10195,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 717118,Darlin Yongwa,1158,Defender,5000000.0
 717198,Danylo Udod,660,Defender,150000.0
 717199,Bogdan Slyubyk,1496,Defender,600000.0
-717203,Ivan Losenko,87883,Midfield,200000.0
+717203,Ivan Losenko,4078,Midfield,200000.0
 717329,Nicolò Tresoldi,2282,Attack,25000000.0
 717390,Anton Tsarenko,4000,Midfield,300000.0
 717391,Maksym Melnychenko,53646,Midfield,300000.0
@@ -10214,9 +10214,9 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 718123,Samuel Nongoh,26459,Attack,100000.0
 718152,Otso Liimatta,1011,Midfield,800000.0
 718195,Ismael Sierra,1050,Defender,200000.0
-718201,Kevin Carlos,26,Attack,4000000.0
+718201,Kevin Carlos,417,Attack,4000000.0
 718206,Lucas Varaldo,31284,Attack,250000.0
-718303,Ernest Poku,1090,Attack,25000000.0
+718303,Ernest Poku,15,Attack,25000000.0
 718312,Hamzat Ojediran,1247,Midfield,3000000.0
 718318,Ibrahim Said,987,Attack,2000000.0
 718408,Dmytro Kapinus,55686,Defender,400000.0
@@ -10238,7 +10238,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 719646,Bernardo,7179,Goalkeeper,5000000.0
 719652,Oleksandr Martynyuk,55686,Defender,1500000.0
 719672,Adedire Mebude,126,Attack,1500000.0
-719673,Ben Gannon-Doak,31,Attack,15000000.0
+719673,Ben Gannon-Doak,989,Attack,15000000.0
 719677,Murray Johnson,903,Goalkeeper,100000.0
 719685,Finn Yeats,1191,Midfield,500000.0
 719926,Áron Csongvai,272,Midfield,1500000.0
@@ -10248,7 +10248,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 720162,Justin Diehl,79,Attack,1200000.0
 720281,Nikita Lobov,2698,Defender,1000000.0
 720286,Aleksey Batrakov,932,Midfield,28000000.0
-720287,Danila Kozlov,16704,Midfield,3000000.0
+720287,Danila Kozlov,2410,Midfield,3000000.0
 720294,Lautaro Díaz,221,Attack,1500000.0
 720518,Roberto Fernández,714,Attack,10000000.0
 720716,Franco Pardo,1444,Defender,2000000.0
@@ -10286,7 +10286,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 723836,Adrian Caragea,312,Attack,450000.0
 723853,Erick Noriega,210,Midfield,5000000.0
 724023,Ondrej Kukucka,715,Defender,325000.0
-724025,Matej Sin,377,Midfield,3000000.0
+724025,Matej Sin,1090,Midfield,3000000.0
 724031,Angelos Angelopoulos,2441,Goalkeeper,100000.0
 724033,Manolis Smpokos,30120,Defender,75000.0
 724034,Athanasios Karamanis,3060,Midfield,350000.0
@@ -10381,7 +10381,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 728609,Vojtech Stransky,697,Midfield,1500000.0
 728615,Martin Subert,5546,Midfield,450000.0
 728626,Dalibor Vecerka,814,Defender,900000.0
-728635,Filip Prebsl,5546,Defender,900000.0
+728635,Filip Prebsl,13726,Defender,900000.0
 728649,Tadeas Stoppen,2311,Goalkeeper,200000.0
 728679,Tomas Rigo,377,Midfield,4000000.0
 728703,Krystof Lichtenberg,814,Goalkeeper,50000.0
@@ -10400,7 +10400,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 729356,Alejandro Martínez,2063,Attack,600000.0
 729587,Bruno Leonardo,17776,Defender,400000.0
 729638,Oleksandr Kemkin,3592,Goalkeeper,1000000.0
-729781,Vladyslav Veleten,48332,Attack,1000000.0
+729781,Vladyslav Veleten,53646,Attack,1000000.0
 729814,Georges Mikautadze,1050,Attack,30000000.0
 729880,Nikola Jovanovic,59358,Attack,700000.0
 730142,Min-woo Seo,21459,Midfield,600000.0
@@ -10447,7 +10447,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 734395,Kang-hee Lee,14,Midfield,500000.0
 734424,Luca Stephenson,1519,Defender,1000000.0
 734487,Calem Nieuwenhof,43,Midfield,800000.0
-734676,Jonas Adjetey,26,Defender,6000000.0
+734676,Jonas Adjetey,82,Defender,6000000.0
 734761,Sebastian Berhalter,6321,Midfield,8000000.0
 734799,Prince Adu,941,Attack,3000000.0
 735051,Amine El Ouazzani,1075,Attack,2500000.0
@@ -10474,7 +10474,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 736777,Alexandros Maskanakis,3385,Attack,200000.0
 736962,Simen Vidtun Nilsen,1100,Goalkeeper,700000.0
 737125,Jeremy Márquez,3711,Midfield,7000000.0
-737821,Patrick de Paula,537,Midfield,2500000.0
+737821,Patrick de Paula,10997,Midfield,2500000.0
 737892,Renzo Orihuela,12454,Defender,550000.0
 737920,Bruno Barticciotto,3938,Attack,2000000.0
 738154,Christopher Nwaeze,10690,Defender,200000.0
@@ -10492,7 +10492,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 739675,Bryce Duke,114977,Midfield,1200000.0
 739769,Ilan Kebbal,10004,Attack,12000000.0
 740085,Ênio,17776,Attack,800000.0
-740102,Mateja Djordjević,3137,Defender,1000000.0
+740102,Mateja Djordjević,72309,Defender,1000000.0
 740159,David Sousa,3268,Defender,1000000.0
 740164,Oscar Mason,118373,Goalkeeper,200000.0
 740272,Fintelman,2125,Goalkeeper,100000.0
@@ -10501,7 +10501,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 740501,Gabriel Xavier,10010,Defender,4000000.0
 740555,Matej Cechal,266,Goalkeeper,100000.0
 740558,Roman Horak,5544,Midfield,350000.0
-740574,Jordán Carrillo,1403,Attack,8000000.0
+740574,Jordán Carrillo,7633,Attack,8000000.0
 740584,Pavel Gaszczyk,450,Midfield,200000.0
 740585,Stepan Misek,1496,Midfield,450000.0
 740596,Cláudio Braga,43,Attack,7000000.0
@@ -10571,7 +10571,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 743381,Jorne Spileers,2282,Defender,3000000.0
 743384,Chemsdine Talbi,289,Attack,25000000.0
 743386,Malick Fofana,1041,Attack,30000000.0
-743387,Stanis Idumbo,368,Midfield,4000000.0
+743387,Stanis Idumbo,162,Midfield,4000000.0
 743390,Brahim Ghalidi,132,Attack,175000.0
 743395,Noah Mbamba,9010,Midfield,2000000.0
 743413,Nico O'Reilly,281,Defender,70000000.0
@@ -10590,7 +10590,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 743594,Matheus Nascimento,1061,Attack,2000000.0
 743597,Matheus França,978,Midfield,6000000.0
 743598,Ângelo,18544,Attack,15000000.0
-743599,Emersonn,1467,Attack,8000000.0
+743599,Emersonn,415,Attack,8000000.0
 743600,Andrey Santos,631,Midfield,40000000.0
 743627,Jewison Bennette,63007,Attack,600000.0
 743629,Josimar Alcócer,968,Attack,3000000.0
@@ -10631,7 +10631,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 745349,Léo Gaúcho,22171,Attack,350000.0
 745416,Ethan Cox,875,Goalkeeper,150000.0
 745451,Brandan Craig,4078,Defender,400000.0
-745454,Tony Leone,2407,Defender,350000.0
+745454,Tony Leone,7633,Defender,350000.0
 745461,Luca Koleosho,714,Attack,6000000.0
 745596,Batuhan Yavuz,11282,Midfield,50000.0
 745927,Kevin Serna,2462,Attack,5000000.0
@@ -10769,7 +10769,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 765743,Dies Janse,202,Defender,6500000.0
 765944,Si-hoo Hong,6505,Midfield,150000.0
 765975,Hussein Carneil,1011,Midfield,200000.0
-766258,Kaio César,1114,Attack,4000000.0
+766258,Kaio César,199,Attack,4000000.0
 766412,Théo Le Bris,1158,Midfield,5000000.0
 766552,Alberto Flores,368,Goalkeeper,300000.0
 766583,Kike Salas,368,Defender,14000000.0
@@ -10785,7 +10785,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 772843,Jersson González,11648,Attack,800000.0
 772978,Cheol-woo Park,6505,Defender,350000.0
 773062,Robin Dzabic,3641,Midfield,350000.0
-773961,Oleg Fedor,85465,Midfield,1200000.0
+773961,Oleg Fedor,53646,Midfield,1200000.0
 774067,Igor Gorbach,10690,Attack,400000.0
 774552,Denys Slyusar,48726,Defender,400000.0
 774771,Malamine Efekele,257,Attack,500000.0
@@ -10835,7 +10835,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 785208,Kento Hashimoto,6631,Defender,500000.0
 785353,Pablo Ibáñez,1108,Midfield,4000000.0
 785579,Axel Urie,33328,Attack,350000.0
-786000,Pável Pérez,1146,Attack,2800000.0
+786000,Pável Pérez,1804,Attack,2800000.0
 786187,Mihai Udrea,301,Goalkeeper,50000.0
 786436,Ismaël Doukouré,667,Defender,20000000.0
 786613,Gustav Friberg,1011,Defender,250000.0
@@ -10876,7 +10876,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 790669,Kayne van Oevelen,724,Goalkeeper,2000000.0
 790733,Emil Gazdov,35,Goalkeeper,175000.0
 790889,Ondrej Mrozek,13726,Goalkeeper,25000.0
-790965,Elias Hansborg,173,Attack,100000.0
+790965,Elias Hansborg,5776,Attack,100000.0
 791528,Telmo Arcanjo,2420,Attack,3000000.0
 791721,Kawê,8793,Attack,300000.0
 792155,Aydarus Abukar,1118,Midfield,150000.0
@@ -10892,7 +10892,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 793509,Mamadou Maiga,49702,Midfield,700000.0
 793702,Tristan van Gilst,1304,Attack,350000.0
 793774,Marcelo Alves,41231,Defender,800000.0
-793873,Mads Agger,5817,Attack,1200000.0
+793873,Mads Agger,324,Attack,1200000.0
 793957,Reed Baker-Whiting,63966,Defender,800000.0
 794116,Ayoub Jabbari,51772,Attack,1500000.0
 794159,Aske Andrésen,1177,Goalkeeper,250000.0
@@ -10943,7 +10943,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 796973,Lucas Monzón,11854,Defender,550000.0
 797100,Octavian Popescu,301,Attack,600000.0
 797414,Owen Wolff,72309,Midfield,4000000.0
-797570,Veljko Ilić,3137,Goalkeeper,1000000.0
+797570,Veljko Ilić,88,Goalkeeper,1000000.0
 797572,Stefan Lekovic,2431,Defender,2500000.0
 797594,Timur Abdrashitov,16704,Attack,100000.0
 797623,Matteo de Brienne,7009,Defender,500000.0
@@ -10959,7 +10959,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 798248,Răzvan Tănasă,29831,Attack,850000.0
 798288,Savo Susic,8819,Defender,100000.0
 798404,Alidu Seidu,273,Defender,6000000.0
-798507,Ángel Zapata,4961,Midfield,800000.0
+798507,Ángel Zapata,13353,Midfield,800000.0
 798687,Antony,4291,Attack,5000000.0
 798819,Jesper Grundt,1293,Midfield,500000.0
 798925,Fodé Doucouré,738,Defender,2000000.0
@@ -11001,7 +11001,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 801961,Janus Seehusen,5619,Midfield,300000.0
 802143,Isaac Boehmer,6321,Goalkeeper,250000.0
 802221,Brooklyn Kabongolo,1241,Defender,25000.0
-802512,Julius Beck,122,Midfield,500000.0
+802512,Julius Beck,1101,Midfield,500000.0
 802515,Noah Nartey,1041,Midfield,15000000.0
 802516,Noah Sahsah,195,Attack,400000.0
 802547,Lasse Flø,443,Defender,750000.0
@@ -11020,7 +11020,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 803401,Ryan Andrews,452,Defender,2000000.0
 803552,Abraham Bass,8590,Midfield,250000.0
 803608,Carlos Sánchez,4035,Defender,3000000.0
-803933,Luca Pazourek,14,Defender,500000.0
+803933,Luca Pazourek,4467,Defender,500000.0
 803951,Luka Izderic,7567,Midfield,700000.0
 803967,Sanel Saljic,14,Midfield,2000000.0
 804034,Valentin Sulzbacher,409,Midfield,1000000.0
@@ -11105,7 +11105,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 808901,Leandro Frroku,6676,Midfield,200000.0
 808971,Denys Ndukve,26459,Attack,600000.0
 809157,Luka Dajcer,11194,Defender,450000.0
-809240,Robert Sălceanu,9465,Defender,300000.0
+809240,Robert Sălceanu,455,Defender,300000.0
 809242,Yann Massombo,3551,Attack,800000.0
 809498,Luca Kerber,2036,Midfield,2000000.0
 809617,Léo Antônio,15276,Midfield,150000.0
@@ -11272,7 +11272,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 825835,Pedro Santos,3329,Attack,600000.0
 825960,Gísli Thórdarson,238,Midfield,700000.0
 825994,Jakub Jezierski,2311,Midfield,600000.0
-826103,Alexandr Sojka,1897,Midfield,2300000.0
+826103,Alexandr Sojka,941,Midfield,2300000.0
 826224,Arnau Martínez,12321,Defender,10000000.0
 826462,Antonio Carrera,7055,Goalkeeper,25000.0
 826527,Felipe Zenobio,11831,Goalkeeper,3500000.0
@@ -11327,10 +11327,10 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 832162,Carlos Lucumí,10093,Attack,450000.0
 832308,Miguel Gómez,6711,Defender,1200000.0
 832326,Romualdas Jansonas,8024,Attack,400000.0
-832340,Robert Morales,1804,Attack,5500000.0
+832340,Robert Morales,7633,Attack,5500000.0
 833115,Franco Romero,1804,Midfield,6500000.0
 833130,Ignacio Russo,11831,Attack,4000000.0
-833268,Alonso Aceves,4035,Defender,2000000.0
+833268,Alonso Aceves,2407,Defender,2000000.0
 833269,René López,4035,Defender,450000.0
 833270,Eduardo Mustre,5662,Attack,25000.0
 833271,Antonio Sánchez,8590,Goalkeeper,400000.0
@@ -11359,7 +11359,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 835546,Hasip Korkmazyürek,385,Midfield,50000.0
 835677,Manuel Romero,1829,Attack,350000.0
 835775,Ayumu Yokoyama,1184,Attack,1500000.0
-836196,Matyas Vojta,5546,Attack,3000000.0
+836196,Matyas Vojta,197,Attack,3000000.0
 836251,Fernando Román,2402,Defender,450000.0
 836252,Manuel Panaro,1106,Attack,2000000.0
 836253,Siro Rosané,14602,Midfield,600000.0
@@ -11399,10 +11399,10 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 839973,Dino Grozdanic,6676,Defender,250000.0
 840008,Lachlan Rose,5551,Attack,550000.0
 840101,Thiago Nuss,653,Attack,1500000.0
-840149,Matija Frigan,968,Attack,7000000.0
+840149,Matija Frigan,130,Attack,7000000.0
 840362,Naohiro Sugiyama,672,Attack,350000.0
 840431,Gustavo,776,Midfield,500000.0
-840538,Christ Afalna,29700,Attack,500000.0
+840538,Christ Afalna,58049,Attack,500000.0
 840687,Luís Semedo,979,Attack,600000.0
 840688,Malcolm Viltard,9010,Midfield,1500000.0
 840764,Bruno Cabrera,1286,Defender,700000.0
@@ -11450,7 +11450,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 843931,Timipere Johnson Eboh,30120,Midfield,600000.0
 844242,Gonzalo Maffini,14602,Defender,150000.0
 844373,Borys Krushynskyi,53646,Midfield,1500000.0
-844375,Leon Belcar,599,Midfield,650000.0
+844375,Leon Belcar,11194,Midfield,650000.0
 844516,Luis Vázquez,58,Attack,2500000.0
 844534,Si-hyeon Gong,6502,Goalkeeper,50000.0
 844566,Aziz Kayondo,697,Defender,1000000.0
@@ -11460,7 +11460,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 844791,Ezequiel Cannavo,1444,Defender,3000000.0
 844797,Flaco López,1023,Attack,25000000.0
 844800,Antony Alonso,19775,Attack,1000000.0
-844946,Moreno Zivkovic,419,Defender,350000.0
+844946,Moreno Zivkovic,456,Defender,350000.0
 845277,Dominik Biniek,15906,Midfield,100000.0
 845289,James McConnell,31,Midfield,2000000.0
 845559,Nemanja Vidojevic,59358,Defender,650000.0
@@ -11512,7 +11512,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 849520,Santiago Castro,1025,Attack,32000000.0
 849534,Tobías Rubio,1444,Defender,300000.0
 849582,Agustín Giay,1023,Defender,10000000.0
-849858,Milos Popovic,448,Midfield,650000.0
+849858,Milos Popovic,33328,Midfield,650000.0
 850132,Montader Madjed,1059,Attack,3000000.0
 850341,Ever Meza,22902,Midfield,250000.0
 850433,Mateo Seoane,1106,Midfield,450000.0
@@ -11660,7 +11660,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 863919,Yvan Dibango,3592,Defender,1300000.0
 864112,Başar Önal,467,Attack,7000000.0
 864120,James Ampofo,267,Attack,300000.0
-864306,Rafik Belghali,354,Defender,7000000.0
+864306,Rafik Belghali,276,Defender,7000000.0
 864370,Alexandre Stanic,172,Attack,200000.0
 864621,Dmitriy Aleksandrov,121,Midfield,350000.0
 864665,Henry Atola Meja,272,Midfield,50000.0
@@ -11784,7 +11784,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 875328,Biel,28844,Attack,4000000.0
 875332,Arthur Chaves,533,Defender,5000000.0
 875334,Semih Kılıçsoy,114,Attack,11000000.0
-875337,Demir Ege Tıknaz,114,Midfield,8000000.0
+875337,Demir Ege Tıknaz,1075,Midfield,8000000.0
 875511,Paulo Victor,2423,Defender,800000.0
 875581,Adrian Blake,200,Attack,2000000.0
 875608,Laurits Pedersen,5724,Midfield,1000000.0
@@ -11807,7 +11807,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 876874,Vini Paulista,776,Midfield,1000000.0
 876889,Yuber Quiñones,9811,Attack,450000.0
 877118,Martin Georgiev,2441,Defender,2000000.0
-877124,Rosen Bozhinov,1096,Defender,4000000.0
+877124,Rosen Bozhinov,4172,Defender,4000000.0
 877139,Alberto Costa,720,Defender,18000000.0
 877140,Gonçalo Nogueira,2420,Midfield,4000000.0
 877208,Adrián Fernández,1444,Midfield,700000.0
@@ -11828,7 +11828,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 878219,Ramiro Di Luciano,2410,Defender,800000.0
 878220,Lautaro Ríos,830,Midfield,450000.0
 878242,Liam Gillion,118373,Attack,300000.0
-878247,Ismahila Ouédraogo,3060,Midfield,1200000.0
+878247,Ismahila Ouédraogo,173,Midfield,1200000.0
 878416,Michalis Voriazidis,605,Midfield,200000.0
 879028,Renaldo Cephas,49702,Attack,900000.0
 879217,Kaiki,609,Defender,14000000.0
@@ -11935,7 +11935,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 889193,AZ Jackson,2300,Attack,1500000.0
 889425,Cody Baker,9636,Defender,200000.0
 889435,Obed Vargas,13,Midfield,10000000.0
-889437,Adam Kadlec,715,Defender,900000.0
+889437,Adam Kadlec,941,Defender,900000.0
 889438,Ilya Krupskyi,55686,Defender,1800000.0
 889462,Jordhy Thompson,14589,Attack,1500000.0
 889505,Max Andersson,7009,Midfield,150000.0
@@ -11977,7 +11977,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 892087,Kazper Karlsson,3641,Midfield,650000.0
 892089,Pablo Maia,585,Midfield,5000000.0
 892097,Andrusw Araujo,3592,Midfield,1200000.0
-892105,Lindon Emërllahu,7769,Midfield,2000000.0
+892105,Lindon Emërllahu,53646,Midfield,2000000.0
 892142,Jan Hlapcic,327,Goalkeeper,50000.0
 892160,Luka Vuskovic,148,Defender,60000000.0
 892168,Luka Hodak,447,Defender,800000.0
@@ -12008,7 +12008,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 894372,Henrik Skogvold,3837,Attack,800000.0
 894382,Vetle Walle Egeli,6399,Defender,1200000.0
 894532,Young,585,Goalkeeper,100000.0
-894668,Stefan Bukinac,448,Defender,3500000.0
+894668,Stefan Bukinac,452,Defender,3500000.0
 894692,Hannes Hermann,41,Goalkeeper,150000.0
 894914,Antonio Nusa,23826,Attack,32000000.0
 895074,Mahamadou Susoho,1241,Midfield,1000000.0
@@ -12023,9 +12023,9 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 895515,Simun Mikolcic,327,Midfield,500000.0
 895547,Giannis Theodosoulakis,653,Attack,700000.0
 895578,Yudai Kimura,1066,Attack,850000.0
-895581,Dusan Jovanovic,669,Attack,500000.0
+895581,Dusan Jovanovic,59358,Attack,500000.0
 895606,Ognjen Ugresic,669,Midfield,10000000.0
-895615,Haruka Motoyama,22171,Midfield,250000.0
+895615,Haruka Motoyama,3958,Midfield,250000.0
 895616,Rin Mito,596,Midfield,400000.0
 895679,Santiago Homenchenko,4035,Midfield,3000000.0
 895697,Tibault Citherlet,242,Defender,400000.0
@@ -12061,7 +12061,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 898715,Vasconcelos,1075,Midfield,1500000.0
 898721,Chissumba,2521,Defender,5000000.0
 898751,Mamadou Mbacke,82686,Defender,300000.0
-898781,Jakob Vester,1063,Midfield,700000.0
+898781,Jakob Vester,6399,Midfield,700000.0
 898807,Konstantinos Kostoulas,653,Defender,800000.0
 898812,Christos Alexiou,46,Defender,900000.0
 898885,Manolis Faitakis,653,Midfield,75000.0
@@ -12073,7 +12073,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 899868,Max Caputo,25580,Attack,800000.0
 900040,Raul Bălbărău,9465,Goalkeeper,500000.0
 900072,Philip Brittijn,385,Midfield,1600000.0
-900195,Kevin,660,Attack,25000000.0
+900195,Kevin,931,Attack,25000000.0
 900199,Gustav Lindgren,1109,Attack,600000.0
 900480,Giorgi Tabatadze,443,Defender,400000.0
 900486,Gabriel Sigua,527,Midfield,2500000.0
@@ -12115,7 +12115,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 902401,Jakob Napoleon Romsaas,172,Midfield,1200000.0
 902444,Maximiliano Zelaya,1775,Defender,10000.0
 902487,Aleksander Andresen,3837,Defender,700000.0
-902507,Werik Popó,9597,Attack,350000.0
+902507,Werik Popó,22171,Attack,350000.0
 902862,Achraf Laâziri,1041,Defender,300000.0
 902869,Rica Rocha,2420,Midfield,200000.0
 902987,Mats Seiler,452,Defender,100000.0
@@ -12127,7 +12127,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 903366,Rio Nitta,3828,Attack,200000.0
 903513,Tristan Degreef,58,Attack,3000000.0
 903556,Aleksander Hammer Kjelsen,5619,Defender,700000.0
-903611,Nilson Angulo,58,Attack,17000000.0
+903611,Nilson Angulo,289,Attack,17000000.0
 903666,Ethan Mbappé,1082,Attack,8000000.0
 903693,Senny Mayulu,583,Midfield,40000000.0
 903706,Albion Rrahmani,197,Attack,7000000.0
@@ -12318,7 +12318,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 916386,Jae-min Kim,19684,Midfield,50000.0
 916389,Joon-seob Im,6500,Goalkeeper,25000.0
 916430,Edoardo Motta,398,Goalkeeper,8000000.0
-916461,Rhys Bozinovski,970,Midfield,350000.0
+916461,Rhys Bozinovski,1304,Midfield,350000.0
 916599,Alexandre Pisano,1066,Goalkeeper,275000.0
 916601,Ryoga Kida,1030,Attack,100000.0
 916611,Haruto Suzuki,1066,Midfield,50000.0
@@ -12383,14 +12383,14 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 921532,Esapa Osong,987,Attack,150000.0
 921533,Dominik Prpić,720,Defender,4000000.0
 921542,Fraser Taylor,465,Midfield,150000.0
-921552,Filip Cuic,24575,Attack,900000.0
+921552,Filip Cuic,324,Attack,900000.0
 921553,Simun Hrgovic,447,Defender,3000000.0
 921655,Ismaël Koné,6574,Midfield,25000000.0
 921662,Charlie Tasker,1237,Defender,200000.0
 921790,Luka Mamic,599,Midfield,800000.0
 921823,Adam Berry,91427,Attack,100000.0
 921995,Luc De Fougerolles,9010,Defender,1000000.0
-922103,Mohamed Al-Thani,26069,Defender,850000.0
+922103,Mohamed Al-Thani,9840,Defender,850000.0
 922125,Abdulaziz Al-Harabi,32328,Midfield,150000.0
 922291,Nevio Di Giusto,260,Midfield,500000.0
 922413,Marko Mladenovic,448,Midfield,500000.0
@@ -12428,12 +12428,12 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 923535,Jens Hjertø-Dahl,1293,Midfield,10000000.0
 923538,Jonas Torsvik,1100,Defender,450000.0
 923595,Max Moerstedt,533,Attack,7000000.0
-923667,Joeri Heerkens,197,Goalkeeper,1000000.0
+923667,Joeri Heerkens,610,Goalkeeper,1000000.0
 923668,Stefan Jovanoski,5546,Goalkeeper,25000.0
 923671,Lukas Branecky,5545,Attack,175000.0
 923688,Santiago Trigos,7633,Midfield,1200000.0
 923759,Valentin Atangana,18487,Midfield,18000000.0
-923776,Tobias Bach,678,Attack,650000.0
+923776,Tobias Bach,443,Attack,650000.0
 923809,Dircssi Ngonzo,527,Defender,400000.0
 923831,Leny Yoro,985,Defender,50000000.0
 923832,Nathan Zézé,34911,Defender,20000000.0
@@ -12478,7 +12478,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 926952,Patrick Dorgu,985,Attack,35000000.0
 926953,Oskar Øhlenschlæger,3837,Attack,2300000.0
 926954,Yannick Agnero,238,Attack,1500000.0
-926978,Lucas Høgsberg,2778,Defender,18000000.0
+926978,Lucas Høgsberg,667,Defender,18000000.0
 926979,Sebastian Biller,1177,Attack,100000.0
 926988,Hjalte Bidstrup,1063,Defender,1200000.0
 926991,Jonatan Lindekilde,5776,Midfield,550000.0
@@ -12503,7 +12503,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 927982,Ștefan Duțu,29831,Defender,150000.0
 928023,Alexandr Buzek,62,Midfield,1000000.0
 928038,Tom Sloncik,1897,Midfield,1800000.0
-928323,Ibrahim Salah,273,Attack,1800000.0
+928323,Ibrahim Salah,26,Attack,1800000.0
 928352,Muhammet Özbaskıcı,152,Midfield,100000.0
 928359,Myron Mau-Asam,724,Midfield,50000.0
 928478,Costel Avram,7769,Defender,50000.0
@@ -12521,11 +12521,11 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 929090,Franculino,865,Attack,22000000.0
 929263,David Ciurel,8818,Midfield,10000.0
 929423,Jakub Lewicki,6112,Defender,800000.0
-929438,Franco Fagúndez,1403,Attack,900000.0
+929438,Franco Fagúndez,11648,Attack,900000.0
 929467,Kamil Jakubczyk,6107,Midfield,1000000.0
 929494,Chukwubuikem Ikwuemesi,2727,Attack,1200000.0
 929573,Joel Silva,982,Midfield,400000.0
-929600,Friday Etim,865,Attack,600000.0
+929600,Friday Etim,5776,Attack,600000.0
 929612,Danel Dongmo,9465,Midfield,450000.0
 929626,William Lykke,2778,Goalkeeper,500000.0
 929864,Rafa Fernández,331,Goalkeeper,25000.0
@@ -12538,7 +12538,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 930056,Kadir Seven,3508,Defender,350000.0
 930106,Volodymyr Salyuk,55686,Defender,1000000.0
 930389,Martin Ryzek,697,Defender,25000.0
-930571,Oscar Gloukh,409,Midfield,13000000.0
+930571,Oscar Gloukh,610,Midfield,13000000.0
 930768,Matteo Spinaccè,46,Attack,1000000.0
 930780,Thomas Berenbruch,46,Midfield,1200000.0
 930781,Pio Esposito,46,Attack,45000000.0
@@ -12559,7 +12559,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 931841,Amar Fatah,1519,Attack,800000.0
 931900,Gustavo Varela,2424,Attack,3000000.0
 932021,Reiju Tsuruno,9597,Attack,200000.0
-932187,Sascha Britschgi,434,Defender,10000000.0
+932187,Sascha Britschgi,130,Defender,10000000.0
 932259,Konstantinos Chrysopoulos,2441,Defender,600000.0
 932537,Shin Seong,35759,Midfield,75000.0
 932622,Juan Camilo Mosquera,6495,Defender,500000.0
@@ -12664,7 +12664,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 938313,Luka Puzovic,33328,Midfield,150000.0
 938388,Panagiotis Tsantilas,3060,Attack,500000.0
 938412,Theofilos Kakadiaris,6676,Goalkeeper,125000.0
-938431,Marko Kerkez,385,Defender,200000.0
+938431,Marko Kerkez,605,Defender,200000.0
 938591,Antonio Dumitru,8818,Attack,250000.0
 938729,Mikel Jauregizar,621,Midfield,30000000.0
 938901,Jan Buryan,5546,Attack,325000.0
@@ -12766,7 +12766,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 945767,Hugo Solozábal,3709,Midfield,50000.0
 945935,Ettson Ayón,49283,Attack,1000000.0
 946000,Adrian Sæther,21101,Goalkeeper,700000.0
-946045,Jovan Milosavljevic,59358,Midfield,2000000.0
+946045,Jovan Milosavljevic,496,Midfield,2000000.0
 946093,Sho Omori,21975,Defender,600000.0
 946269,Alex Almansa,714,Attack,150000.0
 946413,Ruslan Myalkovskiy,932,Attack,350000.0
@@ -12808,7 +12808,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 948916,Rudi Molotnikov,903,Midfield,400000.0
 948933,Jacob MacIntyre,903,Midfield,100000.0
 948938,Mitchel Frame,370,Defender,300000.0
-949111,Aliou Thiaré,738,Defender,1000000.0
+949111,Aliou Thiaré,338,Defender,1000000.0
 949113,Pape Demba Diop,415,Midfield,9000000.0
 949114,Babacar Mboup,7567,Attack,550000.0
 949173,Fanuel Ghebreyohannes,3837,Defender,500000.0
@@ -12825,7 +12825,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 950442,Or Israelov,1465,Defender,200000.0
 950443,Idan Toklomati,78435,Attack,4500000.0
 950528,Saleh Al-Harthi,71665,Attack,100000.0
-950593,Damián Pizarro,738,Attack,2000000.0
+950593,Damián Pizarro,1444,Attack,2000000.0
 950839,Dylan Lozano,20590,Defender,400000.0
 950872,Daniel Hernández,82696,Attack,1000000.0
 950873,Jorge Ruvalcaba,623,Attack,6000000.0
@@ -12836,7 +12836,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 951303,Andrey Khodanovich,14589,Goalkeeper,100000.0
 951398,Neville Ogidi Nwankwo,1434,Defender,800000.0
 951439,Maksym Smiyan,26459,Defender,600000.0
-951579,Saël Kumbedi,1041,Defender,12000000.0
+951579,Saël Kumbedi,82,Defender,12000000.0
 951628,Abdulrahman Al-Sanbi,18487,Goalkeeper,300000.0
 951659,Osvald Søe,114977,Defender,500000.0
 951682,Mohammed Al-Qahtani,1114,Attack,250000.0
@@ -12939,7 +12939,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 961046,Matheus Gonçalves,18487,Attack,9000000.0
 961051,Amine Boukamir,172,Midfield,500000.0
 961087,Pablo García,150,Attack,8000000.0
-961297,Rodrigo Mendoza,1531,Midfield,20000000.0
+961297,Rodrigo Mendoza,13,Midfield,20000000.0
 961642,Chris Donnell,6954,Midfield,350000.0
 961786,Santiago Quirós,928,Defender,600000.0
 961937,Romeo Amane,170,Midfield,5000000.0
@@ -13010,7 +13010,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 971423,Giuliano Cerato,1829,Defender,1200000.0
 971529,Gastón Arturia,12454,Defender,200000.0
 971570,Endrick,418,Attack,40000000.0
-971613,Dante Polvara,370,Midfield,800000.0
+971613,Dante Polvara,82686,Midfield,800000.0
 971630,Rafael Guerrero,7055,Defender,1000000.0
 971631,Mauro Zaleta,82696,Defender,1000000.0
 971663,Jeremy Arévalo,79,Attack,7000000.0
@@ -13046,7 +13046,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 974365,Filip Rózga,122,Midfield,2800000.0
 974374,Anthony Valencia,1096,Attack,1800000.0
 974488,Pedro Morisco,776,Goalkeeper,5000000.0
-974652,Johan Rojas,1146,Midfield,3800000.0
+974652,Johan Rojas,978,Midfield,3800000.0
 974722,Cristian Mihai,312,Midfield,800000.0
 974894,David Mokwa,533,Attack,1000000.0
 974982,Ousmane Diomande,336,Defender,42000000.0
@@ -13287,9 +13287,9 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 991540,Jesús Muñoz,22902,Attack,300000.0
 991744,Luka Topalović,46,Midfield,2500000.0
 991751,Lovro Golic,354,Defender,300000.0
-991773,Abiel Osorio,2402,Attack,1500000.0
+991773,Abiel Osorio,1531,Attack,1500000.0
 991779,Michał Gurgul,238,Defender,4500000.0
-991800,Luís Guilherme,379,Attack,12000000.0
+991800,Luís Guilherme,336,Attack,12000000.0
 991849,Nicolás Retamar,928,Attack,800000.0
 992528,Franco Saavedra,14687,Defender,350000.0
 992530,Yong-hui Park,6505,Attack,100000.0
@@ -13383,7 +13383,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1000686,Juan Giménez,1418,Defender,2000000.0
 1000687,Santiago López,11831,Attack,2000000.0
 1000688,Agustín Ruberto,209,Attack,1700000.0
-1000691,Bautista Dadín,12301,Attack,250000.0
+1000691,Bautista Dadín,12179,Attack,250000.0
 1000700,Andrés Carreño,14680,Attack,450000.0
 1000701,José Mercado,14680,Midfield,200000.0
 1000777,Mitsuki Hidaka,3958,Midfield,150000.0
@@ -13454,7 +13454,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1006054,Daniel Arcila,4941,Midfield,1200000.0
 1006058,Andrés Tovar,7136,Goalkeeper,250000.0
 1006077,Javier Suárez,40188,Defender,450000.0
-1006106,David Ciubăncan,7769,Attack,50000.0
+1006106,David Ciubăncan,952,Attack,50000.0
 1006239,Pablo Ferreira,928,Midfield,350000.0
 1006411,Jaydee Canvot,873,Defender,28000000.0
 1006448,Sandro Vidigal,1075,Attack,3000000.0
@@ -13487,7 +13487,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1008431,Stiven Jimenez,51772,Midfield,200000.0
 1008456,Israel Boatwright,69261,Defender,25000.0
 1008564,Billy van Duijl,1090,Defender,1500000.0
-1008755,Adriano Bregou,265,Midfield,500000.0
+1008755,Adriano Bregou,6418,Midfield,500000.0
 1009026,Nasser Al-Bishi,31008,Midfield,50000.0
 1009030,Lorran,614,Midfield,4500000.0
 1009031,Henrique Carmo,2410,Attack,3500000.0
@@ -13534,7 +13534,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1011469,Emmanuel Yeboah,1011,Attack,400000.0
 1011492,Gabriel Gheorghe,455,Midfield,50000.0
 1011580,Nikola Simic,669,Defender,6000000.0
-1011936,Kaye Furo,2282,Attack,8000000.0
+1011936,Kaye Furo,1148,Attack,8000000.0
 1012052,Samuel Akere,88,Attack,1000000.0
 1012174,Iago Teodoro,45604,Defender,1500000.0
 1012421,Matija Popović,2410,Midfield,1800000.0
@@ -13545,11 +13545,11 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1013044,Ryoya Kimura,3828,Goalkeeper,150000.0
 1013087,Matej Malensek,1322,Attack,375000.0
 1013231,Hrannar Snær Magnússon,21101,Attack,200000.0
-1013240,Alex Bonetig,36100,Defender,1500000.0
+1013240,Alex Bonetig,4291,Defender,1500000.0
 1013797,Ondrej Penxa,197,Attack,500000.0
 1013804,Jiri Panos,941,Midfield,1800000.0
 1013847,Dhari Al-Anazi,50532,Defender,300000.0
-1013913,Alexis Segovia,333,Attack,225000.0
+1013913,Alexis Segovia,14554,Attack,225000.0
 1013922,Rodrigo Atencio,12179,Attack,2000000.0
 1013929,Jae-seok Hong,38898,Defender,75000.0
 1013931,Seong-woo Moon,38898,Attack,150000.0
@@ -13646,14 +13646,14 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1022746,Mathias Tønnessen,1293,Defender,1000000.0
 1022814,Eddy Davis III,25467,Attack,75000.0
 1022997,Lucas Kubr,1897,Defender,175000.0
-1023268,Nathanael Blair,970,Attack,250000.0
+1023268,Nathanael Blair,6954,Attack,250000.0
 1023915,Kevin Balanta,32041,Midfield,400000.0
 1024050,Shungo Sugiura,1066,Midfield,200000.0
 1024077,Yotaro Nakajima,2697,Midfield,800000.0
 1024189,Erik Ridjan,2362,Defender,25000.0
 1024198,Luka Jurak,447,Midfield,50000.0
 1024266,Riku Gunji,1062,Attack,75000.0
-1024285,Adriano Jagusic,2362,Midfield,5000000.0
+1024285,Adriano Jagusic,265,Midfield,5000000.0
 1024533,Jayden Reid,4284,Defender,600000.0
 1024605,André Henrique,210,Attack,3000000.0
 1024661,David Falkner,2446,Midfield,75000.0
@@ -13732,7 +13732,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1033123,Eyder Restrepo,38628,Midfield,150000.0
 1033394,Maksim Boldyrev,71985,Attack,1200000.0
 1033486,Danil Kapustyanskiy,14589,Attack,75000.0
-1033919,Mahamadou Doumbia,1096,Midfield,9000000.0
+1033919,Mahamadou Doumbia,8023,Midfield,9000000.0
 1033963,Eguinaldo,660,Attack,5000000.0
 1034026,Jan Ángulo,10503,Defender,800000.0
 1034052,Mihail Gherasimencov,6321,Defender,500000.0
@@ -13782,7 +13782,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1041555,Yannis Lawson,347,Defender,200000.0
 1041600,James Wilson,148,Attack,1200000.0
 1041614,Renato Marin,583,Goalkeeper,1000000.0
-1041630,Prosper Obah,63007,Attack,4000000.0
+1041630,Prosper Obah,660,Attack,4000000.0
 1041861,Moussa Yeo,409,Attack,5000000.0
 1042472,Salim Musah,86,Attack,2000000.0
 1042647,Daniel Jóhannesson,2778,Attack,50000.0
@@ -13794,13 +13794,13 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1042885,William Martin,173,Midfield,750000.0
 1042886,Chido Obi,985,Attack,5000000.0
 1042945,Jonathan Shore,40058,Midfield,1000000.0
-1043003,Yasin Özcan,58,Defender,5000000.0
+1043003,Yasin Özcan,114,Defender,5000000.0
 1043547,Kahuan Vinícius,13726,Attack,350000.0
 1043574,Viktor Kun,7769,Defender,400000.0
 1043641,Berk Can Yıldızlı,10484,Attack,50000.0
 1043646,Christian Ordóñez,130,Midfield,6500000.0
 1043709,Diesel Herrington,6954,Defender,175000.0
-1043831,Miro,7179,Attack,800000.0
+1043831,Miro,75231,Attack,800000.0
 1044132,Ricardo Mathias,18487,Attack,7500000.0
 1044284,Kenan Busuladzic,496,Midfield,500000.0
 1044831,David Moreira,336,Defender,800000.0
@@ -13809,7 +13809,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1045159,Daniel Barat,5544,Attack,250000.0
 1045167,Filip Sancl,377,Midfield,600000.0
 1045168,Jan Chytry,13726,Defender,500000.0
-1045187,Igor Krasnopir,85465,Attack,1500000.0
+1045187,Igor Krasnopir,53646,Attack,1500000.0
 1045282,Milan Kolarevic,448,Attack,1000000.0
 1045285,Aston Burns,118373,Attack,100000.0
 1045322,Zvonimir Katalinic,2362,Defender,250000.0
@@ -13890,7 +13890,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1052377,Juraj Badelj,40812,Defender,850000.0
 1052387,Myroslav Serdyuk,87883,Defender,400000.0
 1052394,Djordje Skocajic,788,Attack,100000.0
-1052439,Kendry Páez,667,Midfield,8000000.0
+1052439,Kendry Páez,209,Midfield,8000000.0
 1052489,Artem Serikov,2410,Attack,150000.0
 1052493,Artem Khmarin,16704,Defender,400000.0
 1052494,Artem Sidorenko,49702,Midfield,250000.0
@@ -14100,8 +14100,8 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1071300,Aboubacar Traore,13726,Defender,800000.0
 1071331,Brayan Murillo,7136,Defender,50000.0
 1071430,Lassine Diarra,1041,Goalkeeper,50000.0
-1071596,Dro Fernández,131,Midfield,10000000.0
-1071651,Ousmane Sow,428,Attack,2200000.0
+1071596,Dro Fernández,583,Midfield,10000000.0
+1071651,Ousmane Sow,206,Attack,2200000.0
 1071742,Adem Arous,10484,Defender,4000000.0
 1071819,Ollie Harrison,631,Midfield,300000.0
 1071956,Emmanuel Biumla,1420,Defender,2500000.0
@@ -14149,7 +14149,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1074526,Viggo Gebel,23826,Midfield,350000.0
 1074584,Keny Arroyo,609,Attack,10000000.0
 1074628,Arthur Avom,1158,Midfield,20000000.0
-1074629,Ivan Djantou,5817,Attack,250000.0
+1074629,Ivan Djantou,5619,Attack,250000.0
 1074923,Andrés Aedo,14649,Midfield,350000.0
 1074965,Maximiliano Porcel,1029,Midfield,75000.0
 1074966,Valentino Acuña,1286,Midfield,1500000.0
@@ -14184,12 +14184,12 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1077465,Thiago Romano,653,Attack,200000.0
 1077556,Argyrios Liatsikouras,683,Midfield,300000.0
 1077557,Christos Ligdas,30120,Midfield,50000.0
-1077560,Stavros Pnevmonidis,683,Midfield,1200000.0
+1077560,Stavros Pnevmonidis,3060,Midfield,1200000.0
 1077670,Axel Tape,15,Defender,8000000.0
 1078163,Ayden Heaven,985,Defender,30000000.0
 1078218,Simon Sloncik,62,Defender,500000.0
 1078326,Noah Edjouma,1082,Attack,5000000.0
-1078350,Ayoub Oufkir,468,Attack,3000000.0
+1078350,Ayoub Oufkir,1090,Attack,3000000.0
 1078831,Matviy Panchenko,55686,Midfield,200000.0
 1078918,Gonçalo Oliveira,294,Defender,2000000.0
 1078945,Daan van Reeuwijk,132,Defender,100000.0
@@ -14212,7 +14212,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1082625,Patrick,330,Midfield,1500000.0
 1082631,Allan,1023,Attack,20000000.0
 1082700,Kayke,199,Attack,1500000.0
-1082774,Amorim,2521,Midfield,8000000.0
+1082774,Amorim,252,Midfield,8000000.0
 1082820,Italo Vargas,17776,Attack,1000000.0
 1082823,Newerton,660,Attack,7000000.0
 1082832,Ryan Carlos,2431,Defender,400000.0
@@ -14260,7 +14260,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1086636,Gabriel Moscardo,1075,Midfield,7000000.0
 1086701,Jussef Nasrawe,266,Midfield,400000.0
 1086814,Pablo Ortiz,13353,Defender,1000000.0
-1086815,Aldahir Pérez,4961,Midfield,1000000.0
+1086815,Aldahir Pérez,13353,Midfield,1000000.0
 1086862,Fernando Ordóñez,7055,Defender,200000.0
 1086869,Bernardo Parra,4961,Midfield,1500000.0
 1086870,Sebastián Fierro,82696,Midfield,650000.0
@@ -14271,7 +14271,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1087164,Oscar Kabwit,434,Attack,3000000.0
 1087210,Paulo Ramírez,8590,Midfield,1500000.0
 1087243,Óscar García,4941,Goalkeeper,4000000.0
-1087247,Sebastián Santos,4941,Defender,1500000.0
+1087247,Sebastián Santos,82696,Defender,1500000.0
 1087253,Jorge Berlanga,4035,Defender,1500000.0
 1087262,Emilio Rodríguez,4941,Attack,1000000.0
 1087293,Oswaldo Virgen,1804,Attack,1000000.0
@@ -14647,7 +14647,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1126413,Sen Takagi,1062,Defender,375000.0
 1126427,Maiken González,3592,Attack,50000.0
 1126458,Hiroto Noda,9598,Defender,75000.0
-1126741,Tomás Olmos,3938,Defender,150000.0
+1126741,Tomás Olmos,14602,Defender,150000.0
 1126889,Anton Kurochkin,1092,Attack,350000.0
 1126894,Malcolm Jeng,234,Defender,2000000.0
 1127122,Matthew Grimaldi,7006,Attack,450000.0
@@ -14672,7 +14672,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1129770,Kalani Kossa-Rienzi,9636,Defender,1000000.0
 1129892,Israel Isaac Ayuma,999,Midfield,300000.0
 1129893,Charles Adah Agada,999,Attack,150000.0
-1129903,Salim Fago Lawal,999,Attack,1800000.0
+1129903,Salim Fago Lawal,941,Attack,1800000.0
 1129935,Momoh Kamara,1101,Midfield,100000.0
 1129950,Andrej Vasovic,434,Attack,1500000.0
 1130046,Mateo Castillo,2352,Defender,1500000.0
@@ -14687,7 +14687,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1130961,Eran Tuypens,1096,Defender,300000.0
 1131030,Kirill Danilov,2410,Defender,2500000.0
 1131117,Mirza Catovic,79,Midfield,4000000.0
-1131161,Robinio Vaz,244,Attack,18000000.0
+1131161,Robinio Vaz,12,Attack,18000000.0
 1131419,Nahuel Arias,1775,Defender,300000.0
 1131420,Lucas Lavagnino,1234,Goalkeeper,150000.0
 1131855,Saud Al-Rashid,9131,Defender,250000.0
@@ -14756,7 +14756,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1140944,Saad Al-Sharfa,27221,Attack,125000.0
 1141364,Jemmes,2462,Defender,3000000.0
 1141473,Maksim Voronov,2410,Attack,2000000.0
-1141560,Kader Meïté,273,Attack,18000000.0
+1141560,Kader Meïté,1114,Attack,18000000.0
 1141628,Yunus Konak,1148,Midfield,3500000.0
 1141848,Savo Radanovic,159,Goalkeeper,700000.0
 1142060,Tomas Hellebrand,5545,Midfield,300000.0
@@ -14776,7 +14776,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1144235,Osama Al-Bawardi,31008,Defender,225000.0
 1144487,Harrison Shillington,25580,Defender,300000.0
 1144488,Franco Lino,7006,Defender,300000.0
-1144627,Kento Shiogai,467,Attack,8000000.0
+1144627,Kento Shiogai,82,Attack,8000000.0
 1144681,Julián Mavilla,2417,Midfield,250000.0
 1144700,Matías Moreno,3368,Defender,6000000.0
 1144706,Tomás Castro,2417,Midfield,125000.0
@@ -14972,7 +14972,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1170032,Khaled Al-Shammari,32328,Defender,150000.0
 1170033,Rayan Enad,50531,Attack,150000.0
 1170153,Dimitrije Nikolic,4645,Defender,100000.0
-1170286,Darryl Bakola,244,Midfield,8000000.0
+1170286,Darryl Bakola,6574,Midfield,8000000.0
 1170351,Lucas Bernabéu,31284,Defender,25000.0
 1170416,Scott Constable,1519,Defender,50000.0
 1170805,Matteo Mantini,504,Midfield,350000.0
@@ -14998,7 +14998,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1173619,Andrej Milanovic,32113,Defender,150000.0
 1173786,Saud Salem,71665,Midfield,75000.0
 1173794,Mohammed Al-Shwirekh,9840,Defender,500000.0
-1173837,Milos Jovicic,3137,Attack,150000.0
+1173837,Milos Jovicic,327,Attack,150000.0
 1173856,Ivan Katic,11194,Midfield,500000.0
 1173926,Leandro Santos,979,Defender,1000000.0
 1174032,Tidiane Devernois,290,Midfield,300000.0
@@ -15067,7 +15067,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1180777,Nikita Massalyga,232,Attack,400000.0
 1180809,Iliesse Salhi,237,Defender,50000.0
 1180835,Issiaga Camara,1092,Midfield,250000.0
-1181090,Saif Rajab,26069,Attack,175000.0
+1181090,Saif Rajab,28844,Attack,175000.0
 1181093,Abdulaziz Al-Dwehe,9131,Midfield,150000.0
 1181852,Mohammed Abu Al-Shamat,26069,Defender,1800000.0
 1181950,Furkan Ulupınar,10484,Defender,10000.0
@@ -15219,7 +15219,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1214953,Tyger Smalls,78435,Attack,200000.0
 1214955,Hosei Kijima,2440,Midfield,400000.0
 1216111,Alex Sola,2431,Midfield,300000.0
-1218459,Nawaf Al-Gulaymish,9840,Defender,175000.0
+1218459,Nawaf Al-Gulaymish,34911,Defender,175000.0
 1219185,Jae-seok Yoon,6505,Attack,275000.0
 1219689,Landerson,979,Attack,1000000.0
 1219749,Riquelme,2462,Attack,6000000.0
@@ -15364,7 +15364,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1241022,Román Gómez,10010,Defender,1500000.0
 1241202,Foster Apetorgbor,6399,Attack,100000.0
 1241207,Tylel Tati,995,Defender,25000000.0
-1241211,Rudy Matondo,290,Midfield,20000000.0
+1241211,Rudy Matondo,10004,Midfield,20000000.0
 1241219,Kaly,3268,Defender,400000.0
 1241373,Bruno Caicedo,6321,Attack,1500000.0
 1241426,Mateusz Tabisz,5689,Midfield,150000.0
@@ -15456,7 +15456,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1258105,Cristian Iguarán,14680,Missing,250000.0
 1258292,Yoshan Valois,333,Attack,1300000.0
 1259181,Kamilcan Sever,1092,Attack,50000.0
-1259706,Henrique Menke,1047,Goalkeeper,1500000.0
+1259706,Henrique Menke,6600,Goalkeeper,1500000.0
 1259753,Arsen Zalypka,48726,Defender,200000.0
 1259870,Cassiano Kiala,27,Defender,2000000.0
 1259945,Aleksander Borgersen,195,Midfield,300000.0
@@ -15644,7 +15644,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1304362,Yousef Al-Honaifesh,91427,Midfield,100000.0
 1304529,Petar Djokovic,8819,Attack,100000.0
 1304982,Efraim Bödő,37255,Midfield,450000.0
-1305075,Douglas Owusu,33328,Attack,4500000.0
+1305075,Douglas Owusu,159,Attack,4500000.0
 1305136,Jawad Al-Hassan,50532,Defender,25000.0
 1305235,Josué Tiendrébéogo,32113,Midfield,500000.0
 1305311,John Auta,814,Attack,650000.0
@@ -15668,7 +15668,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1308212,Athanasios Papathanasiou-Gerofokas,60949,Goalkeeper,50000.0
 1308524,Mory Kera,172,Midfield,150000.0
 1308893,Sung-jun Yoon,593,Midfield,400000.0
-1309324,Uchenna Ogundu,11282,Attack,4000000.0
+1309324,Uchenna Ogundu,167,Attack,4000000.0
 1309326,Jay-David Mbalanda,475,Missing,100000.0
 1309585,Ezekiel Alladoh,25467,Attack,3500000.0
 1310415,Teo Lakic,33328,Midfield,250000.0
@@ -15800,7 +15800,7 @@ player_id,pemain,club_id,posisi,nilai_pasar_eur
 1371974,Ian Pilcher,114977,Defender,500000.0
 1372149,Gibril Sosseh,715,Midfield,450000.0
 1372495,Muhammed Kadıoğlu,6646,Defender,200000.0
-1372515,Samuel Isife,450,Defender,3500000.0
+1372515,Samuel Isife,62,Defender,3500000.0
 1372673,Ian Smith,4291,Defender,500000.0
 1373017,Jesse Mantell,6954,Midfield,175000.0
 1373100,Alaat Abdul-Rahman,36100,Attack,50000.0

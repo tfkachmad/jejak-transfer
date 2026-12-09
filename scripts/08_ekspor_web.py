@@ -170,6 +170,16 @@ simpan("biaya.json", {
     "pendapatan_terbesar": catatan(biaya_klub.nlargest(JUMLAH_KLUB_BIAYA, "saldo_uang_juta")[kolom_klub],
                                    bulat=["saldo_pemain"], pecahan=JUTA),
 })
+# Uji ketahanan temuan Arab Saudi untuk teks langkah posisi: porsi nilai pemain
+# depan setelah lima pemain depan termahal dibuang. Data per pemain tidak dikirim
+# ke situs, jadi angkanya dihitung di sini.
+pemain = pd.read_csv(OLAHAN / "pemain.csv").merge(
+    pd.read_csv(OLAHAN / "klub.csv")[["club_id", "liga_id"]], on="club_id")
+saudi = pemain[pemain["liga_id"] == "SA1"]
+depan = saudi[saudi["posisi"] == "Attack"]["nilai_pasar_eur"]
+lima_depan = depan.nlargest(5).sum()
+META["saudi_depan_tanpa_lima"] = round(
+    (depan.sum() - lima_depan) / (saudi["nilai_pasar_eur"].sum() - lima_depan), 4)
 simpan("meta.json", META)
 
 # --- 5. Pemeriksaan -------------------------------------------------------

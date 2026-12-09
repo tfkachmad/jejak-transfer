@@ -13,7 +13,7 @@
 	import Perantara from '#lib/perantara/Perantara.svelte';
 	import { susun } from '#lib/hierarki/data.ts';
 	import { adalahTampilan, TAMPILAN, type Tampilan } from '#lib/hierarki/tampilan.ts';
-	import { cacah, persen, tanggal } from '#lib/format.ts';
+	import { cacah, persen, tanggal, uang } from '#lib/format.ts';
 	import { susunLiga } from '#lib/liga/data.ts';
 	import type { PageProps } from './$types';
 
@@ -52,11 +52,16 @@
 			brasil: persen(diAmerika[0].nilai / amerika.nilai),
 			lima: persen(lima / akar.nilai),
 			keenam: persen(porsi(liga[5])),
-			negaraKeenam: negara(liga[5]),
+			// Liga ketujuh ikut disebut bila persennya sama setelah dibulatkan (Portugal dan Brasil).
+			negaraKeenam:
+				persen(porsi(liga[6])) === persen(porsi(liga[5]))
+					? `${negara(liga[5])} dan ${negara(liga[6])}`
+					: negara(liga[5]),
+			kembar: persen(porsi(liga[6])) === persen(porsi(liga[5])),
 			negaraAmerika: negara(diAmerika[0]),
 			laliga: persen(tigaLaliga / laliga.nilai),
 			ingPemain: -ing.saldo,
-			ingUang: (-ing.uang / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 })
+			ingUang: uang(-ing.uang * 1e6)
 		};
 	});
 
@@ -65,7 +70,7 @@
 	const JUDUL_GRAFIK: Record<Tampilan, string> = {
 		treemap: `Eropa memegang ${fakta.eropa} nilai pasar pemain; Premier League sendiri ${fakta.premier}`,
 		sunburst: `Amerika memegang ${fakta.amerika} nilai pasar, dan ${fakta.brasil} di antaranya ada di ${fakta.negaraAmerika}`,
-		icicle: `Lima liga top memegang ${fakta.lima} nilai pasar; liga keenam, ${fakta.negaraKeenam}, hanya ${fakta.keenam}`,
+		icicle: `Lima liga top memegang ${fakta.lima} nilai pasar; ${fakta.kembar ? `liga berikutnya, ${fakta.negaraKeenam}, masing-masing` : `liga keenam, ${fakta.negaraKeenam},`} hanya ${fakta.keenam}`,
 		pack: `Tiga klub teratas LaLiga memegang ${fakta.laliga} nilai liganya`
 	};
 
@@ -86,7 +91,7 @@
 			bentuk: 'icicle',
 			teknik: 'Icicle',
 			nama: 'Ada jurang sesudah lima liga top',
-			isi: `Cincinnya diluruskan. Tinggi balok sejajar, sehingga liga mudah diurutkan. Sesudah lima liga top ada jurang: ${fakta.negaraKeenam} di urutan keenam.`
+			isi: `Cincinnya diluruskan. Tinggi balok sejajar, sehingga liga mudah diurutkan. Sesudah lima liga top ada jurang: ${fakta.negaraKeenam} ${fakta.kembar ? 'menyusul dengan nilai hampir sama' : 'di urutan keenam'}.`
 		},
 		{
 			bentuk: 'pack',
@@ -124,7 +129,7 @@
 		<h1>Ke mana uang dan pemain sepak bola mengalir?</h1>
 		<p>
 			Musim 2025/26, Inggris melepas {fakta.ingPemain} pemain lebih banyak daripada yang direkrut,
-			tetapi tetap membayar €{fakta.ingUang} miliar lebih banyak daripada yang diterima. Untuk memahaminya,
+			tetapi tetap membayar {fakta.ingUang} lebih banyak daripada yang diterima. Untuk memahaminya,
 			halaman ini berjalan dari yang paling umum ke yang paling rinci: di mana nilai pemain menumpuk, ke mana
 			pemain berpindah, siapa yang untung, bagaimana klub terhubung, dan klub mana yang menjadi perantara.
 		</p>
@@ -151,7 +156,7 @@
 		<Cerita kunci="nilai" langkah={LANGKAH} onganti={ganti}>
 			<h2>{JUDUL_GRAFIK[view]}</h2>
 			<p class="sub">{TAMPILAN[view].sub}</p>
-			<Hierarki pohon={data.pohon} bind:view bind:cari sisa={260} paling={340} />
+			<Hierarki pohon={data.pohon} bind:view bind:cari sisa={260} paling={340} judul={JUDUL_GRAFIK[view]} />
 			<footer>
 				<span>Makin pekat warnanya, makin mahal klubnya.</span>
 				<span>
