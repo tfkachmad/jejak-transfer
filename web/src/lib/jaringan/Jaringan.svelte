@@ -104,6 +104,7 @@
 	let minimal = $state(1);
 	let cari = $state('');
 	let takAda = $state(false);
+	let kotakCari: HTMLInputElement;
 	let pilih = $state<number | null>(null);
 	let tunjuk = $state<number | null>(null);
 	let lebar = $state(0);
@@ -152,6 +153,16 @@
 		catatan?: { klub: string; teks: string[] }[];
 	};
 	const urutGlobal = untrack(() => [...klub].sort((a, b) => b.betweenness - a.betweenness).map((k) => k.i));
+	// Peringkat di antara semua klub, untuk kartu klub: lebih mudah dibaca daripada angka desimal.
+	// Klub dengan nilai sama mendapat peringkat sama (1 ditambah banyak klub yang nilainya lebih besar).
+	const peringkat = (u: 'betweenness' | 'pagerank') =>
+		untrack(() => {
+			const nilai = klub.map((k) => k[u]).sort((a, b) => b - a);
+			const pertama = new Map<number, number>();
+			nilai.forEach((v, n) => pertama.has(v) || pertama.set(v, n + 1));
+			return new Map(klub.map((k) => [k.i, pertama.get(k[u])!]));
+		});
+	const ke = { betweenness: peringkat('betweenness'), pagerank: peringkat('pagerank') };
 	const perantaraLima = untrack(() =>
 		klub
 			.filter((k) => ikut(k.liga, 'lima'))
@@ -389,8 +400,27 @@
 			(k) => [k.nama, namaKlub(k.nama), k.pendek],
 			(k) => k.nilai
 		);
-		takAda = polos(cari).length >= 4 && !hasil;
+		takAda = polos(cari).length >= 3 && !hasil;
 		sorot(hasil?.i ?? null);
+	}
+
+	// Klub yang dicari tetapi tidak ada di tampilan ini, bila ada di antara semua klub.
+	const diLuar = $derived(
+		takAda && tampilan !== 'semua'
+			? cariNama(klub, cari, (k) => [k.nama, namaKlub(k.nama), k.pendek], (k) => k.nilai)
+			: undefined
+	);
+
+	async function tampilkanSemua() {
+		const i = diLuar?.i;
+		if (i === undefined) return;
+		pilihTampilan('semua');
+		// Judul di atas grafik ikut berubah tinggi, jadi gulir setelah DOM selesai diperbarui.
+		await tick();
+		// Seperti memilih dari tabel: klub dipilih lalu grafiknya digulir ke layar (di ponsel grafik di atas kotak cari).
+		dariTabel(i);
+		// Tombol ini hilang setelah ditekan, jadi fokus keyboard dipindah ke kotak cari.
+		kotakCari.focus({ preventScroll: true });
 	}
 
 	/** Memilih tanpa lewat pencarian, jadi isi kotak cari tidak berlaku lagi. */
@@ -557,6 +587,7 @@
 				placeholder="Cari klub, misalnya Atlético"
 				aria-label="Cari klub di jaringan"
 				aria-describedby="hasil-jaringan"
+				bind:this={kotakCari}
 				bind:value={cari}
 				oninput={ketik}
 			/>
@@ -581,8 +612,10 @@
 				</label>
 			{/if}
 			<span id="hasil-jaringan" class="pesan" aria-live="polite">
-				{#if takAda}
-					Klub tidak ada di tampilan ini.
+				{#if diLuar}
+					{diLuar.pendek} tidak termasuk {tampilan === 'lima' ? 'lima liga top' : 'tujuh liga ini'}.
+				{:else if takAda}
+					Klub tidak ditemukan.
 				{:else if pilih !== null}
 					{@const k = klub[pilih]}
 					<span class="pembaca">
@@ -590,6 +623,11 @@
 					</span>
 				{/if}
 			</span>
+			{#if diLuar}
+				<button type="button" class="tautan" onclick={tampilkanSemua}>
+					Tampilkan di semua {klub.length} klub
+				</button>
+			{/if}
 		</div>
 
 		<div class="bidang" bind:this={bidang}>
@@ -618,10 +656,10 @@
 						<dd>{k.masuk} / {k.keluar}</dd>
 						<dt>Mitra</dt>
 						<dd>{k.mitra}</dd>
-						<dt>Betweenness</dt>
-						<dd>{desimal(k.betweenness, 3)}</dd>
-						<dt>PageRank</dt>
-						<dd>{desimal(k.pagerank, 4)}</dd>
+						<dt>Perantara (betweenness)</dt>
+						<dd>ke-{ke.betweenness.get(k.i)} dari {klub.length}</dd>
+						<dt>Muara pemain (PageRank)</dt>
+						<dd>ke-{ke.pagerank.get(k.i)} dari {klub.length}</dd>
 					</dl>
 				</div>
 			{/if}
@@ -774,6 +812,18 @@
 	.pesan {
 		color: var(--tinta2);
 		font-size: 13px;
+	}
+
+	.tautan {
+		min-height: 32px;
+		padding: 0 4px;
+		border: 0;
+		background: none;
+		color: var(--aksen);
+		font: 700 13px var(--huruf);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		cursor: pointer;
 	}
 
 	.pembaca {
@@ -941,7 +991,7 @@
 		}
 
 		.kartu dl {
-			grid-template-columns: 1fr auto 1fr auto;
+			grid-template-columns: 1fr auto;
 		}
 
 		.tambahan {

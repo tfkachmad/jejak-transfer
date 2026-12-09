@@ -3,7 +3,7 @@
 	import * as d3 from 'd3';
 	import { untrack } from 'svelte';
 	import { cacah, persen, tanggal } from '#lib/format.ts';
-	import { susun, type Pohon } from '#lib/hierarki/data.ts';
+	import { klubSeparuh, susun, type Pohon } from '#lib/hierarki/data.ts';
 	import { LIMA, susunKlub, type DataJaringan } from '#lib/jaringan/data.ts';
 	import { juta, susunLiga, type DataBiaya, type DataLiga } from '#lib/liga/data.ts';
 	import type { Meta } from '#lib/liga/Sumber.svelte';
@@ -30,10 +30,7 @@
 		const { akar, simpul, klub: skuad } = susun(pohon);
 		const eropa = simpul.find((s) => s.depth === 1 && s.data.nama === 'Eropa')!;
 		const premier = simpul.find((s) => s.data.nama === 'Premier League (Inggris)')!;
-		const sepuluh = d3.sum(
-			d3.sort(skuad, (s) => -s.nilai).slice(0, 10),
-			(s) => s.nilai
-		);
+		const separuh = klubSeparuh(skuad).length;
 		const bagi = (v: number) => persen(v / akar.nilai);
 
 		const isi = susunLiga(antarliga, biaya);
@@ -81,7 +78,7 @@
 		return [
 			[
 				'Nilai pemain menumpuk di sedikit tempat.',
-				`Eropa memegang ${bagi(eropa.nilai)}, Premier League sendiri ${bagi(premier.nilai)}, dan sepuluh klub teratas ${bagi(sepuluh)} dari nilai seluruh ${skuad.length} klub. Premier League unggul di keempat posisi, sedangkan Arab Saudi menaruh ${depanSaudi} nilainya di pemain depan.`
+				`Eropa memegang ${bagi(eropa.nilai)}, Premier League sendiri ${bagi(premier.nilai)}, dan separuh nilai seluruh ${skuad.length} klub dipegang hanya oleh ${separuh} klub. Premier League unggul di keempat posisi, sedangkan Arab Saudi menaruh ${depanSaudi} nilainya di pemain depan.`
 			],
 			[
 				'Arus antarliga tersebar, dengan beberapa jalur tebal.',
@@ -147,6 +144,7 @@
 			Pemain yang pindah sesudah tanggal itu masih tercatat di klub lamanya.
 		</li>
 	</ul>
+	<p class="atas"><a href="#isi-halaman">Kembali ke daftar isi</a></p>
 	<footer>
 		Sumber: <a href={meta.tautan} rel="external">{meta.sumber}</a>, {meta.lisensi}, data sampai {tanggal(
 			meta.data_sampai
@@ -218,6 +216,11 @@
 	ul li {
 		margin-top: 4px;
 		text-wrap: pretty;
+	}
+
+	.atas {
+		margin-top: 28px;
+		font-weight: 700;
 	}
 
 	footer {

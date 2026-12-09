@@ -28,7 +28,7 @@ Cakupan analisis:
 | `dataset/` | Data mentah dari Kaggle, tidak diubah |
 | `data_olahan/` | Data hasil praproses |
 | `scripts/` | Skrip Python, dijalankan sesuai nomornya |
-| `output/` | Grafik (PNG dan HTML) serta tabel hasil analisis |
+| `output/` | Grafik tahap eksplorasi (Plotly dan matplotlib, PNG dan HTML) dan tabel hasil analisis. Grafik akhir ada di website; gambar di sini tidak dipoles lagi. |
 | `web/` | Website interaktif (SvelteKit dan D3) |
 
 ## Mengolah data
