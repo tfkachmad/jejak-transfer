@@ -262,10 +262,10 @@ function pack(k: Kanvas) {
 			teks(k.g, b.x, b.y + u * 0.95, kata[1], u, 700, isi, 'middle');
 			continue;
 		}
-		// Tiga klub teratas tiap liga tetap diberi nama: hurufnya dikecilkan sampai muat, paling kecil 9 piksel.
+		// Tiga klub teratas tiap liga tetap diberi nama: hurufnya dikecilkan sampai muat, paling kecil 10 piksel.
 		const atas = (s.parent?.children ?? []).indexOf(s) < 3 && b.r >= 16;
 		const muat = (u * b.r * 1.88) / lebar(nama, u, 700);
-		if (atas && muat >= 9) teks(k.g, b.x, b.y + muat * 0.35, nama, muat, 700, isi, 'middle');
+		if (atas && muat >= 10) teks(k.g, b.x, b.y + muat * 0.35, nama, muat, 700, isi, 'middle');
 	}
 	// Nama liga dan konfederasi ditulis terakhir, di atas lingkaran klub.
 	for (const s of k.simpul) {

@@ -19,7 +19,7 @@
 		type Urutan
 	} from './data.ts';
 	import LegendaKonf from './LegendaKonf.svelte';
-	import { buatMatriks, warnaSel } from './matriks.ts';
+	import { buatMatriks, tinggiMinMatriks, warnaSel } from './matriks.ts';
 	import PilihSorot from './PilihSorot.svelte';
 	import Sumber, { type Meta } from './Sumber.svelte';
 
@@ -58,7 +58,13 @@
 	let urutan = $state<Urutan>('komunitas');
 	let geser = $state(empatPuluh);
 	let lebar = $state(0);
-	let tinggi = $state(520);
+	// Ruang tegak yang tersisa di panel. Matriks butuh paling sedikit selnya 10 piksel, jadi di layar
+	// lebar yang pendek matriks boleh lebih tinggi daripada ruang itu agar tidak ada baris yang terpotong.
+	let ruang = $state(520);
+	let lebarPenuh = $state(true);
+	const tinggi = $derived(
+		teknik === 'matriks' && lebarPenuh ? Math.max(tinggiMinMatriks(isi.liga.length), ruang) : ruang
+	);
 	let bagian: HTMLElement;
 	let wadah: HTMLDivElement;
 	let matriks = $state.raw<ReturnType<typeof buatMatriks>>();
@@ -215,19 +221,34 @@
 
 	onMount(() => {
 		// Tinggi bidang tetap, agar berganti teknik tidak menggeser teks cerita.
+		// Di layar lebar tingginya diukur: layar dikurangi judul, tombol, legenda, dan sumber yang benar-benar
+		// tampil di panel, agar seluruh panel muat juga di laptop kecil (misalnya 900x700).
+		const panel = wadah.closest<HTMLElement>('.tempel');
+		const baris = wadah.parentElement!;
 		const ukur = () => {
-			const sisa = sempit()
-				? innerHeight * PORSI_SEMPIT
-				: innerHeight - (innerWidth < 1100 ? 300 : 245);
-			tinggi = Math.round(Math.max(sempit() ? TINGGI_MIN_SEMPIT : 420, Math.min(700, sisa)));
+			lebarPenuh = !sempit();
+			const lain = panel ? panel.offsetHeight - baris.offsetHeight : 300;
+			const sisa = lebarPenuh ? innerHeight - lain - 8 : innerHeight * PORSI_SEMPIT;
+			ruang = Math.round(Math.max(lebarPenuh ? 340 : TINGGI_MIN_SEMPIT, Math.min(700, sisa)));
 		};
 		ukur();
 		bacaAlamat();
 		const lepas = ikutiLayar(ukur);
 		const berhenti = ikutiLebar(wadah, (l) => (lebar = l));
+		// Isi panel lain ikut berubah tinggi: tombol berbeda per teknik, baris status bisa dua baris, huruf
+		// web dimuat belakangan, dan teks langkah hilang saat berpindah dari mode tombol. Ukur ulang setelah
+		// DOM selesai berubah. Tinggi yang sama tidak menggambar ulang, jadi pengamat ini tidak berputar.
+		let bingkai = 0;
+		const amati = new ResizeObserver(() => {
+			cancelAnimationFrame(bingkai);
+			bingkai = requestAnimationFrame(ukur);
+		});
+		if (panel) amati.observe(panel);
 		return () => {
 			lepas();
 			berhenti();
+			amati.disconnect();
+			cancelAnimationFrame(bingkai);
 		};
 	});
 </script>

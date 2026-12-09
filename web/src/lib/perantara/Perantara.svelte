@@ -207,12 +207,12 @@
 		<p class="legenda">
 			<span>
 				<svg width="12" height="12" aria-hidden="true"
-					><circle cx="6" cy="6" r="5.5" fill="#1f4e9c" /></svg
+					><circle cx="6" cy="6" r="5.5" fill="#10231a" /></svg
 				>10 perantara teratas
 			</span>
 			<span>
 				<svg width="12" height="12" aria-hidden="true"
-					><rect x="1" y="1" width="10" height="10" fill="#e0568a" /></svg
+					><rect x="1.5" y="1.5" width="9" height="9" fill="#f7f6ee" stroke="#10231a" stroke-width="1.75" /></svg
 				>10 klub termahal
 			</span>
 			<span>

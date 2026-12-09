@@ -132,18 +132,19 @@
 
 	<h3 class="batas">Batas data</h3>
 	<ul>
-		<li>Hanya satu musim (2025/26) dan 32 liga divisi utama yang ada di data.</li>
+		<li>Hanya satu musim (2025/26) dan 32 liga divisi utama.</li>
 		<li>
-			Pinjaman tidak ditandai di data. Kepulangan pinjaman dikenali dari polanya, lalu dibuang.
+			Data tidak menandai pinjaman. Pemain yang pulang dari masa pinjaman dikenali dari polanya dan
+			tidak dihitung sebagai transfer.
 		</li>
 		<li>
-			{cacah(tanpaBiaya)}% transfer antarliga tidak berbayar atau biayanya tidak diketahui, jadi angka
-			uang hanya dari sisanya.
+			{cacah(tanpaBiaya)}% transfer antarliga gratis atau biayanya tidak diketahui, jadi angka uang
+			hanya dihitung dari transfer yang biayanya tercatat.
 		</li>
 		<li>Nilai pasar adalah taksiran Transfermarkt, bukan harga jual.</li>
 		<li>
-			Klub tiap pemain diambil dari data pemain, yang pada sebagian pemain belum mengikuti transfer
-			terakhirnya.
+			Klub pemain mengikuti transfer terakhir yang tercatat sampai {tanggal(meta.data_sampai)}.
+			Pemain yang pindah sesudah tanggal itu masih tercatat di klub lamanya.
 		</li>
 	</ul>
 	<footer>

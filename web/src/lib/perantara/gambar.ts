@@ -104,12 +104,14 @@ export function buatPencar(
 		.attr('text-anchor', 'end')
 		.text('Peran perantara (betweenness) →');
 
-	const rupa = (i: number): [warna: string, bentuk: d3.SymbolType, r: number] =>
+	// Perantara: lingkaran tinta penuh. Klub termahal: persegi berongga. Warna biru dan merah muda
+	// sudah berarti komunitas di grafik jaringan, jadi di sini tidak dipakai.
+	const rupa = (i: number): [isi: string, garis: string, bentuk: d3.SymbolType, r: number] =>
 		teratas.has(i)
-			? ['#1f4e9c', d3.symbolCircle, 6.5]
+			? ['#10231a', 'none', d3.symbolCircle, 6.5]
 			: termahal.has(i)
-				? ['#e0568a', d3.symbolSquare, 6]
-				: ['#7f8a80', d3.symbolCircle, 3.5];
+				? ['#f7f6ee', '#10231a', d3.symbolSquare, 6]
+				: ['#7f8a80', 'none', d3.symbolCircle, 3.5];
 	const penting = (i: number) => teratas.has(i) || termahal.has(i);
 	const titik = svg
 		.append('g')
@@ -119,10 +121,12 @@ export function buatPencar(
 		.join('path')
 		.attr('transform', (i) => `translate(${cx(i)},${cy(i)})`)
 		.attr('d', (i) => {
-			const [, bentuk, r] = rupa(i);
+			const [, , bentuk, r] = rupa(i);
 			return d3.symbol(bentuk, Math.PI * (r * (sempit ? 0.8 : 1)) ** 2)();
 		})
-		.attr('fill', (i) => rupa(i)[0]);
+		.attr('fill', (i) => rupa(i)[0])
+		.attr('stroke', (i) => rupa(i)[1])
+		.attr('stroke-width', 1.75);
 	const penunjuk = svg
 		.append('path')
 		.attr('fill', 'none')
