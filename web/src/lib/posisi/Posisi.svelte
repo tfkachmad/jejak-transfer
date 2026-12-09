@@ -5,7 +5,7 @@
 	import { fade } from 'svelte/transition';
 	import Cerita from '#lib/cerita/Cerita.svelte';
 	import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
-	import { persen, ringkas, tanggal, uang } from '#lib/format.ts';
+	import { deret, persen, ringkas, tanggal, uang } from '#lib/format.ts';
 	import { cariKlub, type Pohon } from '#lib/hierarki/data.ts';
 	import {
 		disorot,
@@ -80,19 +80,16 @@
 	const tanpaLima = untrack(() => meta.saudi_depan_tanpa_lima);
 	const LANGKAH = [
 		{
-			teknik: 'Heatmap ubin: nilai per posisi',
-			nama: 'Premier League tidak bergantung pada satu posisi',
+			nama: 'Premier League teratas di keempat posisi',
 			isi: 'Tiap baris satu liga, tiap kolom satu posisi. Makin hijau tua, makin dekat ke nilai tertinggi di kolomnya. Premier League teratas di keempat kolom, jadi keunggulannya tidak bertumpu pada satu posisi.'
 		},
 		{
-			teknik: 'Heatmap ubin: porsi per posisi',
-			nama: 'Arab Saudi bertumpu pada pemain depan',
+			nama: `Arab Saudi menaruh ${persen(saudi.v[3] / saudi.total)} nilainya di pemain depan`,
 			isi: `Kini warna menunjukkan porsi tiap posisi di dalam satu liga. Premier League dekat rata-rata. Arab Saudi menaruh ${persen(saudi.v[3] / saudi.total)} nilainya di pemain depan, jauh di atas rata-rata ${persen(data.rata[3])}. Ini bukan ulah satu-dua bintang: tanpa lima pemain depan termahalnya, porsinya masih ${persen(tanpaLima)}.`
 		},
 		{
-			teknik: 'Heatmap ubin: sepuluh klub termahal',
 			nama: juaraBeda ? 'Setiap klub besar kuat di posisi yang berbeda' : 'Tidak ada klub yang teratas di semua posisi',
-			isi: `Turun ke tingkat sepuluh klub termahal, juara tiap kolom${juaraBeda ? ' berbeda' : ''}: ${KEPALA.map((p, i) => `${p.toLowerCase()} ${juaraKolom[i]}`).join(', ')}. Sekarang giliran Anda: tambahkan klub lain, misalnya Atlético.`
+			isi: `Turun ke tingkat sepuluh klub termahal, juara tiap kolom${juaraBeda ? ' berbeda' : ''}: ${deret(KEPALA.map((p, i) => `${p.toLowerCase()} ${juaraKolom[i]}`))}. Sekarang giliran Anda: tambahkan klub lain, misalnya Atlético.`
 		}
 	];
 

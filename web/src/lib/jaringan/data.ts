@@ -110,14 +110,30 @@ export function judulJaringan(isi: {
 	tampak: number;
 	semua: number;
 	pasarUtama: number;
+	ukuran: Ukuran;
+	/** Klub yang sedang disorot; judul lalu membicarakan klub itu. */
+	terpilih: Klub | null;
+	/** Banyak mitra klub terpilih yang garisnya tampak di gambar. */
+	mitraTampak: number;
 }) {
-	const { tampilan, warna, minimal, anggota, tampak, semua, pasarUtama } = isi;
+	const { tampilan, warna, minimal, anggota, tampak, semua, pasarUtama, ukuran, terpilih, mitraTampak } = isi;
+	if (terpilih) {
+		const judul = `${terpilih.pendek} bertransfer dengan ${angka(terpilih.mitra)} klub`;
+		return mitraTampak < terpilih.mitra ? `${judul}; ${angka(mitraTampak)} tampak di gambar ini` : judul;
+	}
 	if (tampilan === 'semua')
 		return minimal === 1
 			? `${angka(anggota.length)} klub sekaligus menjadi gumpalan yang tidak bisa dibaca`
 			: `Hanya ${angka(tampak)} dari ${angka(semua)} hubungan berisi ${minimal} transfer atau lebih`;
 
 	const di = tampilan === 'lima' ? 'lima liga top' : 'tujuh liga';
+	// Komunitas didahulukan karena warnanya yang dibicarakan; selain itu yang dibicarakan besar lingkaran.
+	if (warna !== 'komunitas' && ukuran !== 'seragam') {
+		const [a, b] = [...anggota].sort((x, y) => y[ukuran] - x[ukuran]);
+		if (ukuran === 'mitra') return `Di ${di}, ${a.pendek} bertransfer dengan klub terbanyak: ${angka(a.mitra)}`;
+		const peran = ukuran === 'betweenness' ? 'perantara' : 'muara pemain';
+		return `Di ${di}, ${peran} terbesar ${a.pendek} dan ${b.pendek}`;
+	}
 	if (warna === 'saldo') {
 		const jual = anggota.filter((k) => k.saldo < 0).length;
 		return `Di ${di}, ${jual} dari ${anggota.length} klub lebih banyak melepas daripada merekrut`;

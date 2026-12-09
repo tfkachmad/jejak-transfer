@@ -1,6 +1,6 @@
 // Data 32 liga dan arus antarliga: urutan, format angka, dan judul temuan.
 import * as d3 from 'd3';
-import { cacah, ringkas, uang } from '#lib/format.ts';
+import { cacah, ringkas, uang, deret } from '#lib/format.ts';
 import type { Konfederasi } from '#lib/hierarki/data.ts';
 import { LIMA } from '#lib/jaringan/data.ts';
 
@@ -114,7 +114,6 @@ export const tandaJuta = (v: number) => tandaDari(v) + ringkas(Math.abs(v) * 1e6
 /** Nama negara yang terlalu panjang untuk layar sempit disingkat. */
 export const pendekNegara = (nama: string) => nama.replace('Amerika Serikat', 'AS');
 
-const deret = (nama: string[]) => `${nama.slice(0, -1).join(', ')}, dan ${nama.at(-1)}`;
 
 export function judulMatriks({ liga, arus, urut }: IsiLiga, urutan: Urutan) {
 	if (urutan === 'volume')
