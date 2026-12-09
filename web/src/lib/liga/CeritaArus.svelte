@@ -1,5 +1,6 @@
 <script lang="ts">
 	// Satu cerita untuk empat cara menggambar arus antarliga: matriks, chord, Sankey, dan arc.
+	import { teksAlt } from '#lib/alt.ts';
 	import * as d3 from 'd3';
 	import { onMount, untrack } from 'svelte';
 	import { PORSI_SEMPIT, sempit, TINGGI_MIN_SEMPIT } from '#lib/cerita/layar.ts';
@@ -29,6 +30,13 @@
 	}: { isi: IsiLiga; meta: Meta; sorot: number | null } = $props();
 
 	type Teknik = 'matriks' | 'chord' | 'sankey' | 'arc';
+	// Jenis grafik dan datanya, untuk teks alternatif.
+	const ALT: Record<Teknik, string> = {
+		matriks: 'Matriks ketetanggaan transfer antar-32 liga musim 2025/26: baris liga asal, kolom liga tujuan, warna sel jumlah transfer',
+		chord: 'Diagram chord transfer antar-32 liga musim 2025/26: busur di tepi adalah liga, pita adalah transfer antara dua liga',
+		sankey: 'Diagram Sankey transfer antarliga musim 2025/26: liga asal di kiri, liga tujuan di kanan, tebal pita sebanding dengan jumlah transfer',
+		arc: 'Diagram arc transfer antarliga musim 2025/26: liga berjajar di satu garis, lengkung menghubungkan liga yang bertukar pemain'
+	};
 	const TEKNIK: [Teknik, string][] = [
 		['matriks', 'Matriks'],
 		['chord', 'Chord'],
@@ -81,12 +89,26 @@
 	const lima = (ujung: 0 | 1) => isi.besar.filter((f: Arus) => f[ujung] === sorot).slice(0, 5);
 	const pilih = (i: number) => (sorot = i === sorot ? null : i);
 
+	// Arus yang dibahas langkah Sankey (dua terbesar) dan langkah arc (arus ke Turki).
+	const keTurkiArus = untrack(() => isi.besar.slice(0, 40).filter((f) => isi.liga[f[1]].id === 'TR1'));
+	const AKSEN: Record<number, Arus[]> = untrack(() => ({ 3: isi.besar.slice(0, 2), 4: keTurkiArus }));
+	// Aksen hanya berlaku selama teknik dan jumlah arus masih seperti yang diatur langkahnya.
+	let aksen = $state.raw<{ kunci: string; arus: Arus[] }>({ kunci: '', arus: [] });
+	const aksenAktif = $derived(aksen.kunci === `${teknik}-${geser}` ? aksen.arus : []);
+	// Begitu pembaca memilih sendiri (teknik, jumlah arus, atau liga), aksen langkah dilepas.
+	const lepasAksen = () => (aksen = { kunci: '', arus: [] });
+	function pilihTeknik(kunci: Teknik) {
+		lepasAksen();
+		teknik = kunci;
+	}
+	$effect(() => {
+		if (sorot !== null) untrack(lepasAksen);
+	});
+
 	const LANGKAH = untrack(() => {
 		const negara = (i: number) => isi.liga[i].negara;
 		const [a, b] = isi.besar;
-		const keTurki = isi.besar
-			.slice(0, 40)
-			.filter((f) => isi.liga[f[1]].id === 'TR1').length;
+		const keTurki = keTurkiArus.length;
 		return [
 			{
 				teknik: 'Matriks',
@@ -131,6 +153,7 @@
 		teknik = (['matriks', 'chord', 'chord', 'sankey', 'arc'] as const)[i];
 		geser = i === 1 ? semuanya : empatPuluh;
 		if (i === 0) urutan = 'komunitas';
+		aksen = { kunci: `${teknik}-${geser}`, arus: AKSEN[i] ?? [] };
 		tutupKeterangan();
 	}
 
@@ -188,7 +211,7 @@
 		selesai();
 	});
 	$effect(() => matriks?.susun(isi.urut[urutan], urutan === 'komunitas'));
-	$effect(() => sorotkan?.(sorot));
+	$effect(() => sorotkan?.(sorot, aksenAktif));
 
 	onMount(() => {
 		// Tinggi bidang tetap, agar berganti teknik tidak menggeser teks cerita.
@@ -244,7 +267,7 @@
 				<span>Teknik</span>
 				<div class="pil" role="group" aria-label="Teknik">
 					{#each TEKNIK as [kunci, nama] (kunci)}
-						<button type="button" aria-pressed={teknik === kunci} onclick={() => (teknik = kunci)}>
+						<button type="button" aria-pressed={teknik === kunci} onclick={() => pilihTeknik(kunci)}>
 							{nama}
 						</button>
 					{/each}
@@ -271,6 +294,7 @@
 						step="1"
 						aria-valuetext="{n} arus"
 						bind:value={geser}
+						oninput={lepasAksen}
 					/>
 				</label>
 			{/if}
@@ -298,7 +322,7 @@
 				class:matriks={teknik === 'matriks'}
 				bind:this={wadah}
 				role="img"
-				aria-labelledby="judul-arus"
+				aria-label={teksAlt(ALT[teknik], judul, 'Angkanya ada di tabel di bawah grafik.')}
 			></div>
 			{#if teknik === 'matriks'}
 				<div class="panel">{@render rincian()}</div>

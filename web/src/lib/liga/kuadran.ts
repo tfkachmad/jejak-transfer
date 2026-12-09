@@ -50,7 +50,8 @@ export function buatKuadran(
 				.ticks(8)
 				.tickFormat((v) => {
 					const n = v.valueOf();
-					return n === 0 ? '0' : tandaJuta(n).replace(' jt', sempit ? '' : ' jt');
+					// Di layar sempit lambang euro dibuang agar angka muat; judul sumbu menyebut satuannya.
+					return n === 0 ? '0' : sempit ? tandaJuta(n).replace('€', '') : tandaJuta(n);
 				})
 				.tickSize(-(w - m.k - m.n))
 		);
@@ -94,7 +95,7 @@ export function buatKuadran(
 		.attr('class', 'sumbu hanya-uang')
 		.attr('transform', `translate(11,${m.a}) rotate(-90)`)
 		.attr('text-anchor', 'end')
-		.text('Saldo uang: diterima dikurangi dibayar →');
+		.text(sempit ? 'Saldo uang (€): diterima dikurangi dibayar →' : 'Saldo uang: diterima dikurangi dibayar →');
 
 	const jumlah = d3.rollup(liga, (v) => v.length, peran);
 	// Di layar sempit nama sudut dua baris, jadi sudut bawah dinaikkan agar tidak menimpa sumbu.

@@ -19,7 +19,14 @@
 	} from './data.ts';
 	import { pita, teksDi, warnaNilai, warnaPorsi } from './warna.ts';
 
-	type Meta = { sumber: string; tautan: string; lisensi: string; data_sampai: string };
+	type Meta = {
+		sumber: string;
+		tautan: string;
+		lisensi: string;
+		data_sampai: string;
+		/** Porsi nilai pemain depan Arab Saudi tanpa lima pemain depan termahalnya (dihitung skrip 08). */
+		saudi_depan_tanpa_lima: number;
+	};
 	let { pohon, meta }: { pohon: Pohon; meta: Meta } = $props();
 
 	const data = susunPosisi(untrack(() => pohon));
@@ -70,6 +77,7 @@
 	const sepuluh = data.klub.slice(0, 10);
 	const juaraKolom = POSISI.map((_, i) => sepuluh.reduce((a, b) => (b.v[i] > a.v[i] ? b : a)).nama);
 	const juaraBeda = new Set(juaraKolom).size === juaraKolom.length;
+	const tanpaLima = untrack(() => meta.saudi_depan_tanpa_lima);
 	const LANGKAH = [
 		{
 			teknik: 'Heatmap ubin: nilai per posisi',
@@ -79,7 +87,7 @@
 		{
 			teknik: 'Heatmap ubin: porsi per posisi',
 			nama: 'Arab Saudi bertumpu pada pemain depan',
-			isi: `Kini warna menunjukkan porsi tiap posisi di dalam satu liga. Premier League dekat rata-rata. Arab Saudi menaruh ${persen(saudi.v[3] / saudi.total)} nilainya di pemain depan, jauh di atas rata-rata ${persen(data.rata[3])}.`
+			isi: `Kini warna menunjukkan porsi tiap posisi di dalam satu liga. Premier League dekat rata-rata. Arab Saudi menaruh ${persen(saudi.v[3] / saudi.total)} nilainya di pemain depan, jauh di atas rata-rata ${persen(data.rata[3])}. Ini bukan ulah satu-dua bintang: tanpa lima pemain depan termahalnya, porsinya masih ${persen(tanpaLima)}.`
 		},
 		{
 			teknik: 'Heatmap ubin: sepuluh klub termahal',

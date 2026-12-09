@@ -1,9 +1,10 @@
 <script lang="ts">
 	// Apakah klub perantara sama dengan klub kaya? Diagram pencar dan tabel sepuluh teratas.
+	import { teksAlt } from '#lib/alt.ts';
 	import { onMount, untrack } from 'svelte';
 	import { PORSI_SEMPIT, sempit } from '#lib/cerita/layar.ts';
 	import Cerita from '#lib/cerita/Cerita.svelte';
-	import { uang } from '#lib/format.ts';
+	import { ringkas, uang } from '#lib/format.ts';
 	import { cariNama, namaKlub, polos } from '#lib/hierarki/data.ts';
 	import { susunHubungan, susunKlub, type DataJaringan, type TataLetak } from '#lib/jaringan/data.ts';
 	import { ikutiLayar, ikutiLebar, keAlamat, tutupKeterangan } from '#lib/liga/alat.ts';
@@ -197,7 +198,11 @@
 			class="gambar"
 			bind:this={wadah}
 			role="img"
-			aria-label="Diagram pencar {klub.length} klub: nilai skuad dan betweenness. Angka sepuluh teratas ada di tabel di bawah."
+			aria-label={teksAlt(
+				`Diagram pencar ${klub.length} klub: sumbu datar nilai skuad, sumbu tegak betweenness di jaringan transfer 2025/26`,
+				isi.judul,
+				'Angka sepuluh klub teratas ada di tabel di bawah grafik.'
+			)}
 		></div>
 		<p class="legenda">
 			<span>
@@ -212,7 +217,7 @@
 			</span>
 			<span>
 				<svg width="12" height="12" aria-hidden="true"
-					><circle cx="6" cy="6" r="3.5" fill="#8c928a" /></svg
+					><circle cx="6" cy="6" r="3.5" fill="#7f8a80" /></svg
 				>klub lain
 			</span>
 		</p>
@@ -223,7 +228,7 @@
 
 	<div class="gulir">
 		<table>
-			<caption>Sepuluh perantara teratas</caption>
+			<caption>Sepuluh perantara teratas dari semua {klub.length} klub</caption>
 			<thead>
 				<tr>
 					<th scope="col">Klub</th>
@@ -239,7 +244,7 @@
 						<th scope="row">{klub[i].pendek}</th>
 						<td>{klub[i].negara}</td>
 						<td>{des(klub[i].betweenness, 3)}</td>
-						<td>{uang(klub[i].nilai)}</td>
+						<td>{ringkas(klub[i].nilai)}</td>
 						<td>ke-{isi.urutV.indexOf(i) + 1}</td>
 					</tr>
 				{/each}

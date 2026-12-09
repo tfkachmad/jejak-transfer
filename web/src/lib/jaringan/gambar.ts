@@ -14,9 +14,9 @@ export type Rupa = { warna: string; bentuk: d3.SymbolType };
 export const RUPA_KOMUNITAS: Rupa[] = [
 	{ warna: '#1f4e9c', bentuk: d3.symbolCircle },
 	{ warna: '#e0568a', bentuk: d3.symbolSquare },
-	{ warna: '#2b9fd9', bentuk: d3.symbolTriangle }
+	{ warna: '#2290c8', bentuk: d3.symbolTriangle }
 ];
-export const LAIN: Rupa = { warna: '#8c928a', bentuk: d3.symbolDiamond };
+export const LAIN: Rupa = { warna: '#7f8a80', bentuk: d3.symbolDiamond };
 
 /** Merah: lebih banyak melepas; biru: lebih banyak merekrut. */
 const SALDO = ['#b8352f', '#e6e3d6', '#2262b0'];

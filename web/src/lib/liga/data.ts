@@ -1,6 +1,6 @@
 // Data 32 liga dan arus antarliga: urutan, format angka, dan judul temuan.
 import * as d3 from 'd3';
-import { cacah } from '#lib/format.ts';
+import { cacah, ringkas, uang } from '#lib/format.ts';
 import type { Konfederasi } from '#lib/hierarki/data.ts';
 import { LIMA } from '#lib/jaringan/data.ts';
 
@@ -104,10 +104,12 @@ export type IsiLiga = ReturnType<typeof susunLiga>;
 const tandaDari = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '');
 /** "+19" atau "−63". */
 export const tanda = (v: number) => tandaDari(v) + cacah(Math.abs(v));
-/** "€1.421 jt", atau "€85 rb" di bawah satu juta; masukan dalam juta euro. */
-export const juta = (v: number) =>
-	v > 0 && v < 0.9995 ? `€${cacah(Math.round(v * 1000))} rb` : `€${cacah(Math.round(v))} jt`;
-export const tandaJuta = (v: number) => tandaDari(v) + juta(Math.abs(v));
+/** Untuk kalimat: "€1,4 miliar" atau "€85 ribu"; masukan dalam juta euro. */
+export const juta = (v: number) => uang(v * 1e6);
+/** Untuk label, sumbu, dan tabel: "€1,4 mlr" atau "€85 rb"; masukan dalam juta euro. */
+export const jutaRingkas = (v: number) => ringkas(v * 1e6);
+/** Seperti jutaRingkas, dengan tanda: "+€310 jt" atau "−€1,4 mlr". */
+export const tandaJuta = (v: number) => tandaDari(v) + ringkas(Math.abs(v) * 1e6);
 
 /** Nama negara yang terlalu panjang untuk layar sempit disingkat. */
 export const pendekNegara = (nama: string) => nama.replace('Amerika Serikat', 'AS');
@@ -187,8 +189,7 @@ export function judulKuadran({ liga }: IsiLiga, mode: Mode) {
 	}
 	const inggris = liga.find((l) => l.id === 'GB1')!;
 	if (inggris.saldo >= 0 || inggris.uang >= 0) return 'Saldo pemain dan saldo uang tiap liga';
-	const miliar = (-inggris.uang / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 });
-	return `Inggris melepas ${-inggris.saldo} pemain lebih banyak daripada yang direkrut, tetapi tetap membayar €${miliar} miliar lebih`;
+	return `Inggris melepas ${-inggris.saldo} pemain lebih banyak daripada yang direkrut, tetapi tetap membayar ${juta(-inggris.uang)} lebih`;
 }
 
 /** Empat sudut grafik pemain lawan uang: 0 dan 2 menerima uang, 2 dan 3 menambah pemain. */

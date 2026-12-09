@@ -14,7 +14,11 @@ type Isi = {
 	/** Tinggi layar yang tersedia di dalam cerita. */
 	tinggi?: number;
 };
-export type Penyorot = (liga: number | null) => void;
+/**
+ * Menyorot satu liga, atau (bila tidak ada liga disorot) menebalkan arus yang sedang diceritakan
+ * sehingga warna pekat hanya jatuh pada pesan langkah itu.
+ */
+export type Penyorot = (liga: number | null, aksen?: Arus[]) => void;
 type Tanda = { f: Arus };
 
 const warnaLiga = (liga: Liga[], i: number) => KONF[liga[i].konf].warna;
@@ -35,11 +39,20 @@ function penyorot<D extends Tanda>(
 		.on('pointerleave', (e) => tinggalkan(e as PointerEvent));
 	// Makin banyak arus, makin tipis warnanya agar yang di bawah masih tampak.
 	const biasa = data.length <= 60 ? 0.5 : data.length <= 120 ? 0.38 : 0.24;
-	return (pilihan) => {
+	return (pilihan, aksen = []) => {
 		// Liga yang tidak ada di arus yang digambar tidak memudarkan seluruh grafik.
 		const disorot = data.some((f) => f[0] === pilihan || f[1] === pilihan) ? pilihan : null;
+		const tebal = new Set(aksen.filter((f) => data.includes(f)));
 		tanda.attr('opacity', ({ f }) =>
-			disorot === null ? biasa : f[0] === disorot || f[1] === disorot ? 0.75 : 0.04
+			disorot !== null
+				? f[0] === disorot || f[1] === disorot
+					? 0.75
+					: 0.04
+				: tebal.size
+					? tebal.has(f)
+						? 0.85
+						: 0.12
+					: biasa
 		);
 		svg.selectAll<SVGTextElement, unknown>('.nama').classed('disorot', function () {
 			return Number(this.dataset.i) === disorot;
@@ -261,7 +274,7 @@ export function arc(wadah: HTMLElement, isi: Isi): Penyorot {
 	g.append('text')
 		.attr('class', 'nama')
 		.attr('data-i', (i) => i)
-		.text((i) => pendekNegara(liga[i].negara))
+		.text((i) => (tegak ? pendekNegara(liga[i].negara) : liga[i].negara))
 		.attr('text-anchor', 'middle')
 		.attr('dy', '.35em')
 		.style('font-size', `${tegak ? 11 : 12}px`)

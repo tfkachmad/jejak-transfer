@@ -10,6 +10,7 @@ import {
 } from '#lib/liga/alat.ts';
 import type { IsiPerantara } from './data.ts';
 import { catatSVG, kotakCatatan, tataCatatan } from '#lib/anotasi.ts';
+import { ringkas } from '#lib/format.ts';
 
 export function buatPencar(
 	wadah: HTMLElement,
@@ -86,7 +87,7 @@ export function buatPencar(
 				.tickValues(
 					sempit ? [5e6, 25e6, 100e6, 500e6] : [5e6, 10e6, 25e6, 50e6, 100e6, 250e6, 500e6, 1e9]
 				)
-				.tickFormat((v) => (v.valueOf() >= 1e9 ? '€1 M' : `€${v.valueOf() / 1e6} jt`))
+				.tickFormat((v) => ringkas(v.valueOf()))
 				.tickSizeOuter(0)
 		);
 	svg
@@ -108,7 +109,7 @@ export function buatPencar(
 			? ['#1f4e9c', d3.symbolCircle, 6.5]
 			: termahal.has(i)
 				? ['#e0568a', d3.symbolSquare, 6]
-				: ['#8c928a', d3.symbolCircle, 3.5];
+				: ['#7f8a80', d3.symbolCircle, 3.5];
 	const penting = (i: number) => teratas.has(i) || termahal.has(i);
 	const titik = svg
 		.append('g')

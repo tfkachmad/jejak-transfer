@@ -4,7 +4,8 @@ Pembersihan data.
 Membaca data mentah di dataset/ (tidak diubah) dan menulis tiga tabel bersih
 ke data_olahan/:
     klub.csv      klub aktif 2025/26 beserta liga dan konfederasinya
-    pemain.csv    pemain aktif yang punya nilai pasar, di klub aktif
+    pemain.csv    pemain aktif yang punya nilai pasar, di klub aktif; klubnya
+                  diambil dari transfer terakhir musim 25/26 bila ada
     transfer.csv  transfer musim 25/26 antar-klub aktif, tanpa kepulangan pinjaman
 
 Jalankan dari folder proyek:
@@ -109,8 +110,13 @@ def tandai_kepulangan(t):
 
 # Dihitung dari riwayat penuh tiap pemain SEBELUM filter musim, agar pinjaman
 # yang berangkat musim lalu juga terdeteksi.
-transfer = transfer.sort_values(["player_id", "transfer_date"])
+transfer = transfer.sort_values(["player_id", "transfer_date"], kind="stable")
 transfer["kaki_pulang"] = tandai_kepulangan(transfer)
+
+# Kejadian terakhir tiap pemain di data mentah sampai batas data (semua musim, semua
+# klub, termasuk kepulangan pinjaman), untuk langkah 5.
+mentah_terakhir = (transfer[transfer["transfer_date"] <= TANGGAL_DATA]
+                   .groupby("player_id").tail(1).set_index("player_id"))
 
 # Musim 25/26, tidak bertanggal di masa depan, kedua klub aktif,
 # bukan transfer ke klub yang sama.
@@ -134,18 +140,38 @@ transfer = transfer[["player_id", "player_name", "transfer_date",
     }
 )
 
-# --- 5. Simpan ------------------------------------------------------------
+# --- 5. Klub pemain dari transfer terakhir --------------------------------
+# players.csv masih mencatat sebagian pemain di klub lamanya walau mereka sudah
+# pindah selama 2025/26 (misalnya Xavi Simons masih di Leipzig). Klub pemain
+# diganti dengan tujuan transfer 2025/26 terakhirnya, HANYA bila transfer itu juga
+# kejadian terakhir pemain di data mentah. Pemain yang masih bergerak sesudahnya
+# (kepulangan pinjaman, pindah musim 2026/27, pindah ke klub di luar cakupan)
+# tetap memakai catatan klub Transfermarkt, agar tidak dikembalikan ke klub lama.
+terakhir = (transfer.sort_values(["player_id", "tanggal"], kind="stable")
+            .groupby("player_id").tail(1).set_index("player_id"))
+tujuan = pemain["player_id"].map(terakhir["ke_club_id"])
+masih_terakhir = (
+    pemain["player_id"].map(terakhir["tanggal"])
+    == pemain["player_id"].map(mentah_terakhir["transfer_date"])
+) & (tujuan == pemain["player_id"].map(mentah_terakhir["to_club_id"]))
+pindah = masih_terakhir & (tujuan != pemain["club_id"])
+jumlah_pindah = int(pindah.sum())
+porsi_pindah = pemain.loc[pindah, "nilai_pasar_eur"].sum() / pemain["nilai_pasar_eur"].sum()
+pemain.loc[pindah, "club_id"] = tujuan[pindah].astype(int)
+
+# --- 6. Simpan ------------------------------------------------------------
 OLAHAN.mkdir(exist_ok=True)
 klub.to_csv(OLAHAN / "klub.csv", index=False, lineterminator="\n")
 pemain.to_csv(OLAHAN / "pemain.csv", index=False, lineterminator="\n")
 transfer.to_csv(OLAHAN / "transfer.csv", index=False, lineterminator="\n")
 
-# --- 6. Ringkasan untuk dicek ---------------------------------------------
+# --- 7. Ringkasan untuk dicek ---------------------------------------------
 node = set(transfer["dari_club_id"]) | set(transfer["ke_club_id"])
 nilai_konf = (pemain.merge(klub, on="club_id")
               .groupby("konfederasi")["nilai_pasar_eur"].sum() / 1e9)
 print(f"Klub aktif          : {len(klub)}  (tanpa liga: {klub['liga'].isna().sum()})")
-print(f"Pemain              : {len(pemain)}")
+print(f"Pemain              : {len(pemain)}  (klub diganti dari transfer terakhir: "
+      f"{jumlah_pindah}, {porsi_pindah:.1%} nilai pasar)")
 print(f"Transfer {MUSIM_TRANSFER}      : {len(transfer)}  (node klub: {len(node)}, "
       f"kepulangan pinjaman dibuang: {jumlah_kaki_pulang})")
 print("Nilai pasar per konfederasi (miliar EUR):")

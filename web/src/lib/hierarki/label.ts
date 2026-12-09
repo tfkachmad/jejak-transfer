@@ -67,18 +67,37 @@ function treemap(k: Kanvas) {
 			const t = pilih([`${s.data.nama} ${bagian(k, s)}`, s.data.nama], 16, 800, w - 4);
 			if (t) teks(k.g, b.x0 + 2, b.y0 + 17, t, 16, 800);
 		} else if (s.depth === 2) {
-			const t = pilih(
-				[`${namaLiga(s.data.nama)}  ${bagian(k, s)}`, namaLiga(s.data.nama), negara(s.data.nama)],
-				12.5,
-				700,
-				w - 10
-			);
-			if (t && h > 20) teks(k.g, b.x0 + 5, b.y0 + 14, t, 12.5, 700);
+			if (h <= 20) continue;
+			// Persen liga diutamakan: huruf dikecilkan dulu sebelum persennya dibuang.
+			const nama = namaLiga(s.data.nama);
+			const [p, ng] = [bagian(k, s), negara(s.data.nama)];
+			const pas = (
+				[
+					[`${nama}  ${p}`, 12.5],
+					[`${nama} ${p}`, 11],
+					[`${ng} ${p}`, 11],
+					[`${ng.replace('Amerika Serikat', 'AS')} ${p}`, 11],
+					[nama, 11],
+					[ng, 11]
+				] as const
+			).find(([t, u]) => lebar(t, u, 700) <= w - 10);
+			if (pas) teks(k.g, b.x0 + 5, b.y0 + 14, pas[0], pas[1], 700);
 		} else {
 			const u = Math.min(20, Math.max(12, Math.sqrt(w * h) / 8.5));
 			const nama = namaKlub(s.data.nama);
-			if (h < u + 8 || lebar(nama, u, 700) > w - 12) continue;
 			const isi = tintaDi(k.warna(s));
+			if (h < u + 8 || lebar(nama, u, 700) > w - 12) {
+				// Kotak tinggi yang sempit (misalnya Liverpool di layar pendek): nama ditulis tegak,
+				// hanya untuk lima klub teratas tiap liga agar liga kecil tidak penuh tulisan.
+				const atas = (s.parent?.children ?? []).indexOf(s) < 5;
+				const ut = Math.min(14, w - 6);
+				if (!atas || h < w * 1.6 || ut < 10.5) continue;
+				const t = pilih([`${nama}  ${ringkas(s.nilai)}`, nama], ut, 700, h - 12);
+				if (!t) continue;
+				const [x, y] = [b.x0 + w / 2 + ut * 0.35, b.y1 - 6];
+				teks(k.g, x, y, t, ut, 700, isi).attr('transform', `rotate(-90 ${x} ${y})`);
+				continue;
+			}
 			teks(k.g, b.x0 + 6, b.y0 + u + 3, nama, u, 700, isi);
 			if (h >= u * 2 + 14 && lebar(ringkas(s.nilai), 12, 500) <= w - 12)
 				teks(k.g, b.x0 + 6, b.y0 + u + 20, ringkas(s.nilai), 12, 500, isi);
@@ -98,7 +117,10 @@ function icicle(k: Kanvas) {
 			const besar = h > 40;
 			const u = besar ? 18 : 12.5;
 			if (lebar(s.data.nama, u, 800) > w - 14) continue;
-			teks(k.g, b.x0 + 10, y, s.data.nama, u, 800, isi).attr('dy', besar ? '-.1em' : '.35em');
+			// Konfederasi kecil (Asia): nama dan persennya satu baris.
+			const satuBaris = `${s.data.nama} ${bagian(k, s)}`;
+			const nama = !besar && lebar(satuBaris, u, 800) <= w - 14 ? satuBaris : s.data.nama;
+			teks(k.g, b.x0 + 10, y, nama, u, 800, isi).attr('dy', besar ? '-.1em' : '.35em');
 			if (besar) teks(k.g, b.x0 + 10, y + 19, bagian(k, s), 14, 500, isi);
 			continue;
 		}
@@ -107,9 +129,12 @@ function icicle(k: Kanvas) {
 		const tebal = liga ? 700 : 500;
 		const nama = liga ? namaLiga(s.data.nama) : namaKlub(s.data.nama);
 		const nilai = liga ? bagian(k, s) : ringkas(s.nilai);
-		const kandidat = [`${nama}   ${nilai}`, nama, ...(liga ? [negara(s.data.nama)] : [])];
-		const t = pilih(kandidat, u, tebal, w - 18);
-		if (t) teks(k.g, b.x0 + 9, y, t, u, tebal, isi).attr('dy', '.35em');
+		// Nama liga dan persennya diutamakan: huruf dikecilkan dulu sebelum memakai nama negara.
+		const pas = [
+			...[`${nama}   ${nilai}`, nama].flatMap((t) => [[t, u] as const, [t, Math.min(u, 12)] as const]),
+			...(liga ? [[negara(s.data.nama), u] as const] : [])
+		].find(([t, uk]) => lebar(t, uk, tebal) <= w - 18);
+		if (pas) teks(k.g, b.x0 + 9, y, pas[0], pas[1], tebal, isi).attr('dy', '.35em');
 	}
 }
 
@@ -131,8 +156,24 @@ function sunburst(k: Kanvas) {
 			s.depth === 1
 				? [`${s.data.nama} ${bagian(k, s)}`, s.data.nama]
 				: [`${namaLiga(s.data.nama)} ${bagian(k, s)}`, namaLiga(s.data.nama), negara(s.data.nama)];
-		const t = pilih(kandidat, 12.5, 700, (b.a1 - b.a0) * r - 10);
-		if (!t) continue;
+		const panjang = (b.a1 - b.a0) * r - 10;
+		// Persen diutamakan: coba huruf lebih kecil sebelum persennya dibuang.
+		const t =
+			pilih(kandidat.slice(0, 1), 12.5, 700, panjang) ??
+			pilih(kandidat.slice(0, 1), 11, 700, panjang) ??
+			pilih(kandidat.slice(1), 12.5, 700, panjang);
+		const u = t && lebar(t, 12.5, 700) <= panjang ? 12.5 : 11;
+		if (!t) {
+			// Irisan sempit (Brasil, Amerika): tulis searah jari-jari bila tebal cincinnya cukup.
+			const tegak = (b.a1 - b.a0) * r >= 13 && pilih(kandidat, 11, 700, b.r1 - b.r0 - 8);
+			if (!tegak) continue;
+			const [x, y] = [cx + Math.sin(tengah) * r, cy - Math.cos(tengah) * r];
+			const sudut = (tengah * 180) / Math.PI - 90;
+			teks(k.g, x, y, tegak, 11, 700, tintaDi(k.warna(s)), 'middle')
+				.attr('dy', '.35em')
+				.attr('transform', `rotate(${tengah > Math.PI ? sudut - 180 : sudut} ${x} ${y})`);
+			continue;
+		}
 		// Di separuh bawah arah lengkung dibalik agar teks tidak terbalik.
 		const terbalik = tengah > Math.PI / 2 && tengah < 1.5 * Math.PI;
 		const [dari, ke] = terbalik ? [b.a1, b.a0] : [b.a0, b.a1];
@@ -144,7 +185,7 @@ function sunburst(k: Kanvas) {
 			.attr('d', `M${P(dari)}A${r},${r} 0 ${busurBesar} ${terbalik ? 0 : 1} ${P(ke)}`);
 		k.g
 			.append('text')
-			.attr('font-size', 12.5)
+			.attr('font-size', u)
 			.attr('font-weight', 700)
 			.attr('fill', tintaDi(k.warna(s)))
 			.attr('dy', '.35em')
@@ -219,17 +260,23 @@ function pack(k: Kanvas) {
 		if (kata.length === 2 && b.r >= 22 && kata.every((w) => lebar(w, u, 700) <= b.r * 1.75)) {
 			teks(k.g, b.x, b.y - u * 0.15, kata[0], u, 700, isi, 'middle');
 			teks(k.g, b.x, b.y + u * 0.95, kata[1], u, 700, isi, 'middle');
+			continue;
 		}
+		// Tiga klub teratas tiap liga tetap diberi nama: hurufnya dikecilkan sampai muat, paling kecil 9 piksel.
+		const atas = (s.parent?.children ?? []).indexOf(s) < 3 && b.r >= 16;
+		const muat = (u * b.r * 1.88) / lebar(nama, u, 700);
+		if (atas && muat >= 9) teks(k.g, b.x, b.y + muat * 0.35, nama, muat, 700, isi, 'middle');
 	}
 	// Nama liga dan konfederasi ditulis terakhir, di atas lingkaran klub.
 	for (const s of k.simpul) {
 		if (s.depth === 3) continue;
 		const b = k.bentuk.get(s.no) as Bulat;
 		const konf = s.depth === 1;
-		if (!konf && b.r < 46) continue;
+		// Liga kecil (Brasil) juga diberi nama, dengan huruf lebih kecil.
+		if (!konf && b.r < 28) continue;
 		const t = konf ? `${s.data.nama} ${bagian(k, s)}` : namaLiga(s.data.nama);
 		const y = konf ? Math.min(k.H - 4, b.y + b.r + 4) : b.y - b.r + 4;
-		const u = konf ? 16 : 12.5;
+		const u = konf ? 16 : b.r < 46 ? 11 : 12.5;
 		const tebal = konf ? 800 : 700;
 		// Dijepit ke dalam bidang agar nama di lingkaran tepi tidak terpotong.
 		const tepi = lebar(t, u, tebal) / 2 + 2;

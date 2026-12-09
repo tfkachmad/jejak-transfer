@@ -1,5 +1,6 @@
 <script lang="ts">
 	// Node-link transfer antarklub: semua klub, lima liga top, atau tujuh liga.
+	import { teksAlt } from '#lib/alt.ts';
 	import * as d3 from 'd3';
 	import { onMount, tick, untrack } from 'svelte';
 	import { PORSI_SEMPIT, sempit, TINGGI_MIN_SEMPIT } from '#lib/cerita/layar.ts';
@@ -7,7 +8,7 @@
 	import Cerita from '#lib/cerita/Cerita.svelte';
 	import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
 	import { ikutiLayar } from '#lib/liga/alat.ts';
-	import { cacah, tanggal, uang } from '#lib/format.ts';
+	import { cacah, ringkas, tanggal, uang } from '#lib/format.ts';
 	import { cariNama, namaKlub, polos } from '#lib/hierarki/data.ts';
 	import {
 		BAWAAN,
@@ -85,6 +86,12 @@
 		pagerank:
 			'Makin besar, makin banyak klub menerima pemain dari klub yang juga banyak menerima (PageRank). Di jaringan transfer ini ukuran tersebut menandai muara pemain, bukan gengsi.',
 		mitra: 'Makin besar, makin banyak klub lain yang bertransfer dengannya (degree).'
+	};
+	// Arti warna lingkaran, untuk teks alternatif.
+	const ARTI_WARNA: Record<Warna, string> = {
+		seragam: 'Semua lingkaran sewarna.',
+		saldo: 'Warna menandai saldo pemain: klub yang lebih banyak merekrut dibedakan dari yang lebih banyak melepas.',
+		komunitas: 'Warna menandai komunitas Louvain, kelompok klub yang lebih sering bertransfer satu sama lain.'
 	};
 	const desimal = (v: number, d: number) =>
 		v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -592,7 +599,11 @@
 				bind:this={kanvas}
 				tabindex="-1"
 				role="img"
-				aria-label="{judul}. Angka tiap klub ada di tabel di bawah dan lewat kotak pencarian."
+				aria-label={teksAlt(
+					`Grafik node-link jaringan transfer musim 2025/26, ${tampilan === 'semua' ? `semua ${anggota.length} klub` : `${anggota.length} klub di ${tampilan === 'lima' ? 'lima liga top' : 'tujuh liga'}`}: lingkaran adalah klub, garis adalah transfer antara dua klub`,
+					judul,
+					`${ARTI[ukuran]} ${ARTI_WARNA[warna]} Angka tiap klub ada di tabel di bawah grafik dan lewat kotak pencarian.`
+				)}
 				onpointermove={gerakKursor}
 				onpointerleave={keluarKursor}
 				onclick={(e) => pilihKlub(terdekat(e))}
@@ -655,7 +666,10 @@
 				? 'betweenness (perantara)'
 				: kolom === 'mitra'
 					? 'jumlah mitra'
-					: 'PageRank'}
+					: 'PageRank'},
+			{tampilan === 'semua'
+				? `dari semua ${anggota.length} klub`
+				: `di ${tampilan === 'lima' ? 'lima liga top' : 'tujuh liga'} (${anggota.length} klub yang sedang digambar)`}
 		</caption>
 		<thead>
 			<tr>
@@ -664,7 +678,7 @@
 				<th scope="col">{UKURAN.find(([u]) => u === kolom)![1]}</th>
 				<th scope="col">Masuk</th>
 				<th scope="col">Keluar</th>
-				<th scope="col" class="tambahan">Nilai skuad</th>
+				<th scope="col">Nilai skuad</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -675,7 +689,7 @@
 					<td>{angkaUkuran(k, kolom)}</td>
 					<td>{k.masuk}</td>
 					<td>{k.keluar}</td>
-					<td class="tambahan">{uang(k.nilai)}</td>
+					<td>{ringkas(k.nilai)}</td>
 				</tr>
 			{/each}
 		</tbody>
