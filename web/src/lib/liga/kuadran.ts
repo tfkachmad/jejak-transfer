@@ -158,6 +158,8 @@ export function buatKuadran(
 	const lapisCatatan = svg.append('g');
 
 	let tersusun = false;
+	// Pudar tiap liga menurut sorotan terakhir; dipakai juga untuk label yang digambar ulang.
+	let pudar = (_i: number) => 1;
 	return {
 		/** catatan: anotasi langsung untuk liga tertentu, dari langkah cerita yang aktif. */
 		susun(mode: Mode, catatan: { i: number; teks: string[] }[] = []) {
@@ -222,15 +224,21 @@ export function buatKuadran(
 				.attr('x', (d) => d.tx)
 				.attr('y', (d) => d.ty)
 				.text((d) => d.teks)
+				.style('opacity', (d) => (pudar(d.i) < 1 ? pudar(d.i) : null))
 				.attr('opacity', 0)
 				.transition()
 				.delay(lama)
 				.duration(lama ? 200 : 0)
 				.attr('opacity', 1);
 		},
-		sorot(disorot: number | null) {
+		sorot(disorot: number | null, terang: number[] = []) {
+			pudar = (i) =>
+				disorot !== null ? (i === disorot ? 1 : 0.28) : !terang.length || terang.includes(i) ? 1 : 0.28;
+			nama
+				.selectAll<SVGTextElement, { i: number }>('text')
+				.style('opacity', (d) => (pudar(d.i) < 1 ? pudar(d.i) : null));
 			titik
-				.attr('opacity', (i) => (disorot === null || i === disorot ? 1 : 0.28))
+				.attr('opacity', pudar)
 				.attr('stroke', (i) => (i === disorot ? '#10231a' : '#f7f6ee'));
 		}
 	};
