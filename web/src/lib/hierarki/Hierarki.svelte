@@ -1,45 +1,54 @@
 <script lang="ts">
-	// Grafik hierarki: satu data, empat bentuk yang saling berubah.
-	import * as d3 from 'd3';
+	// Grafik hierarki yang bisa dijelajahi: liga dulu, lalu klub, lalu lini pemain satu klub,
+	// dalam empat bentuk yang saling berubah.
 	import { PORSI_SEMPIT, sempit, TINGGI_MIN_SEMPIT } from '#lib/cerita/layar.ts';
-	// Wajib diimpor langsung: tanpa ini build membuang .transition() dan .interrupt().
-	import 'd3-transition';
 	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { teksAlt } from '#lib/alt.ts';
 	import { cacah, persen, uang } from '#lib/format.ts';
-	import { cariKlub, susun, type Pohon, type Simpul } from './data.ts';
-	import { jalur, tataLetak, titik, type Titik } from './geometri.ts';
-	import { gambarLabel } from './label.ts';
+	import type { Pohon } from './data.ts';
+	import {
+		buatJelajah,
+		cariDiModel,
+		susunModel,
+		temuan as temuanDi,
+		type Buka,
+		type Jelajah,
+		type Tunjuk,
+		type Ukur
+	} from './jelajah.ts';
 	import { adalahTampilan, TAMPILAN, type Tampilan } from './tampilan.ts';
-	import { pewarna } from './warna.ts';
 
 	let {
 		pohon,
 		view = $bindable(),
 		cari = $bindable(''),
+		temuan = $bindable(null),
+		ulang = 0,
 		sisa = 300,
 		paling = 440,
 		judul = ''
 	}: {
 		pohon: Pohon;
 		view: Tampilan;
+		cari?: string;
+		/** Judul dan keterangan temuan untuk tampilan yang sedang dibuka; null di tampilan semua liga. */
+		temuan?: { judul: string; sub: string } | null;
+		/** Naik setiap langkah cerita berganti: grafik kembali ke tampilan semua liga. */
+		ulang?: number;
 		/** Judul temuan yang tampil di atas grafik, untuk teks alternatif. */
 		judul?: string;
-		cari?: string;
 		/** Tinggi layar yang dipakai judul dan tombol, dan tinggi grafik terkecil. */
 		sisa?: number;
 		paling?: number;
 	} = $props();
 
-	const { akar, simpul, klub } = susun(untrack(() => pohon));
-	const warnaSimpul = pewarna(d3.max(klub, (k) => k.nilai)!);
-	const titikKini = new Map<number, Titik>(); // posisi tiap simpul di layar saat ini
-
-	let gBentuk: SVGGElement;
-	let gLabel: SVGGElement;
-	let defs: SVGDefsElement;
+	const model = susunModel(untrack(() => pohon));
 	let svg: SVGSVGElement;
+	let akar: HTMLDivElement | undefined;
+	// Bukan $state: efek di bawah tidak perlu berjalan ulang saat mesin dibuat, karena
+	// pembuatannya sendiri sudah memberi bentuk dan ukuran awal.
+	let jelajah: Jelajah | null = null;
 
 	let W = $state(0);
 	let tinggiJendela = $state(0);
@@ -52,95 +61,16 @@
 			: paling
 	);
 	let siap = $state(false); // huruf sudah termuat, lebar label bisa diukur
-	let versi = $state(0); // naik setiap selesai menggambar ulang
-	let berubah = $state(false); // selama animasi, sorotan disembunyikan
-	let viewTergambar: Tampilan | null = null;
-
-	const terpilih = $derived(cariKlub(klub, cari));
-	let tunjuk = $state<{ s: Simpul; x: number; y: number } | null>(null);
-
-	// Yang disorot: simpul di bawah penunjuk, atau hasil pencarian.
-	const aktif = $derived(tunjuk?.s ?? terpilih);
-	const sorot = $derived.by(() => {
-		const t = versi && !berubah && aktif ? titikKini.get(aktif.no) : undefined;
-		if (!t) return null;
-		return {
-			d: jalur(t),
-			x: tunjuk?.x ?? d3.mean(t, (p) => p[0])!,
-			y: tunjuk?.y ?? d3.mean(t, (p) => p[1])!
-		};
-	});
+	let ukur = $state<Ukur>('nilai');
+	// Mentah (bukan proksi): mesin gambar membandingkan simpul menurut identitasnya.
+	let jalur = $state.raw<Buka[]>([]);
+	let tetangga = $state.raw<ReturnType<Jelajah['tetangga']>>(null);
+	let diperbesar = $state(false);
+	let tunjuk = $state.raw<Tunjuk>(null);
 	let lebarTip = $state(0);
 	let tinggiTip = $state(0);
 
-	function gambar(v: Tampilan, w: number, h: number) {
-		const bentuk = tataLetak(v, akar, w, h);
-		const bergerak =
-			viewTergambar !== null &&
-			viewTergambar !== v &&
-			!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const lama = bergerak ? 900 : 0;
-		viewTergambar = v;
-		berubah = bergerak;
-
-		const label = d3.select(gLabel);
-		label.interrupt().attr('opacity', 0);
-
-		d3.select(gBentuk)
-			.selectAll<SVGPathElement, Simpul>('path')
-			.data(simpul)
-			.join('path')
-			.on('pointermove', (e: PointerEvent, s) => e.pointerType === 'mouse' && tunjukkan(e, s))
-			.on('pointerleave', (e: PointerEvent) => e.pointerType === 'mouse' && (tunjuk = null))
-			.on('click', (e: PointerEvent, s) => tunjukkan(e, s)) // ketukan di layar sentuh
-			.each(function (s) {
-				const el = d3.select(this).interrupt();
-				const ke = titik(bentuk.get(s.no)!, s.depth === 3 ? 12 : 64);
-				const dari = titikKini.get(s.no) ?? ke;
-				const isi = warnaSimpul(s, v);
-				if (!lama) {
-					titikKini.set(s.no, ke);
-					el.attr('d', jalur(ke)).attr('fill', isi);
-					return;
-				}
-				const antara = d3.interpolateArray(dari, ke);
-				el.transition()
-					.delay((s.depth - 1) * 60)
-					.duration(lama)
-					.ease(d3.easeCubicInOut)
-					.attr('fill', isi)
-					.attrTween('d', () => (t) => {
-						const p = antara(t) as Titik;
-						titikKini.set(s.no, p);
-						return jalur(p);
-					});
-			});
-
-		gambarLabel({
-			view: v,
-			W: w,
-			H: h,
-			total: akar.nilai,
-			pemain: akar.pemain,
-			simpul,
-			bentuk,
-			warna: (s) => warnaSimpul(s, v),
-			g: label,
-			defs: d3.select(defs)
-		});
-		// Label muncul setelah bentuk terakhir sampai (jeda terpanjang 120 ms).
-		label
-			.transition()
-			.delay(lama ? lama + 120 : 0)
-			.duration(lama ? 250 : 0)
-			.attr('opacity', 1)
-			.on('end', () => (berubah = false));
-	}
-
-	function tunjukkan(e: PointerEvent, s: Simpul) {
-		const [x, y] = d3.pointer(e, svg);
-		tunjuk = { s, x, y };
-	}
+	const terpilih = $derived(cariDiModel(model, cari));
 
 	function tutup() {
 		tunjuk = null;
@@ -148,7 +78,6 @@
 	}
 
 	function ganti(v: Tampilan) {
-		tunjuk = null;
 		view = v;
 		// Alamat ikut berubah (#sunburst dan seterusnya) tanpa memuat ulang halaman.
 		goto(`#${v}`, { shallow: true, replace: true, state: {} });
@@ -161,20 +90,74 @@
 
 	onMount(() => {
 		bacaAlamat();
-		const semuaNama = simpul.map((s) => s.data.nama).join(' ');
-		document.fonts
-			.load("700 12px 'Archivo Variable'", semuaNama)
-			.finally(() => (siap = true));
+		const semuaNama = model.klub.map((k) => k.nama).join(' ');
+		document.fonts.load("700 12px 'Archivo Variable'", semuaNama).finally(() => (siap = true));
 	});
 
+	// Mesin gambar dibuat sekali, setelah huruf termuat dan lebar bidang diketahui.
 	$effect(() => {
-		if (!siap || !W) return;
-		const [v, w, h] = [view, W, H];
+		if (!siap || !W || jelajah) return;
 		untrack(() => {
-			tunjuk = null;
-			gambar(v, w, h);
-			versi++;
+			jelajah = buatJelajah(svg, model, {
+				ubah: (j) => {
+					jalur = [...j];
+					tetangga = jelajah?.tetangga() ?? null;
+					temuan = temuanDi(model, j.at(-1), ukur);
+				},
+				tunjuk: (t) => (tunjuk = t),
+				skala: (k) => (diperbesar = k > 1.01)
+			});
+			// Bentuk dan ukuran yang dipilih selagi huruf dimuat ikut dipakai di gambar pertama.
+			jelajah.mulai(view, ukur, W, H, sempit());
+			jelajah.sorot(terpilih);
 		});
+	});
+	$effect(() => {
+		const [w, h] = [W, H];
+		if (jelajah && w) untrack(() => jelajah!.ukuran(w, h, sempit()));
+	});
+	// Langkah cerita berganti: kembali ke tampilan semua liga dalam bentuk langkah itu.
+	// Efek ini harus di atas efek bentuk, agar keduanya menjadi satu gerak, bukan dua yang saling memotong.
+	let ulangTerakhir = untrack(() => ulang);
+	$effect(() => {
+		const u = ulang;
+		if (u === ulangTerakhir) return;
+		ulangTerakhir = u;
+		untrack(() => {
+			ukur = 'nilai';
+			jelajah?.langkah(view);
+		});
+	});
+	$effect(() => {
+		const v = view;
+		if (jelajah) untrack(() => jelajah!.bentuk(v));
+	});
+	$effect(() => {
+		const u = ukur;
+		if (jelajah) untrack(() => jelajah!.ukur(u));
+	});
+	$effect(() => {
+		const k = terpilih;
+		if (jelajah) untrack(() => jelajah!.sorot(k));
+	});
+
+	const kendaliTombol = (e: KeyboardEvent) => {
+		const t = e.target as Element;
+		if (t.closest('input, .pil')) return;
+		if (e.key === 'Escape' && jalur.length) {
+			e.preventDefault();
+			// Escape di sini hanya naik satu tingkat; pencarian tidak ikut terhapus.
+			e.stopPropagation();
+			jelajah?.naik();
+		} else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && tetangga) {
+			e.preventDefault();
+			jelajah?.geser(e.key === 'ArrowRight' ? 1 : -1);
+		}
+	};
+
+	const posisiTip = $derived({
+		x: Math.max(0, Math.min(W - lebarTip, (tunjuk?.x ?? 0) + 14)),
+		y: Math.max(0, Math.min(H - tinggiTip, (tunjuk?.y ?? 0) + 14))
 	});
 </script>
 
@@ -183,7 +166,9 @@
 	onhashchange={bacaAlamat}
 	onkeydown={(e) => {
 		// Escape dari bagian lain di halaman tidak menghapus pencarian di sini.
-		if (e.key === 'Escape' && !(e.target as Element).closest('section')) tutup();
+		// Escape di grafik ini sendiri (di tampilan semua liga) juga menutupnya.
+		const t = e.target as Element;
+		if (e.key === 'Escape' && (!t.closest('section') || akar?.contains(t))) tutup();
 	}}
 />
 
@@ -194,6 +179,10 @@
 				{t.tombol}
 			</button>
 		{/each}
+	</div>
+	<div class="pil ukur" role="group" aria-label="Ukuran">
+		<button type="button" aria-pressed={ukur === 'nilai'} onclick={() => (ukur = 'nilai')}>Nilai pasar</button>
+		<button type="button" aria-pressed={ukur === 'pemain'} onclick={() => (ukur = 'pemain')}>Jumlah pemain</button>
 	</div>
 	<div class="cari">
 		<input
@@ -207,7 +196,7 @@
 			oninput={() => (tunjuk = null)}
 		/>
 		<datalist id="daftar-klub">
-			{#each klub as k (k.no)}<option value={k.data.nama}></option>{/each}
+			{#each model.klub as k (k.penuh)}<option value={k.penuh}></option>{/each}
 		</datalist>
 		<span id="hasil-cari" aria-live="polite">
 			{cari.trim().length >= 4 && !terpilih ? 'Klub tidak ditemukan di 32 liga ini.' : ''}
@@ -215,50 +204,90 @@
 	</div>
 </div>
 
-<div class="bidang" bind:clientWidth={W} style:height="{H}px">
-	<!-- Klik di bidang kosong menutup tooltip; dengan keyboard memakai tombol Escape. -->
-	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-	<svg
-		bind:this={svg}
-		viewBox="0 0 {W || 1} {H}"
-		height={H}
-		role="img"
-		aria-label={teksAlt(
-			`${TAMPILAN[view].tombol}: nilai pasar ${cacah(akar.pemain)} pemain di ${klub.length} klub`,
-			judul,
-			TAMPILAN[view].sub
-		)}
-		onclick={(e) => e.target === svg && tutup()}
-	>
-		<defs bind:this={defs}></defs>
-		<g bind:this={gBentuk} class="isi"></g>
-		<g bind:this={gLabel} class="label"></g>
-		{#if sorot}<path class="tepi" d={sorot.d} />{/if}
-	</svg>
-
-	{#if !siap}<p class="memuat">Memuat grafik…</p>{/if}
-	<noscript><p class="memuat">Grafik ini memerlukan JavaScript.</p></noscript>
-
-	<div
-		class="tip"
-		role="status"
-		class:tampil={sorot}
-		bind:offsetWidth={lebarTip}
-		bind:offsetHeight={tinggiTip}
-		style:left="{Math.max(0, Math.min(W - lebarTip, (sorot?.x ?? 0) + 14))}px"
-		style:top="{Math.max(0, Math.min(H - tinggiTip, (sorot?.y ?? 0) + 14))}px"
-	>
-		{#if aktif && sorot}
-			<b>{aktif.data.nama}</b>
-			<div>
-				{aktif.depth === 3
-					? aktif.parent!.data.nama
-					: aktif.depth === 2
-						? 'Liga'
-						: 'Konfederasi'}
-			</div>
-			<div>{uang(aktif.nilai)}, {persen(aktif.nilai / akar.nilai)} dari total</div>
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div class="jelajah" bind:this={akar} onkeydown={kendaliTombol}>
+	<div class="arah">
+		<nav class="jejak" aria-label="Posisi di grafik">
+			{#if jalur.length}
+				<button type="button" onclick={() => jelajah?.pindah([])}>Semua liga</button>
+				{#each jalur as s, i (s)}
+					<span class="miring" aria-hidden="true">/</span>
+					{#if i < jalur.length - 1}
+						<button type="button" onclick={() => jelajah?.pindah(jalur.slice(0, i + 1))}>{s.nama}</button>
+					{:else}
+						<span class="kini" aria-current="location">{s.nama}</span>
+					{/if}
+				{/each}
+			{:else}
+				<span class="ajak">Ketuk satu liga untuk membukanya.</span>
+			{/if}
+		</nav>
+		{#if tetangga}
+			<nav class="tetangga" aria-label="Liga atau klub sebelah">
+				{#if tetangga.sebelum}
+					<button type="button" onclick={() => jelajah?.geser(-1)}>Sebelumnya: {tetangga.sebelum.nama}</button>
+				{/if}
+				<span>{tetangga.urutan} dari {tetangga.jumlah}</span>
+				{#if tetangga.sesudah}
+					<button type="button" onclick={() => jelajah?.geser(1)}>Berikutnya: {tetangga.sesudah.nama}</button>
+				{/if}
+			</nav>
 		{/if}
+		<div class="besar">
+			<button type="button" onclick={() => jelajah?.perbesar()}>Perbesar</button>
+			{#if diperbesar}<button type="button" onclick={() => jelajah?.semula()}>Ukuran semula</button>{/if}
+		</div>
+	</div>
+
+	<div class="bidang" bind:clientWidth={W} style:height="{H}px">
+		<!-- Klik di bidang kosong menutup tooltip; dengan keyboard memakai tombol Escape. -->
+		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+		<svg
+			bind:this={svg}
+			viewBox="0 0 {W || 1} {H}"
+			height={H}
+			tabindex="-1"
+			role="group"
+			aria-label={teksAlt(
+				`${TAMPILAN[view].tombol}: ${jalur.length ? `isi ${jalur.at(-1)!.nama}` : `${model.liga.length} liga, ${cacah(model.total.pemain)} pemain di ${model.klub.length} klub`}, luas menurut ${ukur === 'nilai' ? 'nilai pasar' : 'jumlah pemain'}`,
+				judul,
+				TAMPILAN[view].sub
+			)}
+			onclick={(e) => e.target === svg && tutup()}
+		></svg>
+
+		{#if !siap}<p class="memuat">Memuat grafik…</p>{/if}
+		<noscript><p class="memuat">Grafik ini memerlukan JavaScript.</p></noscript>
+
+		<div
+			class="tip"
+			role="status"
+			class:tampil={tunjuk}
+			bind:offsetWidth={lebarTip}
+			bind:offsetHeight={tinggiTip}
+			style:left="{posisiTip.x}px"
+			style:top="{posisiTip.y}px"
+		>
+			{#if tunjuk}
+				{@const s = tunjuk.s}
+				{#if s.jenis === 'klub'}
+					<b>{s.nama}</b>
+					<div>{uang(s.nilai)}, {s.pemain} pemain</div>
+					<div>Peringkat {s.peringkatLiga} di {s.liga.resmi}, {s.peringkat} dari {model.klub.length} klub</div>
+				{:else if s.jenis === 'liga'}
+					<b>{s.resmi}, {s.nama}</b>
+					<div>{uang(s.nilai)}, {s.pemain} pemain di {s.klub.length} klub</div>
+					<div>{persen(s.nilai / model.total.nilai)} nilai pasar semua liga</div>
+				{:else if s.jenis === 'grup'}
+					<b>{s.nama}</b>
+					<div>{s.liga.map((l) => l.nama).join(', ')}</div>
+					<div>{persen(s.nilai / model.total.nilai)} nilai pasar semua liga</div>
+				{:else}
+					<b>{s.nama}</b>
+					<div>{s.pemain} pemain, {uang(s.nilai)}</div>
+				{/if}
+			{/if}
+		</div>
 	</div>
 </div>
 
@@ -267,9 +296,8 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
-		gap: 12px 24px;
-		margin: 14px 0 12px;
+		gap: 12px 16px;
+		margin: 14px 0 8px;
 	}
 
 	.cari {
@@ -277,17 +305,94 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 4px 12px;
+		margin-left: auto;
 		color: var(--tinta2);
 		font-size: 13px;
 	}
 
 	input {
-		width: 280px;
+		width: 260px;
+	}
+
+	.arah {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px 18px;
+		min-height: 40px;
+		margin-bottom: 6px;
+		font-size: 14px;
+	}
+
+	.jejak,
+	.tetangga {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 2px 8px;
+	}
+
+	.tetangga {
+		margin-left: auto;
+		color: var(--tinta2);
+	}
+
+	.arah button {
+		font: inherit;
+		font-weight: 700;
+		color: var(--aksen);
+		background: none;
+		border: 0;
+		padding: 6px 2px;
+		cursor: pointer;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.arah button:hover {
+		color: var(--tinta);
+	}
+
+	.besar {
+		display: flex;
+		gap: 8px;
+	}
+
+	.besar button {
+		color: var(--tinta);
+		text-decoration: none;
+		border: 1px solid var(--garis);
+		border-radius: 8px;
+		padding: 5px 10px;
+		font-weight: 600;
+	}
+
+	.besar button:hover {
+		background: var(--hover);
+	}
+
+	.tetangga + .besar,
+	.jejak + .besar {
+		margin-left: auto;
+	}
+
+	.tetangga + .besar {
+		margin-left: 0;
+	}
+
+	.miring,
+	.ajak {
+		color: var(--tinta2);
+	}
+
+	.kini {
+		font-weight: 700;
 	}
 
 	.bidang {
 		position: relative;
 		flex: none;
+		overflow: hidden;
 	}
 
 	svg {
@@ -297,22 +402,54 @@
 		-webkit-tap-highlight-color: transparent;
 	}
 
-	.isi :global(path) {
-		stroke: var(--latar);
-		stroke-width: 1;
+	/* Grafik hanya menerima fokus sebagai tempat singgah setelah tampilan berganti. */
+	svg:focus {
+		outline: none;
 	}
 
-	.label {
-		pointer-events: none;
-		font-variant-numeric: tabular-nums;
+	svg:global(.diperbesar) {
+		cursor: grab;
 	}
 
-	.tepi {
+	svg :global(g.buka) {
+		cursor: pointer;
+	}
+
+	svg :global(g.buka:focus-visible) {
+		outline: none;
+	}
+
+	svg :global(.tepi) {
 		fill: none;
 		stroke: var(--tinta);
-		stroke-width: 3;
+		stroke-width: 2.5;
 		stroke-linejoin: round;
+		opacity: 0;
 		pointer-events: none;
+		vector-effect: non-scaling-stroke;
+		transition: opacity 120ms ease-out;
+	}
+
+	svg :global(g.buka:hover .tepi),
+	svg :global(g.buka:focus-visible .tepi),
+	svg :global(g.nyala .tepi) {
+		opacity: 1;
+	}
+
+	svg :global(.hias) {
+		pointer-events: none;
+	}
+
+	svg :global(.hias path) {
+		vector-effect: non-scaling-stroke;
+	}
+
+	svg :global(text) {
+		pointer-events: none;
+		font-variant-numeric: tabular-nums;
+		paint-order: stroke;
+		stroke-width: 4px;
+		stroke-linejoin: round;
 	}
 
 	.memuat {
@@ -349,6 +486,12 @@
 		font-size: 16px;
 	}
 
+	@media (prefers-reduced-motion: reduce) {
+		svg :global(.tepi) {
+			transition: none;
+		}
+	}
+
 	@media (max-width: 600px) {
 		.bentuk {
 			display: grid;
@@ -359,6 +502,10 @@
 		.cari,
 		input {
 			width: 100%;
+		}
+
+		.tetangga {
+			margin-left: 0;
 		}
 	}
 </style>

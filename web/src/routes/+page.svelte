@@ -124,11 +124,15 @@
 	];
 	let view = $state<Tampilan>('treemap');
 	let cari = $state('');
+	// Temuan tampilan yang sedang dibuka di grafik; null berarti tampilan semua liga.
+	let temuanHierarki = $state<{ judul: string; sub: string } | null>(null);
+	let ulangHierarki = $state(0);
 	let hierarki: HTMLDivElement;
 
 	function ganti(i: number) {
 		view = LANGKAH[i].bentuk;
 		cari = LANGKAH[i].cari ?? '';
+		ulangHierarki++;
 	}
 
 	// Alamat seperti #sunburst membuka bentuk itu; grafiknya tidak lagi di paling atas halaman.
@@ -180,9 +184,18 @@
 
 	<div class="hierarki" bind:this={hierarki}>
 		<Cerita kunci="nilai" langkah={LANGKAH} onganti={ganti}>
-			<h2>{JUDUL_GRAFIK[view]}</h2>
-			<p class="sub">{TAMPILAN[view].sub}</p>
-			<Hierarki pohon={data.pohon} bind:view bind:cari sisa={260} paling={340} judul={JUDUL_GRAFIK[view]} />
+			<h2>{temuanHierarki?.judul ?? JUDUL_GRAFIK[view]}</h2>
+			<p class="sub">{temuanHierarki?.sub ?? TAMPILAN[view].sub}</p>
+			<Hierarki
+				pohon={data.pohon}
+				bind:view
+				bind:cari
+				bind:temuan={temuanHierarki}
+				ulang={ulangHierarki}
+				sisa={300}
+				paling={340}
+				judul={temuanHierarki?.judul ?? JUDUL_GRAFIK[view]}
+			/>
 			<footer>
 				<span>Makin pekat warnanya, makin mahal klubnya.</span>
 				<span>
