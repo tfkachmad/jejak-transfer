@@ -1,57 +1,80 @@
+<script module lang="ts">
+	export type Langkah = {
+		/** Judul langkah, berupa temuan. */
+		nama: string;
+		/** Penjelasan langkah. */
+		isi: string;
+		/** Nama teknik grafik, ditulis kecil di atas judul. */
+		teknik?: string;
+	};
+</script>
+
 <script lang="ts">
-	// Teks bergulir di samping grafik yang menempel. Tiap langkah yang lewat mengubah grafik.
+	// Cerita satu bab: teks langkah dan grafik yang berubah mengikuti langkah aktif.
+	// Layar lebar: teks bergulir di samping grafik yang menempel (Scrollama).
+	// Layar sempit atau pendek: grafik tidak menempel; langkah dipilih lewat tombol di bawah grafik.
 	import scrollama from 'scrollama';
 	import { onMount, tick, type Snippet } from 'svelte';
 	import { sedangDiarahkan } from './gulir.ts';
+	import { KUERI_TOMBOL } from './layar.ts';
 
 	let {
+		kunci,
 		langkah,
 		onganti,
 		children
 	}: {
-		langkah: { nama: string; isi: string }[];
+		/**
+		 * Nama bab untuk alamat, misalnya "uang". Alamat ?langkah=uang-2 membuka langkah kedua bab itu,
+		 * berguna saat menyunting satu keadaan grafik.
+		 */
+		kunci: string;
+		langkah: Langkah[];
 		/** Dipanggil saat langkah aktif berganti, juga saat menggulir balik. */
 		onganti: (i: number) => void;
 		children: Snippet;
 	} = $props();
 
 	let aktif = $state(0);
-	// Hanya untuk layar sempit: cerita disingkirkan agar tombol grafik bisa dipakai.
-	let bebas = $state(false);
+	// true di layar sempit atau pendek: langkah dipilih lewat tombol, bukan guliran.
+	let tombol = $state(false);
 	let akar: HTMLDivElement;
 	let daftar: HTMLOListElement;
 
-	async function atur(nilai: boolean) {
-		bebas = nilai;
-		await tick();
-		akar.scrollIntoView();
-	}
-
-	// Layar pendek (ponsel mendatar): grafik tidak muat ditempel, jadi langkahnya dipilih lewat tombol.
-	const PENDEK = '(max-height: 540px)';
-
-	function tampilkan(i: number) {
+	function langkahKe(i: number) {
+		if (i < 0 || i >= langkah.length || i === aktif) return;
 		aktif = i;
 		onganti(i);
-		akar.scrollIntoView();
+	}
+
+	/** Membuka langkah yang diminta alamat ?langkah=<kunci>-<nomor>, dengan nomor mulai dari 1. */
+	async function bukaDariAlamat() {
+		const cocok = new URLSearchParams(location.search).get('langkah')?.match(/^(.+)-(\d+)$/);
+		if (!cocok || cocok[1] !== kunci) return;
+		const i = Math.min(langkah.length, Math.max(1, Number(cocok[2]))) - 1;
+		aktif = i;
+		onganti(i);
+		await tick();
+		// Tunggu grafik di atasnya selesai mengatur tinggi, baru menggulir.
+		requestAnimationFrame(() =>
+			requestAnimationFrame(() => {
+				if (tombol) akar.scrollIntoView();
+				else (daftar.children[i] as HTMLElement).scrollIntoView({ block: 'center' });
+			})
+		);
 	}
 
 	onMount(() => {
-		const sempit = matchMedia('(max-width: 899px)');
-		const pendek = matchMedia(PENDEK);
+		const kecil = matchMedia(KUERI_TOMBOL);
 		let pengamat: ReturnType<typeof scrollama> | undefined;
 		const pasang = () => {
 			pengamat?.destroy();
 			pengamat = undefined;
-			if (pendek.matches) return;
+			tombol = kecil.matches;
+			if (tombol) return;
 			pengamat = scrollama();
 			pengamat
-				// Di layar sempit teks lewat di atas grafik, jadi pemicunya lebih dekat ke bawah layar.
-				// Tipe pustaka hanya mengenal kelipatan 0,1, padahal angka 0 sampai 1 diterima.
-				.setup({
-					step: [...daftar.children] as HTMLElement[],
-					offset: sempit.matches ? (0.85 as 0.9) : 0.6
-				})
+				.setup({ step: [...daftar.children] as HTMLElement[], offset: 0.6 })
 				.onStepEnter(({ index }) => {
 					if (index === aktif) return;
 					aktif = index;
@@ -59,33 +82,54 @@
 				});
 		};
 		pasang();
-		sempit.addEventListener('change', pasang);
-		pendek.addEventListener('change', pasang);
+		bukaDariAlamat();
+		kecil.addEventListener('change', pasang);
 		return () => {
-			sempit.removeEventListener('change', pasang);
-			pendek.removeEventListener('change', pasang);
+			kecil.removeEventListener('change', pasang);
 			pengamat?.destroy();
 		};
 	});
 </script>
 
-<div class="cerita" class:bebas bind:this={akar}>
+<div class="cerita" class:tombol data-kunci={kunci} bind:this={akar}>
 	<div class="tempel">
-		{#if bebas}
-			<button type="button" class="balik" onclick={() => atur(false)}>Kembali ke cerita</button>
-		{/if}
 		{@render children()}
+		{#if tombol}
+			<div class="langkah">
+				<div class="kendali">
+					<button type="button" disabled={aktif === 0} onclick={() => langkahKe(aktif - 1)}>
+						<span aria-hidden="true">←</span> Sebelumnya
+					</button>
+					<span class="ke" aria-hidden="true">
+						{#each langkah as l, i (l.nama)}<i class:kini={i === aktif}></i>{/each}
+						<small>{aktif + 1} dari {langkah.length}</small>
+					</span>
+					<button
+						type="button"
+						disabled={aktif === langkah.length - 1}
+						onclick={() => langkahKe(aktif + 1)}
+					>
+						Berikutnya <span aria-hidden="true">→</span>
+					</button>
+				</div>
+				<div class="teks" aria-live="polite">
+					{#if langkah[aktif].teknik}<p class="teknik">{langkah[aktif].teknik}</p>{/if}
+					<h3>
+						<span class="nomor">Langkah {aktif + 1} dari {langkah.length}.</span>
+						{langkah[aktif].nama}
+					</h3>
+					<p>{langkah[aktif].isi}</p>
+				</div>
+			</div>
+		{/if}
 	</div>
 	<ol bind:this={daftar}>
 		{#each langkah as l, i (l.nama)}
 			<li class:aktif={i === aktif} aria-current={i === aktif ? 'step' : undefined}>
 				<div>
+					{#if l.teknik}<p class="teknik">{l.teknik}</p>{/if}
 					<h3>{l.nama}</h3>
 					<p>{l.isi}</p>
-					<button type="button" class="tampil" onclick={() => tampilkan(i)}>Tampilkan di grafik</button>
-					{#if i === langkah.length - 1}
-						<button type="button" class="atur" onclick={() => atur(true)}>Atur grafik sendiri</button>
-					{/if}
 				</div>
 			</li>
 		{/each}
@@ -129,20 +173,6 @@
 	.tempel > :global(footer) {
 		margin-top: 6px;
 		font-size: 12px;
-	}
-
-	button {
-		border: 1px solid var(--tinta);
-		border-radius: 999px;
-		background: var(--tinta);
-		color: var(--latar);
-		font: 600 14px var(--huruf);
-		cursor: pointer;
-	}
-
-	.cerita li button,
-	.balik {
-		display: none;
 	}
 
 	ol {
@@ -194,98 +224,135 @@
 		text-wrap: pretty;
 	}
 
-	@media (max-width: 899px) {
-		.cerita {
-			display: block;
-		}
-
-		.tempel {
-			z-index: 1;
-			background: var(--latar);
-		}
-
-		/* Selama cerita berjalan tombol grafik disembunyikan agar grafik dan teks muat. */
-		.cerita:not(.bebas) .tempel > :global(.alat) {
-			display: none;
-		}
-
-		.bebas .tempel {
-			position: static;
-		}
-
-		.bebas ol {
-			display: none;
-		}
-
-		.cerita li .atur {
-			display: block;
-			margin-top: 10px;
-			padding: 8px 16px;
-		}
-
-		.balik {
-			display: block;
-			align-self: flex-start;
-			margin-bottom: 10px;
-			padding: 8px 16px;
-		}
-
-		ol {
-			position: relative;
-			z-index: 2;
-			pointer-events: none;
-		}
-
-		.cerita li,
-		.cerita li:first-child {
-			align-items: flex-start;
-			min-height: 90vh;
-			padding-top: 0;
-		}
-
-		.cerita li > div,
-		.cerita li.aktif > div {
-			background: #fff;
-			box-shadow: 0 8px 24px rgb(16 35 26 / 0.16);
-		}
-
-		.cerita li > div {
-			pointer-events: auto;
-		}
+	/* Nama teknik di atas judul temuan: kecil dan pudar, karena yang dibaca dulu adalah temuannya. */
+	p.teknik {
+		margin-bottom: 3px;
+		color: var(--tinta2);
+		font-size: 12.5px;
+		font-weight: 700;
+		letter-spacing: 0.02em;
 	}
 
-	@media (max-height: 540px) {
-		.cerita {
-			display: block;
-		}
+	/* --- Tombol langkah (layar sempit atau pendek) --------------------------------- */
 
-		.cerita .tempel {
-			position: static;
-		}
+	/*
+	 * Urutan di layar: judul, legenda, grafik, tombol dan teks langkah, lalu alat grafik dan sumber.
+	 * Dengan begitu judul, grafik, dan tombol muat dalam satu layar ponsel.
+	 */
+	.tombol {
+		display: block;
+	}
 
-		.cerita:not(.bebas) .tempel > :global(.alat) {
-			display: flex;
-		}
+	.tombol .tempel {
+		position: static;
+	}
 
-		.cerita ol {
-			pointer-events: auto;
-		}
+	.tombol ol {
+		display: none;
+	}
 
-		.cerita li,
-		.cerita li:first-child {
-			min-height: 0;
-			padding-top: 12px;
-		}
+	.tombol .tempel > :global(*) {
+		order: 3;
+	}
 
-		.cerita li .tampil {
-			display: block;
-			margin-top: 10px;
-			padding: 8px 16px;
-		}
+	.tombol .tempel > :global(h2),
+	.tombol .tempel > :global(.sub) {
+		order: 0;
+	}
 
-		.cerita li .atur,
-		.balik {
-			display: none;
-		}
+	.tombol .tempel > :global(.legenda),
+	.tombol .tempel > :global(.status) {
+		order: 1;
+		margin: 2px 0 4px;
+		font-size: 11.5px;
+	}
+
+	.tombol .tempel > .langkah {
+		order: 4;
+		margin-top: 10px;
+	}
+
+	.tombol .tempel > :global(.alat) {
+		order: 5;
+		margin-top: 14px;
+	}
+
+	.tombol .tempel > :global(footer) {
+		order: 6;
+		margin-top: 8px;
+		font-size: 11.5px;
+	}
+
+	.kendali {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+
+	.kendali button {
+		min-height: 44px;
+		padding: 0 14px;
+		border: 1px solid var(--tinta);
+		border-radius: 999px;
+		background: var(--tinta);
+		color: var(--latar);
+		font: 600 14px var(--huruf);
+		cursor: pointer;
+	}
+
+	.kendali button:disabled {
+		border-color: var(--garis);
+		background: transparent;
+		color: var(--tinta2);
+		cursor: default;
+	}
+
+	.ke {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 5px;
+	}
+
+	.ke i {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--garis);
+	}
+
+	.ke i.kini {
+		background: var(--tinta);
+	}
+
+	.ke small {
+		flex-basis: 100%;
+		text-align: center;
+		color: var(--tinta2);
+		font-size: 12px;
+	}
+
+	.teks {
+		min-height: 8.6em;
+		margin-top: 8px;
+		padding: 10px 0 0;
+		border-top: 1px solid var(--garis);
+		font-size: 15px;
+		line-height: 1.45;
+	}
+
+	.teks h3 {
+		margin: 0 0 4px;
+		font-size: 1rem;
+	}
+
+	.nomor {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
 	}
 </style>

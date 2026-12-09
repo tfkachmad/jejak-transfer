@@ -176,9 +176,11 @@ export function judulArus(
 	];
 }
 
-export type Mode = 'uang' | 'pemain';
+/** "lajur": liga berderet seperti di grafik arc, sebagai jembatan dari bab arus. */
+export type Mode = 'uang' | 'pemain' | 'lajur';
 
 export function judulKuadran({ liga }: IsiLiga, mode: Mode) {
+	if (mode === 'lajur') return 'Liga yang sama dengan arus tadi, kini dihitung untung ruginya';
 	if (mode === 'pemain') {
 		const lepas = [...liga].sort((a, b) => a.saldo - b.saldo).slice(0, 4);
 		return `Dihitung per pemain, ${deret(lepas.map((l) => l.negara))} paling banyak melepas`;

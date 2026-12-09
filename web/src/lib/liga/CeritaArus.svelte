@@ -2,6 +2,7 @@
 	// Satu cerita untuk empat cara menggambar arus antarliga: matriks, chord, Sankey, dan arc.
 	import * as d3 from 'd3';
 	import { onMount, untrack } from 'svelte';
+	import { PORSI_SEMPIT, sempit, TINGGI_MIN_SEMPIT } from '#lib/cerita/layar.ts';
 	import Cerita from '#lib/cerita/Cerita.svelte';
 	import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
 	import { cacah } from '#lib/format.ts';
@@ -88,24 +89,29 @@
 			.filter((f) => isi.liga[f[1]].id === 'TR1').length;
 		return [
 			{
-				nama: 'Matriks: semua arus muat',
-				isi: `Tiap kotak adalah pemain yang pindah dari liga di baris ke liga di kolom, makin gelap makin banyak. Seluruh ${isi.arus.length} arus terbaca tanpa disaring, dan garis tebal membungkus liga yang satu pasar. Kelemahannya, arus pergi dan pulang berada di dua kotak terpisah.`
+				teknik: 'Matriks',
+				nama: 'Liga sekawasan umumnya satu pasar',
+				isi: `Tiap kotak adalah pemain yang pindah dari liga di baris ke liga di kolom, makin gelap makin banyak. Garis tebal membungkus liga yang sering bertukar pemain: kebanyakan sekawasan, tetapi Portugal masuk kelompok Brasil. Matriks memuat seluruh ${isi.arus.length} arus tanpa disaring.`
 			},
 			{
-				nama: 'Chord dengan semua arus',
-				isi: `Data yang sama digambar sebagai pita. ${isi.arus.length} pita saling menimpa, tidak ada yang bisa diikuti. Gambar bergaris perlu disaring dulu.`
+				teknik: 'Chord, semua arus',
+				nama: 'Semua arus sekaligus tidak bisa diikuti',
+				isi: `Data yang sama sebagai pita. ${isi.arus.length} pita saling menimpa, jadi arusnya perlu disaring dulu.`
 			},
 			{
-				nama: 'Saring ke 40 arus terbesar',
-				isi: `Tinggal ${porsiDari(40)}% transfer antarliga, tetapi polanya muncul. Chord memperlihatkan seberapa besar bagian tiap liga. Pita yang bersilangan tetap sulit dibandingkan lebarnya.`
+				teknik: 'Chord, 40 arus terbesar',
+				nama: `Empat puluh jalur memuat ${porsiDari(40)}% perpindahan antarliga`,
+				isi: 'Polanya muncul: bagian tiap liga terlihat dari panjang busurnya. Pita yang bersilangan tetap sulit dibandingkan lebarnya.'
 			},
 			{
-				nama: 'Sankey: arahnya jelas',
-				isi: `Kiri melepas, kanan merekrut. ${negara(a[0])} ke ${negara(a[1])} (${a[2]} pemain) dan ${negara(b[0])} ke ${negara(b[1])} (${b[2]}) langsung terlihat. Kelemahannya, satu liga muncul dua kali.`
+				teknik: 'Sankey',
+				nama: `Jalur terbesar: ${negara(a[0])} ke ${negara(a[1])}, ${a[2]} pemain`,
+				isi: `Kiri melepas, kanan merekrut, jadi arahnya terbaca. Sesudahnya ${negara(b[0])} ke ${negara(b[1])} (${b[2]} pemain). Kelemahannya, satu liga muncul dua kali.`
 			},
 			{
-				nama: 'Arc: siapa muaranya',
-				isi: `Liga berderet menurut urutan matriks. Turki menerima ${keTurki} busur besar, jadi terlihat sebagai muara. Sekarang giliran Anda: ganti teknik, jumlah arus, atau sorot satu liga.`
+				teknik: 'Arc',
+				nama: 'Turki menjadi muara',
+				isi: `Liga berderet menurut urutan matriks. Turki menerima ${keTurki} dari 40 busur terbesar. Sekarang giliran Anda: ganti teknik, jumlah arus, atau sorot satu liga.`
 			}
 		];
 	});
@@ -128,9 +134,48 @@
 		tutupKeterangan();
 	}
 
+	// Saat teknik atau jumlah arus berganti, gambar lama memudar di atas gambar baru yang muncul.
+	let kunciLama = '';
+	function silang(kunci: string) {
+		const lama = wadah.firstElementChild as HTMLElement | null;
+		if (!kunciLama || kunci === kunciLama || !lama || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			kunciLama = kunci;
+			return () => {};
+		}
+		const dariMatriks = kunciLama.startsWith('matriks-');
+		kunciLama = kunci;
+		// Salinan yang masih memudar dari pergantian sebelumnya dibuang dulu agar tidak ikut tersalin.
+		for (const s of wadah.querySelectorAll(':scope > [data-salinan]')) s.remove();
+		// Seluruh isi bidang disalin (matriks terdiri dari beberapa bagian), lalu diletakkan di atas yang baru.
+		// Kelas wadah sudah mengikuti teknik baru, jadi kelas matriks dipulihkan pada salinannya.
+		const salinan = wadah.cloneNode(true) as HTMLElement;
+		salinan.classList.toggle('matriks', dariMatriks);
+		salinan.dataset.salinan = '';
+		const gulirLama = [...wadah.querySelectorAll<HTMLElement>('.gulirm')].map((g) => [g.scrollLeft, g.scrollTop]);
+		salinan.removeAttribute('role');
+		salinan.setAttribute('aria-hidden', 'true');
+		return () => {
+			for (const anak of wadah.children)
+				if (!(anak as HTMLElement).dataset.salinan)
+					(anak as HTMLElement).animate([{ opacity: 0 }, { opacity: 1 }], {
+					duration: 450,
+					delay: 120,
+					fill: 'backwards'
+				});
+			salinan.style.cssText += `;position:absolute;left:0;top:0;width:${wadah.clientWidth}px;height:${wadah.clientHeight}px;pointer-events:none;overflow:hidden;margin:0`;
+			wadah.append(salinan);
+			salinan.querySelectorAll<HTMLElement>('.gulirm').forEach((g, i) => {
+				[g.scrollLeft, g.scrollTop] = gulirLama[i] ?? [0, 0];
+			});
+			salinan.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: 'ease-out' }).onfinish = () =>
+				salinan.remove();
+		};
+	}
+
 	// Gambar ulang bila teknik, jumlah arus, atau ukurannya berubah.
 	$effect(() => {
 		if (!lebar) return;
+		const selesai = untrack(() => silang(`${teknik}-${geser}`));
 		if (teknik === 'matriks') {
 			const m = buatMatriks(wadah, isi, pilih, tinggi);
 			matriks = m;
@@ -140,6 +185,7 @@
 			// Sankey memberi ruang tambahan untuk nama simpul kecil di bagian bawah.
 			sorotkan = GAMBAR[teknik](wadah, { liga: isi.liga, data, urut, pilih, tinggi: tinggi - 22 });
 		}
+		selesai();
 	});
 	$effect(() => matriks?.susun(isi.urut[urutan], urutan === 'komunitas'));
 	$effect(() => sorotkan?.(sorot));
@@ -147,9 +193,10 @@
 	onMount(() => {
 		// Tinggi bidang tetap, agar berganti teknik tidak menggeser teks cerita.
 		const ukur = () => {
-			const sisa =
-				innerWidth < 900 ? innerHeight * 0.57 : innerHeight - (innerWidth < 1100 ? 300 : 245);
-			tinggi = Math.round(Math.max(420, Math.min(700, sisa)));
+			const sisa = sempit()
+				? innerHeight * PORSI_SEMPIT
+				: innerHeight - (innerWidth < 1100 ? 300 : 245);
+			tinggi = Math.round(Math.max(sempit() ? TINGGI_MIN_SEMPIT : 420, Math.min(700, sisa)));
 		};
 		ukur();
 		bacaAlamat();
@@ -190,7 +237,7 @@
 {/snippet}
 
 <section class="bagian" id="arus-liga" bind:this={bagian} aria-labelledby="judul-arus">
-	<Cerita langkah={LANGKAH} onganti={ganti}>
+	<Cerita kunci="arus" langkah={LANGKAH} onganti={ganti}>
 		<h2 id="judul-arus">{judul}</h2>
 		<div class="alat">
 			<div class="grup">
@@ -311,6 +358,7 @@
 		min-width: 0;
 		max-height: 100%;
 		overflow: auto;
+		position: relative;
 	}
 
 	.matriks {

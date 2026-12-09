@@ -2,6 +2,7 @@
 	// Node-link transfer antarklub: semua klub, lima liga top, atau tujuh liga.
 	import * as d3 from 'd3';
 	import { onMount, tick, untrack } from 'svelte';
+	import { PORSI_SEMPIT, sempit, TINGGI_MIN_SEMPIT } from '#lib/cerita/layar.ts';
 	import { goto } from '$app/navigation';
 	import Cerita from '#lib/cerita/Cerita.svelte';
 	import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
@@ -135,38 +136,63 @@
 	type Langkah = {
 		nama: string;
 		isi: string;
+		teknik?: string;
 		tampilan: Tampilan;
 		minimal?: number;
 		/** Nama pendek klub yang disorot. */
 		klub?: string;
+		/** Anotasi langsung di grafik, per nama pendek klub. */
+		catatan?: { klub: string; teks: string[] }[];
 	};
+	const urutGlobal = untrack(() => [...klub].sort((a, b) => b.betweenness - a.betweenness).map((k) => k.i));
+	const perantaraLima = untrack(() =>
+		klub
+			.filter((k) => ikut(k.liga, 'lima'))
+			.sort((a, b) => b.betweenness - a.betweenness)
+			.slice(0, 2)
+			.map((k, n) => ({
+				klub: k.pendek,
+				teks: [
+					k.pendek,
+					n === 0 ? 'perantara terbesar di lima liga top,' : 'perantara kedua di lima liga top,',
+					`urutan ke-${urutGlobal.indexOf(k.i) + 1} dari ${klub.length} klub`
+				]
+			}))
+	);
 	const kuat = untrack(() => hubungan.filter(([, , n]) => n >= 3).length);
 	const LANGKAH: Langkah[] = [
 		{
 			tampilan: 'semua',
-			nama: 'Semua klub sekaligus',
+			teknik: 'Node-link, semua klub',
+			nama: 'Semua klub sekaligus menjadi gumpalan',
 			isi: `Setiap lingkaran satu klub, setiap garis sepasang klub yang bertransfer pada musim 2025/26. Dengan ${untrack(() => cacah(hubungan.length))} garis, tidak ada yang bisa dikenali.`
 		},
 		{
 			tampilan: 'semua',
 			minimal: 3,
-			nama: 'Buang hubungan lemah',
+			teknik: 'Saring: tiga transfer atau lebih',
+			nama: 'Tanpa hubungan lemah, gumpalannya menipis',
 			isi: `Kalau yang ditampilkan hanya pasangan dengan tiga transfer atau lebih, tinggal ${kuat} garis. Gumpalannya menipis, tetapi klubnya masih terlalu banyak untuk dikenali.`
 		},
 		{
 			tampilan: 'lima',
-			nama: 'Batasi ke lima liga top',
-			isi: 'Besar lingkaran kini menunjukkan peran perantara dan warnanya saldo pemain: merah lebih banyak melepas, biru lebih banyak merekrut. Perantara terbesar adalah Lens dan Lille, bukan klub terkaya.'
+			catatan: perantaraLima,
+			teknik: 'Lima liga top; besar = perantara, warna = saldo',
+			nama: `Di lima liga top, perantara terbesar ${perantaraLima.map((c) => c.klub).join(' dan ')}`,
+			isi: `Besar lingkaran kini menunjukkan peran perantara dan warnanya saldo pemain: merah lebih banyak melepas, biru lebih banyak merekrut. Perantara terbesar adalah ${perantaraLima.map((c) => c.klub).join(' dan ')}, bukan klub terkaya.`
 		},
 		{
 			tampilan: 'tujuh',
-			nama: 'Warnai menurut kelompok pasar',
+			catatan: [{ klub: 'Porto', teks: ['Porto dan Braga', 'sekelompok dengan klub Brasil'] }],
+			teknik: 'Tujuh liga; warna = komunitas Louvain',
+			nama: 'Porto dan Braga sekelompok dengan klub Brasil',
 			isi: 'Portugal dan Belanda ditambahkan, dan klub yang sering bertukar pemain diberi warna sama. Sporting, Benfica, PSV, dan Ajax ikut pasar lima liga top, sedangkan Porto dan Braga sekelompok dengan Brasil.'
 		},
 		{
 			tampilan: 'lima',
 			klub: 'Lens',
-			nama: 'Sorot satu klub',
+			teknik: 'Sorotan satu klub',
+			nama: `Lens bertransfer dengan ${untrack(() => klub.find((k) => k.pendek === 'Lens')?.mitra)} klub`,
 			isi: 'Hanya Lens dan mitranya yang tetap terang. Sekarang giliran Anda: ganti ukuran atau warna, cari klub lain, atau pilih satu lingkaran.'
 		}
 	];
@@ -179,6 +205,7 @@
 		ukuran = u;
 		warna = w;
 		minimal = l.minimal ?? 1;
+		catat = i;
 		tunjuk = null;
 		cari = '';
 		takAda = false;
@@ -222,6 +249,18 @@
 		jari = klub.map((k) => r(k[u]) * kecil);
 	}
 
+	// Anotasi langkah yang sedang diceritakan; hanya tampil selama grafik masih seperti langkah itu.
+	let catat = $state(-1);
+	function catatanKini() {
+		const l = catat >= 0 ? LANGKAH[catat] : null;
+		if (!l?.catatan || fokus !== null || cari) return [];
+		const [u, w] = BAWAAN[l.tampilan];
+		if (tampilan !== l.tampilan || ukuran !== u || warna !== w || minimal !== (l.minimal ?? 1)) return [];
+		return l.catatan
+			.map((c) => ({ i: klub.findIndex((k) => k.pendek === c.klub), teks: c.teks }))
+			.filter((c) => c.i >= 0);
+	}
+
 	function gambar() {
 		if (!ctx) return;
 		const polosan = tampilan === 'semua' && ukuran === 'seragam';
@@ -244,7 +283,8 @@
 						.sort((a, b) => b[urut] - a[urut])
 						.slice(0, lebar < 600 ? 8 : 18)
 						.map((k) => k.i),
-			padat: tampilan === 'semua' && minimal === 1
+			padat: tampilan === 'semua' && minimal === 1,
+			catatan: catatanKini()
 		});
 	}
 
@@ -419,8 +459,8 @@
 		lebar = bidang.clientWidth;
 		// Judul, tombol, dan keterangan ikut menempel, jadi bidang mengisi sisa tinggi layar.
 		tinggi =
-			innerWidth < 900
-				? Math.max(340, Math.min(500, innerHeight * 0.54))
+			sempit()
+				? Math.max(TINGGI_MIN_SEMPIT, Math.min(500, innerHeight * PORSI_SEMPIT))
 				: // Di bawah 1100 piksel tombolnya melipat menjadi lebih banyak baris.
 					Math.max(280, Math.min(660, innerHeight - (innerWidth < 1100 ? 420 : 365)));
 		const rasio = devicePixelRatio || 1;
@@ -466,7 +506,7 @@
 />
 
 <section bind:this={bagian} aria-labelledby="judul-jaringan">
-	<Cerita langkah={LANGKAH} onganti={terapkan}>
+	<Cerita kunci="jaringan" langkah={LANGKAH} onganti={terapkan}>
 		<h2 id="judul-jaringan">{judul}</h2>
 
 		<div class="alat">
@@ -866,8 +906,8 @@
 	}
 
 	@media (max-width: 899px) {
-		/* Hanya selama cerita; setelah "Atur grafik sendiri" penjelasannya muncul lagi. */
-		:global(.cerita:not(.bebas)) .legenda p:not(.baris) {
+		/* Di mode tombol penjelasan legenda disembunyikan; teks langkah sudah menjelaskannya. */
+		:global(.cerita.tombol) .legenda p:not(.baris) {
 			display: none;
 		}
 	}

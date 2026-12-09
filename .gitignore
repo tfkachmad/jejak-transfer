@@ -5,6 +5,7 @@ tugas.docx
 node_modules/
 .svelte-kit/
 web/build/
+web/potret/
 .vercel/
 
 # File sementara
