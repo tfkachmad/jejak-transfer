@@ -90,6 +90,12 @@ export function buatMatriks(
 		.style('font-weight', 700)
 		.text((d) => d[2]);
 	const blok = g.append('g').attr('fill', 'none').attr('stroke', '#10231a').attr('stroke-width', 1.5);
+	// Liga yang dibahas langkah cerita; bingkai kelompoknya ditebalkan.
+	let ligaAksen = new Set<number>();
+	const tandai = () =>
+		blok
+			.selectAll<SVGRectElement, [number, number[]]>('rect')
+			.attr('stroke-width', ([, v]) => (v.some((i) => ligaAksen.has(i)) ? 4 : 1.5));
 	const silang = g
 		.append('g')
 		.attr('fill', 'none')
@@ -210,13 +216,15 @@ export function buatMatriks(
 				.attr('y', ([, v]) => pos[v[0]] * s - 0.5)
 				.attr('width', ([, v]) => v.length * s)
 				.attr('height', ([, v]) => v.length * s);
+			tandai();
 		},
-		sorot(disorot: number | null) {
-			kotak.attr('opacity', (d) =>
-				disorot === null || d[0] === disorot || d[1] === disorot ? 1 : 0.14
-			);
-			namaBaris.classed('disorot', (i) => i === disorot);
-			namaKolom.classed('disorot', (i) => i === disorot);
+		sorot(disorot: number | null, aksen: Arus[] = []) {
+			// Warna kotak tidak diredupkan untuk aksen: gradasinya harus tetap cocok dengan legenda.
+			ligaAksen = disorot === null ? new Set(aksen.flatMap((f) => [f[0], f[1]])) : new Set();
+			kotak.attr('opacity', (d) => (disorot === null || d[0] === disorot || d[1] === disorot ? 1 : 0.14));
+			namaBaris.classed('disorot', (i) => i === disorot || ligaAksen.has(i));
+			namaKolom.classed('disorot', (i) => i === disorot || ligaAksen.has(i));
+			tandai();
 		}
 	};
 }

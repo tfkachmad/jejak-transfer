@@ -39,9 +39,12 @@
 	let awal = true;
 	$effect(() => {
 		void sorot;
+		if (awal) {
+			awal = false;
+			return;
+		}
 		cerita = undefined;
-		if (awal) awal = false;
-		else catat = -1;
+		catat = -1;
 	});
 
 	const judul = $derived(judulKuadran(isi, mode));
@@ -115,6 +118,14 @@
 		];
 	});
 	const catatan = $derived(catat >= 0 ? CATATAN[catat] : []);
+	// Liga yang diterangi langkah: yang disebut kartunya dan yang diberi anotasi. Liga lain diredupkan.
+	const TERANG = untrack(() => {
+		const perSaldo = [...isi.liga.keys()].sort((a, b) => isi.liga[a].saldo - isi.liga[b].saldo);
+		const pembeli = isi.liga.reduce((a, l, i) => (l.uang < isi.liga[a].uang ? i : a), 0);
+		const unik = (d: number[]) => [...new Set(d)];
+		return [[], unik([perSaldo[0], perSaldo[1], inggris]), unik([pembeli, inggris, penerima]), []];
+	});
+	const terang = $derived(catat >= 0 ? TERANG[catat] : []);
 
 	function ganti(i: number) {
 		catat = i;
@@ -141,7 +152,7 @@
 		};
 	});
 	$effect(() => grafik?.susun(mode, catatan));
-	$effect(() => grafik?.sorot(disorot));
+	$effect(() => grafik?.sorot(disorot, terang));
 </script>
 
 <svelte:window

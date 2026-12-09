@@ -77,11 +77,6 @@
 	);
 	const total = untrack(() => d3.sum(isi.arus, (f) => f[2]));
 	const porsiDari = (k: number) => Math.round((d3.sum(isi.besar.slice(0, k), (f) => f[2]) / total) * 100);
-	const judul = $derived(
-		teknik === 'matriks'
-			? judulMatriks(isi, urutan)
-			: judulArus(isi, data)[teknik === 'chord' ? 0 : teknik === 'sankey' ? 1 : 2]
-	);
 	const tanpaArus = $derived(
 		teknik !== 'matriks' && sorot !== null && !urut.includes(sorot)
 			? `${isi.liga[sorot].negara} tidak punya arus di antara ${n} terbesar. Naikkan jumlah arusnya.`
@@ -97,10 +92,31 @@
 
 	// Arus yang dibahas langkah Sankey (dua terbesar) dan langkah arc (arus ke Turki).
 	const keTurkiArus = untrack(() => isi.besar.slice(0, 40).filter((f) => isi.liga[f[1]].id === 'TR1'));
-	const AKSEN: Record<number, Arus[]> = untrack(() => ({ 3: isi.besar.slice(0, 2), 4: keTurkiArus }));
+	const AKSEN: Record<number, Arus[]> = untrack(() => {
+		const inggris = isi.liga.findIndex((l) => l.id === 'GB1');
+		// Matriks: arus di dalam kelompok Portugal (yang disebut judulnya). Chord: arus besar keluar dan masuk Inggris.
+		const kom = isi.liga.find((l) => l.id === 'PO1')?.kom;
+		return {
+			0: isi.arus.filter((f) => isi.liga[f[0]].kom === kom && isi.liga[f[1]].kom === kom),
+			2: isi.besar.slice(0, 40).filter((f) => f[0] === inggris || f[1] === inggris),
+			3: isi.besar.slice(0, 2),
+			4: keTurkiArus
+		};
+	});
+	// Judul ikut membicarakan arus yang disorot, bila langkahnya punya judul sendiri.
+	const JUDUL_AKSEN: Record<number, string> = untrack(() => ({
+		2: `${isi.liga.find((l) => l.id === 'GB1')?.negara} ada di ${AKSEN[2].length} dari 40 jalur terbesar`
+	}));
 	// Aksen hanya berlaku selama teknik dan jumlah arus masih seperti yang diatur langkahnya.
-	let aksen = $state.raw<{ kunci: string; arus: Arus[] }>({ kunci: '', arus: [] });
+	let aksen = $state.raw<{ kunci: string; arus: Arus[]; judul?: string }>({ kunci: '', arus: [] });
 	const aksenAktif = $derived(aksen.kunci === `${teknik}-${geser}` ? aksen.arus : []);
+	const judul = $derived(
+		aksenAktif.length && aksen.judul
+			? aksen.judul
+			: teknik === 'matriks'
+			? judulMatriks(isi, urutan)
+			: judulArus(isi, data)[teknik === 'chord' ? 0 : teknik === 'sankey' ? 1 : 2]
+	);
 	// Begitu pembaca memilih sendiri (teknik, jumlah arus, atau liga), aksen langkah dilepas.
 	const lepasAksen = () => (aksen = { kunci: '', arus: [] });
 	function pilihTeknik(kunci: Teknik) {
@@ -136,7 +152,7 @@
 				isi: `${cacah(isi.arus.length)} arus antarliga digambar sekaligus sebagai pita, dan pitanya saling menimpa. Untuk mengikuti pemain Inggris, ambil jalur terbesar saja.`
 			},
 			{
-				nama: judulArus(isi, isi.besar.slice(0, 40))[0],
+				nama: `${negara(inggris)} ada di ${AKSEN[2].length} dari 40 jalur terbesar`,
 				isi: `Empat puluh jalur terbesar memuat ${porsiDari(40)}% perpindahan antarliga. Busur ${negara(terpanjang)} paling panjang: liga inilah yang paling sering muncul di jalur besar.`
 			},
 			{
@@ -165,7 +181,7 @@
 		teknik = (['matriks', 'chord', 'chord', 'sankey', 'arc'] as const)[i];
 		geser = i === 1 ? semuanya : empatPuluh;
 		if (i === 0) urutan = 'komunitas';
-		aksen = { kunci: `${teknik}-${geser}`, arus: AKSEN[i] ?? [] };
+		aksen = { kunci: `${teknik}-${geser}`, arus: AKSEN[i] ?? [], judul: JUDUL_AKSEN[i] };
 		tutupKeterangan();
 	}
 
@@ -305,7 +321,10 @@
 					<span>Urutan liga</span>
 					<div class="pil" role="group" aria-label="Urutan liga">
 						{#each URUTAN as [kunci, nama] (kunci)}
-							<button type="button" aria-pressed={urutan === kunci} onclick={() => (urutan = kunci)}>
+							<button type="button" aria-pressed={urutan === kunci} onclick={() => {
+								lepasAksen();
+								urutan = kunci;
+							}}>
 								{nama}
 							</button>
 						{/each}

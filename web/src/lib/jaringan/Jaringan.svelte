@@ -153,6 +153,8 @@
 		klub?: string;
 		/** Anotasi langsung di grafik, per nama pendek klub. */
 		catatan?: { klub: string; teks: string[] }[];
+		/** Klub selain yang beranotasi diredupkan. */
+		redup?: boolean;
 	};
 	const urutGlobal = untrack(() => [...klub].sort((a, b) => b.betweenness - a.betweenness).map((k) => k.i));
 	// Peringkat di antara semua klub, untuk kartu klub: lebih mudah dibaca daripada angka desimal.
@@ -210,6 +212,7 @@
 		{
 			tampilan: 'lima',
 			catatan: perantaraLima,
+			redup: true,
 			nama: perantaraSatuNegara
 				? `Di lima liga top, dua perantara terbesar sama-sama dari ${perantaraSatuNegara}: ${namaPerantara}`
 				: `Di lima liga top, perantara terbesar ${namaPerantara}`,
@@ -316,7 +319,8 @@
 						.slice(0, lebar < 600 ? 8 : 18)
 						.map((k) => k.i),
 			padat: tampilan === 'semua' && minimal === 1,
-			catatan: catatanKini()
+			catatan: catatanKini(),
+			redup: catat >= 0 && LANGKAH[catat].redup === true && catatanKini().length > 0
 		});
 	}
 

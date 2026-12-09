@@ -53,11 +53,15 @@ export type Adegan = {
 	padat: boolean;
 	/** Anotasi langsung untuk klub tertentu, dari langkah cerita yang sedang aktif. */
 	catatan?: { i: number; teks: string[] }[];
+	/** Klub selain yang beranotasi diredupkan, dan namanya tidak ditulis. */
+	redup?: boolean;
 };
 
 export function lukis(ctx: CanvasRenderingContext2D, a: Adegan) {
 	const { posisi, jari, fokus } = a;
 	const dekat = fokus === null ? null : new Set([fokus, ...(a.tetangga.get(fokus) ?? [])]);
+	const tampak = (a.catatan ?? []).filter((c) => posisi[c.i]).map((c) => c.i);
+	const terang = !dekat && a.redup && tampak.length ? new Set(tampak) : null;
 	ctx.clearRect(0, 0, a.lebar, a.tinggi);
 
 	ctx.lineCap = 'round';
@@ -66,7 +70,9 @@ export function lukis(ctx: CanvasRenderingContext2D, a: Adegan) {
 		const q = posisi[j];
 		if (!p || !q) continue;
 		const kena = fokus === i || fokus === j;
-		const pekat = kena ? 0.65 : dekat ? 0.025 : a.padat ? 0.12 : 0.16;
+		// Saat redup, garis milik klub yang terang tetap terlihat agar perannya sebagai penghubung terbaca.
+		const garisTerang = terang ? (terang.has(i) || terang.has(j) ? 0.4 : 0.07) : null;
+		const pekat = kena ? 0.65 : dekat ? 0.025 : (garisTerang ?? (a.padat ? 0.12 : 0.16));
 		ctx.strokeStyle = `rgba(16, 35, 26, ${pekat})`;
 		ctx.lineWidth = 0.6 + (jumlah - 1) * 0.9;
 		ctx.beginPath();
@@ -78,7 +84,7 @@ export function lukis(ctx: CanvasRenderingContext2D, a: Adegan) {
 	// Yang besar dilukis dulu agar yang kecil tidak tertutup.
 	for (const k of a.klub.filter((k) => posisi[k.i]).sort((x, y) => jari[y.i] - jari[x.i])) {
 		const { warna, bentuk } = a.rupa(k);
-		ctx.globalAlpha = (dekat && !dekat.has(k.i) ? 0.12 : 1) * (a.hadir[k.i] ?? 1);
+		ctx.globalAlpha = ((dekat && !dekat.has(k.i)) || (terang && !terang.has(k.i)) ? 0.2 : 1) * (a.hadir[k.i] ?? 1);
 		ctx.save();
 		ctx.translate(...posisi[k.i]!);
 		ctx.beginPath();
@@ -123,7 +129,7 @@ export function lukis(ctx: CanvasRenderingContext2D, a: Adegan) {
 		ctx.strokeStyle = TINTA;
 		ctx.stroke();
 	}
-	tulisNama(ctx, a, dekat, letak);
+	if (!terang) tulisNama(ctx, a, dekat, letak);
 	catatKanvas(ctx, letak, a.lebar);
 }
 
