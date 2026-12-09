@@ -6,8 +6,11 @@ import { juta, KONF, pendekNegara, type Arus, type IsiLiga } from './data.ts';
 
 export const warnaSel = (maks: number) =>
 	d3
-		.scaleSqrt<string>([1, 8, 20, maks], ['#d9e2f3', '#6f92cc', '#1f4e9c', '#0a1f45'])
+		.scaleSqrt<string>([1, 8, 20, maks], ['#c7cdbf', '#8f9a8c', '#4f5d54', '#10231a'])
 		.interpolate(d3.interpolateLab);
+
+/** Tinggi matriks dengan sel terkecil (10 piksel) dan ruang nama kolom 92 piksel. */
+export const tinggiMinMatriks = (banyakLiga: number) => 92 + banyakLiga * 10 + 4;
 
 export function buatMatriks(
 	wadah: HTMLElement,
@@ -38,6 +41,17 @@ export function buatMatriks(
 		.append('svg')
 		.attr('width', N + menjorok)
 		.attr('height', atas + N + 4);
+	// Diagonal (liga ke dirinya sendiri) tidak dihitung: diberi arsir agar tidak terbaca sebagai sel kosong.
+	svg
+		.append('defs')
+		.append('pattern')
+		.attr('id', 'arsir-diagonal')
+		.attr('width', 4)
+		.attr('height', 4)
+		.attr('patternUnits', 'userSpaceOnUse')
+		.attr('patternTransform', 'rotate(45)')
+		.call((p) => p.append('rect').attr('width', 4).attr('height', 4).attr('fill', '#f7f6ee'))
+		.call((p) => p.append('line').attr('y2', 4).attr('stroke', '#848e85').attr('stroke-width', 1.2));
 	const g = svg.append('g').attr('transform', `translate(1,${atas})`);
 	g.append('rect').attr('width', N).attr('height', N).attr('fill', '#ecebdf');
 	g.append('path')
@@ -56,7 +70,7 @@ export function buatMatriks(
 		.join('rect')
 		.attr('width', s - 1)
 		.attr('height', s - 1)
-		.attr('fill', '#c3c8bc');
+		.attr('fill', 'url(#arsir-diagonal)');
 	const kotak = g.append('g').selectAll('g').data(arus).join('g');
 	kotak
 		.append('rect')

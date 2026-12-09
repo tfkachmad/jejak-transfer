@@ -904,7 +904,7 @@
 	}
 
 	.legenda p:not(.baris) {
-		max-width: 80ch;
+		max-width: 68ch;
 		font-size: 13px;
 	}
 
@@ -953,6 +953,17 @@
 		/* Empat pilihan ukuran tetap sebaris. */
 		.grup :global(.pil button) {
 			padding: 7px 7px;
+		}
+
+		/* Lima kolom tabel tetap muat di layar 320 piksel. */
+		table,
+		th button {
+			font-size: 13px;
+		}
+
+		th,
+		td {
+			padding-right: 6px;
 		}
 	}
 </style>

@@ -12,7 +12,7 @@ export type Rupa = { warna: string; bentuk: d3.SymbolType };
 
 /** Warna dan bentuk tiga komunitas utama, berurutan; sisanya memakai LAIN. */
 export const RUPA_KOMUNITAS: Rupa[] = [
-	{ warna: '#1f4e9c', bentuk: d3.symbolCircle },
+	{ warna: '#5b6a60', bentuk: d3.symbolCircle },
 	{ warna: '#e0568a', bentuk: d3.symbolSquare },
 	{ warna: '#2290c8', bentuk: d3.symbolTriangle }
 ];
@@ -85,8 +85,17 @@ export function lukis(ctx: CanvasRenderingContext2D, a: Adegan) {
 		d3.symbol(bentuk, Math.PI * jari[k.i] ** 2).context(ctx)();
 		ctx.fillStyle = warna;
 		ctx.fill();
-		ctx.lineWidth = k.i === fokus ? 3 : 0.8;
-		ctx.strokeStyle = k.i === fokus ? TINTA : 'rgba(16, 35, 26, 0.45)';
+		if (k.i === fokus) {
+			// Cincin tinta dengan garis terang di dalamnya, agar tetap terlihat di klub berwarna tinta.
+			ctx.lineWidth = 6;
+			ctx.strokeStyle = TINTA;
+			ctx.stroke();
+			ctx.lineWidth = 2;
+			ctx.strokeStyle = LATAR;
+		} else {
+			ctx.lineWidth = 0.8;
+			ctx.strokeStyle = 'rgba(16, 35, 26, 0.45)';
+		}
 		ctx.stroke();
 		ctx.restore();
 	}

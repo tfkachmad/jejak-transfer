@@ -111,7 +111,7 @@ export function chord(wadah: HTMLElement, isi: Isi): Penyorot {
 		})
 		.attr('text-anchor', (d) => (tengah(d) > Math.PI ? 'end' : 'start'))
 		.attr('dy', '.35em')
-		.style('font-size', `${sempit ? 10 : 12.5}px`)
+		.style('font-size', `${sempit ? 11 : 12.5}px`)
 		.text((d) => liga[urut[d.index]].negara)
 		.on('click', (_, d) => pilih(urut[d.index]));
 	return penyorot(isi, svg, ribbon);
@@ -125,7 +125,9 @@ export function sankey(wadah: HTMLElement, isi: Isi): Penyorot {
 	const kiri = urut.filter((i) => data.some((f) => f[0] === i));
 	const kanan = urut.filter((i) => data.some((f) => f[1] === i));
 	const banyak = Math.max(kiri.length, kanan.length);
-	const tinggi = Math.max(layarSempit() ? 300 : 420, Math.min(700, banyak * 22 + 120, isi.tinggi ?? Infinity));
+	const batas = isi.tinggi ?? Infinity;
+	// Batas bawah tidak boleh melebihi ruang yang diberikan, agar Sankey tidak meluap dari bidangnya.
+	const tinggi = Math.max(Math.min(layarSempit() ? 300 : 340, batas), Math.min(700, banyak * 22 + 120, batas));
 	const jarak = banyak > 24 ? 5 : 8;
 	const total = d3.sum(data, (f) => f[2]);
 	const skala = (tinggi - 26 - jarak * (banyak - 1)) / total;

@@ -301,6 +301,19 @@
 		cursor: pointer;
 	}
 
+	/* Ponsel sangat sempit (320 piksel): tombol tetap satu baris. */
+	@media (max-width: 359px) {
+		.kendali button {
+			padding: 0 10px;
+			font-size: 13px;
+			white-space: nowrap;
+		}
+
+		.kendali {
+			gap: 4px;
+		}
+	}
+
 	.kendali button:disabled {
 		border-color: var(--garis);
 		background: transparent;
