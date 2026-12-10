@@ -11,7 +11,8 @@ const id = d3.formatLocale({
 /**
  * Uang ditulis dengan satu aturan di seluruh situs. Kalimat dan tooltip memakai bentuk panjang
  * ("€1,4 miliar", "€498 juta", "€500 ribu"); label grafik, sumbu, dan tabel memakai bentuk pendek
- * ("€1,4 mlr", "€498 jt", "€500 rb"). "M" tidak dipakai karena bisa terbaca sebagai juta.
+ * ("€1,4 m", "€498 jt", "€500 rb"). Miliar ditulis "m" kecil; "M" besar tidak dipakai karena bisa
+ * terbaca sebagai juta.
  */
 function satuanUang(v: number, satuan: [string, string, string]) {
 	const a = Math.abs(v);
@@ -24,8 +25,8 @@ function satuanUang(v: number, satuan: [string, string, string]) {
 /** Bentuk panjang untuk kalimat dan tooltip: "€1,4 miliar", "€456 juta", atau "€500 ribu". */
 export const uang = (v: number) => satuanUang(v, ['miliar', 'juta', 'ribu']);
 
-/** Bentuk pendek untuk label grafik, sumbu, dan tabel: "€1,4 mlr", "€456 jt", atau "€500 rb". */
-export const ringkas = (v: number) => satuanUang(v, ['mlr', 'jt', 'rb']);
+/** Bentuk pendek untuk label grafik, sumbu, dan tabel: "€1,4 m", "€456 jt", atau "€500 rb". */
+export const ringkas = (v: number) => satuanUang(v, ['m', 'jt', 'rb']);
 
 /** Porsi 0..1 sebagai persen; satu desimal di bawah 10%, dan tidak pernah "0,0%". */
 export const persen = (porsi: number) =>

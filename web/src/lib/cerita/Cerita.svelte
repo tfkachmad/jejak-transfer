@@ -272,15 +272,15 @@
 		padding: 0 0.28em;
 		border-radius: 4px;
 		background: var(--tinta);
-		color: #e3a90f;
+		color: var(--emas);
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 		box-decoration-break: clone;
 	}
 
 	.cerita li:not(.aktif) .angka {
-		background: #4f5d54;
-		color: #f3d27a;
+		background: var(--tinta2);
+		color: var(--emas-muda);
 	}
 
 	.cerita h3 {
