@@ -462,7 +462,7 @@
 	   Garis putih tipis di sisi dalam memisahkan emas dari warna ubin, segelap atau semuda apa pun. */
 	td.sorot {
 		box-shadow:
-			inset 0 0 0 3px #e3a90f,
+			inset 0 0 0 3px var(--emas),
 			inset 0 0 0 4.5px #fff;
 	}
 
@@ -540,7 +540,7 @@
 
 		td.sorot {
 			box-shadow:
-				inset 0 0 0 2px #e3a90f,
+				inset 0 0 0 2px var(--emas),
 				inset 0 0 0 3px #fff;
 		}
 

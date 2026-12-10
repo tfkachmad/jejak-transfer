@@ -39,6 +39,20 @@ const alurSendiri = (_: unknown, e: SVGPathElement) => ({
 	tebal: Math.min(2.4, Math.max(1, Number(e.getAttribute('stroke-width')) * 0.45))
 });
 
+/**
+ * Menjeda atau menjalankan lagi garis aliran di dalam wadah grafik. Aliran berhenti bila pembaca
+ * menjedanya atau grafiknya tidak terlihat di layar; garis aliran yang digambar sesudahnya membaca
+ * keadaan ini dari atribut data-alur pada wadah.
+ */
+export function aturAlur(wadah: HTMLElement, jalan: boolean) {
+	wadah.dataset.alur = jalan ? 'jalan' : 'diam';
+	for (const a of wadah.getAnimations({ subtree: true }))
+		if (a.effect?.getTiming().iterations === Infinity) {
+			if (jalan) a.play();
+			else a.pause();
+		}
+}
+
 /** Keterangan saat menunjuk, pudarnya arus lain saat satu liga disorot, dan aliran arah rute. */
 function penyorot<D extends Tanda>(
 	{ liga, data }: Isi,
@@ -95,6 +109,7 @@ function penyorot<D extends Tanda>(
 		lapisAlur.selectAll('*').remove();
 		if (!kunciAlur) return;
 		const kuat = disorot !== null || tebal.size > 0;
+		const diam = svg.node()?.closest('[data-alur="diam"]') != null;
 		tanda
 			.filter(({ f }) => ikut(f))
 			.each(function (d) {
@@ -110,7 +125,11 @@ function penyorot<D extends Tanda>(
 					.attr('stroke-dasharray', '2 12')
 					.node()!;
 				garis.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200, fill: 'backwards' });
-				garis.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -28 }], { duration: 900, iterations: Infinity });
+				const mengalir = garis.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -28 }], {
+					duration: 900,
+					iterations: Infinity
+				});
+				if (diam) mengalir.pause();
 			});
 	};
 }

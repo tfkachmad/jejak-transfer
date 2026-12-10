@@ -186,7 +186,7 @@
 			</div>
 			<PilihSorot {isi} bind:sorot={() => disorot, setel} />
 		</div>
-		<LegendaKonf label="Konfederasi" petunjuk="Klik titik liga untuk melihat ke mana uangnya mengalir." />
+		<LegendaKonf label="Konfederasi" petunjuk="Pilih titik liga untuk melihat ke mana uangnya mengalir." />
 		<div
 			class="gambar"
 			bind:this={wadah}

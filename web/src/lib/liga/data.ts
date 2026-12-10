@@ -106,9 +106,9 @@ const tandaDari = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '');
 export const tanda = (v: number) => tandaDari(v) + cacah(Math.abs(v));
 /** Untuk kalimat: "€1,4 miliar" atau "€85 ribu"; masukan dalam juta euro. */
 export const juta = (v: number) => uang(v * 1e6);
-/** Untuk label, sumbu, dan tabel: "€1,4 mlr" atau "€85 rb"; masukan dalam juta euro. */
+/** Untuk label, sumbu, dan tabel: "€1,4 m" atau "€85 rb"; masukan dalam juta euro. */
 export const jutaRingkas = (v: number) => ringkas(v * 1e6);
-/** Seperti jutaRingkas, dengan tanda: "+€310 jt" atau "−€1,4 mlr". */
+/** Seperti jutaRingkas, dengan tanda: "+€310 jt" atau "−€1,4 m". */
 export const tandaJuta = (v: number) => tandaDari(v) + ringkas(Math.abs(v) * 1e6);
 
 /** Nama negara yang terlalu panjang untuk layar sempit disingkat. */

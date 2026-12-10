@@ -246,7 +246,7 @@
 					{/if}
 				{/each}
 			{:else}
-				<span class="ajak">Ketuk satu liga untuk membukanya.</span>
+				<span class="ajak">Pilih satu liga untuk membukanya.</span>
 			{/if}
 		</nav>
 		{#if tetangga}

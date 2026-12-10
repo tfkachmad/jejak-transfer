@@ -110,7 +110,7 @@
 		{
 			bentuk: 'treemap',
 			nama: `Satu liga memegang ${fakta.premier} nilai pemain: Premier League`,
-			isi: `Luas kotak sebanding dengan nilai pasar. Separuh nilai ${fakta.klubSemua} klub dipegang hanya oleh ${fakta.separuh} klub, dan ${fakta.separuhInggris} di antaranya dari Inggris. Sebanyak ${fakta.eropaLain} liga Eropa di luar lima liga top digabung dalam satu kotak; klik untuk membukanya.`
+			isi: `Luas kotak sebanding dengan nilai pasar. Separuh nilai ${fakta.klubSemua} klub dipegang hanya oleh ${fakta.separuh} klub, dan ${fakta.separuhInggris} di antaranya dari Inggris. Sebanyak ${fakta.eropaLain} liga Eropa di luar lima liga top digabung dalam satu kotak yang bisa dibuka.`
 		},
 		{
 			bentuk: 'sunburst',

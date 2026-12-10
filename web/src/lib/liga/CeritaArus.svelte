@@ -8,7 +8,7 @@
 	import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
 	import { cacah } from '#lib/format.ts';
 	import { ikutiLayar, ikutiLebar, tutupKeterangan } from './alat.ts';
-	import { arc, chord, sankey, type Penyorot } from './arus.ts';
+	import { arc, aturAlur, chord, sankey, type Penyorot } from './arus.ts';
 	import { judulArus, pilihanArus, type Arus, type IsiLiga } from './data.ts';
 	import LegendaKonf from './LegendaKonf.svelte';
 	import PilihSorot from './PilihSorot.svelte';
@@ -44,6 +44,11 @@
 	let bagian: HTMLElement;
 	let wadah: HTMLDivElement;
 	let sorotkan = $state.raw<Penyorot>();
+	// Garis aliran bergerak terus, jadi pembaca bisa menjedanya. Aliran juga berhenti sendiri selama
+	// grafiknya tidak terlihat. Tanpa gerak (prefers-reduced-motion) tidak ada aliran dan tidak ada tombol.
+	let alurDijeda = $state(false);
+	let terlihat = $state(false);
+	let bisaGerak = $state(false);
 
 	const n = $derived(pilihan[geser]);
 	const data = $derived(isi.besar.slice(0, n));
@@ -261,6 +266,7 @@
 		selesai();
 	});
 	$effect(() => sorotkan?.(sorot, aksenAktif));
+	$effect(() => aturAlur(wadah, !alurDijeda && terlihat));
 
 	onMount(() => {
 		// Tinggi bidang tetap, agar berganti teknik tidak menggeser teks cerita. Di layar lebar bidang
@@ -276,12 +282,16 @@
 			ukur();
 		});
 		bacaAlamat();
+		bisaGerak = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const pengamat = new IntersectionObserver(([e]) => (terlihat = e.isIntersecting));
+		pengamat.observe(wadah);
 		const lepas = ikutiLayar(ukur);
 		const berhenti = ikutiLebar(wadah, (l) => (lebar = l));
 		return () => {
 			lepas();
 			lepasPanel();
 			berhenti();
+			pengamat.disconnect();
 		};
 	});
 </script>
@@ -315,6 +325,16 @@
 				/>
 			</label>
 			<PilihSorot {isi} bind:sorot />
+			{#if bisaGerak}
+				<button type="button" class="jeda" onclick={() => (alurDijeda = !alurDijeda)}>
+					<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+						{#if alurDijeda}<path d="M2.5 1.5 10.5 6 2.5 10.5Z" />{:else}<path
+								d="M2 1.5h3v9H2zM7 1.5h3v9H7z"
+							/>{/if}
+					</svg>
+					{alurDijeda ? 'Jalankan aliran' : 'Jeda aliran'}
+				</button>
+			{/if}
 		</div>
 		<!-- Ringkasan liga yang disorot menggantikan keterangan dan legenda di tempat yang sama, agar tinggi
 		     panel tidak berubah saat pembaca mengklik nama liga. -->
@@ -327,7 +347,7 @@
 						{n === isi.arus.length ? `Semua ${n} rute` : `${n} rute paling ramai`}, {porsiDari(n)}% dari {cacah(total)} transfer antarliga.
 					{/if}
 				</p>
-				<LegendaKonf label="Warna menurut liga asal" petunjuk="Klik nama liga untuk menyorot rutenya." />
+				<LegendaKonf label="Warna menurut liga asal" petunjuk="Pilih nama liga untuk menyorot rutenya." />
 			</div>
 			<div class="ringkas" aria-live="polite">
 				{#if ringkasan}
@@ -448,6 +468,28 @@
 
 	.ringkas .kecil {
 		margin-top: 4px;
+	}
+
+	/* Setinggi pilihan liga di sebelahnya. */
+	.jeda {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		padding: 9px 14px;
+		border: 1px solid var(--garis);
+		border-radius: 999px;
+		background: #fff;
+		color: var(--tinta);
+		font: 600 14px/1.3 var(--huruf);
+		cursor: pointer;
+	}
+
+	.jeda svg {
+		fill: currentColor;
+	}
+
+	.jeda:hover {
+		background: var(--hover);
 	}
 
 	.lepas {
