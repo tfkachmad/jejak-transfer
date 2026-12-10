@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Gambar pembuka: satu ikon satu pemain yang dilepas Inggris ke liga lain; yang pindah ke Prancis berwarna.
 	import * as d3 from 'd3';
+	import { onMount } from 'svelte';
 	import { cacah } from '#lib/format.ts';
 	import type { DataLiga } from '#lib/liga/data.ts';
 
@@ -25,9 +26,28 @@
 	// Di layar sempit ikon tetap kira-kira sebesar di laptop; kisinya yang dibuat lebih sempit.
 	const kolom = $derived(lebar < 440 ? 14 : 20);
 	const baris = $derived(Math.ceil(total / kolom));
+
+	// Ikon muncul satu per satu dari kiri atas ke kanan bawah saat kisi pertama kali terlihat. Bila
+	// pembaca mengurangi gerak, atau skrip tidak berjalan, semua ikon langsung tampak.
+	let kisi: HTMLElement;
+	let tahap = $state<'diam' | 'tunggu' | 'jalan'>('diam');
+	onMount(() => {
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		tahap = 'tunggu';
+		const pengamat = new IntersectionObserver(
+			([e]) => {
+				if (!e.isIntersecting) return;
+				tahap = 'jalan';
+				pengamat.disconnect();
+			},
+			{ threshold: 0.3 }
+		);
+		pengamat.observe(kisi);
+		return () => pengamat.disconnect();
+	});
 </script>
 
-<figure class="kisi" bind:clientWidth={lebar}>
+<figure class="kisi {tahap}" bind:clientWidth={lebar} bind:this={kisi}>
 	<figcaption>
 		<span class="judul">{cacah(total)} transfer keluar dari Inggris</span>
 		<span class="kunci">
@@ -49,7 +69,11 @@
 		aria-label="{cacah(total)} ikon pemain, satu ikon satu transfer. {keTujuan} ikon hijau untuk transfer ke {namaTujuan}."
 	>
 		{#each { length: total } as _, i (i)}
-			<g transform="translate({(i % kolom) * DX},{Math.floor(i / kolom) * DY})" class:tujuan={i < keTujuan}>
+			<g
+				transform="translate({(i % kolom) * DX},{Math.floor(i / kolom) * DY})"
+				class:tujuan={i < keTujuan}
+				style:--k={i}
+			>
 				<circle cy="-9" r="3.4" />
 				<path d={BADAN} />
 			</g>
@@ -117,6 +141,24 @@
 
 	g.tujuan {
 		fill: var(--aksen);
+	}
+
+	/* Sebelum terlihat ikon disembunyikan; begitu terlihat, tiap ikon muncul 8 ms sesudah ikon
+	   sebelumnya (178 ikon, sekitar 1,4 detik). */
+	.tunggu svg[role='img'] g {
+		opacity: 0;
+	}
+
+	.jalan svg[role='img'] g {
+		animation: muncul 320ms ease-out backwards;
+		animation-delay: calc(var(--k) * 8ms);
+	}
+
+	@keyframes muncul {
+		from {
+			opacity: 0;
+			translate: 0 -6px;
+		}
 	}
 
 	.sumber {

@@ -157,6 +157,11 @@
 	display: inline;
 }
 
+.bagian .legenda .petunjuk {
+	color: var(--tinta);
+	font-weight: 600;
+}
+
 .bagian ol {
 	margin: 0;
 	padding: 0;

@@ -17,13 +17,6 @@
 		border-top: 2px solid var(--tinta);
 	}
 
-	/* Di layar lebar teks pengantar sejajar dengan kolom grafik, bukan dengan kotak langkah. */
-	@media (min-width: 900px) and (min-height: 541px) {
-		.bab {
-			padding-left: var(--indent-grafik);
-		}
-	}
-
 	h2 {
 		margin: 0;
 		max-width: 24ch;
@@ -41,8 +34,9 @@
 		text-wrap: pretty;
 	}
 
-	/* Grafik yang langsung mengikuti pengantar tidak perlu jarak sebesar antargrafik. */
-	.bab + :global(section) {
-		margin-top: 28px;
+	/* Grafik pertama sesudah pengantar diberi jarak yang cukup agar judulnya tidak menempel pada paragraf
+	   pengantar, tetapi tetap lebih rapat daripada jarak antargrafik. */
+	.bab + :global(*) {
+		margin-top: 56px;
 	}
 </style>

@@ -5,6 +5,7 @@
 //     pnpm run potret                         semua bab, situs di http://localhost:5173
 //     pnpm run potret -- uang perantara       hanya bab tertentu
 //     pnpm run potret -- --alamat http://localhost:4173
+//     pnpm run potret -- --diam               tanpa animasi (aliran rute, ikon), untuk gambar slide
 // Gambar ditulis ke web/potret/<bab>_<nomor>_<ukuran>.png. Peramban yang dipakai: Edge atau Chrome,
 // atau isi variabel lingkungan PERAMBAN dengan lokasi berkas peramban lain yang berbasis Chromium.
 import { spawn } from 'node:child_process';
@@ -19,6 +20,9 @@ if (!nilaiAlamat || !/^https?:\/\//.test(nilaiAlamat))
 	throw new Error('--alamat perlu diikuti alamat situs, misalnya --alamat http://localhost:4173');
 const ALAMAT = nilaiAlamat.replace(/\/$/, '');
 const PILIH = argumen.filter((a) => !a.startsWith('--'));
+// Gambar slide diambil tanpa gerak: situs menampilkan keadaan akhir tiap grafik seperti untuk pembaca
+// yang mengurangi gerak (tanpa garis aliran yang sedang bergerak, ikon langsung lengkap).
+const DIAM = argumen.includes('--diam');
 const UKURAN = [
 	['laptop', 1366, 768, false],
 	['ponsel', 390, 844, true]
@@ -98,6 +102,7 @@ async function buka(kueri) {
 
 // Daftar bab dan banyak langkahnya dibaca dari halaman, jadi skrip ini tidak perlu diubah saat cerita berubah.
 await kirim('Emulation.setDeviceMetricsOverride', { width: 1366, height: 768, deviceScaleFactor: 1, mobile: false });
+if (DIAM) await kirim('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 await buka('');
 const bab = await nilai(
 	"[...document.querySelectorAll('.cerita[data-kunci]')].map((c) => [c.dataset.kunci, c.querySelectorAll('ol > li').length])"

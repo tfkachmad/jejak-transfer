@@ -109,7 +109,10 @@
 		const lepas = ikutiPanel(bidang, (l) => (lain = l));
 		const semuaNama = model.klub.map((k) => k.nama).join(' ');
 		document.fonts.load("700 12px 'Archivo Variable'", semuaNama).finally(() => (siap = true));
-		return lepas;
+		return () => {
+			lepas();
+			jelajah?.berhenti();
+		};
 	});
 
 	// Mesin gambar dibuat sekali, setelah huruf termuat dan lebar bidang diketahui.

@@ -3,7 +3,8 @@
 	import * as d3 from 'd3';
 	import { KONF } from './data.ts';
 
-	let { label }: { label: string } = $props();
+	// petunjuk: kalimat pendek sesudah legenda, misalnya bahwa nama liga bisa diklik.
+	let { label, petunjuk = '' }: { label: string; petunjuk?: string } = $props();
 </script>
 
 <p class="legenda">
@@ -15,4 +16,5 @@
 			</svg>{nama}
 		</span>
 	{/each}
+	{#if petunjuk}<span class="petunjuk">{petunjuk}</span>{/if}
 </p>

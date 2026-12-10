@@ -24,11 +24,27 @@ type Tanda = { f: Arus };
 
 const warnaLiga = (liga: Liga[], i: number) => KONF[liga[i].konf].warna;
 
-/** Keterangan saat menunjuk, dan pudarnya arus lain saat satu liga disorot. */
+/**
+ * Garis tengah tiap rute, dari liga asal ke liga tujuan, beserta tebal garis alirannya. Dipakai untuk
+ * memperlihatkan arah rute dengan garis putus-putus yang mengalir.
+ */
+type Alur<D> = (d: D, e: SVGPathElement) => { d: string; tebal: number };
+
+/** Tanpa liga yang disorot atau rute langkah cerita, aliran hanya di rute sebanyak ini (yang terbesar). */
+const ALUR_MAKS = 80;
+
+/** Garis aliran memakai jalur rute itu sendiri (Sankey dan arc). */
+const alurSendiri = (_: unknown, e: SVGPathElement) => ({
+	d: e.getAttribute('d') ?? '',
+	tebal: Math.min(2.4, Math.max(1, Number(e.getAttribute('stroke-width')) * 0.45))
+});
+
+/** Keterangan saat menunjuk, pudarnya arus lain saat satu liga disorot, dan aliran arah rute. */
 function penyorot<D extends Tanda>(
 	{ liga, data }: Isi,
 	svg: d3.Selection<SVGSVGElement, unknown, null, undefined>,
-	tanda: d3.Selection<SVGPathElement, D, SVGGElement, unknown>
+	tanda: d3.Selection<SVGPathElement, D, SVGGElement, unknown>,
+	alur: Alur<D> = alurSendiri
 ): Penyorot {
 	tanda
 		.on('pointermove pointerdown', (e, { f: [a, b, n] }) =>
@@ -40,11 +56,21 @@ function penyorot<D extends Tanda>(
 		.on('pointerleave', (e) => tinggalkan(e as PointerEvent));
 	// Makin banyak arus, makin tipis warnanya agar yang di bawah masih tampak.
 	const biasa = data.length <= 60 ? 0.5 : data.length <= 120 ? 0.38 : 0.24;
+	// Lapisan aliran di atas rute, tanpa menangkap tunjukan tetikus.
+	const induk = tanda.node()?.parentNode as SVGGElement | null;
+	const lapisAlur = (induk ? d3.select(induk) : svg).append('g').attr('class', 'alur').attr('pointer-events', 'none');
+	let sorotLama: number | null = null;
+	let alurLama: string | null = null;
 	return (pilihan, aksen = []) => {
 		// Liga yang tidak ada di arus yang digambar tidak memudarkan seluruh grafik.
 		const disorot = data.some((f) => f[0] === pilihan || f[1] === pilihan) ? pilihan : null;
 		const tebal = new Set(aksen.filter((f) => data.includes(f)));
-		tanda.attr('opacity', ({ f }) =>
+		const gerak = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+		// Saat liga yang disorot berganti, rute lain memudar perlahan, tidak seketika.
+		const ganti = disorot !== sorotLama && gerak;
+		sorotLama = disorot;
+		// Gerak pudar yang masih berjalan dihentikan dulu, agar tidak menimpa nilai yang dipasang langsung.
+		(ganti ? tanda.transition().duration(350) : tanda.interrupt()).attr('opacity', ({ f }) =>
 			disorot !== null
 				? f[0] === disorot || f[1] === disorot
 					? 0.75
@@ -58,11 +84,40 @@ function penyorot<D extends Tanda>(
 		svg.selectAll<SVGTextElement, unknown>('.nama').classed('disorot', function () {
 			return Number(this.dataset.i) === disorot;
 		});
+		// Garis putus-putus putih yang terus mengalir dari asal ke tujuan, jadi arah rute terbaca tanpa
+		// mencari kepala panahnya. Selalu berjalan: pada rute liga yang disorot, pada rute yang dibahas
+		// langkah cerita, atau (bila keduanya tidak ada) pada rute terbesar saja agar grafik tidak ramai.
+		const ikut = (f: Arus) =>
+			disorot !== null ? f[0] === disorot || f[1] === disorot : tebal.size ? tebal.has(f) : data.indexOf(f) < ALUR_MAKS;
+		const kunciAlur = gerak ? data.filter(ikut).map((f) => data.indexOf(f)).join() : '';
+		if (kunciAlur === alurLama) return;
+		alurLama = kunciAlur;
+		lapisAlur.selectAll('*').remove();
+		if (!kunciAlur) return;
+		const kuat = disorot !== null || tebal.size > 0;
+		tanda
+			.filter(({ f }) => ikut(f))
+			.each(function (d) {
+				const { d: jalur, tebal: t } = alur(d, this);
+				const garis = lapisAlur
+					.append('path')
+					.attr('d', jalur)
+					.attr('fill', 'none')
+					.attr('stroke', '#fff')
+					.attr('stroke-opacity', kuat ? 0.9 : 0.75)
+					.attr('stroke-width', kuat ? t : Math.min(t, 1.5))
+					.attr('stroke-linecap', 'round')
+					.attr('stroke-dasharray', '2 12')
+					.node()!;
+				garis.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200, fill: 'backwards' });
+				garis.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -28 }], { duration: 900, iterations: Infinity });
+			});
 	};
 }
 
 function bidang(wadah: HTMLElement, w: number, h: number) {
-	wadah.textContent = '';
+	// Salinan grafik lama yang sedang memudar dibiarkan; perpindahan antarteknik masih memakainya.
+	for (const e of wadah.querySelectorAll(':scope > :not([data-salinan])')) e.remove();
 	return d3.select(wadah).append('svg').attr('width', w).attr('height', h);
 }
 
@@ -131,7 +186,13 @@ export function chord(wadah: HTMLElement, isi: Isi): Penyorot {
 		.style('font-size', `${uk}px`)
 		.text((d) => nama(urut[d.index]))
 		.on('click', (_, d) => pilih(urut[d.index]));
-	return penyorot(isi, svg, ribbon);
+	// Garis tengah pita: dari tengah ujung asal, melengkung lewat pusat lingkaran, ke ujung panah di tujuan.
+	const r = dalam - 2;
+	const titik = (s: d3.ChordSubgroup) => {
+		const a = (s.startAngle + s.endAngle) / 2;
+		return `${r * Math.sin(a)},${-r * Math.cos(a)}`;
+	};
+	return penyorot(isi, svg, ribbon, ({ r: c }) => ({ d: `M${titik(c.source)}Q0,0 ${titik(c.target)}`, tebal: 2 }));
 }
 
 export function sankey(wadah: HTMLElement, isi: Isi): Penyorot {
@@ -236,70 +297,103 @@ export function sankey(wadah: HTMLElement, isi: Isi): Penyorot {
 export function arc(wadah: HTMLElement, isi: Isi): Penyorot {
 	const { liga, data, urut, pilih } = isi;
 	const w = wadah.clientWidth;
-	const tegak = w < 760;
-	const pos = new Map(urut.map((i, k) => [i, k]));
-	const pita = 112;
 	const maksTinggi = isi.tinggi ?? Infinity;
-	const panjang = tegak
-		? Math.max(360, Math.min(urut.length * 21, Math.max(urut.length * 14, maksTinggi)))
-		: w;
-	const letak = d3.scalePoint<number>(urut, [14, panjang - 14]);
-	const rMaks = (panjang - 28) / 2;
-	const ruang = tegak ? (w - pita) / 2 - 6 : Math.max(90, Math.min(230, (maksTinggi - pita - 20) / 2));
-	const pipih = Math.min(1, ruang / rMaks);
-	const maju = (a: number, b: number) => pos.get(b)! > pos.get(a)!;
-	const jari = (a: number, b: number) => Math.abs(letak(b)! - letak(a)!) / 2;
-	const tertinggi = (arah: boolean) =>
-		d3.max(
-			data.filter(([a, b]) => maju(a, b) === arah),
-			([a, b]) => jari(a, b) * pipih
-		) ?? 0;
-	const atas = tertinggi(true) + 10;
-	const tinggi = tegak ? panjang : atas + pita + tertinggi(false) + 10;
-	const tepi1 = tegak ? (w - pita) / 2 : atas;
-	const tepi2 = tepi1 + pita;
-	const svg = bidang(wadah, w, tinggi);
+	// Kolom sempit: liga berderet dari atas ke bawah, busur di kanan. Layar lebar: liga berderet dari
+	// kiri ke kanan, busur di atas. Nama selalu mendatar, dan semua busur di satu sisi: arahnya
+	// ditunjukkan panah di ujung liga tujuan, bukan oleh sisi busur.
+	const tegak = w < 760;
+	const uk = tegak ? 11 : 12;
+	const nama = (i: number) => (tegak ? pendekNegara(liga[i].negara) : liga[i].negara);
+	const ukur = document.createElement('canvas').getContext('2d')!;
+	ukur.font = `800 ${uk}px ${HURUF}`;
+	const lebarNama = d3.max(urut, (i) => ukur.measureText(nama(i)).width) ?? 60;
+	const pos = new Map(urut.map((i, k) => [i, k]));
+	const pasangan = new Set(data.map(([a, b]) => `${a},${b}`));
 	const maks = data[0][2];
+
+	let letak: d3.ScalePoint<number>;
+	let alas: number;
+	let tinggi: number;
+	let dua = false;
+	if (tegak) {
+		const panjang = Math.max(360, Math.min(urut.length * 21, Math.max(urut.length * 14, maksTinggi)));
+		letak = d3.scalePoint<number>(urut, [12, panjang - 12]);
+		alas = lebarNama + 16;
+		tinggi = panjang;
+	} else {
+		// Nama ditulis di dua baris berselang bila tidak muat berdampingan.
+		const tepi = lebarNama / 2 + 4;
+		letak = d3.scalePoint<number>(urut, [tepi, w - tepi]);
+		dua = letak.step() < lebarNama + 10;
+		const ruangNama = dua ? 2 * (uk + 6) + 12 : uk + 18;
+		tinggi = Math.max(240, Number.isFinite(maksTinggi) ? maksTinggi : 480);
+		alas = tinggi - ruangNama;
+	}
+	const jarak = (a: number, b: number) => Math.abs(letak(b)! - letak(a)!) / 2;
+	const terjauh = d3.max(data, ([a, b]) => jarak(a, b)) ?? 1;
+	// Busur terjauh tepat memenuhi ruang yang ada; busur lain ikut dengan perbandingan sama. Busur boleh
+	// sedikit lebih tinggi daripada setengah lingkaran agar bidang terisi, tetapi tidak lebih dari 1,4 kali.
+	const ruang = tegak ? w - alas - 12 : alas - 12;
+	const pipih = Math.min(tegak ? 1 : 1.4, ruang / terjauh);
+
+	const svg = bidang(wadah, w, tinggi);
+	const defs = svg.append('defs');
+	for (const [konf, { warna }] of Object.entries(KONF))
+		defs
+			.append('marker')
+			.attr('id', `panah-arus-${konf}`)
+			.attr('viewBox', '0 0 10 10')
+			.attr('refX', 9)
+			.attr('refY', 5)
+			.attr('markerWidth', 8)
+			.attr('markerHeight', 8)
+			.attr('markerUnits', 'userSpaceOnUse')
+			.attr('orient', 'auto')
+			.append('path')
+			.attr('d', 'M0,0L10,5L0,10Z')
+			.attr('fill', warna);
+
 	const busur = svg
 		.append('g')
 		.attr('fill', 'none')
 		.selectAll<SVGPathElement, Tanda>('path')
-		// Arus terbesar digambar terakhir agar berada di atas.
+		// Rute terbesar digambar terakhir agar berada di atas.
 		.data([...data].reverse().map((f) => ({ f })))
 		.join('path')
+		.attr('class', 'rute')
 		.attr('d', ({ f: [a, b] }) => {
-			const r = jari(a, b);
-			// Maju: atas (atau kanan di layar tegak). Balik: bawah (atau kiri).
+			const r = jarak(a, b);
+			// Bila dua liga saling mengirim, busur yang balik sedikit lebih rendah agar keduanya terpisah.
+			const balik = pos.get(b)! < pos.get(a)! && pasangan.has(`${b},${a}`) ? 0.8 : 1;
+			const maju = pos.get(b)! > pos.get(a)!;
 			if (tegak) {
-				const x = maju(a, b) ? tepi2 : tepi1;
-				return `M${x},${letak(a)}A${r * pipih},${r} 0 0 1 ${x},${letak(b)}`;
+				// Arah jarum jam dari atas ke bawah melengkung ke kanan; dari bawah ke atas sebaliknya.
+				return `M${alas},${letak(a)}A${r * pipih * balik},${r} 0 0 ${maju ? 1 : 0} ${alas + 4},${letak(b)}`;
 			}
-			const y = maju(a, b) ? tepi1 : tepi2;
-			return `M${letak(a)},${y}A${r},${r * pipih} 0 0 1 ${letak(b)},${y}`;
+			return `M${letak(a)},${alas}A${r},${r * pipih * balik} 0 0 ${maju ? 1 : 0} ${letak(b)},${alas - 4}`;
 		})
 		.attr('stroke', (d) => warnaLiga(liga, d.f[0]))
-		.attr('stroke-width', (d) => 0.8 + (d.f[2] / maks) * 7);
+		.attr('stroke-width', (d) => 0.8 + (d.f[2] / maks) * 6)
+		.attr('marker-end', (d) => `url(#panah-arus-${liga[d.f[1]].konf})`);
+
 	const g = svg
 		.append('g')
 		.selectAll('g')
 		.data(urut)
 		.join('g')
-		.attr('transform', (i) => (tegak ? `translate(0,${letak(i)})` : `translate(${letak(i)},0)`));
-	for (const t of [tepi1, tepi2])
-		g.append('path')
-			.attr('transform', tegak ? `translate(${t},0)` : `translate(0,${t})`)
-			.attr('d', (i) => d3.symbol(KONF[liga[i].konf].bentuk, 42)())
-			.attr('fill', (i) => warnaLiga(liga, i));
+		.attr('transform', (i) => (tegak ? `translate(${alas},${letak(i)})` : `translate(${letak(i)},${alas})`));
+	g.append('path')
+		.attr('d', (i) => d3.symbol(KONF[liga[i].konf].bentuk, 42)())
+		.attr('fill', (i) => warnaLiga(liga, i));
 	g.append('text')
 		.attr('class', 'nama')
 		.attr('data-i', (i) => i)
-		.text((i) => (tegak ? pendekNegara(liga[i].negara) : liga[i].negara))
-		.attr('text-anchor', 'middle')
+		.text(nama)
+		.attr('text-anchor', tegak ? 'end' : 'middle')
 		.attr('dy', '.35em')
-		.style('font-size', `${tegak ? 11 : 12}px`)
-		.attr(
-			'transform',
-			tegak ? `translate(${w / 2},0)` : `translate(0,${(tepi1 + tepi2) / 2}) rotate(-90)`
+		.style('font-size', `${uk}px`)
+		.attr('transform', (i) =>
+			tegak ? 'translate(-10,0)' : `translate(0,${uk + 6 + (dua && pos.get(i)! % 2 ? uk + 6 : 0)})`
 		)
 		.on('click', (_, i) => pilih(i));
 	return penyorot(isi, svg, busur);

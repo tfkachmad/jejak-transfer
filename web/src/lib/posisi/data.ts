@@ -94,11 +94,11 @@ export function susunPosisi(pohon: Pohon) {
 	return { konfederasi, liga, klub, rata, simpulKlub };
 }
 
+/** Judul temuan, cukup pendek untuk satu baris di layar laptop. */
 export const JUDUL: Record<`${Tingkat}-${Ukuran}`, string> = {
-	'konfederasi-porsi': 'Kecondongan Asia ke pemain depan berasal dari Arab Saudi',
-	'konfederasi-nilai': 'Nilai Eropa jauh di atas Amerika dan Asia di keempat posisi',
-	'liga-porsi':
-		'Komposisi Premier League dekat rata-rata, sedangkan Arab Saudi condong ke pemain depan',
+	'konfederasi-porsi': 'Asia condong ke pemain depan karena Arab Saudi',
+	'konfederasi-nilai': 'Eropa jauh di atas Amerika dan Asia di keempat posisi',
+	'liga-porsi': 'Arab Saudi paling condong ke pemain depan',
 	'liga-nilai': 'Premier League unggul di keempat posisi',
 	'klub-porsi': 'Klub termahal bertumpu pada posisi yang berbeda-beda',
 	'klub-nilai': 'Tidak ada klub yang teratas di semua posisi'
