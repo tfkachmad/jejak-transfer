@@ -18,7 +18,7 @@ Data mutakhir sampai 6 Juli 2026, karena pemilik dataset menghentikan pembaruan 
 
 Cakupan analisis:
 
-- Hierarki (konfederasi, liga, klub, posisi): 548 klub, 32 liga, 16.013 pemain. Data pemain masih mencatat sebagian pemain di klub lamanya, jadi klub 347 pemain diganti dengan tujuan transfer 2025/26 terakhirnya, bila sesudah itu mereka tidak pindah lagi.
+- Hierarki (konfederasi, liga, klub, posisi): 548 klub, 32 liga, 15.675 pemain. Data pemain masih mencatat sebagian pemain di klub lamanya. Bila kejadian terakhir seorang pemain selama musim 2025/26 (sampai 29 Juni 2026) membawanya ke klub lain, klubnya diganti dengan klub itu (412 pemain, termasuk yang pulang dari pinjaman). Pemain yang pindah ke klub di luar cakupan, misalnya tim cadangan atau divisi dua, tidak dihitung (338 pemain).
 - Jaringan transfer 2025/26: 547 klub dan 3.970 transfer. Kepulangan pemain pinjaman tidak dihitung.
 
 ## Isi repositori
