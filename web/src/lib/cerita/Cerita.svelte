@@ -5,6 +5,14 @@
 		/** Penjelasan langkah. */
 		isi: string;
 	};
+
+	// Angka di judul langkah: persen, euro beserta satuannya, dan bilangan biasa (termasuk 2025/26).
+	const ANGKA = /(€?\d+(?:[.,/]\d+)*(?:\s?%|\s(?:miliar|juta|ribu))?)/;
+
+	/** Judul dipecah menjadi teks dan angka, agar angkanya bisa disorot seperti papan skor. */
+	export function pecahAngka(judul: string) {
+		return judul.split(ANGKA).map((teks, i) => ({ teks, angka: i % 2 === 1 }));
+	}
 </script>
 
 <script lang="ts">
@@ -113,7 +121,7 @@
 				<div class="teks" aria-live="polite">
 					<h3>
 						<span class="nomor">Langkah {aktif + 1} dari {langkah.length}.</span>
-						{langkah[aktif].nama}
+						{#each pecahAngka(langkah[aktif].nama) as b, k (k)}{#if b.angka}<span class="angka">{b.teks}</span>{:else}{b.teks}{/if}{/each}
 					</h3>
 					<p>{langkah[aktif].isi}</p>
 				</div>
@@ -123,8 +131,10 @@
 	<ol bind:this={daftar}>
 		{#each langkah as l, i (l.nama)}
 			<li class:aktif={i === aktif} aria-current={i === aktif ? 'step' : undefined}>
-				<div>
-					<h3>{l.nama}</h3>
+				<div class="tiket">
+					<h3>
+						{#each pecahAngka(l.nama) as b, k (k)}{#if b.angka}<span class="angka">{b.teks}</span>{:else}{b.teks}{/if}{/each}
+					</h3>
 					<p>{l.isi}</p>
 				</div>
 			</li>
@@ -186,10 +196,22 @@
 		min-height: 85vh;
 	}
 
+	/* Langkah pertama sudah aktif sebelum panel menempel di atas layar (titik pemicu 60% tinggi
+	   layar). Ruang di bawah kartunya membuat langkah ini tetap aktif sekitar sepertiga layar lagi
+	   sesudah grafiknya terlihat utuh, jadi grafik pertama tidak langsung berganti. */
 	.cerita li:first-child {
 		align-items: flex-start;
 		padding-top: 18vh;
-		min-height: 70vh;
+		/* Ruang tambahan masuk ke tinggi, bukan ke padding bawah: kartu yang menempel hanya bisa
+		   bergerak di dalam area isi langkah. */
+		min-height: 95vh;
+	}
+
+	/* Kartu langkah pertama ikut menempel di tengah layar selama langkahnya masih aktif, jadi tidak
+	   hilang ke atas sementara grafiknya masih sama. */
+	.cerita li:first-child > div {
+		position: sticky;
+		top: 30vh;
 	}
 
 	/* Panel mengisi hampir setinggi layar, jadi langkah terakhir diberi ruang setinggi layar penuh:
@@ -198,22 +220,71 @@
 		min-height: 100vh;
 	}
 
+	/* Kartu langkah berbentuk tiket pertandingan: judul dan isi dipisah garis sobek, dengan lubang
+	   setengah lingkaran di kedua tepi. Lubangnya diisi warna latar halaman dan bertepi sewarna kartu. */
 	.cerita li > div {
+		--tepi: var(--garis);
 		width: 100%;
-		padding: 16px 18px;
-		border: 1px solid var(--garis);
-		border-radius: 14px;
+		overflow: hidden;
+		border: 1px solid var(--tepi);
+		border-radius: 12px;
 		color: var(--tinta2);
 	}
 
 	.cerita li.aktif > div {
-		border-color: var(--tinta);
+		--tepi: var(--tinta);
 		background: #fff;
 		color: var(--tinta);
 	}
 
+	.tiket h3 {
+		padding: 16px 18px 12px;
+	}
+
+	.tiket p {
+		position: relative;
+		padding: 12px 18px 16px;
+		border-top: 2px dashed #b9bfb4;
+	}
+
+	.tiket p::before,
+	.tiket p::after {
+		content: '';
+		position: absolute;
+		top: -10px;
+		width: 18px;
+		height: 18px;
+		border: 1px solid var(--tepi);
+		border-radius: 50%;
+		background: var(--latar);
+	}
+
+	.tiket p::before {
+		left: -10px;
+	}
+
+	.tiket p::after {
+		right: -10px;
+	}
+
+	/* Angka penting di judul ditulis seperti angka papan skor: emas di atas kotak gelap. */
+	.angka {
+		padding: 0 0.28em;
+		border-radius: 4px;
+		background: var(--tinta);
+		color: #e3a90f;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		box-decoration-break: clone;
+	}
+
+	.cerita li:not(.aktif) .angka {
+		background: #4f5d54;
+		color: #f3d27a;
+	}
+
 	.cerita h3 {
-		margin: 0 0 6px;
+		margin: 0;
 		color: inherit;
 		font-size: 1.05rem;
 		font-weight: 800;
@@ -254,8 +325,16 @@
 	}
 
 	.tombol .tempel > :global(.legenda),
-	.tombol .tempel > :global(.status) {
+	.tombol .tempel > :global(.status),
+	.tombol .tempel > :global(.penjelas) {
 		order: 1;
+		margin: 2px 0 4px;
+		font-size: 11.5px;
+	}
+
+	/* Keterangan dan legenda bab perpindahan dibungkus .penjelas; isinya ikut dipadatkan. */
+	.tombol .tempel > :global(.penjelas) :global(.legenda),
+	.tombol .tempel > :global(.penjelas) :global(.status) {
 		margin: 2px 0 4px;
 		font-size: 11.5px;
 	}

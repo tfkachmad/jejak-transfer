@@ -155,13 +155,6 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	/* Sejajar dengan kolom grafik di layar lebar, seperti pengantar tiap bab. */
-	@media (min-width: 900px) and (min-height: 541px) {
-		section {
-			padding-left: var(--indent-grafik);
-		}
-	}
-
 	h2 {
 		margin: 0;
 		max-width: 24ch;

@@ -186,6 +186,7 @@
 			</div>
 			<PilihSorot {isi} bind:sorot={() => disorot, setel} />
 		</div>
+		<LegendaKonf label="Konfederasi" petunjuk="Klik titik liga untuk melihat ke mana uangnya mengalir." />
 		<div
 			class="gambar"
 			bind:this={wadah}
@@ -200,7 +201,7 @@
 		></div>
 		<div class="rincian" aria-live="polite">
 			{#if disorot === null}
-				<p>Klik atau ketuk satu liga untuk melihat ke mana uangnya mengalir.</p>
+				<p>Rincian uang liga yang dipilih muncul di sini.</p>
 			{:else}
 				{@const l = isi.liga[disorot]}
 				<p><b>{l.negara}</b>: membayar {juta(l.belanja)}, menerima {juta(l.pendapatan)}.</p>
@@ -211,7 +212,6 @@
 				{/each}
 			{/if}
 		</div>
-		<LegendaKonf label="Konfederasi" />
 		<footer>
 			Uang hanya dari transfer yang biayanya tercatat; {cacah(tanpaBiaya)}% transfer antarliga tidak
 			berbayar atau biayanya tidak diketahui.

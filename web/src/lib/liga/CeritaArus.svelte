@@ -52,11 +52,29 @@
 	);
 	const total = untrack(() => d3.sum(isi.arus, (f) => f[2]));
 	const porsiDari = (k: number) => Math.round((d3.sum(isi.besar.slice(0, k), (f) => f[2]) / total) * 100);
-	const tanpaArus = $derived(
-		sorot !== null && !urut.includes(sorot)
-			? `${isi.liga[sorot].negara} tidak ada di ${n} rute paling ramai. Tambah jumlah rutenya.`
-			: ''
-	);
+	// Ringkasan liga yang disorot: semua perpindahannya semusim, lalu posisinya di rute yang digambar.
+	const ringkasan = $derived.by(() => {
+		if (sorot === null) return null;
+		const i = sorot;
+		const negara = (j: number) => isi.liga[j].negara;
+		const masuk = isi.arus.filter((f) => f[1] === i);
+		const keluar = isi.arus.filter((f) => f[0] === i);
+		const dari = d3.greatest(masuk, (f) => f[2]);
+		const ke = d3.greatest(keluar, (f) => f[2]);
+		const tampil = data.filter((f) => f[0] === i || f[1] === i).length;
+		const asalTujuan = [
+			dari && `paling banyak datang dari ${negara(dari[0])} (${dari[2]} pemain)`,
+			ke && `paling banyak pergi ke ${negara(ke[1])} (${ke[2]})`
+		].filter(Boolean);
+		return {
+			utama: `${negara(i)} merekrut ${cacah(d3.sum(masuk, (f) => f[2]))} pemain dari ${masuk.length} liga lain dan melepas ${cacah(d3.sum(keluar, (f) => f[2]))} ke ${keluar.length} liga.`,
+			rinci:
+				(asalTujuan.length ? `Musim ini ${asalTujuan.join(', ')}. ` : '') +
+				(tampil
+					? `Ada di ${tampil} dari ${n} rute yang digambar.`
+					: `Tidak ada di ${n} rute paling ramai; tambah jumlah rutenya.`)
+		};
+	});
 	// Arus berjumlah sama di batas bawah hanya ikut sebagian.
 	const seri = $derived(n < isi.arus.length && isi.besar[n][2] === isi.besar[n - 1][2]);
 	const pilih = (i: number) => (sorot = i === sorot ? null : i);
@@ -146,8 +164,19 @@
 	// nama tiap liga meluncur dari tempatnya di grafik lama ke tempatnya di grafik baru. Dengan begitu mata
 	// bisa mengikuti liga yang sama dari chord ke Sankey ke arc.
 	let kunciLama = '';
+	// Tempat nama di grafik lama dan batas waktu perpindahan yang sedang berjalan. Bila grafik baru
+	// digambar ulang di tengah perpindahan (misalnya lebarnya berubah), kemunculannya diulang dari sini.
+	let tempatBerjalan: Map<string, number[][]> | null = null;
+	let berjalanSampai = 0;
+	const LAMA_PINDAH = 1300;
+
 	function silang(kunci: string) {
 		const lama = wadah.querySelector<SVGSVGElement>(':scope > svg:not([data-salinan])');
+		if (kunci === kunciLama && tempatBerjalan && performance.now() < berjalanSampai) {
+			const tempat = tempatBerjalan;
+			// Ukuran wadah sudah berubah, jadi tempat lama tidak cocok lagi: nama cukup muncul perlahan.
+			return () => munculkan(tempat, false);
+		}
 		if (!kunciLama || kunci === kunciLama || !lama || matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			kunciLama = kunci;
 			return () => {};
@@ -155,11 +184,6 @@
 		kunciLama = kunci;
 		// Salinan yang masih memudar dari pergantian sebelumnya dibuang dulu.
 		for (const s of wadah.querySelectorAll(':scope > [data-salinan]')) s.remove();
-		const asal = wadah.getBoundingClientRect();
-		const pusat = (e: Element) => {
-			const b = e.getBoundingClientRect();
-			return [b.x + b.width / 2 - asal.x, b.y + b.height / 2 - asal.y];
-		};
 		// Satu liga bisa punya dua nama (Sankey: kiri dan kanan); semua tempatnya disimpan.
 		const tempatLama = new Map<string, number[][]>();
 		for (const t of lama.querySelectorAll<SVGTextElement>('.nama[data-i]')) {
@@ -172,31 +196,60 @@
 		salinan.querySelectorAll('.nama').forEach((t) => t.remove());
 		salinan.dataset.salinan = '';
 		salinan.setAttribute('aria-hidden', 'true');
+		tempatBerjalan = tempatLama;
+		berjalanSampai = performance.now() + LAMA_PINDAH;
 		return () => {
-			const baru = wadah.querySelector<SVGSVGElement>(':scope > svg:not([data-salinan])');
-			if (!baru) return;
 			salinan.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none';
 			wadah.append(salinan);
-			salinan.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: 'ease-out' }).onfinish = () =>
+			salinan.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-in-out' }).onfinish = () =>
 				salinan.remove();
-			const muncul = { duration: 500, delay: 300, easing: 'ease-out', fill: 'backwards' as const };
-			for (const e of baru.querySelectorAll<SVGElement>('path, circle, line, rect'))
-				e.animate([{ opacity: 0 }, { opacity: 1 }], muncul);
-			const luncur = { duration: 800, easing: 'cubic-bezier(.25,.7,.2,1)' };
-			for (const t of baru.querySelectorAll<SVGTextElement>('.nama[data-i]')) {
-				const daftar = tempatLama.get(t.dataset.i!);
-				if (!daftar?.length) {
-					t.animate([{ opacity: 0 }, { opacity: 1 }], muncul);
-					continue;
-				}
-				const [x, y] = pusat(t);
-				// Nama meluncur dari tempat lama yang terdekat; tempat itu tidak dipakai nama berikutnya,
-				// kecuali tinggal satu (Sankey ke chord: dua nama berasal dari satu tempat).
-				const k = d3.minIndex(daftar, ([a, b]) => (a - x) ** 2 + (b - y) ** 2);
-				const dulu = daftar.length > 1 ? daftar.splice(k, 1)[0] : daftar[0];
-				t.animate([{ translate: `${dulu[0] - x}px ${dulu[1] - y}px` }, { translate: '0px 0px' }], luncur);
-			}
+			munculkan(tempatLama);
 		};
+	}
+
+	function pusat(e: Element) {
+		const asal = wadah.getBoundingClientRect();
+		const b = e.getBoundingClientRect();
+		return [b.x + b.width / 2 - asal.x, b.y + b.height / 2 - asal.y];
+	}
+
+	// Tanda di grafik baru muncul perlahan, nama meluncur dari tempatnya di grafik lama.
+	function munculkan(tempat: Map<string, number[][]>, luncurkan = true) {
+		const baru = wadah.querySelector<SVGSVGElement>(':scope > svg:not([data-salinan])');
+		if (!baru) return;
+		const muncul = { duration: 500, delay: 300, easing: 'ease-out', fill: 'backwards' as const };
+		// Busur arc digambar dari liga asal ke liga tujuan, lalu ujung panahnya muncul: arah rute terbaca
+		// dari geraknya. Tanda lain cukup muncul perlahan.
+		const rute = baru.querySelectorAll<SVGPathElement>('path.rute');
+		const gambar = { duration: 900, delay: 250, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' as const };
+		for (const e of rute) {
+			const p = e.getTotalLength();
+			e.animate(
+				[
+					{ strokeDasharray: `${p} ${p}`, strokeDashoffset: p },
+					{ strokeDasharray: `${p} ${p}`, strokeDashoffset: 0 }
+				],
+				gambar
+			);
+		}
+		for (const e of baru.querySelectorAll<SVGElement>('path:not(.rute), circle, line, rect'))
+			e.animate([{ opacity: 0 }, { opacity: 1 }], e.closest('marker') && rute.length ? { ...muncul, delay: 1000, duration: 250 } : muncul);
+		const luncur = { duration: 800, easing: 'cubic-bezier(.25,.7,.2,1)' };
+		// Daftar disalin agar tempat lama tetap utuh bila kemunculan perlu diulang.
+		const sisa = new Map([...tempat].map(([k, v]) => [k, [...v]]));
+		for (const t of baru.querySelectorAll<SVGTextElement>('.nama[data-i]')) {
+			const daftar = luncurkan ? sisa.get(t.dataset.i!) : undefined;
+			if (!daftar?.length) {
+				t.animate([{ opacity: 0 }, { opacity: 1 }], muncul);
+				continue;
+			}
+			const [x, y] = pusat(t);
+			// Nama meluncur dari tempat lama yang terdekat; tempat itu tidak dipakai nama berikutnya,
+			// kecuali tinggal satu (Sankey ke chord: dua nama berasal dari satu tempat).
+			const k = d3.minIndex(daftar, ([a, b]) => (a - x) ** 2 + (b - y) ** 2);
+			const dulu = daftar.length > 1 ? daftar.splice(k, 1)[0] : daftar[0];
+			t.animate([{ translate: `${dulu[0] - x}px ${dulu[1] - y}px` }, { translate: '0px 0px' }], luncur);
+		}
 	}
 
 	// Gambar ulang bila teknik, jumlah arus, atau ukurannya berubah.
@@ -263,15 +316,29 @@
 			</label>
 			<PilihSorot {isi} bind:sorot />
 		</div>
-		<p class="kecil status" aria-live="polite">
-			{#if tanpaArus}
-				{tanpaArus}
-			{:else if teknik === 'arc'}
-				{n} rute paling ramai. Busur atas (layar sempit: kanan) ke liga sesudahnya, bawah (kiri) ke sebelumnya.
-			{:else}
-				{n === isi.arus.length ? `Semua ${n} rute` : `${n} rute paling ramai`}, {porsiDari(n)}% dari {cacah(total)} transfer antarliga.
-			{/if}
-		</p>
+		<!-- Ringkasan liga yang disorot menggantikan keterangan dan legenda di tempat yang sama, agar tinggi
+		     panel tidak berubah saat pembaca mengklik nama liga. -->
+		<div class="penjelas">
+			<div class="biasa" inert={ringkasan !== null}>
+				<p class="kecil status">
+					{#if teknik === 'arc'}
+						{n} rute paling ramai. Tiap busur satu rute; panah menunjuk liga tujuan.
+					{:else}
+						{n === isi.arus.length ? `Semua ${n} rute` : `${n} rute paling ramai`}, {porsiDari(n)}% dari {cacah(total)} transfer antarliga.
+					{/if}
+				</p>
+				<LegendaKonf label="Warna menurut liga asal" petunjuk="Klik nama liga untuk menyorot rutenya." />
+			</div>
+			<div class="ringkas" aria-live="polite">
+				{#if ringkasan}
+					<p>
+						<b>{ringkasan.utama}</b>
+						<button type="button" class="lepas" onclick={() => (sorot = null)}>Lepas sorotan</button>
+					</p>
+					<p class="kecil">{ringkasan.rinci}</p>
+				{/if}
+			</div>
+		</div>
 		<div class="baris" style:height="{tinggi}px">
 			<div
 				class="gambar"
@@ -280,7 +347,6 @@
 				aria-label={teksAlt(ALT[teknik], judul, 'Angkanya ada di tabel di bawah grafik.')}
 			></div>
 		</div>
-		<LegendaKonf label="Warna menurut liga asal" />
 	</Cerita>
 
 	<details>
@@ -326,7 +392,9 @@
 	.gambar {
 		flex: 1 1 0;
 		min-width: 0;
-		max-height: 100%;
+		/* Setinggi bidangnya, bukan setinggi isinya: salinan grafik lama yang lebih tinggi daripada grafik
+		   baru tidak memunculkan bilah gulir (yang mengubah lebar lalu menggambar ulang di tengah perpindahan). */
+		height: 100%;
 		/* Arc tegak di kolom sempit bisa lebih tinggi daripada bidangnya: boleh digulir ke bawah,
 		   tetapi tidak ke samping (nama negara di tepi chord sedikit melewati kotak). */
 		overflow: hidden auto;
@@ -334,6 +402,7 @@
 	}
 
 	.gambar > :global(svg) {
+		display: block;
 		flex: none;
 	}
 
@@ -343,16 +412,72 @@
 		overflow: auto;
 	}
 
-	/* Keterangan selalu setinggi dua baris: keterangan arc lebih panjang daripada chord, dan tinggi
-	   panel hanya diukur saat dipasang atau saat jendela berubah ukuran. */
+	/* Keterangan satu baris di layar lebar (semua kalimatnya pendek) dan dua baris di layar sempit, agar
+	   tingginya tetap saat teknik berganti: tinggi panel hanya diukur saat dipasang atau saat jendela
+	   berubah ukuran. */
 	.status {
-		min-height: 3em;
+		min-height: 1.5em;
+		margin-bottom: 0;
+	}
+
+	/* Keterangan biasa dan ringkasan liga menempati sel yang sama; yang tidak dipakai disembunyikan
+	   tanpa melepas ruangnya. */
+	.penjelas {
+		display: grid;
+	}
+
+	.penjelas > * {
+		grid-area: 1 / 1;
+		min-width: 0;
+	}
+
+	.biasa[inert] {
+		visibility: hidden;
+	}
+
+	.ringkas p {
+		margin: 0;
+		max-width: none;
+	}
+
+	.ringkas p:first-child {
+		margin-top: 2px;
+		color: var(--tinta);
+		font-size: 15px;
+	}
+
+	.ringkas .kecil {
+		margin-top: 4px;
+	}
+
+	.lepas {
+		min-height: 28px;
+		margin-left: 8px;
+		padding: 0 4px;
+		border: 0;
+		background: none;
+		color: var(--aksen);
+		font: 700 13px var(--huruf);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		cursor: pointer;
+	}
+
+	/* Di laptop kecil kolom grafik lebih sempit dan keterangan bisa jadi dua baris. */
+	@media (max-width: 1279px) {
+		.status {
+			min-height: 3em;
+		}
 	}
 
 	/* Tinggi judul tetap di layar sempit, agar teks cerita tidak bergeser. */
 	@media (max-width: 899px) {
 		h2 {
 			min-height: 3.45em;
+		}
+
+		.status {
+			min-height: 3em;
 		}
 	}
 

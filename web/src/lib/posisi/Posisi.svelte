@@ -143,6 +143,9 @@
 <section bind:this={bagian} aria-labelledby="judul-posisi">
 	<Cerita kunci="posisi" langkah={LANGKAH} onganti={ganti}>
 	<h2 id="judul-posisi">{JUDUL[`${tingkat}-${ukuran}`]}</h2>
+	<p class="sub">
+		Posisi adalah tempat pemain bermain: kiper, belakang (bek), tengah (gelandang), dan depan (penyerang).
+	</p>
 	<div class="alat">
 		<div class="pil" role="group" aria-label="Tingkat hierarki">
 			{#each TINGKAT as [kunci, nama] (kunci)}
@@ -258,14 +261,20 @@
 		padding-top: 8px;
 	}
 
+	/* Judul dibuat pendek agar cukup satu baris di laptop; lebarnya tidak dibatasi. */
 	h2 {
 		margin: 0;
-		max-width: 48ch;
 		font-size: clamp(1.35rem, 2.6vw, 2rem);
 		font-weight: 800;
 		line-height: 1.15;
 		letter-spacing: -0.015em;
 		text-wrap: balance;
+	}
+
+	.sub {
+		margin: 6px 0 0;
+		color: var(--tinta2);
+		font-size: 15px;
 	}
 
 	.alat {
@@ -449,9 +458,12 @@
 		}
 	}
 
+	/* Sel yang dibicarakan judul: bingkai emas di dalam tepi ubin, jadi tidak menabrak ubin sebelah.
+	   Garis putih tipis di sisi dalam memisahkan emas dari warna ubin, segelap atau semuda apa pun. */
 	td.sorot {
-		outline: 3px solid var(--tinta);
-		outline-offset: 2px;
+		box-shadow:
+			inset 0 0 0 3px #e3a90f,
+			inset 0 0 0 4.5px #fff;
 	}
 
 	.angka {
@@ -527,8 +539,9 @@
 		}
 
 		td.sorot {
-			outline-width: 2px;
-			outline-offset: 0;
+			box-shadow:
+				inset 0 0 0 2px #e3a90f,
+				inset 0 0 0 3px #fff;
 		}
 
 		.angka {

@@ -18,6 +18,7 @@
 	import Perantara from '#lib/perantara/Perantara.svelte';
 	import { klubSeparuh, susun } from '#lib/hierarki/data.ts';
 	import { adalahTampilan, TAMPILAN, type Tampilan } from '#lib/hierarki/tampilan.ts';
+	import { BATAS } from '#lib/hierarki/jelajah.ts';
 	import { cacah, persen, uang } from '#lib/format.ts';
 	import { susunLiga } from '#lib/liga/data.ts';
 	import type { PageProps } from './$types';
@@ -54,6 +55,8 @@
 		const amerika = konf('Amerika');
 		const diAmerika = liga.filter((s) => s.konf === 'Amerika');
 		const lima = d3.sum(liga.slice(0, 5), (s) => s.nilai);
+		// Liga Eropa yang digabung dalam satu kotak di grafik hierarki.
+		const eropaLain = liga.filter((s) => s.konf === 'Eropa' && porsi(s) < BATAS.Eropa).length;
 		const laliga = liga.find((s) => s.data.nama.startsWith('LaLiga'))!;
 		const tigaLaliga = d3.sum((laliga.children ?? []).slice(0, 3), (s) => (s as typeof laliga).nilai);
 		// Nama negara diambil dari kurung di nama liga, misalnya "Série A (Brasil)".
@@ -65,6 +68,7 @@
 			amerika: persen(porsi(amerika)),
 			brasil: persen(diAmerika[0].nilai / amerika.nilai),
 			lima: persen(lima / akar.nilai),
+			eropaLain,
 			keenam: persen(porsi(liga[5])),
 			// Liga ketujuh ikut disebut bila persennya sama setelah dibulatkan (Portugal dan Brasil).
 			negaraKeenam:
@@ -106,7 +110,7 @@
 		{
 			bentuk: 'treemap',
 			nama: `Satu liga memegang ${fakta.premier} nilai pemain: Premier League`,
-			isi: `Luas kotak sebanding dengan nilai pasar. Separuh nilai ${fakta.klubSemua} klub dipegang hanya oleh ${fakta.separuh} klub, dan ${fakta.separuhInggris} di antaranya dari Inggris.`
+			isi: `Luas kotak sebanding dengan nilai pasar. Separuh nilai ${fakta.klubSemua} klub dipegang hanya oleh ${fakta.separuh} klub, dan ${fakta.separuhInggris} di antaranya dari Inggris. Sebanyak ${fakta.eropaLain} liga Eropa di luar lima liga top digabung dalam satu kotak; klik untuk membukanya.`
 		},
 		{
 			bentuk: 'sunburst',

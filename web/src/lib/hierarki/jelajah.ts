@@ -29,8 +29,9 @@ export type Butir = Posisi | Klub | Liga | Grup | Konf;
 /** Simpul yang bisa dibuka dan muncul di jejak. */
 export type Buka = Grup | Liga | Klub;
 
-/** Liga di bawah porsi ini digabung per konfederasi bila ada dua atau lebih. */
-const BATAS = 0.01;
+/** Liga di bawah porsi nilai ini digabung per konfederasi bila ada dua atau lebih. Di Eropa hanya lima
+ *  liga top yang berdiri sendiri; dua puluhan liga sisanya terlalu kecil untuk diberi nama satu per satu. */
+export const BATAS: Record<Konfederasi, number> = { Eropa: 0.05, Amerika: 0.01, Asia: 0.01 };
 const URUT_POSISI = ['Penjaga gawang', 'Belakang', 'Tengah', 'Depan', 'Tidak diketahui'];
 /** Kode negara untuk kotak liga yang terlalu sempit bagi nama negaranya. */
 const KODE: Record<string, string> = {
@@ -95,13 +96,13 @@ export function susunModel(pohon: Pohon) {
 	const konf: Konf[] = (pohon.anak ?? []).map((k) => {
 		const nama = k.nama as Konfederasi;
 		const milik = liga.filter((l) => l.konf === nama);
-		const kecil = milik.filter((l) => l.nilai / total.nilai < BATAS);
+		const kecil = milik.filter((l) => l.nilai / total.nilai < BATAS[nama]);
 		const anak: (Liga | Grup)[] = milik.filter((l) => kecil.length < 2 || !kecil.includes(l));
 		if (kecil.length >= 2) {
 			const grup: Grup = {
 				jenis: 'grup',
-				nama: `Liga kecil ${nama}`,
-				label: `${kecil.length} liga kecil`,
+				nama: `Liga ${nama} lain`,
+				label: `${kecil.length} liga lain`,
 				konf: nama,
 				liga: kecil,
 				nilai: d3.sum(kecil, (l) => l.nilai),
@@ -144,7 +145,7 @@ export function temuan(m: Model, simpul: Buka | undefined, ukur: Ukur): { judul:
 	}
 	if (simpul.jenis === 'grup') {
 		return {
-			judul: `${simpul.liga.length} liga kecil ${simpul.konf} menampung ${p(simpul.pemain, 'pemain')} pemain, tetapi hanya memegang ${p(simpul.nilai, 'nilai')} nilai pasar`,
+			judul: `${simpul.liga.length} liga ${simpul.konf} lain menampung ${p(simpul.pemain, 'pemain')} pemain, tetapi hanya memegang ${p(simpul.nilai, 'nilai')} nilai pasar`,
 			sub: `Isinya ${deret(d3.sort(simpul.liga, (l) => -l.nilai).map((l) => l.nama))}.`
 		};
 	}
@@ -263,6 +264,45 @@ const kotakPoli = (p: Titik): Persegi => ({
 	x1: d3.max(p, (q) => q[0])!,
 	y1: d3.max(p, (q) => q[1])!
 });
+/** Benar bila poligon cembung (kotak, lingkaran), dengan sedikit kelonggaran untuk titik segaris. */
+function cembung(p: Titik) {
+	let tanda = 0;
+	for (let i = 0; i < p.length; i++) {
+		const [a, b, c] = [p[i], p[(i + 1) % p.length], p[(i + 2) % p.length]];
+		const silang = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+		if (Math.abs(silang) < 1e-6) continue;
+		const s = Math.sign(silang);
+		if (tanda && s !== tanda) return false;
+		tanda = s;
+	}
+	return true;
+}
+/**
+ * Titik tepi poligon cembung pada N arah yang sama dari pusatnya. Kotak dan lingkaran yang dipetakan
+ * begini berubah dengan menggembung atau mengempis, tidak terpelintir seperti bila titiknya dipasangkan
+ * menurut urutan keliling.
+ */
+function menurutSudut(p: Titik): Titik {
+	const cx = d3.mean(p, (q) => q[0])!;
+	const cy = d3.mean(p, (q) => q[1])!;
+	return d3.range(N).map((k) => {
+		const a = -Math.PI * 0.25 + (2 * Math.PI * k) / N;
+		const [dx, dy] = [Math.sin(a), -Math.cos(a)];
+		let jauh = 0;
+		for (let i = 0; i < p.length; i++) {
+			const [x1, y1] = p[i];
+			const [x2, y2] = p[(i + 1) % p.length];
+			const [ex, ey] = [x2 - x1, y2 - y1];
+			const det = dx * -ey - dy * -ex;
+			if (Math.abs(det) < 1e-9) continue;
+			const [qx, qy] = [x1 - cx, y1 - cy];
+			const r = (qx * -ey - qy * -ex) / det;
+			const u = (dx * qy - dy * qx) / det;
+			if (r > 0 && u >= -1e-6 && u <= 1 + 1e-6) jauh = Math.max(jauh, r);
+		}
+		return [cx + dx * jauh, cy + dy * jauh] as [number, number];
+	});
+}
 const poliDari = (el: Element): Titik =>
 	el.getAttribute('d')!.slice(1, -1).split('L').map((q) => q.split(',').map(Number) as [number, number]);
 
@@ -320,7 +360,10 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 		if (s.jenis === 'posisi')
 			return d3.interpolateLab(muda, penuh)(0.15 + 0.85 * Math.sqrt(s.nilai / (d3.max(s.klub.posisi, (p) => p.nilai) || 1)));
 		if (s.jenis === 'konf') return penuh;
-		return d3.interpolateLab(muda, penuh)(0.12 + 0.88 * Math.sqrt(s.nilai / ligaTermahal));
+		// Gabungan liga diwarnai menurut rata-rata liganya, bukan jumlahnya: 18 liga murah tidak boleh
+		// tampak semahal Premier League.
+		const v = s.jenis === 'grup' ? s.nilai / s.liga.length : s.nilai;
+		return d3.interpolateLab(muda, penuh)(0.12 + 0.88 * Math.sqrt(v / ligaTermahal));
 	}
 	const gelap = (w: string) => tintaDi(w) === '#fff';
 
@@ -560,14 +603,20 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 
 	// ---------- Gambar ----------
 	const interp = (a: Titik, b: Titik) => {
-		const i = d3.interpolate(a, b);
-		return (t: number) => jalurPoli(i(t));
+		const [a2, b2] = cembung(a) && cembung(b) ? [menurutSudut(a), menurutSudut(b)] : [a, b];
+		const i = d3.interpolate(a2, b2);
+		return (t: number) => jalurPoli(t === 1 ? b : i(t));
 	};
 	type Cara = 'awal' | 'buka' | 'tutup' | 'ubah' | 'geser' | 'lompat';
 	type Opsi = { asal?: Titik; tertutup?: Buka; arah?: number };
 
+	// Bentuk pada gambar terakhir, untuk mengenali pergantian bentuk (bukan sekadar ganti ukuran).
+	let bentukTerakhir: Tampilan | null = null;
+
 	function gambar(cara: Cara, opsi: Opsi = {}) {
 		kabar.tunjuk(null);
+		const gantiBentuk = cara === 'ubah' && bentukTerakhir !== null && bentukTerakhir !== bentuk;
+		bentukTerakhir = bentuk;
 		const susunan = susun(jalur.at(-1));
 		const sebelum = lapisan;
 		// Posisi dan warna yang sedang tampak, dibaca dari layar: bila pergantian bentuk menyusul
@@ -613,7 +662,25 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 				.attr('stroke', a.garis)
 				.attr('stroke-width', a.tebal)
 				.attr('data-k', h.kunci);
-			if (lamaIni && durasi)
+			// Saat bentuk berganti, isi tiap butir (ratusan klub tipis) tidak diubah bentuknya: isi lama
+			// memudar, butirnya berubah bentuk, lalu isi muncul di tempat barunya. Mengubah ratusan bilah
+			// tipis menjadi lingkaran sekaligus hanya menghasilkan coretan.
+			if (lamaIni && durasi && gantiBentuk && h.tingkat === 2)
+				p.transition()
+					.duration(durasi * 0.25)
+					.attr('opacity', 0)
+					.transition()
+					.duration(0)
+					.attr('d', jalurPoli(h.poli))
+					.attr('fill', h.isi)
+					.attr('fill-opacity', h.pudar)
+					.attr('stroke', h.garis)
+					.attr('stroke-width', h.tebal)
+					.transition()
+					.delay(durasi * 0.55)
+					.duration(durasi * 0.35)
+					.attr('opacity', 1);
+			else if (lamaIni && durasi)
 				gerakDari(p, h.tingkat)
 					.attrTween('d', () => interp(lamaIni.poli, h.poli))
 					.attr('fill', h.isi)
@@ -760,7 +827,10 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 			kabar.skala(skala);
 		});
 	svg.call(zoom).on('dblclick.zoom', null).style('touch-action', 'pan-y');
+	// Tahap kedua langkah cerita yang berganti bentuk lalu membuka satu liga.
+	let tahapLanjut: ReturnType<typeof setTimeout> | undefined;
 	function semula() {
+		clearTimeout(tahapLanjut);
 		if (skala > 1) svg.transition().duration(lama() * 0.6).call(zoom.transform, d3.zoomIdentity);
 	}
 
@@ -806,6 +876,8 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 		 * (teks langkah membahas nilai pasar), dengan satu gerak saja.
 		 */
 		langkah(b: Tampilan) {
+			// Pembukaan liga yang masih menunggu dari langkah sebelumnya dibatalkan, juga bila bentuknya sama.
+			clearTimeout(tahapLanjut);
 			if (!jalur.length && ukur === 'nilai') return this.bentuk(b);
 			[bentuk, ukur] = [b, 'nilai'];
 			const dariAtas = !jalur.length;
@@ -819,12 +891,21 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 		 * Bila bentuknya sudah sama, kotak tujuan membesar dari tempatnya di layar.
 		 */
 		langkahKe(b: Tampilan, tujuan: Buka[]) {
+			clearTimeout(tahapLanjut);
 			if (b === bentuk && ukur === 'nilai') {
 				const anak = tujuan.length === jalur.length + 1 && jalur.every((s, i) => s === tujuan[i]);
 				const g = anak
 					? lapisan?.selectAll<SVGGElement, Butir>('g.buka').filter((s) => s === tujuan.at(-1)).node()
 					: null;
 				return pindah(tujuan, g ? { asal: poliDari(g.querySelector('path.tepi')!) } : {});
+			}
+			// Dari tampilan semua liga: bentuknya berubah dulu, berhenti sejenak, baru liga tujuan dibuka
+			// dari tempatnya di bentuk baru. Kalau keduanya sekaligus, grafik lama hanya memudar tanpa perubahan bentuk.
+			if (!jalur.length && ukur === 'nilai' && lama()) {
+				this.bentuk(b);
+				// Bentuk baru dibiarkan utuh sekitar 1,5 detik agar semua liga sempat terlihat dulu.
+				tahapLanjut = setTimeout(() => this.langkahKe(b, tujuan), lama() * 1.5 + 1800);
+				return;
 			}
 			[bentuk, ukur] = [b, 'nilai'];
 			jalur = tujuan;
@@ -833,6 +914,7 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 			kabar.ubah(jalur);
 		},
 		bentuk(b: Tampilan) {
+			clearTimeout(tahapLanjut);
 			if (b === bentuk) return;
 			bentuk = b;
 			semula();
@@ -878,6 +960,10 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 			svg.transition().duration(lama() * 0.6).call(zoom.scaleBy, 2);
 		},
 		semula,
+		/** Komponen dilepas: batalkan pembukaan liga yang masih menunggu. */
+		berhenti() {
+			clearTimeout(tahapLanjut);
+		},
 		get jalur() {
 			return jalur;
 		}

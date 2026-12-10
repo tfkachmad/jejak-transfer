@@ -10,10 +10,15 @@
 </div>
 
 <style>
+	/* Selebar kolom halaman: temuan di kiri, pertanyaan berikutnya di kanan, dipisah garis tegak. Di layar
+	   sempit keduanya bertumpuk. */
 	.sambung {
-		max-width: 760px;
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		gap: 0 40px;
+		align-items: center;
 		margin: 64px 0 0;
-		padding: 24px 28px 26px;
+		padding: 28px 32px;
 		border: 1px solid #d3d4c6;
 		border-radius: 10px;
 		background: var(--hover);
@@ -21,7 +26,6 @@
 
 	.tahu {
 		margin: 0;
-		max-width: 34ch;
 		font-size: clamp(1.25rem, 2.2vw, 1.65rem);
 		font-weight: 800;
 		line-height: 1.25;
@@ -29,10 +33,9 @@
 	}
 
 	.tanya {
-		margin: 16px 0 0;
-		padding-top: 14px;
-		max-width: 56ch;
-		border-top: 1px solid #d3d4c6;
+		margin: 0;
+		padding-left: 40px;
+		border-left: 1px solid #d3d4c6;
 		color: var(--tinta2);
 		font-size: 1.05rem;
 		line-height: 1.5;
@@ -40,14 +43,24 @@
 	}
 
 	.ke {
+		display: block;
+		margin-bottom: 4px;
 		color: var(--aksen);
 		font-weight: 800;
 	}
 
-	@media (max-width: 599px) {
+	@media (max-width: 759px) {
 		.sambung {
+			grid-template-columns: minmax(0, 1fr);
 			margin-top: 48px;
 			padding: 18px 18px 20px;
+		}
+
+		.tanya {
+			margin-top: 16px;
+			padding: 14px 0 0;
+			border-left: 0;
+			border-top: 1px solid #d3d4c6;
 		}
 	}
 
