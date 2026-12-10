@@ -114,17 +114,6 @@ export const tandaJuta = (v: number) => tandaDari(v) + ringkas(Math.abs(v) * 1e6
 /** Nama negara yang terlalu panjang untuk layar sempit disingkat. */
 export const pendekNegara = (nama: string) => nama.replace('Amerika Serikat', 'AS');
 
-
-export function judulMatriks({ liga, arus, urut }: IsiLiga, urutan: Urutan) {
-	if (urutan === 'volume')
-		return `${deret(urut.volume.slice(0, 3).map((i) => liga[i].negara))} paling banyak bertukar pemain dengan liga lain`;
-	if (urutan === 'abjad')
-		return `${cacah(arus.length)} arus antarliga dalam satu tabel: baris melepas, kolom merekrut`;
-	const kom = (id: string) => liga.find((l) => l.id === id)?.kom;
-	const umum = 'Liga sekawasan umumnya satu pasar';
-	return kom('PO1') === kom('BRA1') ? `${umum}, tetapi Portugal sekelompok dengan Brasil` : umum;
-}
-
 /** Banyak arus yang bisa dipilih dengan penggeser; pilihan terakhir adalah semuanya. */
 export const pilihanArus = (semua: number) => [10, 20, 30, 40, 60, 80, 120, 200, 300, semua];
 
@@ -138,7 +127,7 @@ export function judulArus(
 ): [string, string, string] {
 	const n = data.length;
 	if (n > 80) {
-		const sebut = n === arus.length ? `seluruh ${n} arus` : `${n} arus`;
+		const sebut = n === arus.length ? `seluruh ${n} rute` : `${n} rute`;
 		const akhir = n === arus.length ? 'tidak lagi terbaca' : 'mulai sulit diikuti';
 		return [
 			`Dengan ${sebut}, chord ${akhir}`,
@@ -167,13 +156,13 @@ export function judulArus(
 		.every((f) => EROPA_BARAT.includes(liga[f[0]].id));
 	const sebutTurki = keTurki.awalan + (KATA[keTurki.jumlah] ?? String(keTurki.jumlah));
 	return [
-		`${lima.awalan ? 'Setidaknya ' : ''}${lima.jumlah} dari ${n} arus terbesar berputar di antara lima liga top`,
-		`${liga[a[0]].negara} ke ${liga[a[1]].negara} adalah arus terbesar, disusul ${liga[b[0]].negara} ke ${liga[b[1]].negara}`,
+		`${lima.awalan ? 'Setidaknya ' : ''}${lima.jumlah} dari ${n} rute paling ramai berputar di antara lima liga top`,
+		`${liga[a[0]].negara} ke ${liga[a[1]].negara} adalah rute paling ramai, disusul ${liga[b[0]].negara} ke ${liga[b[1]].negara}`,
 		!keTurki.jumlah
-			? `Turki belum ${keTurki.awalan ? 'pasti ' : ''}muncul di ${n} arus terbesar`
+			? `Turki belum ${keTurki.awalan ? 'pasti ' : ''}muncul di ${n} rute paling ramai`
 			: n === 40 && dariBarat && !keTurki.awalan
-				? `Turki menerima ${sebutTurki} arus besar, semuanya dari Eropa Barat`
-				: `Turki menerima ${sebutTurki} dari ${n} arus terbesar`
+				? `Turki menerima ${sebutTurki} rute ramai, semuanya dari Eropa Barat`
+				: `Turki menerima ${sebutTurki} dari ${n} rute paling ramai`
 	];
 }
 

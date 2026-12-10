@@ -3,9 +3,8 @@
 	import * as d3 from 'd3';
 	import { cacah } from '#lib/format.ts';
 	import type { DataLiga } from '#lib/liga/data.ts';
-	import type { Meta } from '#lib/liga/Sumber.svelte';
 
-	let { antarliga, meta }: { antarliga: DataLiga; meta: Meta } = $props();
+	let { antarliga }: { antarliga: DataLiga } = $props();
 
 	const ASAL = 'GB1';
 	const TUJUAN = 'FR1';
@@ -57,8 +56,7 @@
 		{/each}
 	</svg>
 	<p class="sumber">
-		Satu ikon satu transfer; pemain yang pindah dua kali dihitung dua kali. Transfer antarliga musim 2025/26, tanpa kepulangan pinjaman. Sumber:
-		<a href={meta.tautan} rel="external">{meta.sumber}</a>, {meta.lisensi}.
+		Satu ikon satu transfer; pemain yang pindah dua kali dihitung dua kali. Transfer antarliga musim 2025/26, tanpa kepulangan pinjaman.
 	</p>
 </figure>
 

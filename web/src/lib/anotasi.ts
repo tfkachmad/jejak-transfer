@@ -1,10 +1,7 @@
 // Anotasi langsung di grafik: kalimat pendek di dekat tanda yang dibicarakan, dengan garis penunjuk.
 // Tata letaknya dihitung sekali, lalu digambar ke SVG (grafik D3) atau kanvas (jaringan).
+import { HURUF, LATAR, TINTA } from '#lib/warna.ts';
 import type * as d3 from 'd3';
-
-const TINTA = '#10231a';
-const LATAR = '#f7f6ee';
-const HURUF = "'Archivo Variable', system-ui, sans-serif";
 const BARIS = 15;
 
 export type Catatan = {

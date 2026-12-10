@@ -1,6 +1,6 @@
 // Alat bersama grafik liga dan perantara: keterangan melayang, penempatan nama, ukur ulang, alamat.
 import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
-import { HURUF } from '#lib/jaringan/gambar.ts';
+import { HURUF } from '#lib/warna.ts';
 
 let kotak: HTMLDivElement | null = null;
 

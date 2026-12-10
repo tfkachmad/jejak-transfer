@@ -10,14 +10,14 @@ const RENTANG = 0.12;
 export const warnaNilai = d3
 	.scaleLinear<string>()
 	.domain([0, 0.3, 0.55, 0.78, 1])
-	.range(['#f1efd9', '#cfe08c', '#63ac4c', '#17753c', '#06351d'])
+	.range(['#eef8f1', '#bfe8cd', '#6fd098', '#1b9a59', '#05462a'])
 	.interpolate(d3.interpolateLab);
 
-/** Porsi: masukan selisih dari rata-rata, merah di bawahnya dan biru di atasnya. */
+/** Porsi: masukan selisih dari rata-rata, ungu di bawahnya dan hijau di atasnya. */
 export const warnaPorsi = d3
 	.scaleLinear<string>()
 	.domain([-RENTANG, 0, RENTANG])
-	.range(['#b8352f', '#ecebe0', '#2262b0'])
+	.range(['#8b3fa0', '#f0efe9', '#14804a'])
 	.interpolate(d3.interpolateLab)
 	.clamp(true);
 

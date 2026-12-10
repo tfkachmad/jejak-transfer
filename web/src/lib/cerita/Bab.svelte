@@ -17,6 +17,13 @@
 		border-top: 2px solid var(--tinta);
 	}
 
+	/* Di layar lebar teks pengantar sejajar dengan kolom grafik, bukan dengan kotak langkah. */
+	@media (min-width: 900px) and (min-height: 541px) {
+		.bab {
+			padding-left: var(--indent-grafik);
+		}
+	}
+
 	h2 {
 		margin: 0;
 		max-width: 24ch;

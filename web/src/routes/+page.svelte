@@ -12,12 +12,13 @@
 	import KisiPemain from '#lib/cerita/KisiPemain.svelte';
 	import Hierarki from '#lib/hierarki/Hierarki.svelte';
 	import Posisi from '#lib/posisi/Posisi.svelte';
+	import KakiHalaman from '#lib/KakiHalaman.svelte';
 	import Jaringan from '#lib/jaringan/Jaringan.svelte';
 	import Antarliga from '#lib/liga/Antarliga.svelte';
 	import Perantara from '#lib/perantara/Perantara.svelte';
 	import { klubSeparuh, susun } from '#lib/hierarki/data.ts';
 	import { adalahTampilan, TAMPILAN, type Tampilan } from '#lib/hierarki/tampilan.ts';
-	import { cacah, persen, tanggal, uang } from '#lib/format.ts';
+	import { cacah, persen, uang } from '#lib/format.ts';
 	import { susunLiga } from '#lib/liga/data.ts';
 	import type { PageProps } from './$types';
 
@@ -100,7 +101,8 @@
 		pack: `Tiga klub teratas LaLiga memegang ${fakta.laliga} nilai liganya`
 	};
 
-	const LANGKAH: { nama: string; isi: string; bentuk: Tampilan; cari?: string }[] = [
+	// buka: liga (nama negara) yang dibuka langkah itu, agar grafik menampilkan yang dibicarakan judulnya.
+	const LANGKAH: { nama: string; isi: string; bentuk: Tampilan; cari?: string; buka?: string }[] = [
 		{
 			bentuk: 'treemap',
 			nama: `Satu liga memegang ${fakta.premier} nilai pemain: Premier League`,
@@ -118,8 +120,9 @@
 		},
 		{
 			bentuk: 'pack',
+			buka: 'Spanyol',
 			nama: `Di LaLiga, tiga klub memegang ${fakta.laliga} nilai liganya`,
-			isi: 'Klub berada di dalam liganya, dan liga di dalam konfederasinya. Di dalam satu liga pun nilainya timpang: tiga klub teratas LaLiga jauh lebih besar daripada klub lain. Sekarang giliran Anda: ganti bentuknya atau cari klub.'
+			isi: 'Klub berada di dalam liganya, dan liga di dalam konfederasinya. LaLiga dibuka: tiga lingkaran terbesar, Real Madrid, Barcelona, dan Atlético, jauh lebih besar daripada klub lain. Sekarang giliran Anda: kembali ke semua liga, ganti bentuknya, atau cari klub.'
 		}
 	];
 	let view = $state<Tampilan>('treemap');
@@ -127,11 +130,13 @@
 	// Temuan tampilan yang sedang dibuka di grafik; null berarti tampilan semua liga.
 	let temuanHierarki = $state<{ judul: string; sub: string } | null>(null);
 	let ulangHierarki = $state(0);
+	let bukaHierarki = $state<string | null>(null);
 	let hierarki: HTMLDivElement;
 
 	function ganti(i: number) {
 		view = LANGKAH[i].bentuk;
 		cari = LANGKAH[i].cari ?? '';
+		bukaHierarki = LANGKAH[i].buka ?? null;
 		ulangHierarki++;
 	}
 
@@ -166,7 +171,7 @@
 					tombol di bawah grafik.
 				</p>
 			</div>
-			<KisiPemain antarliga={data.antarliga} meta={data.meta} />
+			<KisiPemain antarliga={data.antarliga} />
 		</div>
 		<nav aria-label="Isi halaman" id="isi-halaman">
 			<ol>
@@ -192,16 +197,13 @@
 				bind:cari
 				bind:temuan={temuanHierarki}
 				ulang={ulangHierarki}
+				buka={bukaHierarki}
 				sisa={300}
 				paling={340}
 				judul={temuanHierarki?.judul ?? JUDUL_GRAFIK[view]}
 			/>
 			<footer>
 				<span>Makin pekat warnanya, makin mahal klubnya.</span>
-				<span>
-					Sumber: <a href={data.meta.tautan} rel="external">{data.meta.sumber}</a>, {data.meta
-						.lisensi}, data sampai {tanggal(data.meta.data_sampai)}.
-				</span>
 			</footer>
 		</Cerita>
 	</div>
@@ -216,13 +218,13 @@
 		tanya="Dengan skuad semahal itu, ke mana pemain yang tidak lagi dibutuhkan pergi?"
 	/>
 
-	<Antarliga data={data.antarliga} biaya={data.biaya} {transfer} meta={data.meta} />
+	<Antarliga data={data.antarliga} biaya={data.biaya} {transfer} />
 
 	<Bab id="bab-klub" judul="Bagaimana klub-klubnya terhubung?">
 		Dibuka menjadi {cacah(banyakKlub)} klub, jaringannya terlalu rapat untuk dibaca sekaligus. Saring
 		sedikit demi sedikit sampai klub penghubungnya terlihat.
 	</Bab>
-	<Jaringan jaringan={data.jaringan} liga={data.antarliga.liga} tata={data.tata} meta={data.meta} />
+	<Jaringan jaringan={data.jaringan} liga={data.antarliga.liga} tata={data.tata} />
 
 	<Sambung
 		tahu="Di lima liga top, perantara terbesar adalah {perantaraLima.join(' dan ')}, bukan klub terkaya."
@@ -232,7 +234,7 @@
 		Kini semua {cacah(banyakKlub)} klub diukur dengan dua hal: seberapa sering menjadi perantara, dan
 		seberapa mahal skuadnya.
 	</Bab>
-	<Perantara tata={data.tata} jaringan={data.jaringan} liga={data.antarliga.liga} meta={data.meta} />
+	<Perantara tata={data.tata} jaringan={data.jaringan} liga={data.antarliga.liga} />
 
 	<Penutup
 		pohon={data.pohon}
@@ -242,6 +244,8 @@
 		meta={data.meta}
 	/>
 </main>
+
+<KakiHalaman meta={data.meta} />
 
 <style>
 	main {

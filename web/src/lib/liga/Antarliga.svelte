@@ -9,15 +9,13 @@
 	import CeritaArus from './CeritaArus.svelte';
 	import { juta, susunLiga, type DataBiaya, type DataLiga } from './data.ts';
 	import Kuadran from './Kuadran.svelte';
-	import type { Meta } from './Sumber.svelte';
 	import './grafik.css';
 
 	let {
 		data,
 		biaya,
-		transfer,
-		meta
-	}: { data: DataLiga; biaya: DataBiaya; transfer: number; meta: Meta } = $props();
+		transfer
+	}: { data: DataLiga; biaya: DataBiaya; transfer: number } = $props();
 
 	const isi = untrack(() => susunLiga(data, biaya));
 	const lintas = d3.sum(isi.arus, (f) => f[2]);
@@ -31,8 +29,8 @@
 		return {
 			arus:
 				isi.liga[asal].id === 'GB1' && isi.liga[pelepas].id === 'GB1'
-					? `Inggris melepas pemain paling banyak, dan jalur terbesarnya ke ${isi.liga[tujuan].negara}: ${n} pemain.`
-					: `Jalur terbesar musim ini: ${isi.liga[asal].negara} ke ${isi.liga[tujuan].negara}, ${n} pemain.`,
+					? `Inggris melepas pemain paling banyak, dan rute paling ramainya ke ${isi.liga[tujuan].negara}: ${n} pemain.`
+					: `Rute paling ramai musim ini: ${isi.liga[asal].negara} ke ${isi.liga[tujuan].negara}, ${n} pemain.`,
 			uang: `Inggris membayar bersih ${juta(-inggris.uang)}, sedangkan ${pen.negara} menerima bersih ${juta(pen.uang)} dari penjualan pemainnya.`
 		};
 	});
@@ -55,12 +53,12 @@
 		Dari {cacah(transfer)} transfer musim 2025/26, {cacah(lintas)} melintasi liga. Ikuti yang keluar dari
 		Inggris.
 	</Bab>
-	<CeritaArus {isi} {meta} bind:sorot />
+	<CeritaArus {isi} bind:sorot />
 	<Sambung tahu={tutup.arus} tanya="Kalau Inggris melepas sebanyak itu, mengapa uangnya tetap keluar?" />
 	<Bab id="bab-uang" judul="Siapa penjual, siapa pembeli?">
 		Arus tadi menunjukkan arah, belum untung ruginya. Hitung dulu orangnya, lalu uangnya.
 	</Bab>
-	<Kuadran {isi} {meta} bind:sorot />
+	<Kuadran {isi} bind:sorot />
 	<Sambung
 		tahu={tutup.uang}
 		tanya="Liga hanyalah ringkasan. Klub mana yang sebenarnya menghubungkan pasar-pasar ini?"

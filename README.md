@@ -78,14 +78,14 @@ Halaman utama terdiri atas enam bab cerita. Setiap bab memakai komponen `Cerita`
 
 | Bab | `kunci` | Komponen | Gambar D3 | Judul grafik |
 | --- | --- | --- | --- | --- |
-| Hierarki nilai pasar (treemap, sunburst, icicle, lingkaran bersarang) | `nilai` | `routes/+page.svelte` dan `lib/hierarki/Hierarki.svelte` | `lib/hierarki/geometri.ts`, `label.ts`, `tampilan.ts` | `JUDUL_GRAFIK` di `+page.svelte` |
+| Hierarki nilai pasar (treemap, sunburst, icicle, lingkaran bersarang) | `nilai` | `routes/+page.svelte` dan `lib/hierarki/Hierarki.svelte` | `lib/hierarki/jelajah.ts` | `JUDUL_GRAFIK` di `+page.svelte` |
 | Komposisi posisi (peta panas) | `posisi` | `lib/posisi/Posisi.svelte` | tabel HTML di komponen itu, warna di `lib/posisi/warna.ts` | `JUDUL` di `lib/posisi/data.ts` |
-| Arus antarliga (matriks, chord, sankey, arc) | `arus` | `lib/liga/CeritaArus.svelte` | `lib/liga/matriks.ts`, `arus.ts` | `judulMatriks`, `judulArus` di `lib/liga/data.ts` |
+| Arus antarliga (chord, sankey, arc) | `arus` | `lib/liga/CeritaArus.svelte` | `lib/liga/arus.ts` | `judulArus` di `lib/liga/data.ts` |
 | Penjual dan pembeli (diagram lebah dan pencar) | `uang` | `lib/liga/Kuadran.svelte` | `lib/liga/kuadran.ts` | `judulKuadran` di `lib/liga/data.ts` |
 | Jaringan antarklub (node-link) | `jaringan` | `lib/jaringan/Jaringan.svelte` | `lib/jaringan/gambar.ts` (kanvas) | `judulJaringan` di `lib/jaringan/data.ts` |
 | Klub perantara (pencar) | `perantara` | `lib/perantara/Perantara.svelte` | `lib/perantara/gambar.ts` | `judul` di `lib/perantara/data.ts` |
 
-Penutup (jawaban lima pertanyaan dan saran untuk pengamat dan penggemar) ada di `lib/cerita/Penutup.svelte`. Warna dasar halaman ada di `lib/tema.css`.
+Penutup (jawaban lima pertanyaan dan saran untuk pengamat dan penggemar) ada di `lib/cerita/Penutup.svelte`. Kaki halaman (penyusun, mata kuliah, dan sumber data untuk semua grafik) ada di `lib/KakiHalaman.svelte`; nama dan NIM anggota diisi di `lib/identitas.ts`. Warna dasar halaman ada di `lib/tema.css` dan, untuk grafik D3, di `lib/warna.ts`.
 
 ### Mengubah teks langkah
 
