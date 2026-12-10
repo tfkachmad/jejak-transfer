@@ -1,11 +1,8 @@
 // Melukis node-link ke kanvas. Semua warna jaringan diatur di file ini.
+import { ABU, HURUF, LATAR, TINTA, TINTA2 } from '#lib/warna.ts';
 import * as d3 from 'd3';
 import type { Hubungan, Klub, Warna } from './data.ts';
 import { catatKanvas, tataCatatan, type Kotak, type Letak } from '#lib/anotasi.ts';
-
-const TINTA = '#10231a';
-const LATAR = '#f7f6ee';
-export const HURUF = "'Archivo Variable', system-ui, sans-serif";
 
 export type Titik = [number, number];
 export type Rupa = { warna: string; bentuk: d3.SymbolType };
@@ -16,7 +13,7 @@ export const RUPA_KOMUNITAS: Rupa[] = [
 	{ warna: '#e0568a', bentuk: d3.symbolSquare },
 	{ warna: '#2290c8', bentuk: d3.symbolTriangle }
 ];
-export const LAIN: Rupa = { warna: '#7f8a80', bentuk: d3.symbolDiamond };
+export const LAIN: Rupa = { warna: ABU, bentuk: d3.symbolDiamond };
 
 /** Merah: lebih banyak melepas; biru: lebih banyak merekrut. */
 const SALDO = ['#b8352f', '#e6e3d6', '#2262b0'];
@@ -31,7 +28,7 @@ export const PITA_SALDO = `linear-gradient(90deg, ${SALDO.join(', ')})`;
 export function rupaKlub(klub: Klub, warna: Warna, komunitas: Map<number, Rupa>): Rupa {
 	if (warna === 'saldo') return { warna: skalaSaldo(klub.saldo), bentuk: d3.symbolCircle };
 	if (warna === 'komunitas') return komunitas.get(klub.komunitas) ?? LAIN;
-	return { warna: '#4f5d54', bentuk: d3.symbolCircle };
+	return { warna: TINTA2, bentuk: d3.symbolCircle };
 }
 
 export type Adegan = {

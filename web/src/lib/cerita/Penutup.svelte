@@ -6,7 +6,7 @@
 	import { klubSeparuh, susun, type Pohon } from '#lib/hierarki/data.ts';
 	import { LIMA, susunKlub, type DataJaringan } from '#lib/jaringan/data.ts';
 	import { juta, susunLiga, type DataBiaya, type DataLiga } from '#lib/liga/data.ts';
-	import type { Meta } from '#lib/liga/Sumber.svelte';
+	import type { Meta } from '#lib/KakiHalaman.svelte';
 	import { susunPerantara } from '#lib/perantara/data.ts';
 	import { susunPosisi } from '#lib/posisi/data.ts';
 
@@ -71,7 +71,7 @@
 			],
 			[
 				'Turki dan Arab Saudi menjadi tujuan dengan pola berbeda.',
-				`Turki menerima ${keTurki} dari 40 arus antarliga terbesar, jadi menyerap pemain dari banyak liga. Arab Saudi memusatkan nilainya pada pemain depan: ${depanSaudi} nilai liganya ada di posisi itu.`
+				`Turki menerima ${keTurki} dari 40 rute antarliga paling ramai, jadi menyerap pemain dari banyak liga. Arab Saudi memusatkan nilainya pada pemain depan: ${depanSaudi} nilai liganya ada di posisi itu.`
 			]
 		];
 
@@ -81,8 +81,8 @@
 				`Eropa memegang ${bagi(eropa.nilai)}, Premier League sendiri ${bagi(premier.nilai)}, dan separuh nilai seluruh ${skuad.length} klub dipegang hanya oleh ${separuh} klub. Premier League unggul di keempat posisi, sedangkan Arab Saudi menaruh ${depanSaudi} nilainya di pemain depan.`
 			],
 			[
-				'Arus antarliga tersebar, dengan beberapa jalur tebal.',
-				`Jalur terbesar ${isi.liga[a[0]].negara} ke ${isi.liga[a[1]].negara} (${a[2]} pemain). Untuk membaca semua arus sekaligus, hanya matriks yang sanggup.`
+				'Perpindahan antarliga tersebar, dengan beberapa rute yang ramai.',
+				`Rute paling ramai ${isi.liga[a[0]].negara} ke ${isi.liga[a[1]].negara} (${a[2]} pemain). Empat puluh rute paling ramai saja sudah memuat ${Math.round((isi.besar.slice(0, 40).reduce((j, f) => j + f[2], 0) / isi.arus.reduce((j, f) => j + f[2], 0)) * 100)}% perpindahan antarliga.`
 			],
 			[
 				'Menghitung orang dan menghitung uang memberi jawaban berbeda.',
@@ -145,11 +145,6 @@
 		</li>
 	</ul>
 	<p class="atas"><a href="#isi-halaman">Kembali ke daftar isi</a></p>
-	<footer>
-		Sumber: <a href={meta.tautan} rel="external">{meta.sumber}</a>, {meta.lisensi}, data sampai {tanggal(
-			meta.data_sampai
-		)}.
-	</footer>
 </section>
 
 <style>
@@ -158,6 +153,13 @@
 		padding: 28px 0 12vh;
 		border-top: 2px solid var(--tinta);
 		font-variant-numeric: tabular-nums;
+	}
+
+	/* Sejajar dengan kolom grafik di layar lebar, seperti pengantar tiap bab. */
+	@media (min-width: 900px) and (min-height: 541px) {
+		section {
+			padding-left: var(--indent-grafik);
+		}
 	}
 
 	h2 {
@@ -223,9 +225,4 @@
 		font-weight: 700;
 	}
 
-	footer {
-		margin-top: 24px;
-		color: var(--tinta2);
-		font-size: 13px;
-	}
 </style>

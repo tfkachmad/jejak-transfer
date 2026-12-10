@@ -1,4 +1,4 @@
-// Grafik hierarki yang bisa dijelajahi: liga dulu, lalu klub, lalu lini pemain satu klub.
+// Grafik hierarki yang bisa dijelajahi: konfederasi dan liga dulu, lalu klub di dalam satu liga.
 // Empat bentuk (treemap, sunburst, icicle, lingkaran bersarang) berlaku di tingkat mana pun.
 // Setiap butir digambar sebagai poligon dengan jumlah titik tetap, sehingga satu bentuk bisa
 // berubah mulus menjadi bentuk lain, dan kotak yang dibuka bisa membesar menjadi isinya.
@@ -9,6 +9,7 @@ import { namaKlub } from '#lib/nama.ts';
 import { cariNama, negara, type Konfederasi, type Pohon } from './data.ts';
 import type { Tampilan } from './tampilan.ts';
 import { ROMBONGAN, tintaDi } from './warna.ts';
+import { HURUF, LATAR } from '#lib/warna.ts';
 
 export type Ukur = 'nilai' | 'pemain';
 type Dasar = { nama: string; konf: Konfederasi; nilai: number; pemain: number };
@@ -122,8 +123,9 @@ export const cariDiModel = (m: Model, ketikan: string) =>
 	cariNama(m.klub, ketikan, (k) => [k.penuh, k.nama], (k) => k.nilai);
 
 const anakDari = (s: Butir): Butir[] | null =>
-	s.jenis === 'grup' ? s.liga : s.jenis === 'liga' ? s.klub : s.jenis === 'klub' ? s.posisi : s.jenis === 'konf' ? s.anak : null;
-const bisaDibuka = (s: Butir): s is Buka => s.jenis === 'grup' || s.jenis === 'liga' || s.jenis === 'klub';
+	s.jenis === 'grup' ? s.liga : s.jenis === 'liga' ? s.klub : s.jenis === 'konf' ? s.anak : null;
+// Grafik berhenti di tingkat klub: klub tidak dibuka menjadi lini pemain.
+const bisaDibuka = (s: Butir): s is Grup | Liga => s.jenis === 'grup' || s.jenis === 'liga';
 const kunci = (s: Butir) => `${s.jenis}:${s.konf}:${s.nama}`;
 const kali = (a: number, b: number) => (a / b).toLocaleString('id-ID', { maximumFractionDigits: a / b >= 10 ? 0 : 1 });
 
@@ -168,7 +170,8 @@ export function temuan(m: Model, simpul: Buka | undefined, ukur: Ukur): { judul:
 }
 
 // ---------- Ukuran teks ----------
-const HURUF = "'Archivo Variable'";
+/** Huruf terkecil label grafik; label yang tidak muat di ukuran ini tidak ditulis. */
+const UK_MIN = 11;
 let kanvas: CanvasRenderingContext2D | undefined;
 function lebarTeks(s: string, uk: number, tebal: number) {
 	kanvas ??= document.createElement('canvas').getContext('2d')!;
@@ -197,13 +200,13 @@ function pecah(nama: string, uk: number, maks: number, n: number) {
 type Pas = { baris: string[]; uk: number; tegak: boolean };
 /** Ukuran huruf terbesar agar nama utuh muat: mendatar dulu, lalu tegak bila kotak tinggi dan sempit. */
 function pasNama(nama: string, w: number, h: number, ukMaks: number, bolehTegak = true): Pas | null {
-	for (let uk = ukMaks; uk >= 10; uk--)
+	for (let uk = ukMaks; uk >= UK_MIN; uk--)
 		for (let n = 1; n <= 3; n++) {
 			const baris = pecah(nama, uk, w - 10, n);
 			if (baris && baris.length * (uk + 2) + 6 <= h) return { baris, uk, tegak: false };
 		}
 	if (bolehTegak && h > w)
-		for (let uk = Math.min(ukMaks, 14); uk >= 10; uk--)
+		for (let uk = Math.min(ukMaks, 14); uk >= UK_MIN; uk--)
 			for (let n = 1; n <= 2; n++) {
 				const baris = pecah(nama, uk, h - 10, n);
 				if (baris && baris.length * (uk + 2) + 6 <= w) return { baris, uk, tegak: true };
@@ -216,7 +219,7 @@ function pasNamaKlub(nama: string, w: number, h: number, ukMaks: number, bolehTe
 	const khas = d3.greatest(kata, (k) => k.length)!;
 	const singkat =
 		kata.length > 1 && kata.length <= 4 ? kata.map((k) => k[0]).join('').toUpperCase() : khas.slice(0, 3).toUpperCase();
-	return pasNama(nama, w, h, ukMaks, bolehTegak) ?? pasNama(khas, w, h, 11, bolehTegak) ?? pasNama(singkat, w, h, 10, bolehTegak);
+	return pasNama(nama, w, h, ukMaks, bolehTegak) ?? pasNama(khas, w, h, UK_MIN, bolehTegak) ?? pasNama(singkat, w, h, UK_MIN, bolehTegak);
 }
 
 // ---------- Poligon ----------
@@ -365,7 +368,6 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 	}
 
 	// Susunan satu tampilan: butir (bisa diketuk, berlabel), hiasan (samar), dan judul konfederasi.
-	const LATAR = '#f7f6ee';
 	/** Isi satu butir: garis tipis (treemap, lingkaran) atau bidang pudar (sunburst, icicle). */
 	function isiSamar(induk: Butir, s: Butir, poli: Titik, gaya: 'garis' | 'isi'): Hiasan {
 		const kunciIni = `${kunci(induk)}>${kunci(s)}`;
@@ -485,7 +487,7 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 			baris.forEach((x, k) => tulis(tt, 0, tegak ? k * (uk + 2) : uk + 4 + k * (uk + 2), x, uk, 750));
 			if (tegak) return;
 			let y = uk + 4 + baris.length * (uk + 2);
-			const ukKecil = Math.max(10, uk - 2);
+			const ukKecil = Math.max(UK_MIN, uk - 2);
 			const rinci = s.jenis === 'posisi' ? [`${s.pemain} pemain`, ringkas(s.nilai)] : [ukur === 'nilai' ? ringkas(s.nilai) : `${s.pemain} pemain`];
 			for (const r of rinci) {
 				if (h > y + 2 && muat([r], ukKecil, 500, w - 10)) tulis(tt, 0, y, r, ukKecil, 500);
@@ -496,7 +498,32 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 		const besar = w > 150 && h > 70;
 		const uk = besar ? (sempit ? 15 : 17) : 12.5;
 		const grup = s.jenis === 'grup' ? s : null;
+		const angka = persen(nilai(s) / m.total[ukur]);
+		const ukKecil = Math.max(UK_MIN, uk - 2);
+		// Liga: nama resmi di baris pertama, negara dan porsinya lebih kecil di baris kedua.
+		if (s.jenis === 'liga') {
+			const resmi = muat([s.resmi], uk, 800, w - 12);
+			const bawah = muat([`${s.nama} · ${angka}`, s.nama], ukKecil, 500, w - 12);
+			if (resmi && bawah && h >= uk + ukKecil + 14) {
+				tulis(t, 7, uk + 5, resmi, uk, 800);
+				tulis(t, 7, uk + ukKecil + 10, bawah, ukKecil, 500);
+				return;
+			}
+			// Kotak pendek tetapi lebar: keduanya dalam satu baris.
+			const ekor = [`${s.nama} · ${angka}`, s.nama].find((e) => lebarTeks(s.resmi, uk, 800) + 8 + lebarTeks(e, ukKecil, 500) <= w - 12);
+			if (ekor && h >= uk + 6) {
+				const baris = tulis(t, 7, uk + 5, s.resmi, uk, 800);
+				baris.append('tspan').attr('dx', 8).attr('font-size', ukKecil).attr('font-weight', 500).text(ekor);
+				return;
+			}
+		}
 		const nama = muat([grup ? grup.label : s.nama, KODE[s.nama], grup ? `+${grup.liga.length}` : null], uk, 800, w - 12);
+		// Baris liga yang tipis (misalnya di icicle): satu baris kecil di tengah kotak.
+		const satuBaris = h >= UK_MIN + 4 && h < uk + 6 ? muat([`${grup ? grup.label : s.nama} ${angka}`, grup ? grup.label : s.nama, KODE[s.nama]], UK_MIN, 800, w - 12) : null;
+		if (satuBaris) {
+			tulis(t, 7, h / 2 + UK_MIN * 0.36, satuBaris, UK_MIN, 800);
+			return;
+		}
 		if (!nama || h < uk + 6) {
 			// Kotak liga yang sempit: kode negara, tegak bila perlu.
 			const pas = pasNama(KODE[s.nama] ?? `+${grup?.liga.length ?? ''}`, w, h, 12);
@@ -510,8 +537,7 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 			return;
 		}
 		tulis(t, 7, uk + 5, nama, uk, 800);
-		const angka = persen(nilai(s) / m.total[ukur]);
-		if (h > uk * 2 + 12 && muat([angka], uk - 2, 500, w - 12)) tulis(t, 7, uk * 2 + 8, angka, uk - 2, 500);
+		if (h > uk * 2 + 12 && muat([angka], ukKecil, 500, w - 12)) tulis(t, 7, uk * 2 + 8, angka, ukKecil, 500);
 	}
 	function labelTengah(g: G, l: Extract<Label, { jenis: 'tengah' }>, s: Butir) {
 		const tw = tintaDi(warna(s));
@@ -622,7 +648,7 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 
 		for (const b of susunan.butir) {
 			const s = b.s;
-			const g = gIsi.append('g').datum(s);
+			const g = gIsi.append('g').datum(s).classed('butir', true);
 			const awal = dari(b);
 			const p = g.append('path').attr('class', 'bentuk').attr('d', jalurPoli(awal ?? b.poli)).attr('fill', warna(s));
 			g.append('path').attr('class', 'tepi').attr('d', jalurPoli(b.poli));
@@ -633,7 +659,7 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 			const keterangan = `${s.nama}: ${uang(s.nilai)}, ${s.pemain} pemain`;
 			if (bisaDibuka(s)) {
 				const buka = () => pindah([...jalur, s], { asal: b.poli });
-				g.attr('class', 'buka')
+				g.classed('buka', true)
 					.attr('tabindex', 0)
 					.attr('role', 'button')
 					.attr('aria-label', `${keterangan}. Buka isinya.`)
@@ -645,10 +671,17 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 						}
 					});
 			} else
-				g.attr('role', 'img')
-					.attr('aria-label', keterangan)
-					// Lini pemain tidak bisa dibuka; ketukan (juga di layar sentuh) menampilkan keterangannya.
-					.on('click', () => tunjukTengah(s, b.poli));
+				// Klub tidak bisa dibuka; ketukan (juga di layar sentuh) atau Enter menampilkan keterangannya.
+				g.attr('role', 'button')
+					.attr('tabindex', 0)
+					.attr('aria-label', `${keterangan}.`)
+					.on('click', () => tunjukTengah(s, b.poli))
+					.on('keydown', (e: KeyboardEvent) => {
+						if (e.key === 'Enter' || e.key === ' ') {
+							e.preventDefault();
+							tunjukTengah(s, b.poli);
+						}
+					});
 			g.classed('nyala', s === sorot)
 				.on('pointermove', (e: PointerEvent) => {
 					if (e.pointerType !== 'mouse') return;
@@ -695,14 +728,14 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 	/** Setelah tampilan berganti, fokus papan ketik pindah ke butir pertama (atau ke grafik). */
 	/** Keterangan kembali ke hasil pencarian bila kotaknya tampak; bila tidak, keterangan ditutup. */
 	function tunjukSorot() {
-		const p = sorot ? lapisan?.selectAll<SVGGElement, Butir>('g.buka').filter((s) => s === sorot).select<SVGPathElement>('path.tepi').node() : null;
+		const p = sorot ? lapisan?.selectAll<SVGGElement, Butir>('g.butir').filter((s) => s === sorot).select<SVGPathElement>('path.tepi').node() : null;
 		if (p && sorot) tunjukTengah(sorot, poliDari(p));
 		else kabar.tunjuk(null);
 	}
 	/** Fokus hanya dipindahkan bila pembaca memakai papan ketik (fokus tampak), bukan setelah klik. */
 	const fokusPapan = () => svgEl.contains(document.activeElement) && document.activeElement!.matches(':focus-visible');
 	function fokusBaru(sasaran?: Butir) {
-		const butir = lapisan?.selectAll<SVGGElement, Butir>('g.buka');
+		const butir = lapisan?.selectAll<SVGGElement, Butir>('g.butir');
 		const g = (sasaran ? butir?.filter((s) => s === sasaran).node() : null) ?? butir?.node();
 		(g ?? svgEl).focus({ preventScroll: true });
 	}
@@ -781,6 +814,24 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 			gambar(dariAtas ? 'ubah' : 'lompat');
 			kabar.ubah(jalur);
 		},
+		/**
+		 * Langkah cerita yang membuka satu liga: bentuk b, ukuran nilai pasar, lalu tujuan.
+		 * Bila bentuknya sudah sama, kotak tujuan membesar dari tempatnya di layar.
+		 */
+		langkahKe(b: Tampilan, tujuan: Buka[]) {
+			if (b === bentuk && ukur === 'nilai') {
+				const anak = tujuan.length === jalur.length + 1 && jalur.every((s, i) => s === tujuan[i]);
+				const g = anak
+					? lapisan?.selectAll<SVGGElement, Butir>('g.buka').filter((s) => s === tujuan.at(-1)).node()
+					: null;
+				return pindah(tujuan, g ? { asal: poliDari(g.querySelector('path.tepi')!) } : {});
+			}
+			[bentuk, ukur] = [b, 'nilai'];
+			jalur = tujuan;
+			semula();
+			gambar('lompat');
+			kabar.ubah(jalur);
+		},
 		bentuk(b: Tampilan) {
 			if (b === bentuk) return;
 			bentuk = b;
@@ -820,7 +871,7 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 			sorot = klub;
 			if (klub && jalur.at(-1) !== klub.liga) pindah(jalurKe(klub.liga));
 			else lapisan?.selectAll<SVGGElement, Butir>('g').classed('nyala', (s) => s === sorot);
-			const g = klub ? lapisan?.selectAll<SVGGElement, Butir>('g.buka').filter((s) => s === klub).node() : null;
+			const g = klub ? lapisan?.selectAll<SVGGElement, Butir>('g.butir').filter((s) => s === klub).node() : null;
 			if (g && klub) tunjukTengah(klub, poliDari(g.querySelector('path.tepi')!));
 		},
 		perbesar() {

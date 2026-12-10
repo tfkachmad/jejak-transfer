@@ -1,4 +1,5 @@
 // Saldo pemain lawan saldo uang tiap liga; tampilan "pemain saja" menaruh semua liga di satu garis.
+import { LATAR, TINTA } from '#lib/warna.ts';
 import * as d3 from 'd3';
 import { beriNama, lamaGerak, tinggalkan, tunjukKeterangan, type Kotak } from './alat.ts';
 import { catatSVG, kotakCatatan, tataCatatan } from '#lib/anotasi.ts';
@@ -74,7 +75,7 @@ export function buatKuadran(
 		.attr('x2', x(0))
 		.attr('y1', m.a)
 		.attr('y2', h - m.b)
-		.attr('stroke', '#10231a');
+		.attr('stroke', TINTA);
 	svg
 		.append('line')
 		.attr('class', 'hanya-uang')
@@ -82,7 +83,7 @@ export function buatKuadran(
 		.attr('x2', w - m.n)
 		.attr('y1', y(0))
 		.attr('y2', y(0))
-		.attr('stroke', '#10231a');
+		.attr('stroke', TINTA);
 	svg
 		.append('text')
 		.attr('class', 'sumbu bukan-lajur')
@@ -143,7 +144,7 @@ export function buatKuadran(
 		.join('path')
 		.attr('d', (i) => d3.symbol(KONF[liga[i].konf].bentuk, Math.PI * r * r)())
 		.attr('fill', (i) => KONF[liga[i].konf].warna)
-		.attr('stroke', '#f7f6ee')
+		.attr('stroke', LATAR)
 		.attr('stroke-width', 1.5)
 		.style('cursor', 'pointer')
 		.on('pointermove pointerdown', (e: PointerEvent, i) =>
@@ -239,7 +240,7 @@ export function buatKuadran(
 				.style('opacity', (d) => (pudar(d.i) < 1 ? pudar(d.i) : null));
 			titik
 				.attr('opacity', pudar)
-				.attr('stroke', (i) => (i === disorot ? '#10231a' : '#f7f6ee'));
+				.attr('stroke', (i) => (i === disorot ? TINTA : LATAR));
 		}
 	};
 }

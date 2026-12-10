@@ -1,6 +1,7 @@
 // Chord, Sankey, dan arc untuk arus terbesar. Tiap fungsi menggambar lalu mengembalikan penyorot.
 import * as d3 from 'd3';
 import { sempit as layarSempit } from '#lib/cerita/layar.ts';
+import { HURUF } from '#lib/warna.ts';
 import { tinggalkan, tunjukKeterangan } from './alat.ts';
 import { KONF, pendekNegara, type Arus, type Liga } from './data.ts';
 
@@ -68,10 +69,11 @@ function bidang(wadah: HTMLElement, w: number, h: number) {
 export function chord(wadah: HTMLElement, isi: Isi): Penyorot {
 	const { liga, data, urut, pilih, tinggi: maksTinggi = Infinity } = isi;
 	const w = wadah.clientWidth;
-	const sempit = Math.min(w, 720) < 600;
 	const sisi = Math.min(w, 720, maksTinggi);
-	const luar = sisi / 2 - (sempit ? 62 : 100);
-	const dalam = luar - 11;
+	// Di layar sempit atau pendek (ponsel mendatar) huruf dan kepala panah memakai ukuran ponsel.
+	const sempit = Math.min(w, 720) < 600 || sisi < 400;
+	const uk = sempit ? 11 : 12.5;
+	const nama = (i: number) => (sempit ? pendekNegara(liga[i].negara) : liga[i].negara);
 	const pos = new Map(urut.map((i, k) => [i, k]));
 	const M = urut.map(() => urut.map(() => 0));
 	for (const f of data) M[pos.get(f[0])!][pos.get(f[1])!] = f[2];
@@ -79,6 +81,22 @@ export function chord(wadah: HTMLElement, isi: Isi): Penyorot {
 		.chordDirected()
 		.padAngle(Math.min(0.04, 0.9 / urut.length))
 		.sortSubgroups(d3.descending)(M);
+	const tengah = (d: d3.ChordGroup) => (d.startAngle + d.endAngle) / 2;
+	// Jari-jari terbesar yang membuat setiap nama, ditulis keluar dari lingkaran, tetap di dalam bidang.
+	// Nama di atas dan bawah lingkaran membatasi tinggi, nama di kiri dan kanan membatasi lebar, jadi
+	// lingkaran memakai bidang sepenuhnya alih-alih menyisakan tepi tetap di semua sisi.
+	const ukur = document.createElement('canvas').getContext('2d')!;
+	// Diukur pada tebal 800, tebal nama liga yang disorot, agar nama itu pun tidak terpotong.
+	ukur.font = `800 ${uk}px ${HURUF}`;
+	const batas = susunan.groups.map((d) => {
+		const panjang = 6 + ukur.measureText(nama(urut[d.index])).width;
+		const a = tengah(d);
+		const tegak = (sisi / 2 - 8) / Math.max(Math.abs(Math.cos(a)), 1e-3);
+		const datar = (w / 2 - 8) / Math.max(Math.abs(Math.sin(a)), 1e-3);
+		return Math.min(tegak, datar) - panjang;
+	});
+	const luar = Math.max(24, Math.min(sisi / 2 - 20, ...batas));
+	const dalam = luar - 11;
 	const svg = bidang(wadah, w, sisi);
 	const g = svg.append('g').attr('transform', `translate(${w / 2},${sisi / 2})`);
 	const pita = d3
@@ -100,7 +118,6 @@ export function chord(wadah: HTMLElement, isi: Isi): Penyorot {
 		.append('path')
 		.attr('d', busur)
 		.attr('fill', (d) => warnaLiga(liga, urut[d.index]));
-	const tengah = (d: d3.ChordGroup) => (d.startAngle + d.endAngle) / 2;
 	grup
 		.append('text')
 		.attr('class', 'nama')
@@ -111,8 +128,8 @@ export function chord(wadah: HTMLElement, isi: Isi): Penyorot {
 		})
 		.attr('text-anchor', (d) => (tengah(d) > Math.PI ? 'end' : 'start'))
 		.attr('dy', '.35em')
-		.style('font-size', `${sempit ? 11 : 12.5}px`)
-		.text((d) => liga[urut[d.index]].negara)
+		.style('font-size', `${uk}px`)
+		.text((d) => nama(urut[d.index]))
 		.on('click', (_, d) => pilih(urut[d.index]));
 	return penyorot(isi, svg, ribbon);
 }
@@ -208,7 +225,7 @@ export function sankey(wadah: HTMLElement, isi: Isi): Penyorot {
 			.attr('y', (d) => d.y + d.h / 2)
 			.attr('dy', '.35em')
 			.attr('text-anchor', rata)
-			.style('font-size', `${sempit ? 10.5 : 12.5}px`)
+			.style('font-size', `${sempit ? 11 : 12.5}px`)
 			.text((d) => (sempit ? pendekNegara(liga[d.i].negara) : `${liga[d.i].negara} ${d.jumlah}`))
 			.on('click', (_, d) => pilih(d.i));
 	}

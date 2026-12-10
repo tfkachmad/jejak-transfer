@@ -3,7 +3,7 @@
 	import { teksAlt } from '#lib/alt.ts';
 	import * as d3 from 'd3';
 	import { onMount, untrack } from 'svelte';
-	import { PORSI_SEMPIT, sempit } from '#lib/cerita/layar.ts';
+	import { ikutiPanel, PORSI_SEMPIT, sempit, sisaLayar } from '#lib/cerita/layar.ts';
 	import Cerita from '#lib/cerita/Cerita.svelte';
 	import { cacah, deret } from '#lib/format.ts';
 	import { ikutiLayar, ikutiLebar, keAlamat } from './alat.ts';
@@ -11,13 +11,11 @@
 	import { buatKuadran } from './kuadran.ts';
 	import LegendaKonf from './LegendaKonf.svelte';
 	import PilihSorot from './PilihSorot.svelte';
-	import Sumber, { type Meta } from './Sumber.svelte';
 
 	let {
 		isi,
-		meta,
 		sorot = $bindable()
-	}: { isi: IsiLiga; meta: Meta; sorot: number | null } = $props();
+	}: { isi: IsiLiga; sorot: number | null } = $props();
 
 	const MODE: [Mode, string][] = [
 		['uang', 'Pemain dan uang'],
@@ -133,8 +131,11 @@
 		cerita = i === 3 ? inggris : null;
 	}
 
+	// Tinggi judul, tombol, legenda, dan sumber di panel menempel; null sampai diukur.
+	let lain: number | null = null;
+
 	function gambar() {
-		const sisa = sempit() ? innerHeight * PORSI_SEMPIT : innerHeight - 340;
+		const sisa = sempit() ? innerHeight * PORSI_SEMPIT : lain === null ? innerHeight - 340 : sisaLayar(lain);
 		grafik = buatKuadran(wadah, isi.liga, pilih, sisa, isi.urut.komunitas);
 	}
 
@@ -146,9 +147,15 @@
 			keAlamat(bagian);
 		});
 		const lepas = ikutiLayar(gambar);
+		// Gambar ulang bila panel berubah tinggi (huruf termuat, judul melipat); di mode tombol tidak perlu.
+		const lepasPanel = ikutiPanel(wadah, (l) => {
+			lain = l;
+			if (grafik && !sempit()) gambar();
+		});
 		return () => {
 			berhenti();
 			lepas();
+			lepasPanel();
 		};
 	});
 	$effect(() => grafik?.susun(mode, catatan));
@@ -205,11 +212,10 @@
 			{/if}
 		</div>
 		<LegendaKonf label="Konfederasi" />
-		<Sumber {meta}>
-			Pemain dan uang antarliga musim 2025/26. Uang hanya dari transfer yang biayanya tercatat; {cacah(
-				tanpaBiaya
-			)}% transfer antarliga tidak berbayar atau biayanya tidak diketahui.
-		</Sumber>
+		<footer>
+			Uang hanya dari transfer yang biayanya tercatat; {cacah(tanpaBiaya)}% transfer antarliga tidak
+			berbayar atau biayanya tidak diketahui.
+		</footer>
 	</Cerita>
 
 	<details>

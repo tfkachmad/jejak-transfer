@@ -1,27 +1,25 @@
 <script lang="ts">
-	// Apakah klub perantara sama dengan klub kaya? Diagram pencar dan tabel sepuluh teratas.
+	// Apakah klub perantara sama dengan klub kaya? Diagram pencar.
 	import { teksAlt } from '#lib/alt.ts';
 	import { onMount, untrack } from 'svelte';
-	import { PORSI_SEMPIT, sempit } from '#lib/cerita/layar.ts';
+	import { ikutiPanel, PORSI_SEMPIT, sempit, sisaLayar } from '#lib/cerita/layar.ts';
 	import Cerita from '#lib/cerita/Cerita.svelte';
-	import { deret, ringkas, uang } from '#lib/format.ts';
+	import { deret, uang } from '#lib/format.ts';
 	import { cariNama, namaKlub, polos } from '#lib/hierarki/data.ts';
 	import { susunHubungan, susunKlub, type DataJaringan, type TataLetak } from '#lib/jaringan/data.ts';
 	import { ikutiLayar, ikutiLebar, keAlamat, tutupKeterangan } from '#lib/liga/alat.ts';
-	import Sumber, { type Meta } from '#lib/liga/Sumber.svelte';
 	import '#lib/liga/grafik.css';
+	import { ABU, LATAR, TINTA } from '#lib/warna.ts';
 	import { susunPerantara } from './data.ts';
 	import { buatPencar } from './gambar.ts';
 
 	let {
 		jaringan,
 		liga,
-		meta,
 		tata
 	}: {
 		jaringan: DataJaringan;
 		liga: { id: string; negara: string }[];
-		meta: Meta;
 		/** Letak klub di grafik jaringan, untuk langkah pertama yang menjembatani dua bab. */
 		tata?: TataLetak;
 	} = $props();
@@ -112,8 +110,11 @@
 		dipilih = hasil?.i ?? null;
 	}
 
+	// Tinggi judul, tombol, legenda, dan sumber di panel menempel; null sampai diukur.
+	let lain: number | null = null;
+
 	function gambar() {
-		const sisa = sempit() ? innerHeight * PORSI_SEMPIT : innerHeight - 250;
+		const sisa = sempit() ? innerHeight * PORSI_SEMPIT : lain === null ? innerHeight - 250 : sisaLayar(lain);
 		grafik = buatPencar(wadah, klub, isi, rincian, sisa, jembatan);
 		grafik.bentuk(bentuk, false);
 	}
@@ -128,9 +129,15 @@
 			klub.map((k) => k.pendek).join('')
 		);
 		const lepas = ikutiLayar(gambar);
+		// Gambar ulang bila panel berubah tinggi (huruf termuat, judul melipat); di mode tombol tidak perlu.
+		const lepasPanel = ikutiPanel(wadah, (l) => {
+			lain = l;
+			if (grafik && !sempit()) gambar();
+		});
 		return () => {
 			berhenti();
 			lepas();
+			lepasPanel();
 		};
 	});
 	$effect(() => grafik?.sorot(saring, dipilih, kelompok, catatan));
@@ -191,56 +198,27 @@
 			aria-label={teksAlt(
 				`Diagram pencar ${klub.length} klub: sumbu datar nilai skuad, sumbu tegak betweenness di jaringan transfer 2025/26`,
 				isi.judul,
-				'Angka sepuluh klub teratas ada di tabel di bawah grafik.'
+				'Angka tiap klub bisa dilihat lewat kotak pencarian.'
 			)}
 		></div>
 		<p class="legenda">
 			<span>
 				<svg width="12" height="12" aria-hidden="true"
-					><circle cx="6" cy="6" r="5.5" fill="#10231a" /></svg
+					><circle cx="6" cy="6" r="5.5" fill={TINTA} /></svg
 				>10 perantara teratas
 			</span>
 			<span>
 				<svg width="12" height="12" aria-hidden="true"
-					><rect x="1.5" y="1.5" width="9" height="9" fill="#f7f6ee" stroke="#10231a" stroke-width="1.75" /></svg
+					><rect x="1.5" y="1.5" width="9" height="9" fill={LATAR} stroke={TINTA} stroke-width="1.75" /></svg
 				>10 klub termahal
 			</span>
 			<span>
 				<svg width="12" height="12" aria-hidden="true"
-					><circle cx="6" cy="6" r="3.5" fill="#7f8a80" /></svg
+					><circle cx="6" cy="6" r="3.5" fill={ABU} /></svg
 				>klub lain
 			</span>
 		</p>
-		<Sumber {meta}>
-			Betweenness dihitung pada jaringan transfer {klub.length} klub musim 2025/26.
-		</Sumber>
 	</Cerita>
-
-	<div class="gulir">
-		<table>
-			<caption>Sepuluh perantara teratas dari semua {klub.length} klub</caption>
-			<thead>
-				<tr>
-					<th scope="col">Klub</th>
-					<th scope="col">Negara</th>
-					<th scope="col">Betweenness</th>
-					<th scope="col">Nilai skuad</th>
-					<th scope="col">Urutan nilai</th>
-				</tr>
-			</thead>
-			<tbody>
-				{#each isi.urutB.slice(0, 10) as i (i)}
-					<tr>
-						<th scope="row">{klub[i].pendek}</th>
-						<td>{klub[i].negara}</td>
-						<td>{des(klub[i].betweenness, 3)}</td>
-						<td>{ringkas(klub[i].nilai)}</td>
-						<td>ke-{isi.urutV.indexOf(i) + 1}</td>
-					</tr>
-				{/each}
-			</tbody>
-		</table>
-	</div>
 </section>
 
 <style>

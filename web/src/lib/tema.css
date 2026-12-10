@@ -9,6 +9,8 @@
 	--fokus: #11693d;
 	--hover: #e9e8dc;
 	--huruf: 'Archivo Variable', system-ui, sans-serif;
+	/* Lebar kolom kotak langkah (270 px) ditambah jaraknya ke grafik (28 px) di Cerita.svelte. */
+	--indent-grafik: 298px;
 }
 
 * {

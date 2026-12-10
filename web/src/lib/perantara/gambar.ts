@@ -1,4 +1,5 @@
 // Diagram pencar nilai skuad lawan betweenness semua klub.
+import { ABU, GARIS, LATAR, TINTA } from '#lib/warna.ts';
 import * as d3 from 'd3';
 import type { Hubungan, Klub } from '#lib/jaringan/data.ts';
 import {
@@ -51,7 +52,7 @@ export function buatPencar(
 	const jy = (i: number) => m.a + tl(i)[1] * (h - m.a - m.b);
 	const garis = svg
 		.append('g')
-		.attr('stroke', '#10231a')
+		.attr('stroke', TINTA)
 		.attr('stroke-opacity', 0.07)
 		.attr('opacity', 0)
 		.attr('pointer-events', 'none');
@@ -108,10 +109,10 @@ export function buatPencar(
 	// sudah berarti komunitas di grafik jaringan, jadi di sini tidak dipakai.
 	const rupa = (i: number): [isi: string, garis: string, bentuk: d3.SymbolType, r: number] =>
 		teratas.has(i)
-			? ['#10231a', 'none', d3.symbolCircle, 6.5]
+			? [TINTA, 'none', d3.symbolCircle, 6.5]
 			: termahal.has(i)
-				? ['#f7f6ee', '#10231a', d3.symbolSquare, 6]
-				: ['#7f8a80', 'none', d3.symbolCircle, 3.5];
+				? [LATAR, TINTA, d3.symbolSquare, 6]
+				: [ABU, 'none', d3.symbolCircle, 3.5];
 	const penting = (i: number) => teratas.has(i) || termahal.has(i);
 	const titik = svg
 		.append('g')
@@ -130,7 +131,7 @@ export function buatPencar(
 	const penunjuk = svg
 		.append('path')
 		.attr('fill', 'none')
-		.attr('stroke', '#848e85')
+		.attr('stroke', GARIS)
 		.attr('pointer-events', 'none');
 	const nama = svg.append('g').attr('class', 'label-titik').attr('pointer-events', 'none');
 	const lapisCatatan = svg.append('g');
@@ -138,7 +139,7 @@ export function buatPencar(
 		.append('circle')
 		.attr('r', 10)
 		.attr('fill', 'none')
-		.attr('stroke', '#10231a')
+		.attr('stroke', TINTA)
 		.attr('stroke-width', 2.5)
 		.attr('pointer-events', 'none');
 

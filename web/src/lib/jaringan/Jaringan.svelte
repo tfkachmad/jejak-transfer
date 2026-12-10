@@ -3,12 +3,13 @@
 	import { teksAlt } from '#lib/alt.ts';
 	import * as d3 from 'd3';
 	import { onMount, tick, untrack } from 'svelte';
-	import { PORSI_SEMPIT, sempit, TINGGI_MIN_SEMPIT } from '#lib/cerita/layar.ts';
+	import { ikutiPanel, PORSI_SEMPIT, sempit, sisaLayar, TINGGI_MIN_SEMPIT } from '#lib/cerita/layar.ts';
 	import { goto } from '$app/navigation';
 	import Cerita from '#lib/cerita/Cerita.svelte';
+	import { HURUF } from '#lib/warna.ts';
 	import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
 	import { ikutiLayar } from '#lib/liga/alat.ts';
-	import { cacah, ringkas, tanggal, uang } from '#lib/format.ts';
+	import { cacah, uang } from '#lib/format.ts';
 	import { cariNama, namaKlub, polos } from '#lib/hierarki/data.ts';
 	import {
 		BAWAAN,
@@ -26,7 +27,6 @@
 		type Warna
 	} from './data.ts';
 	import {
-		HURUF,
 		LAIN,
 		lukis,
 		PITA_SALDO,
@@ -35,17 +35,14 @@
 		type Titik
 	} from './gambar.ts';
 
-	type Meta = { sumber: string; tautan: string; lisensi: string; data_sampai: string };
 	let {
 		jaringan,
 		liga,
-		tata,
-		meta
+		tata
 	}: {
 		jaringan: DataJaringan;
 		liga: { id: string; negara: string }[];
 		tata: TataLetak;
-		meta: Meta;
 	} = $props();
 
 	const klub = untrack(() => susunKlub(jaringan, liga));
@@ -93,11 +90,6 @@
 		saldo: 'Warna menandai saldo pemain: klub yang lebih banyak merekrut dibedakan dari yang lebih banyak melepas.',
 		komunitas: 'Warna menandai komunitas Louvain, kelompok klub yang lebih sering bertransfer satu sama lain.'
 	};
-	const desimal = (v: number, d: number) =>
-		v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
-	const angkaUkuran = (k: Klub, u: Exclude<Ukuran, 'seragam'>) =>
-		u === 'mitra' ? cacah(k.mitra) : desimal(k[u], u === 'betweenness' ? 3 : 4);
-
 	let tampilan = $state<Tampilan>('semua');
 	let ukuran = $state<Ukuran>('seragam');
 	let warna = $state<Warna>('seragam');
@@ -140,8 +132,6 @@
 			mitraTampak: pilih === null ? 0 : tampak.filter(([a, b]) => a === pilih || b === pilih).length
 		})
 	);
-	const kolom = $derived(ukuran === 'seragam' ? 'betweenness' : ukuran);
-	const teratas = $derived([...anggota].sort((a, b) => b[kolom] - a[kolom]).slice(0, 10));
 
 	// --- Cerita bergulir -------------------------------------------------------
 	type Langkah = {
@@ -258,6 +248,8 @@
 	let kartu = $state<HTMLDivElement>();
 	let ctx: CanvasRenderingContext2D | null = null;
 	let tinggi = 0;
+	// Tinggi judul, tombol, legenda, dan sumber di panel menempel; null sampai diukur.
+	let lain: number | null = null;
 	let posisi: (Titik | null)[] = [];
 	let jari: number[] = [];
 	let hadir: number[] = [];
@@ -435,8 +427,8 @@
 		pilihTampilan('semua');
 		// Judul di atas grafik ikut berubah tinggi, jadi gulir setelah DOM selesai diperbarui.
 		await tick();
-		// Seperti memilih dari tabel: klub dipilih lalu grafiknya digulir ke layar (di ponsel grafik di atas kotak cari).
-		dariTabel(i);
+		// Klub dipilih lalu grafiknya digulir ke layar (di ponsel grafik di atas kotak cari).
+		pilihDanGulir(i);
 		// Tombol ini hilang setelah ditekan, jadi fokus keyboard dipindah ke kotak cari.
 		kotakCari.focus({ preventScroll: true });
 	}
@@ -485,7 +477,7 @@
 		tempatkanKartu();
 	}
 
-	function dariTabel(i: number) {
+	function pilihDanGulir(i: number) {
 		pilihKlub(i);
 		gulirTanpaCerita(bidang, {
 			behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -516,8 +508,8 @@
 		tinggi =
 			sempit()
 				? Math.max(TINGGI_MIN_SEMPIT, Math.min(500, innerHeight * PORSI_SEMPIT))
-				: // Di bawah 1100 piksel tombolnya melipat menjadi lebih banyak baris.
-					Math.max(280, Math.min(660, innerHeight - (innerWidth < 1100 ? 420 : 365)));
+				: // Sebelum diukur: di bawah 1100 piksel tombolnya melipat menjadi lebih banyak baris.
+					Math.max(280, Math.min(660, lain === null ? innerHeight - (innerWidth < 1100 ? 420 : 365) : sisaLayar(lain)));
 		const rasio = devicePixelRatio || 1;
 		kanvas.width = lebar * rasio;
 		kanvas.height = tinggi * rasio;
@@ -539,12 +531,23 @@
 			susunUlang();
 		});
 		pengamat.observe(bidang);
+		// Ukuran pertama hanya mengatur tinggi; gambar pertama menunggu huruf dimuat.
+		const lepasPanel = ikutiPanel(bidang, (l) => {
+			const awal = lain === null;
+			lain = l;
+			// Di mode tombol tinggi grafik tidak bergantung pada panel; teks langkah yang berganti
+			// tidak perlu menggambar ulang.
+			if (sempit()) return;
+			ukurBidang();
+			if (!awal) susunUlang();
+		});
 		const lepas = ikutiLayar(() => {
 			ukurBidang();
 			susunUlang();
 		});
 		return () => {
 			lepas();
+			lepasPanel();
 			pengamat.disconnect();
 			jam?.stop();
 		};
@@ -649,7 +652,7 @@
 		</div>
 
 		<div class="bidang" bind:this={bidang}>
-			<!-- Memilih klub dengan keyboard lewat kotak pencarian atau tabel di bawah. -->
+			<!-- Memilih klub dengan keyboard lewat kotak pencarian. -->
 			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_interactive_element_to_noninteractive_role -->
 			<canvas
 				bind:this={kanvas}
@@ -658,7 +661,7 @@
 				aria-label={teksAlt(
 					`Grafik node-link jaringan transfer musim 2025/26, ${tampilan === 'semua' ? `semua ${anggota.length} klub` : `${anggota.length} klub di ${tampilan === 'lima' ? 'lima liga top' : 'tujuh liga'}`}: lingkaran adalah klub, garis adalah transfer antara dua klub`,
 					judul,
-					`${ARTI[ukuran]} ${ARTI_WARNA[warna]} Angka tiap klub ada di tabel di bawah grafik dan lewat kotak pencarian.`
+					`${ARTI[ukuran]} ${ARTI_WARNA[warna]} Angka tiap klub bisa dilihat lewat kotak pencarian.`
 				)}
 				onpointermove={gerakKursor}
 				onpointerleave={keluarKursor}
@@ -709,47 +712,8 @@
 			</p>
 		</div>
 
-		<footer>
-			Sumber: <a href={meta.tautan} rel="external">{meta.sumber}</a>, {meta.lisensi}, data sampai {tanggal(
-				meta.data_sampai
-			)}. Transfer musim 2025/26 antarklub divisi utama di 32 liga, tanpa kepulangan pinjaman.
-		</footer>
 	</Cerita>
 
-	<table>
-		<caption>
-			Sepuluh klub teratas menurut {kolom === 'betweenness'
-				? 'betweenness (perantara)'
-				: kolom === 'mitra'
-					? 'jumlah mitra'
-					: 'PageRank'},
-			{tampilan === 'semua'
-				? `dari semua ${anggota.length} klub`
-				: `di ${tampilan === 'lima' ? 'lima liga top' : 'tujuh liga'} (${anggota.length} klub yang sedang digambar)`}
-		</caption>
-		<thead>
-			<tr>
-				<th scope="col">Klub</th>
-				<th scope="col" class="tambahan">Negara</th>
-				<th scope="col">{UKURAN.find(([u]) => u === kolom)![1]}</th>
-				<th scope="col">Masuk</th>
-				<th scope="col">Keluar</th>
-				<th scope="col">Nilai skuad</th>
-			</tr>
-		</thead>
-		<tbody>
-			{#each teratas as k (k.id)}
-				<tr class:dipilih={k.i === pilih}>
-					<th scope="row"><button type="button" onclick={() => dariTabel(k.i)}>{k.pendek}</button></th>
-					<td class="tambahan">{k.negara}</td>
-					<td>{angkaUkuran(k, kolom)}</td>
-					<td>{k.masuk}</td>
-					<td>{k.keluar}</td>
-					<td>{ringkas(k.nilai)}</td>
-				</tr>
-			{/each}
-		</tbody>
-	</table>
 
 	<h3>Cara gumpalan diurai</h3>
 	<p class="teks">
@@ -929,48 +893,6 @@
 		border-radius: 5px;
 	}
 
-	table {
-		width: 100%;
-		border-collapse: collapse;
-		font-size: 14px;
-		font-variant-numeric: tabular-nums;
-	}
-
-	caption {
-		margin-top: 30px;
-		text-align: left;
-		font-size: 1.05rem;
-		font-weight: 800;
-	}
-
-	th,
-	td {
-		padding: 6px 10px 6px 0;
-		border-bottom: 1px solid var(--garis);
-		text-align: left;
-	}
-
-	thead th {
-		border-bottom-color: var(--tinta);
-		font-size: 13px;
-	}
-
-	th button {
-		padding: 5px 0;
-		border: 0;
-		background: none;
-		color: var(--tinta);
-		font: 600 14px var(--huruf);
-		text-align: left;
-		text-decoration: underline;
-		text-underline-offset: 3px;
-		cursor: pointer;
-	}
-
-	tr.dipilih {
-		background: var(--hover);
-	}
-
 	.legenda p:not(.baris) {
 		max-width: 68ch;
 		font-size: 13px;
@@ -981,17 +903,10 @@
 		text-wrap: pretty;
 	}
 
-	footer {
-		margin-top: 8px;
-		color: var(--tinta2);
-		font-size: 13px;
-	}
-
-	@media (max-width: 899px) {
-		/* Di mode tombol penjelasan legenda disembunyikan; teks langkah sudah menjelaskannya. */
-		:global(.cerita.tombol) .legenda p:not(.baris) {
-			display: none;
-		}
+	/* Di mode tombol (layar sempit atau pendek) penjelasan legenda disembunyikan; teks langkah sudah
+	   menjelaskannya. Kelas .tombol sudah mencakup ponsel mendatar, jadi tidak perlu kueri lebar. */
+	:global(.cerita.tombol) .legenda p:not(.baris) {
+		display: none;
 	}
 
 	@media (max-width: 600px) {
@@ -1011,27 +926,12 @@
 		.kartu dl {
 			grid-template-columns: 1fr auto;
 		}
-
-		.tambahan {
-			display: none;
-		}
 	}
 
 	@media (max-width: 360px) {
 		/* Empat pilihan ukuran tetap sebaris. */
 		.grup :global(.pil button) {
 			padding: 7px 7px;
-		}
-
-		/* Lima kolom tabel tetap muat di layar 320 piksel. */
-		table,
-		th button {
-			font-size: 13px;
-		}
-
-		th,
-		td {
-			padding-right: 6px;
 		}
 	}
 </style>

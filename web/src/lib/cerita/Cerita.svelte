@@ -192,6 +192,12 @@
 		min-height: 70vh;
 	}
 
+	/* Panel mengisi hampir setinggi layar, jadi langkah terakhir diberi ruang setinggi layar penuh:
+	   saat teksnya di tengah layar, akhir bab belum mendorong judul grafik keluar dari atas layar. */
+	.cerita li:last-child {
+		min-height: 100vh;
+	}
+
 	.cerita li > div {
 		width: 100%;
 		padding: 16px 18px;

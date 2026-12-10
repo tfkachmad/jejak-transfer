@@ -1,7 +1,7 @@
 <script lang="ts">
-	// Grafik hierarki yang bisa dijelajahi: liga dulu, lalu klub, lalu lini pemain satu klub,
+	// Grafik hierarki yang bisa dijelajahi: liga dulu, lalu klub di dalam satu liga,
 	// dalam empat bentuk yang saling berubah.
-	import { PORSI_SEMPIT, sempit, TINGGI_MIN_SEMPIT } from '#lib/cerita/layar.ts';
+	import { ikutiPanel, PORSI_SEMPIT, sempit, TINGGI_MIN_SEMPIT } from '#lib/cerita/layar.ts';
 	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { teksAlt } from '#lib/alt.ts';
@@ -10,10 +10,12 @@
 	import {
 		buatJelajah,
 		cariDiModel,
+		jalurKe,
 		susunModel,
 		temuan as temuanDi,
 		type Buka,
 		type Jelajah,
+		type Liga,
 		type Tunjuk,
 		type Ukur
 	} from './jelajah.ts';
@@ -25,6 +27,7 @@
 		cari = $bindable(''),
 		temuan = $bindable(null),
 		ulang = 0,
+		buka = null,
 		sisa = 300,
 		paling = 440,
 		judul = ''
@@ -36,9 +39,11 @@
 		temuan?: { judul: string; sub: string } | null;
 		/** Naik setiap langkah cerita berganti: grafik kembali ke tampilan semua liga. */
 		ulang?: number;
+		/** Liga (nama negara) yang dibuka langkah cerita; null untuk tampilan semua liga. */
+		buka?: string | null;
 		/** Judul temuan yang tampil di atas grafik, untuk teks alternatif. */
 		judul?: string;
-		/** Tinggi layar yang dipakai judul dan tombol, dan tinggi grafik terkecil. */
+		/** Perkiraan awal tinggi judul dan tombol (lalu diukur), dan tinggi grafik terkecil. */
 		sisa?: number;
 		paling?: number;
 	} = $props();
@@ -52,12 +57,15 @@
 
 	let W = $state(0);
 	let tinggiJendela = $state(0);
+	// Tinggi judul, tombol, dan keterangan di panel menempel; diukur setelah tampil.
+	let lain = $state(untrack(() => sisa));
+	let bidang: HTMLDivElement;
 	// Di layar sempit grafik mengambil separuh layar, sisanya untuk tombol dan teks langkah.
 	const H = $derived(
 		W
 			? sempit()
 				? Math.max(TINGGI_MIN_SEMPIT, Math.min(720, W * 1.1, tinggiJendela * PORSI_SEMPIT))
-				: Math.max(paling, Math.min(720, tinggiJendela - sisa, W * 1.1))
+				: Math.max(paling, Math.min(720, tinggiJendela - lain - 8, W * 1.1))
 			: paling
 	);
 	let siap = $state(false); // huruf sudah termuat, lebar label bisa diukur
@@ -65,6 +73,14 @@
 	// Mentah (bukan proksi): mesin gambar membandingkan simpul menurut identitasnya.
 	let jalur = $state.raw<Buka[]>([]);
 	let tetangga = $state.raw<ReturnType<Jelajah['tetangga']>>(null);
+	// Liga yang dibuka langkah cerita, beserta bentuknya: selama tampilan itu yang tampak, judul langkah
+	// tetap dipakai, bukan temuan liganya.
+	let langkahBuka = $state.raw<{ bentuk: Tampilan; liga: Liga } | null>(null);
+	$effect(() => {
+		const akhir = jalur.at(-1);
+		const dariLangkah = !!langkahBuka && akhir === langkahBuka.liga && view === langkahBuka.bentuk && ukur === 'nilai';
+		temuan = dariLangkah ? null : temuanDi(model, akhir, ukur);
+	});
 	let diperbesar = $state(false);
 	let tunjuk = $state.raw<Tunjuk>(null);
 	let lebarTip = $state(0);
@@ -90,8 +106,10 @@
 
 	onMount(() => {
 		bacaAlamat();
+		const lepas = ikutiPanel(bidang, (l) => (lain = l));
 		const semuaNama = model.klub.map((k) => k.nama).join(' ');
 		document.fonts.load("700 12px 'Archivo Variable'", semuaNama).finally(() => (siap = true));
+		return lepas;
 	});
 
 	// Mesin gambar dibuat sekali, setelah huruf termuat dan lebar bidang diketahui.
@@ -102,13 +120,16 @@
 				ubah: (j) => {
 					jalur = [...j];
 					tetangga = jelajah?.tetangga() ?? null;
-					temuan = temuanDi(model, j.at(-1), ukur);
 				},
 				tunjuk: (t) => (tunjuk = t),
 				skala: (k) => (diperbesar = k > 1.01)
 			});
 			// Bentuk dan ukuran yang dipilih selagi huruf dimuat ikut dipakai di gambar pertama.
 			jelajah.mulai(view, ukur, W, H, sempit());
+			// Langkah cerita yang dibuka dari alamat sudah memilih liganya sebelum grafik dibuat.
+			const ligaAwal = buka ? model.liga.find((l) => l.nama === buka) : null;
+			langkahBuka = ligaAwal ? { bentuk: view, liga: ligaAwal } : null;
+			if (ligaAwal) jelajah.langkahKe(view, jalurKe(ligaAwal));
 			jelajah.sorot(terpilih);
 		});
 	});
@@ -125,7 +146,10 @@
 		ulangTerakhir = u;
 		untrack(() => {
 			ukur = 'nilai';
-			jelajah?.langkah(view);
+			const liga = buka ? model.liga.find((l) => l.nama === buka) : null;
+			langkahBuka = liga ? { bentuk: view, liga } : null;
+			if (liga) jelajah?.langkahKe(view, jalurKe(liga));
+			else jelajah?.langkah(view);
 		});
 	});
 	$effect(() => {
@@ -223,7 +247,7 @@
 			{/if}
 		</nav>
 		{#if tetangga}
-			<nav class="tetangga" aria-label="Liga atau klub sebelah">
+			<nav class="tetangga" aria-label="Liga sebelah">
 				{#if tetangga.sebelum}
 					<button type="button" onclick={() => jelajah?.geser(-1)}>Sebelumnya: {tetangga.sebelum.nama}</button>
 				{/if}
@@ -239,7 +263,7 @@
 		</div>
 	</div>
 
-	<div class="bidang" bind:clientWidth={W} style:height="{H}px">
+	<div class="bidang" bind:this={bidang} bind:clientWidth={W} style:height="{H}px">
 		<!-- Klik di bidang kosong menutup tooltip; dengan keyboard memakai tombol Escape. -->
 		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 		<svg
@@ -415,7 +439,7 @@
 		cursor: pointer;
 	}
 
-	svg :global(g.buka:focus-visible) {
+	svg :global(g.butir:focus-visible) {
 		outline: none;
 	}
 
@@ -431,7 +455,7 @@
 	}
 
 	svg :global(g.buka:hover .tepi),
-	svg :global(g.buka:focus-visible .tepi),
+	svg :global(g.butir:focus-visible .tepi),
 	svg :global(g.nyala .tepi) {
 		opacity: 1;
 	}

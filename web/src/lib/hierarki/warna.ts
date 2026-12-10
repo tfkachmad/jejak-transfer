@@ -1,8 +1,7 @@
 // Satu warna per konfederasi (palet Lapangan) dan pilihan warna teks di atasnya.
+import { TINTA } from '#lib/warna.ts';
 import * as d3 from 'd3';
 import type { Konfederasi } from './data.ts';
-
-const TINTA = '#10231a';
 
 /** Warna muda, penuh, dan tua tiap konfederasi. */
 export const ROMBONGAN: Record<Konfederasi, [muda: string, penuh: string, tua: string]> = {

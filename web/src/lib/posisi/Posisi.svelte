@@ -5,7 +5,7 @@
 	import { fade } from 'svelte/transition';
 	import Cerita from '#lib/cerita/Cerita.svelte';
 	import { gulirTanpaCerita } from '#lib/cerita/gulir.ts';
-	import { deret, persen, ringkas, tanggal, uang } from '#lib/format.ts';
+	import { deret, persen, ringkas, uang } from '#lib/format.ts';
 	import { cariKlub, type Pohon } from '#lib/hierarki/data.ts';
 	import {
 		disorot,
@@ -186,7 +186,7 @@
 	<p class="skala" aria-live="polite">
 		<i style:background={pita(ukuran)} aria-hidden="true"></i>
 		{#if ukuran === 'porsi'}
-			Porsi nilai pasar di dalam satu baris. Merah di bawah rata-rata 32 liga, biru di atasnya.
+			Porsi nilai pasar di dalam satu baris. Ungu di bawah rata-rata 32 liga, hijau di atasnya.
 			Rata-rata: {KEPALA.map((p, i) => `${p.toLowerCase()} ${persen(data.rata[i])}`).join(', ')}.
 		{:else}
 			Makin hijau tua, makin dekat ke nilai tertinggi di kolomnya (skala akar).
@@ -249,11 +249,6 @@
 		{/if}
 	</p>
 
-	<footer>
-		Sumber: <a href={meta.tautan} rel="external">{meta.sumber}</a>, {meta.lisensi}, data sampai {tanggal(
-			meta.data_sampai
-		)}. Pemain tanpa data posisi tidak ditampilkan.
-	</footer>
 	</Cerita>
 </section>
 
@@ -479,13 +474,8 @@
 		font-size: 13px;
 	}
 
-	footer {
-		margin-top: 14px;
-		color: var(--tinta2);
-		font-size: 13px;
-	}
 
-	@media (max-width: 900px) {
+	@media (max-width: 899px) {
 		col.nama {
 			width: 150px;
 		}
