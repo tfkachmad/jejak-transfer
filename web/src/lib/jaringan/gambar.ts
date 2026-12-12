@@ -1,5 +1,5 @@
 // Melukis node-link ke kanvas. Semua warna jaringan diatur di file ini.
-import { ABU, HURUF, LATAR, TINTA, TINTA2 } from '#lib/warna.ts';
+import { ABU, EMAS, HURUF, LATAR, TINTA, TINTA2 } from '#lib/warna.ts';
 import { ROMBONGAN } from '#lib/hierarki/warna.ts';
 import * as d3 from 'd3';
 import type { Hubungan, Klub, Warna } from './data.ts';
@@ -16,7 +16,7 @@ export const RUPA_KOMUNITAS: Rupa[] = [
 ];
 export const LAIN: Rupa = { warna: ABU, bentuk: d3.symbolDiamond };
 /** Klub jembatan (Portugal dan Belanda yang berbelanja di pasar lima liga top): emas dengan tepi tinta. */
-export const EMAS = '#f2a900';
+export { EMAS };
 const BIRU_BRASIL = '#2290c8';
 
 /** Warna benua, sama dengan bab liga: Eropa hijau, Amerika oranye, Asia ungu. */

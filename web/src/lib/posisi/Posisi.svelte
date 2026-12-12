@@ -577,5 +577,14 @@
 		.angka {
 			font-size: 12px;
 		}
+
+		/* Di cerita bertombol, aturan ponsel di atas lebih kuat, jadi ukurannya diulang untuk layar 320. */
+		:global(.tombol) .angka {
+			font-size: 12.5px;
+		}
+
+		:global(.tombol) thead th {
+			font-size: 11px;
+		}
 	}
 </style>

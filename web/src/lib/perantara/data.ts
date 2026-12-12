@@ -37,8 +37,8 @@ export function susunPerantara(klub: Klub[]) {
 		teratas,
 		termahal,
 		judul: keduanya
-			? `Hanya ${keduanya} dari 10 klub perantara teratas yang juga masuk 10 klub termahal`
-			: 'Tidak satu pun dari 10 klub perantara teratas masuk 10 klub termahal',
+			? `Hanya ${keduanya} perantara teratas masuk 10 termahal`
+			: 'Perantara teratas tak masuk 10 termahal',
 		korelasi: spearman(
 			klub.map((k) => k.betweenness),
 			klub.map((k) => k.nilai)

@@ -11,6 +11,8 @@
 	/* Emas papan skor: angka penting di kartu langkah dan bingkai sel yang dibicarakan. */
 	--emas: #e3a90f;
 	--emas-muda: #f3d27a;
+	/* Sama dengan EMAS di warna.ts: sorotan judul pembuka. */
+	--emas-sorot: #f2a900;
 	--huruf: 'Archivo Variable', system-ui, sans-serif;
 }
 
