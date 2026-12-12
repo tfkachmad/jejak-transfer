@@ -2,9 +2,16 @@
 	// Jawaban pertanyaan pembuka, satu per bab, dengan angka yang dihitung dari data yang sama.
 	import * as d3 from 'd3';
 	import { untrack } from 'svelte';
-	import { cacah, persen, tanggal } from '#lib/format.ts';
+	import { cacah, deret, persen, tanggal } from '#lib/format.ts';
 	import { klubSeparuh, susun, type Pohon } from '#lib/hierarki/data.ts';
-	import { LIMA, susunKlub, type DataJaringan } from '#lib/jaringan/data.ts';
+	import {
+		klubJembatan,
+		komunitasUtama,
+		LIMA,
+		ringkasBrasil,
+		susunKlub,
+		type DataJaringan
+	} from '#lib/jaringan/data.ts';
 	import { juta, susunLiga, type DataBiaya, type DataLiga } from '#lib/liga/data.ts';
 	import type { Meta } from '#lib/KakiHalaman.svelte';
 	import { susunPerantara } from '#lib/perantara/data.ts';
@@ -42,6 +49,10 @@
 		const terbanyak = d3.max(d3.rollup(lima, (v) => v.length, (k) => k.komunitas).values())!;
 
 		const klub = susunKlub(jaringan, antarliga.liga);
+		const jembatan = klubJembatan(klub, komunitasUtama(klub, jaringan.komunitas)[0].nomor).map(
+			(id) => klub.find((k) => k.id === id)!.pendek
+		);
+		const brasil = ringkasBrasil(klub, jaringan.edge);
 		const perantara = susunPerantara(klub);
 		const [satu, dua, tiga] = perantara.urutB.slice(0, 3).map((i) => klub[i].pendek);
 		const mahal = perantara.urutV[0];
@@ -66,8 +77,8 @@
 				`${satu}, ${dua}, dan ${tiga}, serta ${lens} dan ${lille} di lima liga top, berada di jalur antara banyak klub. Transfer mereka menyentuh banyak pasar sekaligus. Klub termahal jarang berada di posisi itu.`
 			],
 			[
-				'Portugal dan Belanda layak dibaca sebagai pintu.',
-				'Sporting, Benfica, PSV, dan Ajax satu pasar dengan lima liga top, sedangkan Porto dan Braga sekelompok dengan klub Brasil. Untuk mengikuti jalur pemain Brasil ke Eropa, mulailah dari Porto dan Braga.'
+				'Portugal dan Belanda layak dibaca sebagai pintu, tetapi hanya sedikit klubnya yang menjadi jembatan.',
+				`${deret(jembatan)} berbelanja di pasar yang sama dengan lima liga top, sedangkan klub Portugal dan Belanda lainnya membentuk pasar sendiri. Untuk mengikuti pemain yang masuk ke Portugal, lihat ke klub mana pemain Brasil pergi: ${brasil.pemain} pemain Brasil pindah ke klub Portugal, tetapi hanya ${brasil.keTiga} ke ${deret(brasil.tiga)}.`
 			],
 			[
 				'Turki dan Arab Saudi menjadi tujuan dengan pola berbeda.',

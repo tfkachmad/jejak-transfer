@@ -127,6 +127,8 @@
 			for (const u of [f[0], f[1]]) busur.set(u, (busur.get(u) ?? 0) + f[2]);
 		const terpanjang = d3.greatest(busur, ([, v]) => v)![0];
 		const dariInggris = keTurkiArus.some((f) => f[0] === inggris);
+		// Tujuan kedua terbesar asal rute kedua, untuk menunjukkan seberapa menonjol tujuan pertamanya.
+		const tujuanLain = d3.max(isi.arus.filter((f) => f[0] === b[0] && f[1] !== b[1]), (f) => f[2]) ?? 0;
 		return [
 			{
 				nama: 'Terlalu banyak rute untuk diikuti sekaligus',
@@ -138,7 +140,7 @@
 			},
 			{
 				nama: `Rute paling ramai: ${negara(a[0])} ke ${negara(a[1])}, ${a[2]} pemain`,
-				isi: `Kiri melepas, kanan merekrut. Sesudahnya ${negara(b[0])} ke ${negara(b[1])} (${b[2]} pemain).${isi.liga[a[1]].saldo < 0 ? ` ${negara(a[1])} menerima pemain ${negara(a[0])} paling banyak, padahal ${negara(a[1])} sendiri lebih banyak melepas daripada merekrut.` : ''}`
+				isi: `Kiri melepas, kanan merekrut. Sesudahnya ${negara(b[0])} ke ${negara(b[1])} (${b[2]} pemain)${tujuanLain > 0 && b[2] >= 2 * tujuanLain ? `, jauh di atas tujuan ${negara(b[0])} lainnya (paling banyak ${tujuanLain})` : ''}.${isi.liga[a[1]].saldo < 0 ? ` ${negara(a[1])} menerima pemain ${negara(a[0])} paling banyak, padahal ${negara(a[1])} sendiri lebih banyak melepas daripada merekrut.` : ''}`
 			},
 			{
 				nama: 'Turki menjadi muara',
