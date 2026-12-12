@@ -98,6 +98,8 @@ async function buka(kueri) {
 	await kirim('Page.navigate', { url: `${ALAMAT}/${kueri}` });
 	// Data, huruf, dan animasi perpindahan butuh waktu.
 	await jeda(3500);
+	// Tombol kembali ke atas ikut tampil di tangkapan layar, padahal bukan bagian grafik.
+	await nilai("document.head.insertAdjacentHTML('beforeend', '<style>[aria-label=\"Kembali ke atas\"]{display:none!important}</style>')");
 }
 
 // Daftar bab dan banyak langkahnya dibaca dari halaman, jadi skrip ini tidak perlu diubah saat cerita berubah.

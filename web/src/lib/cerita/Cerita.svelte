@@ -370,6 +370,7 @@
 		background: var(--tinta);
 		color: var(--latar);
 		font: 600 14px var(--huruf);
+		white-space: nowrap;
 		cursor: pointer;
 	}
 
@@ -378,7 +379,6 @@
 		.kendali button {
 			padding: 0 10px;
 			font-size: 13px;
-			white-space: nowrap;
 		}
 
 		.kendali {

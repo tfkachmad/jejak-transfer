@@ -1,5 +1,6 @@
 <script lang="ts">
-	import '@fontsource-variable/archivo';
+	// Varian dengan sumbu lebar, untuk judul pembuka yang hurufnya dirapatkan.
+	import '@fontsource-variable/archivo/wdth.css';
 	import '#lib/tema.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';

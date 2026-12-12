@@ -46,7 +46,7 @@
 		/* Selebar isi halaman (1280 px dikurangi jarak tepi 24 px), agar garis atasnya sejajar garis bab. */
 		width: min(1232px, calc(100% - 48px));
 		margin: 0 auto;
-		padding: 28px 0 40px;
+		padding: 28px 0 88px;
 		border-top: 2px solid var(--tinta);
 		color: var(--tinta2);
 		font-size: 13.5px;
@@ -83,7 +83,7 @@
 		footer {
 			grid-template-columns: minmax(0, 1fr);
 			width: calc(100% - 24px);
-			padding: 24px 0 32px;
+			padding: 24px 0 88px;
 		}
 	}
 </style>

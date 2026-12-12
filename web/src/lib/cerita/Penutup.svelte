@@ -31,7 +31,7 @@
 		meta: Meta;
 	} = $props();
 
-	let saran = $state<[string, string][]>([]);
+	let saran = $state<[string, string, string][]>([]);
 
 	const jawaban = untrack(() => {
 		const { akar, simpul, klub: skuad } = susun(pohon);
@@ -69,43 +69,47 @@
 
 		saran = [
 			[
-				'Ukur liga dengan uangnya, bukan hanya jumlah pemainnya.',
-				`Dihitung per pemain, Inggris tampak sebagai penjual terbesar. Padahal Inggris membayar ${juta(-inggris.uang)} lebih banyak daripada yang diterima. Saat membaca kabar sebuah liga "banyak menjual", tanyakan juga berapa uang yang masuk.`
+				'Saat membaca kabar transfer',
+				'Ukur liga dengan *uangnya*, bukan hanya jumlah pemainnya.',
+				`Dihitung per pemain, Inggris tampak sebagai penjual terbesar, padahal Inggris membayar ${juta(-inggris.uang)} lebih banyak daripada yang diterima. Tanyakan juga berapa uang yang masuk.`
 			],
 			[
-				'Untuk membaca arus pemain antarliga, ikuti klub perantara, bukan klub termahal.',
-				`${satu}, ${dua}, dan ${tiga}, serta ${lens} dan ${lille} di lima liga top, berada di jalur antara banyak klub. Transfer mereka menyentuh banyak pasar sekaligus. Klub termahal jarang berada di posisi itu.`
+				'Saat mengikuti arus pemain',
+				'Ikuti klub *perantara*, bukan klub termahal.',
+				`${satu}, ${dua}, dan ${tiga}, serta ${lens} dan ${lille} di lima liga top, menyentuh banyak pasar sekaligus. Klub termahal jarang berada di posisi itu.`
 			],
 			[
-				'Portugal dan Belanda layak dibaca sebagai pintu, tetapi hanya sedikit klubnya yang menjadi jembatan.',
-				`${deret(jembatan)} berbelanja di pasar yang sama dengan lima liga top, sedangkan klub Portugal dan Belanda lainnya membentuk pasar sendiri. Untuk mengikuti pemain yang masuk ke Portugal, lihat ke klub mana pemain Brasil pergi: ${brasil.pemain} pemain Brasil pindah ke klub Portugal, tetapi hanya ${brasil.keTiga} ke ${deret(brasil.tiga)}.`
+				'Saat membaca Portugal dan Belanda',
+				'Anggap keduanya pintu, tetapi *hanya sedikit klubnya* yang menjadi jembatan.',
+				`${deret(jembatan)} berbelanja di pasar yang sama dengan lima liga top. ${brasil.pemain} pemain Brasil pindah ke klub Portugal, tetapi hanya ${brasil.keTiga} ke ${deret(brasil.tiga)}.`
 			],
 			[
-				'Turki dan Arab Saudi menjadi tujuan dengan pola berbeda.',
+				'Saat membandingkan tujuan baru',
+				'Turki dan Arab Saudi punya *pola berbeda*.',
 				`Turki menerima ${keTurki} dari 40 rute antarliga paling ramai, jadi menyerap pemain dari banyak liga. Arab Saudi memusatkan nilainya pada pemain depan: ${depanSaudi} nilai liganya ada di posisi itu.`
 			]
 		];
 
 		return [
 			[
-				'Nilai pemain menumpuk di sedikit tempat.',
-				`Eropa memegang ${bagi(eropa.nilai)}, Premier League sendiri ${bagi(premier.nilai)}, dan separuh nilai seluruh ${skuad.length} klub dipegang hanya oleh ${separuh} klub. Premier League unggul di keempat posisi, sedangkan Arab Saudi menaruh ${depanSaudi} nilainya di pemain depan.`
+				`Eropa memegang *${bagi(eropa.nilai)}* nilai pemain, Premier League sendiri *${bagi(premier.nilai)}*.`,
+				`Separuh nilai seluruh ${skuad.length} klub dipegang hanya oleh ${separuh} klub. Premier League unggul di keempat posisi, sedangkan Arab Saudi menaruh ${depanSaudi} nilainya di pemain depan.`
 			],
 			[
-				'Perpindahan antarliga tersebar, dengan beberapa rute yang ramai.',
-				`Rute paling ramai ${isi.liga[a[0]].negara} ke ${isi.liga[a[1]].negara} (${a[2]} pemain). Empat puluh rute paling ramai saja sudah memuat ${Math.round((isi.besar.slice(0, 40).reduce((j, f) => j + f[2], 0) / isi.arus.reduce((j, f) => j + f[2], 0)) * 100)}% perpindahan antarliga.`
+				`Rute teramai ${isi.liga[a[0]].negara} ke ${isi.liga[a[1]].negara}, *${a[2]} pemain*; empat puluh rute teramai memuat *${Math.round((isi.besar.slice(0, 40).reduce((j, f) => j + f[2], 0) / isi.arus.reduce((j, f) => j + f[2], 0)) * 100)}%* perpindahan antarliga.`,
+				'Di luar empat puluh rute itu, perpindahan antarliga tersebar di banyak rute yang masing-masing dilalui sedikit pemain.'
 			],
 			[
-				'Menghitung orang dan menghitung uang memberi jawaban berbeda.',
-				`Inggris melepas ${-inggris.saldo} pemain lebih banyak daripada yang direkrut, tetapi membayar ${juta(-inggris.uang)} lebih banyak daripada yang diterima. ${penerima.negara} menerima uang bersih terbanyak, ${juta(penerima.uang)}.`
+				`Inggris melepas *${-inggris.saldo} pemain* lebih banyak daripada yang direkrut, tetapi membayar *${juta(-inggris.uang)}* lebih banyak daripada yang diterima.`,
+				`Menghitung orang dan menghitung uang memberi jawaban berbeda. ${penerima.negara} menerima uang bersih terbanyak, ${juta(penerima.uang)}.`
 			],
 			[
-				'Pasar klub terbentuk lintas negara.',
-				`${terbanyak} dari ${lima.length} klub lima liga top berada dalam satu kelompok pasar, sementara kelompok lain mengikuti kawasan.`
+				`*${terbanyak} dari ${lima.length}* klub lima liga top berada dalam satu kelompok pasar lintas negara.`,
+				'Kelompok pasar lainnya mengikuti kawasan.'
 			],
 			[
-				'Perantara bukan klub termahal.',
-				`${satu}, ${dua}, dan ${tiga} paling sering berada di tengah jalur. ${klub[mahal].pendek}, skuad termahal, hanya urutan ke-${perantara.urutB.indexOf(mahal) + 1}.`
+				`${klub[mahal].pendek}, skuad termahal, hanya *urutan ke-${perantara.urutB.indexOf(mahal) + 1}* sebagai perantara.`,
+				`Perantara bukan klub termahal: ${satu}, ${dua}, dan ${tiga} paling sering berada di tengah jalur.`
 			]
 		];
 	});
@@ -118,25 +122,28 @@
 
 <section aria-labelledby="judul-jawaban" id="bab-jawaban">
 	<h2 id="judul-jawaban">Jadi, ke mana uang dan pemain mengalir?</h2>
-	<ol>
-		{#each jawaban as [kepala, rincian] (kepala)}
-			<li>
-				<h3>{kepala}</h3>
-				<p>{rincian}</p>
-			</li>
+	<ol class="tabel">
+		{#each jawaban as [kalimat, rincian], n (kalimat)}
+			<li><details>
+				<summary>
+					<span class="no" aria-hidden="true">{n + 1}</span>
+					<span class="jawab">{#each kalimat.split('*') as bagian, i}{#if i % 2}<b>{bagian}</b>{:else}{bagian}{/if}{/each}</span>
+				</summary>
+				<p class="rinci">{rincian}</p>
+			</details></li>
 		{/each}
 	</ol>
-
 
 	<h2 class="saran">Apa artinya bagi pengamat dan penggemar?</h2>
-	<ol class="saran">
-		{#each saran as [kepala, rincian] (kepala)}
+	<ul class="tabel saran">
+		{#each saran as [saat, kalimat, rincian] (kalimat)}
 			<li>
-				<h3>{kepala}</h3>
-				<p>{rincian}</p>
+				<p class="saat">{saat}</p>
+				<p class="jawab">{#each kalimat.split('*') as bagian, i}{#if i % 2}<b>{bagian}</b>{:else}{bagian}{/if}{/each}</p>
+				<p class="rinci">{rincian}</p>
 			</li>
 		{/each}
-	</ol>
+	</ul>
 
 	<h3 class="batas">Batas data</h3>
 	<ul>
@@ -176,35 +183,107 @@
 		text-wrap: balance;
 	}
 
-	ol {
-		margin: 24px 0 0;
-		padding-left: 1.4em;
-		max-width: 68ch;
+	.tabel {
+		margin: 22px 0 0;
+		padding: 4px 0 0;
+		border-top: 1.5px solid var(--tinta);
 	}
 
-	ol li {
-		margin-top: 18px;
+	ol.tabel,
+	ul.saran {
+		list-style: none;
+		max-width: none;
+		color: inherit;
 	}
 
-	ol li::marker {
-		font-weight: 850;
+	details,
+	ul.saran li {
+		border-bottom: 1px solid color-mix(in srgb, var(--garis) 45%, transparent);
 	}
 
-	h3 {
+	p {
 		margin: 0;
-		font-size: 1.15rem;
+		text-wrap: pretty;
+	}
+
+	summary {
+		display: grid;
+		grid-template-columns: 34px minmax(0, 1fr) 24px;
+		gap: 10px;
+		align-items: baseline;
+		padding: 16px 0;
+		list-style: none;
+		cursor: pointer;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary::after {
+		content: '+';
+		font-size: 1.4rem;
+		font-weight: 800;
+		line-height: 1;
+		color: var(--tinta2);
+		text-align: center;
+	}
+
+	details[open] summary::after {
+		content: '\2212';
+	}
+
+	.no {
+		font-size: 1.2rem;
+		font-weight: 850;
+		color: var(--aksen);
+	}
+
+	.jawab {
+		font-size: 1.2rem;
 		font-weight: 800;
 		line-height: 1.3;
 		text-wrap: balance;
 	}
 
-	p {
-		margin: 4px 0 0;
-		text-wrap: pretty;
+	.jawab b {
+		font-weight: inherit;
+		background: linear-gradient(transparent 62%, color-mix(in srgb, var(--emas) 45%, transparent) 62%);
+	}
+
+	.rinci {
+		max-width: 68ch;
+		color: var(--tinta2);
+	}
+
+	details .rinci {
+		padding: 0 34px 18px 44px;
+	}
+
+	ul.saran li {
+		margin: 0;
+		padding: 16px 0 18px;
+	}
+
+	ul.saran .rinci {
+		margin-top: 4px;
+		font-size: 0.95rem;
+	}
+
+	.saat {
+		margin-bottom: 2px;
+		font-size: 0.78rem;
+		font-weight: 800;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--aksen);
 	}
 
 	.batas {
-		margin-top: 40px;
+		margin: 40px 0 0;
+		font-size: 1.15rem;
+		font-weight: 800;
+		line-height: 1.3;
 	}
 
 	h2.saran {

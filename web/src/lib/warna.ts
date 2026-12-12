@@ -12,5 +12,7 @@ export const GARIS = '#848e85';
 export const ABU = '#7f8a80';
 /** Latar halaman, juga tepi tanda agar tanda yang bertumpuk terpisah; sama dengan --latar. */
 export const LATAR = '#f7f6ee';
+/** Emas: sorotan klub yang sedang dibahas (klub jembatan, klub termahal). */
+export const EMAS = '#f2a900';
 /** Huruf grafik, sama dengan --huruf. */
 export const HURUF = "'Archivo Variable', system-ui, sans-serif";

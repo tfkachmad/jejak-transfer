@@ -13,6 +13,7 @@
 	import Hierarki from '#lib/hierarki/Hierarki.svelte';
 	import Posisi from '#lib/posisi/Posisi.svelte';
 	import KakiHalaman from '#lib/KakiHalaman.svelte';
+	import KembaliKeAtas from '#lib/KembaliKeAtas.svelte';
 	import Jaringan from '#lib/jaringan/Jaringan.svelte';
 	import Antarliga from '#lib/liga/Antarliga.svelte';
 	import Perantara from '#lib/perantara/Perantara.svelte';
@@ -61,7 +62,6 @@
 		const tigaLaliga = d3.sum((laliga.children ?? []).slice(0, 3), (s) => (s as typeof laliga).nilai);
 		// Nama negara diambil dari kurung di nama liga, misalnya "Série A (Brasil)".
 		const negara = (s: (typeof liga)[number]) => s.data.nama.slice(s.data.nama.lastIndexOf('(') + 1, -1);
-		const ing = susunLiga(data.antarliga, data.biaya).liga.find((l) => l.id === 'GB1')!;
 		return {
 			eropa: persen(porsi(konf('Eropa'))),
 			premier: persen(porsi(liga[0])),
@@ -84,8 +84,6 @@
 				.slice(0, 5)
 				.some(([a]) => data.antarliga.liga.find((l) => l.id === a)?.negara === negara(diAmerika[0])),
 			laliga: persen(tigaLaliga / laliga.nilai),
-			ingPemain: -ing.saldo,
-			ingUang: uang(-ing.uang * 1e6),
 			kali: (liga[0].nilai / liga[1].nilai).toLocaleString('id-ID', { maximumFractionDigits: 1 }),
 			ligaKedua: negara(liga[1]),
 			separuh: separuh.length,
@@ -167,29 +165,47 @@
 
 <main>
 	<header>
-		<div class="pembuka">
-			<div>
-				<h1>Ke mana uang dan pemain sepak bola mengalir?</h1>
-				<p>
-					Musim 2025/26, Inggris melepas {fakta.ingPemain} pemain lebih banyak daripada yang direkrut,
-					tetapi tetap membayar {fakta.ingUang} lebih banyak daripada yang diterima. Ikuti jalurnya: dari
-					liga terkaya, ke Prancis, lalu ke klub-klub yang menghubungkan banyak pasar.
-				</p>
-				<p class="kecil">
-					Data: nilai pasar {cacah(akar.pemain)} pemain di {klub.length} klub dari 32 liga, dan {cacah(transfer)}
-					transfer musim 2025/26. Grafik berubah mengikuti cerita: di layar lebar saat digulir, di ponsel lewat
-					tombol di bawah grafik.
-				</p>
+		<!-- Pembuka bergaya halaman depan tabloid olahraga. -->
+		<div class="koran">
+			<div class="badan">
+				<div class="kop">
+					<span class="nama">Jejak Transfer</span>
+					<span>{klub.length} klub · 32 liga</span>
+				</div>
+				<div class="pembuka">
+					<div class="berita">
+						<div class="cap">Musim <strong>25/26</strong></div>
+						<h1>
+							Ke mana<br /><span class="uang">uang</span> dan <span class="pemain">pemain</span><br />sepak bola<br />mengalir?
+						</h1>
+						<p class="lede">
+							Inggris melepas lebih banyak pemain daripada yang datang, tetapi uangnya tetap keluar
+							banyak. Ke mana perginya?
+						</p>
+						<p class="data">
+							Data: nilai pasar {cacah(akar.pemain)} pemain di {klub.length} klub dari 32 liga, dan {cacah(
+								transfer
+							)} transfer musim 2025/26.
+						</p>
+					</div>
+					<KisiPemain antarliga={data.antarliga} />
+				</div>
 			</div>
-			<KisiPemain antarliga={data.antarliga} />
+			<!-- Daftar isi sebagai pita hitam di kaki lembar. -->
+			<nav aria-label="Isi halaman" id="isi-halaman">
+				<ol>
+					{#each BAB as [id, nama, petunjuk], n (id)}
+						<li>
+							<a href="#{id}">
+								<span class="nomor" aria-hidden="true">{n + 1}</span>
+								<span class="tanya">{nama}</span>
+								<span class="petunjuk">{petunjuk}</span>
+							</a>
+						</li>
+					{/each}
+				</ol>
+			</nav>
 		</div>
-		<nav aria-label="Isi halaman" id="isi-halaman">
-			<ol>
-				{#each BAB as [id, nama, petunjuk] (id)}
-					<li><a href="#{id}">{nama}</a><span>{petunjuk}</span></li>
-				{/each}
-			</ol>
-		</nav>
 	</header>
 
 	<Bab id="bab-nilai" judul="Di mana nilai pemain menumpuk?">
@@ -238,13 +254,14 @@
 
 	<Sambung
 		tahu="Di lima liga top, perantara terbesar adalah {perantaraLima.join(' dan ')}, bukan klub terkaya."
-		tanya="Apakah perantara memang jarang klub kaya, di semua liga?"
+		tanya="Apakah itu berlaku untuk seluruh {cacah(banyakKlub)} klub, bukan hanya lima liga top?"
 	/>
 	<Bab id="bab-perantara" judul="Klub mana yang menjadi perantara?">
-		Kini semua {cacah(banyakKlub)} klub diukur dengan dua hal: seberapa sering menjadi perantara, dan
-		seberapa mahal skuadnya.
+		Apakah klub kaya juga klub perantara? Perantara adalah klub yang sering berada di tengah rantai
+		transfer antara dua klub lain, sehingga pemain dari satu pasar bisa sampai ke pasar lain lewat klub
+		itu. Kini semua {cacah(banyakKlub)} klub dibandingkan dengan satu ukuran lain: seberapa mahal skuadnya.
 	</Bab>
-	<Perantara tata={data.tata} jaringan={data.jaringan} liga={data.antarliga.liga} />
+	<Perantara jaringan={data.jaringan} liga={data.antarliga.liga} />
 
 	<Penutup
 		pohon={data.pohon}
@@ -256,6 +273,7 @@
 </main>
 
 <KakiHalaman meta={data.meta} />
+<KembaliKeAtas />
 
 <style>
 	main {
@@ -265,72 +283,184 @@
 	}
 
 	header {
-		padding: 5vh 0 3vh;
+		padding: 1vh 0 3vh;
 	}
 
-	h1 {
-		margin: 0;
-		max-width: 18ch;
-		font-size: clamp(2rem, 5.4vw, 3.8rem);
-		font-weight: 850;
-		line-height: 1.05;
-		letter-spacing: -0.025em;
-		text-wrap: balance;
+	.koran {
+		overflow: hidden;
+		border: 3px solid var(--tinta);
+		border-radius: 6px;
 	}
 
-	header p {
-		margin: 16px 0 0;
-		max-width: 62ch;
-		font-size: 1.1rem;
-		text-wrap: pretty;
+	.badan {
+		padding: clamp(16px, 3vw, 36px);
 	}
 
-	header p.kecil {
-		margin-top: 10px;
-		color: var(--tinta2);
-		font-size: 0.95rem;
+	.kop {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 4px 16px;
+		padding-bottom: 10px;
+		border-bottom: 3px solid var(--tinta);
+		font-size: 0.85rem;
+		font-weight: 800;
+	}
+
+	.nama {
+		font-size: 1.25rem;
+		font-weight: 900;
+		font-stretch: 125%;
+		text-transform: uppercase;
 	}
 
 	.pembuka {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: 56px;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		gap: 40px;
 		align-items: center;
+		padding-top: 20px;
 	}
 
+	.berita {
+		position: relative;
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+		font-weight: 900;
+		font-stretch: 62%;
+		line-height: 1.12;
+		text-transform: uppercase;
+	}
+
+	h1 span {
+		padding: 0 0.12em;
+	}
+
+	h1 .uang {
+		background: var(--aksen);
+		color: #fff;
+	}
+
+	h1 .pemain {
+		background: var(--emas-sorot);
+	}
+
+	/* Cap musim di sebelah baris judul pertama yang pendek, naik sedikit ke garis kop. */
+	.cap {
+		position: absolute;
+		top: -18px;
+		right: 0;
+		display: grid;
+		place-content: center;
+		/* Tidak lebih tinggi daripada satu baris judul, agar tidak menutupi "pemain". */
+		width: clamp(72px, 5.6vw, 80px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: var(--tinta);
+		color: var(--emas-muda);
+		font-size: 0.72rem;
+		font-weight: 800;
+		line-height: 1.1;
+		text-align: center;
+		transform: rotate(8deg);
+	}
+
+	.cap strong {
+		display: block;
+		font-size: 1.6rem;
+		font-weight: 900;
+		font-stretch: 65%;
+	}
+
+	.lede {
+		margin: 18px 0 0;
+		max-width: 40ch;
+		font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+		font-weight: 650;
+		line-height: 1.4;
+		text-wrap: balance;
+	}
+
+	.data {
+		margin: 12px 0 0;
+		max-width: 62ch;
+		color: var(--tinta2);
+		font-size: 0.9rem;
+		line-height: 1.5;
+		text-wrap: pretty;
+	}
+
+	/* Daftar isi: pita hitam, nomor emas berhuruf rapat seperti cap musim. */
 	nav ol {
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
-		gap: 0 20px;
-		margin: 36px 0 0;
+		margin: 0;
 		padding: 0;
-		border-top: 1px solid var(--tinta);
+		background: var(--tinta);
 		list-style: none;
 	}
 
-	nav li {
-		padding-top: 12px;
+	nav li + li {
+		border-left: 1px solid #2c4638;
 	}
 
 	nav a {
-		display: block;
-		color: var(--tinta);
-		font-weight: 750;
-		line-height: 1.3;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0 12px;
+		align-content: start;
+		height: 100%;
+		padding: 18px 16px;
+		color: var(--latar);
 		text-decoration: none;
+		transition: background-color 0.15s;
 	}
 
 	nav a:hover {
-		color: var(--aksen);
-		text-decoration: underline;
+		background: #1c3628;
 	}
 
-	nav span {
-		display: block;
+	nav a:focus-visible {
+		outline: 3px solid var(--emas-sorot);
+		outline-offset: -3px;
+	}
+
+	.nomor {
+		grid-row: span 2;
+		color: var(--emas-sorot);
+		font-size: 3.4rem;
+		font-weight: 900;
+		font-stretch: 65%;
+		line-height: 1;
+	}
+
+	.tanya {
+		font-weight: 800;
+		line-height: 1.3;
+		text-wrap: balance;
+	}
+
+	.petunjuk {
 		margin-top: 4px;
-		color: var(--tinta2);
+		color: #b9ccbf;
 		font-size: 0.9rem;
 		line-height: 1.4;
+	}
+
+	/* Kolom yang sempit: nomor di atas teks, agar pertanyaan tidak terpotong-potong. */
+	@media (min-width: 900px) and (max-width: 1150px) {
+		nav a {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.nomor {
+			grid-row: auto;
+			margin-bottom: 8px;
+		}
 	}
 
 	/* Teks dan gambar baru berdampingan bila kolom gambar cukup lebar untuk kisi 20 ikon. */
@@ -339,6 +469,15 @@
 			grid-template-columns: minmax(0, 1fr);
 			gap: 28px;
 		}
+
+		h1 {
+			font-size: clamp(2.2rem, 11vw, 4.75rem);
+		}
+
+		.cap {
+			top: -20px;
+			width: 62px;
+		}
 	}
 
 	@media (max-width: 899px) {
@@ -346,9 +485,9 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 
-		nav li {
-			padding: 10px 0;
-			border-bottom: 1px solid #dcdfd3;
+		nav li + li {
+			border-left: 0;
+			border-top: 1px solid #2c4638;
 		}
 	}
 

@@ -1243,6 +1243,10 @@
 		}
 
 		/* Sembilan tombol ambang tetap sebaris dan cukup tinggi untuk jari. */
+		.grup:has(> .minimal) {
+			width: 100%;
+		}
+
 		.grup :global(.pil.minimal) {
 			flex-wrap: nowrap;
 		}
