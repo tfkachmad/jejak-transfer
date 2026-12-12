@@ -914,8 +914,10 @@ export function buatJelajah(svgEl: SVGSVGElement, m: Model, kabar: Kabar) {
 			kabar.ubah(jalur);
 		},
 		bentuk(b: Tampilan) {
-			clearTimeout(tahapLanjut);
+			// Bentuk yang sama tidak membatalkan apa pun: efek tampilan di Hierarki memanggil ini tepat sesudah
+			// langkahKe memasang jeda pembukaan liga, dan jeda itu harus tetap berjalan.
 			if (b === bentuk) return;
+			clearTimeout(tahapLanjut);
 			bentuk = b;
 			semula();
 			gambar('ubah');

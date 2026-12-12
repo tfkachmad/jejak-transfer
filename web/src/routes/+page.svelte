@@ -35,7 +35,7 @@
 		// Liga yang menerima uang bersih terbanyak.
 		const pen = liga.reduce((a, l) => (l.uang > a.uang ? l : a));
 		const pemain = data.antarliga.arus.find(([a, b]) => a === 'GB1' && b === 'FR1')?.[2] ?? 0;
-		return { pemain, untung: `${pen.negara} untung ${uang(pen.uang * 1e6)}` };
+		return { pemain, penerima: pen.negara, untung: `${pen.negara} untung ${uang(pen.uang * 1e6)}` };
 	});
 	const BAB = [
 		['bab-nilai', 'Di mana nilai pemain menumpuk?', 'Mulai dari Inggris'],
@@ -77,6 +77,12 @@
 					: negara(liga[5]),
 			kembar: persen(porsi(liga[6])) === persen(porsi(liga[5])),
 			negaraAmerika: negara(diAmerika[0]),
+			// Negara Amerika itu asal salah satu dari lima rute antarliga teramai (dipakai bab arus).
+			muncul: data.antarliga.arus
+				.filter(([a, b]) => a !== b)
+				.sort((p, q) => q[2] - p[2])
+				.slice(0, 5)
+				.some(([a]) => data.antarliga.liga.find((l) => l.id === a)?.negara === negara(diAmerika[0])),
 			laliga: persen(tigaLaliga / laliga.nilai),
 			ingPemain: -ing.saldo,
 			ingUang: uang(-ing.uang * 1e6),
@@ -115,7 +121,7 @@
 		{
 			bentuk: 'sunburst',
 			nama: `Di luar Eropa, ${fakta.negaraAmerika} memegang ${fakta.brasil} nilai Amerika`,
-			isi: `Cincin dalam adalah konfederasi, cincin tengah liga, cincin luar klub. Di luar Eropa nilainya jauh lebih tipis: seluruh Amerika hanya ${fakta.amerika}.`
+			isi: `Cincin dalam adalah konfederasi, cincin tengah liga, cincin luar klub. Di luar Eropa nilainya jauh lebih tipis: seluruh Amerika hanya ${fakta.amerika}.${fakta.muncul ? ` Ingat ${fakta.negaraAmerika}: negara itu muncul lagi sebagai pemasok pemain di bab arus.` : ''}`
 		},
 		{
 			bentuk: 'icicle',
@@ -228,7 +234,7 @@
 		Dibuka menjadi {cacah(banyakKlub)} klub, jaringannya terlalu rapat untuk dibaca sekaligus. Saring
 		sedikit demi sedikit sampai klub penghubungnya terlihat.
 	</Bab>
-	<Jaringan jaringan={data.jaringan} liga={data.antarliga.liga} tata={data.tata} />
+	<Jaringan jaringan={data.jaringan} liga={data.antarliga.liga} tata={data.tata} penerima={jalur.penerima} />
 
 	<Sambung
 		tahu="Di lima liga top, perantara terbesar adalah {perantaraLima.join(' dan ')}, bukan klub terkaya."

@@ -6,7 +6,13 @@
 	import Cerita from '#lib/cerita/Cerita.svelte';
 	import { deret, uang } from '#lib/format.ts';
 	import { cariNama, namaKlub, polos } from '#lib/hierarki/data.ts';
-	import { susunHubungan, susunKlub, type DataJaringan, type TataLetak } from '#lib/jaringan/data.ts';
+	import {
+		susunHubungan,
+		susunKlub,
+		type DataJaringan,
+		type Konfederasi,
+		type TataLetak
+	} from '#lib/jaringan/data.ts';
 	import { ikutiLayar, ikutiLebar, keAlamat, tutupKeterangan } from '#lib/liga/alat.ts';
 	import '#lib/liga/grafik.css';
 	import { ABU, LATAR, TINTA } from '#lib/warna.ts';
@@ -19,7 +25,7 @@
 		tata
 	}: {
 		jaringan: DataJaringan;
-		liga: { id: string; negara: string }[];
+		liga: { id: string; negara: string; konfederasi: Konfederasi }[];
 		/** Letak klub di grafik jaringan, untuk langkah pertama yang menjembatani dua bab. */
 		tata?: TataLetak;
 	} = $props();
@@ -47,6 +53,15 @@
 	let kelompok = $state<'perantara' | 'termahal' | null>(null);
 
 	const urutan = (i: number) => isi.urutB.indexOf(i) + 1;
+	// Klub Inggris di tiga skuad termahal: cerita kembali ke Inggris, tempat uang menumpuk.
+	const inggrisMahal = untrack(() => {
+		// Hanya klub yang peringkat perantaranya di luar sepersepuluh teratas, agar kalimatnya tidak membantah angka di sebelahnya.
+		const nama = isi.urutV
+			.slice(0, 3)
+			.filter((i) => klub[i].liga === 'GB1' && isi.urutB.indexOf(i) + 1 > klub.length / 10)
+			.map((i) => klub[i].pendek);
+		return nama.length ? nama : null;
+	});
 	const nilaiKe = isi.urutB.slice(0, 10).map((i) => isi.urutV.indexOf(i) + 1);
 	const jumlahLima = untrack(() => klub.filter((k) => tata?.lima[k.id]).length);
 	const LANGKAH = untrack(() => [
@@ -64,7 +79,7 @@
 		},
 		{
 			nama: 'Klub termahal jarang berada di tengah jalur',
-			isi: `Urutan perantara mereka: ${deret(isi.urutV.slice(0, 3).map((i) => `${klub[i].pendek} urutan ke-${urutan(i)}`))}. Sekarang giliran Anda: cari klub atau sorot satu liga.`
+			isi: `Urutan perantara mereka: ${deret(isi.urutV.slice(0, 3).map((i) => `${klub[i].pendek} urutan ke-${urutan(i)}`))}.${inggrisMahal ? ` ${deret(inggrisMahal)}, klub Inggris tempat uang paling banyak berkumpul, bukan penghubung antarpasar.` : ''} Sekarang giliran Anda: cari klub atau sorot satu liga.`
 		}
 	]);
 

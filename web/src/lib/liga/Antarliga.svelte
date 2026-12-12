@@ -31,7 +31,8 @@
 				isi.liga[asal].id === 'GB1' && isi.liga[pelepas].id === 'GB1'
 					? `Inggris melepas pemain paling banyak, dan rute paling ramainya ke ${isi.liga[tujuan].negara}: ${n} pemain.`
 					: `Rute paling ramai musim ini: ${isi.liga[asal].negara} ke ${isi.liga[tujuan].negara}, ${n} pemain.`,
-			uang: `Inggris membayar bersih ${juta(-inggris.uang)}, sedangkan ${pen.negara} menerima bersih ${juta(pen.uang)} dari penjualan pemainnya.`
+			uang: `Inggris membayar bersih ${juta(-inggris.uang)}, sedangkan ${pen.negara} menerima bersih ${juta(pen.uang)} dari penjualan pemainnya.`,
+			tanyaUang: `Liga hanyalah ringkasan. Klub mana yang menyambungkan pasar-pasar ini, termasuk ${pen.negara} yang menerima uang dan jalur ${isi.liga[isi.besar[1][0]].negara} ke ${isi.liga[isi.besar[1][1]].negara}?`
 		};
 	});
 	let sorot = $state<number | null>(null);
@@ -61,6 +62,6 @@
 	<Kuadran {isi} bind:sorot />
 	<Sambung
 		tahu={tutup.uang}
-		tanya="Liga hanyalah ringkasan. Klub mana yang sebenarnya menghubungkan pasar-pasar ini?"
+		tanya={tutup.tanyaUang}
 	/>
 </div>
